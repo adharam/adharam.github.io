@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>【執筆中】水素原子の数理物理のおこり | adhara_mathphys</title>
-  <meta name="description" content="水素原子を軸に，量子力学の成立，偶然縮退と力学的対称性，因数分解解法，スペクトル生成代数，SO(4,2)，KS変換，経路積分，一般化コヒーレント状態までを概観する記事．" />
+  <meta name="description" content="水素原子を軸に，量子力学の成立，関数解析的基礎，物質の安定性，偶然縮退と力学的対称性，因数分解解法，スペクトル生成代数，SO(4,2)，KS変換，経路積分，一般化コヒーレント状態までを概観する記事．" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -339,32 +339,7 @@
         <div class="eyebrow">Hydrogen Atom / Mathematical Physics</div>
         <h1>【執筆中】水素原子の数理物理のおこり</h1>
         <p class="lead">
-          水素原子は，量子力学の成立を支えた最も重要な模型の一つであると同時に，偶然縮退，力学的対称性，因数分解解法，スペクトル生成代数，SO(4,2)，KS変換，経路積分，一般化コヒーレント状態など，現代数理物理へつながる多くの視点を引き出す出発点でもあります．本記事では，その大きな流れを歴史と数理の両面から見通します．</p>
-
-        <div class="hero-meta">
-          <span class="chip">概観記事</span>
-          <span class="chip">歴史 + 数理構造</span>
-          <span class="chip">関連ノートへの入口</span>
-        </div>
-
-        <div class="summary-grid">
-          <div class="summary-card">
-            <h3>量子力学の成立</h3>
-            <p>Balmer・Rydberg・Bohr–Sommerfeld から Schrödinger と Heisenberg の量子力学へ．</p>
-          </div>
-          <div class="summary-card">
-            <h3>偶然縮退と SO(4)</h3>
-            <p>Runge–Lenz ベクトル，Pauli の代数解法，Fock の幾何学的解法，Bargmann の統合．</p>
-          </div>
-          <div class="summary-card">
-            <h3>因数分解と su(1,1)</h3>
-            <p>動径方程式の代数的解法から SUSY QM やスペクトル生成代数へ．</p>
-          </div>
-          <div class="summary-card">
-            <h3>SO(4,2) と KS変換</h3>
-            <p>束縛状態全体を一つの表現として捉える視点と，高次元幾何への接続．</p>
-          </div>
-        </div>
+          水素原子は，量子力学の成立を支えた最も重要な模型の一つであると同時に，関数解析的基礎，物質の安定性，偶然縮退，力学的対称性，因数分解解法，スペクトル生成代数，SO(4,2)，KS変換，経路積分，一般化コヒーレント状態など，現代数理物理へつながる多くの視点を引き出す出発点でもあります．本記事では，その大きな流れを歴史と数理の両面から見通します．</p>
       </div>
     </div>
   </header>
@@ -373,13 +348,14 @@
     <div class="inner">
       <a href="#toc">目次</a>
       <a href="#sec1">量子力学の創設</a>
-      <a href="#sec2">偶然縮退と力学的対称性</a>
-      <a href="#sec3">因数分解とSUSY QM</a>
-      <a href="#sec4">スペクトル生成代数</a>
-      <a href="#sec5">KS変換とHopf</a>
-      <a href="#sec6">経路積分</a>
-      <a href="#sec7">一般化コヒーレント状態</a>
-      <a href="#sec8">参考文献</a>
+      <a href="#sec2">関数解析と物質の安定性</a>
+      <a href="#sec3">偶然縮退と力学的対称性</a>
+      <a href="#sec4">因数分解とSUSY QM</a>
+      <a href="#sec5">スペクトル生成代数</a>
+      <a href="#sec6">KS変換とHopf</a>
+      <a href="#sec7">経路積分</a>
+      <a href="#sec8">一般化コヒーレント状態</a>
+      <a href="#sec9">参考文献</a>
     </div>
   </nav>
 
@@ -391,13 +367,14 @@
         </div>
         <ol class="toc-list">
           <li><a href="#sec1">水素原子のエネルギー準位の発見と量子力学の創設</a></li>
-          <li><a href="#sec2">エネルギーの偶然縮退と力学的対称性の発見</a></li>
-          <li><a href="#sec3">因数分解解法と超対称性代数構造の発見</a></li>
-          <li><a href="#sec4">スペクトル生成代数と力学的群の発見</a></li>
-          <li><a href="#sec5">Kustaanheimo–Stiefel 変換による正則化と Hopf fibration</a></li>
-          <li><a href="#sec6">経路積分</a></li>
-          <li><a href="#sec7">水素原子の一般化コヒーレント状態</a></li>
-          <li><a href="#sec8">参考文献</a></li>
+          <li><a href="#sec2">Coulomb Hamiltonian の関数解析的基礎と物質の安定性</a></li>
+          <li><a href="#sec3">エネルギーの偶然縮退と力学的対称性の発見</a></li>
+          <li><a href="#sec4">因数分解解法と超対称性代数構造の発見</a></li>
+          <li><a href="#sec5">スペクトル生成代数と力学的群の発見</a></li>
+          <li><a href="#sec6">Kustaanheimo–Stiefel 変換による正則化と Hopf fibration</a></li>
+          <li><a href="#sec7">経路積分</a></li>
+          <li><a href="#sec8">水素原子の一般化コヒーレント状態</a></li>
+          <li><a href="#sec9">参考文献</a></li>
         </ol>
       </div>
     </section>
@@ -428,14 +405,85 @@
 
         <p>一方，Schrödinger は波動力学を提案し，固有値問題として水素原子のスペクトルを導きました <a href="#ref-Schrodinger_1926a">[Schrödinger_1926a]</a>．その後の一連の論文で波動力学の構造，摂動論，時間依存形式を整え <a href="#ref-Schrodinger_1926b">[Schrödinger_1926b]</a> <a href="#ref-Schrodinger_1926d">[Schrödinger_1926d]</a> <a href="#ref-Schrodinger_1926e">[Schrödinger_1926e]</a>，さらに Heisenberg–Born–Jordan の行列力学と自らの波動力学が等価であることを示しました <a href="#ref-Schrodinger_1926c">[Schrödinger_1926c]</a>．英語圏へは Physical Review の論文によって波動力学が広く紹介されます <a href="#ref-Schrodinger_1926f">[Schrödinger_1926f]</a>．こうして水素原子は，経験的スペクトル公式，前期量子論，新量子力学の三つを結びつける中心的な舞台となりました．</p>
 
-        <div class="note-box">第1節の要点は，<strong>水素原子スペクトルの経験法則が，Bohr–Sommerfeld の準位概念を経て，Schrödinger の固有値問題と Heisenberg–Born–Jordan–Dirac の演算子力学へ移行した</strong>という流れにあります．ただし，エネルギー準位の導出だけでは水素原子の数理は終わりません．なぜ同じ主量子数 $n$ に大きな縮退が生じるのか，その背後にどのような隠れた対称性があるのか，という問題が次節の主題になります．</div>
+        <div class="note-box">第1節の要点は，<strong>水素原子スペクトルの経験法則が，Bohr–Sommerfeld の準位概念を経て，Schrödinger の固有値問題と Heisenberg–Born–Jordan–Dirac の演算子力学へ移行した</strong>という流れにあります．ただし，エネルギー準位を形式的に導くだけでは水素原子の数理は終わりません．次節では，Coulomb ポテンシャルを含む Hamiltonian を自己共役作用素として正当化し，さらに多粒子 Coulomb 系がなぜ崩壊しないのかという関数解析的・数理物理的問題へ進みます．そのうえで第3節では，偶然縮退と隠れた対称性を扱います．</div>
       </div>
     </section>
+
 
     <section id="sec2">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">2</span>エネルギーの偶然縮退と力学的対称性の発見</h2>
+          <h2><span class="section-no">2</span>Coulomb Hamiltonian の関数解析的基礎と物質の安定性</h2>
+        </div>
+
+        <p>
+          前節までの流れでは，水素原子は分光学の経験則を説明するための可解模型として登場しました．しかし，Schrödinger 方程式を書いた瞬間に，数学的な問題がすべて解決しているわけではありません．Coulomb ポテンシャルは原点で特異であり，Hamiltonian は非有界作用素です．したがって，まず問うべきことは，</p>
+
+        <p>$$
+          H=-{\hbar^2\over 2m}\Delta
+          -{Z e^2\over 4\pi\varepsilon_0 r}
+        $$</p>
+
+        <p>
+          が Hilbert 空間 \(L^2(\mathbf{R}^3)\) 上でどのような自己共役作用素を定めるのか，そのスペクトルをどの意味で論じられるのか，という点です．水素原子の厳密解は重要ですが，その前提として，この形式的な微分演算子が物理量として正しい Hamiltonian を定めていることを確かめる必要があります．</p>
+
+         <p>なお，本節の前半は，重心分離後の水素様原子に直接関わる一電子 Coulomb Hamiltonian の関数解析的基礎である．ただし，この作用素論的枠組みは水素原子に限られず，多粒子 Coulomb Hamiltonian にも適用される．これに対して，後半の物質の安定性は，多数の電子と原子核からなる多粒子 Coulomb 系に特有の問題である．</p>
+
+        <h3>加藤敏夫による Schrödinger 作用素の基礎づけ</h3>
+        <p>
+          この問題に対して決定的な役割を果たしたのが，加藤敏夫による Schrödinger 型 Hamiltonian の研究です．加藤は，特異ポテンシャルをもつ Schrödinger 作用素の基本性質を調べ，Coulomb 型ポテンシャルを含む広いクラスの Hamiltonian が自然に自己共役作用素として定義できることを示しました <a href="#ref-Kato_1951">[Kato_1951]</a>．現代的には，Coulomb ポテンシャルは運動エネルギー \(-\Delta\) に対して相対有界であり，しかも相対 bound を 0 にできるため，Kato–Rellich 型の摂動定理によって自己共役性と下からの有界性が保証される，と説明できます．</p>
+
+        <p>
+          この見方では，水素原子の Hamiltonian は単に「微分方程式」ではなく，定義域を持つ自己共役作用素です．スペクトル定理により，負の固有値は束縛状態を，連続スペクトルは散乱状態を表します．また，原点での Coulomb 特異性は，任意の境界条件を人為的に足して処理するものではなく，作用素の定義域と二次形式によって自然に制御されます．加藤の 1957 年の多粒子系固有関数に関する仕事では，Coulomb 特異点近傍での波動関数の振る舞い，いわゆる cusp condition も明確化されました <a href="#ref-Kato_1957">[Kato_1957]</a>．</p>
+
+        <p>
+          さらに，加藤の『Perturbation Theory for Linear Operators』は，孤立固有値，連続スペクトル，二次形式，解析的摂動論などを統一的に扱う標準的文献となりました <a href="#ref-Kato_1966">[Kato_1966]</a>．水素原子に外場を加える Stark 効果や Zeeman 効果，原子・分子 Hamiltonian のスペクトル摂動を考えるとき，この関数解析的な枠組みは，単なる厳密化ではなく，物理的近似や摂動論の正当化そのものに関わります．</p>
+
+        <h3>一電子原子から多粒子 Coulomb 系へ</h3>
+        <p>
+          水素原子は一電子 Coulomb 系ですが，現実の物質は多数の電子と原子核からなる多粒子 Coulomb 系です．固定された原子核 \(R_k\) と電子座標 \(x_i\) を考えると，非相対論的 Born–Oppenheimer 近似のもとで，形式的には</p>
+
+        <p>$$
+          H_{N,K}
+          =\sum_{i=1}^N (-\Delta_i)
+          -\sum_{i,k}{Z_k\over |x_i-R_k|}
+          +\sum_{1\le i\lt j\le N}{1\over |x_i-x_j|}
+          +\sum_{1\le k\lt l\le K}{Z_k Z_l\over |R_k-R_l|}$$
+        </p>
+
+        <p>
+          のような Hamiltonian が現れます．ここでも Coulomb 特異性が多数存在するため，自己共役性，下からの有界性，固有関数の正則性は非自明な問題です．ただし，多粒子系ではさらに根本的な問いが現れます．すなわち，電子と原子核が Coulomb 引力で無限に落ち込まず，物質のエネルギーが粒子数に対して適切に下から抑えられるのはなぜか，という問題です．</p>
+
+        <h3>物質の安定性：第一種と第二種</h3>
+        <p>
+          物質の安定性には，大きく分けて二つの段階があります．第一種の安定性は，各固定された粒子数に対して Hamiltonian が下から有界であり，基底エネルギーが \(-\infty\) へ落ちないことです．これは一個の水素原子でいえば，Coulomb 引力が特異でも運動エネルギーがそれを抑え，有限の基底エネルギーを持つ，という事実に対応します．</p>
+
+        <p>
+          しかし物質を熱力学的に考えるには，それだけでは不十分です．第二種の安定性は，電子数と核数を増やしても，基底エネルギーが粒子数に比例する程度にしか下がらないこと，すなわちある定数 \(C\) に対して
+          $$
+            E(N,K)\ge -C(N+K)
+          $$
+          のような評価が成り立つことを要求します．これは，物質の体積やエネルギーが粒子数に対して通常の熱力学的スケールで振る舞うための数学的表現です．</p>
+
+        <p>
+          Dyson と Lenard は，荷電粒子系に対する物質の安定性を厳密に証明しました <a href="#ref-DysonLenard_1967">[Dyson–Lenard_1967]</a> <a href="#ref-LenardDyson_1968">[Lenard–Dyson_1968]</a>．その後，Lieb と Thirring は，フェルミ粒子の運動エネルギーを密度 \(\rho(x)\) によって下から評価する不等式を用い，物質の安定性に対する非常に見通しのよい証明を与えました <a href="#ref-LiebThirring_1975">[Lieb–Thirring_1975]</a>．ここで重要なのは，Pauli の排他原理，すなわち電子がフェルミ粒子であることです．排他原理によって多数電子を同じ低エネルギー状態に詰め込むことができず，運動エネルギーが密度の \(5/3\) 乗の形で増大します．これが Coulomb 引力による崩壊を防ぎます．</p>
+
+        <h3>水素原子から数理物理へ</h3>
+        <p>
+          この観点から見ると，水素原子の数理物理には二つの顔があります．一つは，前後の節で扱うような，可解性，特殊関数，隠れた対称性，力学的群の顔です．もう一つは，Coulomb Hamiltonian を自己共役作用素として定め，そのスペクトル・摂動・多粒子拡張を解析する関数解析的な顔です．</p>
+
+        <p>
+          Lieb と Seiringer の著書は，物質の安定性を，量子力学，関数解析，スペクトル不等式，静電エネルギー評価，熱力学極限まで含めて体系的に整理しています <a href="#ref-LiebSeiringer_2010">[Lieb–Seiringer_2010]</a>．したがってこの節は，水素原子を「一個だけの可解模型」として閉じるのではなく，原子・分子・固体の安定性へ向かう入口として位置づけられます．水素原子の \(1/r\) ポテンシャルは，分光学と群論だけでなく，現代的な作用素論と不等式の数理物理を生み出す中心的な例でもあるのです．</p>
+
+        <div class="note-box">
+          第2節の要点は，<strong>水素原子の Coulomb Hamiltonian は，特異ポテンシャルを含む形式的な微分演算子にとどまらず，自己共役性・下半有界性・スペクトル定理によって支えられた作用素である</strong>という点にあります．さらに，この一電子問題は，多粒子 Coulomb 系の安定性，Lieb–Thirring 不等式，Pauli 原理による物質の安定性へとつながります．次節では，水素原子の可解性と縮退構造を支える隠れた対称性へ戻ります．</div>
+      </div>
+    </section>
+
+    <section id="sec3">
+      <div class="panel">
+        <div class="section-head">
+          <h2><span class="section-no">3</span>エネルギーの偶然縮退と力学的対称性の発見</h2>
         </div>
 
         <p>球対称ポテンシャルでは，空間回転対称性 \(SO(3)\) によって角運動量が保存し，波動関数は球面調和関数と動径関数に分離されます．このため，同じ角運動量量子数 \(l\) に対して磁気量子数 \(m=-l,\dots,l\) による \(2l+1\) 重縮退が現れます．しかし水素原子では，束縛状態のエネルギーが主量子数 \(n\) のみで決まり，同じ \(n\) に属する異なる \(l\) の状態も同じエネルギーを持ちます．この縮退は単なる \(SO(3)\) 回転対称性からは説明できず，「偶然縮退」と呼ばれることがあります．</p>
@@ -493,14 +541,14 @@
             <p>Pauli の解法と Fock の解法で現れる解の対応関係を詳しく見ます．</p>
           </div>
         </div>
-        <div class="note-box">第2節の要点は，<strong>水素原子の偶然縮退は \(SO(3)\) 回転対称性では説明できず，LRL ベクトルに由来する隠れた \(SO(4)\) 力学的対称性によって説明される</strong>という点にあります．さらにこの構造は，Pauli の代数解法，Fock の \(S^3\) 幾何，Bargmann の統合的理解を経て，等方調和振動子，Bertrand の定理，超可積分系，多重分離性へと広がっていきます．</div>
+        <div class="note-box">第3節の要点は，<strong>水素原子の偶然縮退は \(SO(3)\) 回転対称性では説明できず，LRL ベクトルに由来する隠れた \(SO(4)\) 力学的対称性によって説明される</strong>という点にあります．さらにこの構造は，Pauli の代数解法，Fock の \(S^3\) 幾何，Bargmann の統合的理解を経て，等方調和振動子，Bertrand の定理，超可積分系，多重分離性へと広がっていきます．</div>
       </div>
     </section>
 
-    <section id="sec3">
+    <section id="sec4">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">3</span>因数分解解法と超対称性代数構造の発見</h2>
+          <h2><span class="section-no">4</span>因数分解解法と超対称性代数構造の発見</h2>
         </div>
 
         <p>
@@ -557,14 +605,14 @@
         </div>
 
         <div class="note-box">
-          第3節の要点は，<strong>Schrödinger–Infeld–Hull の因数分解解法が，特殊関数の昇降演算子，SUSY QM の \(N=2\) 超対称性代数，さらに Johnson–Lippmann 演算子を通じた相対論的水素原子の隠れた対称性へ接続する</strong>という点にあります．次節の \(\mathfrak{sl}(2,\mathbf{R})\) や \(SO(4,2)\) は，この演算子的解法をさらに大きな Lie 代数的枠組みへ拡張するものとして読むことができます．</div>
+          第4節の要点は，<strong>Schrödinger–Infeld–Hull の因数分解解法が，特殊関数の昇降演算子，SUSY QM の \(N=2\) 超対称性代数，さらに Johnson–Lippmann 演算子を通じた相対論的水素原子の隠れた対称性へ接続する</strong>という点にあります．次節の \(\mathfrak{sl}(2,\mathbf{R})\) や \(SO(4,2)\) は，この演算子的解法をさらに大きな Lie 代数的枠組みへ拡張するものとして読むことができます．</div>
       </div>
     </section>
 
-    <section id="sec4">
+    <section id="sec5">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">4</span>スペクトル生成代数と力学的群の発見</h2>
+          <h2><span class="section-no">5</span>スペクトル生成代数と力学的群の発見</h2>
         </div>
 
         <p>
@@ -615,7 +663,7 @@
 
         <p>
           このうち適切な十五個の双一次式が
-          $\mathfrak{su}(2,2)\simeq\mathfrak{so}(4,2)$ を生成します．第5節で述べる KS 変換の立場から見ると，四次元調和振動子の $\mathfrak{sp}(8,\mathbf{R})$ の中で余分な $SO(2)$ 制約を課し，その制約と両立する部分を取り出すことで，水素原子側の $\mathfrak{so}(4,2)$ が得られると理解できます．つまり Schwinger boson 表示は，<strong>水素原子の $SO(4,2)$ と四次元調和振動子・KS 変換を結ぶ代数的な橋</strong>になっています．</p>
+          $\mathfrak{su}(2,2)\simeq\mathfrak{so}(4,2)$ を生成します．第6節で述べる KS 変換の立場から見ると，四次元調和振動子の $\mathfrak{sp}(8,\mathbf{R})$ の中で余分な $SO(2)$ 制約を課し，その制約と両立する部分を取り出すことで，水素原子側の $\mathfrak{so}(4,2)$ が得られると理解できます．つまり Schwinger boson 表示は，<strong>水素原子の $SO(4,2)$ と四次元調和振動子・KS 変換を結ぶ代数的な橋</strong>になっています．</p>
 
         <div class="link-grid">
           <div class="link-card">
@@ -632,14 +680,14 @@
         </div>
 
         <div class="note-box">
-          第4節の要点は，<strong>\(\mathfrak{sl}(2,\mathbf{R})\) は動径方向の可解性を支える代数，\(SO(4)\), \(ISO(3)\), \(SO(3,1)\) はエネルギー符号ごとの力学的対称性，\(SO(4,1)\) はそれらを見通すスペクトル生成的枠組み，\(SO(4,2)\) はさらにそれらを含む最大級の dynamical noninvariance group</strong>として位置づけることです．次節の KS 変換では，この \(SO(4,2)\) が四次元調和振動子のボソン表示と制約から再び現れます．</div>
+          第5節の要点は，<strong>\(\mathfrak{sl}(2,\mathbf{R})\) は動径方向の可解性を支える代数，\(SO(4)\), \(ISO(3)\), \(SO(3,1)\) はエネルギー符号ごとの力学的対称性，\(SO(4,1)\) はそれらを見通すスペクトル生成的枠組み，\(SO(4,2)\) はさらにそれらを含む最大級の dynamical noninvariance group</strong>として位置づけることです．次節の KS 変換では，この \(SO(4,2)\) が四次元調和振動子のボソン表示と制約から再び現れます．</div>
       </div>
     </section>
 
-    <section id="sec5">
+    <section id="sec6">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">5</span>Kustaanheimo–Stiefel変換による正則化と Hopf fibration</h2>
+          <h2><span class="section-no">6</span>Kustaanheimo–Stiefel変換による正則化と Hopf fibration</h2>
         </div>
 
         <p>
@@ -711,13 +759,13 @@
       </div>
     </section>
 
-    <section id="sec6">
+    <section id="sec7">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">6</span>経路積分</h2>
+          <h2><span class="section-no">7</span>経路積分</h2>
         </div>
 
-        <p>水水素原子を経路積分によって扱うことは，経路積分法の射程を考えるうえで重要な試金石でした．経路積分は，長らく自由粒子や調和振動子など，厳密に実行できる例がごく限られていました．そのため，Coulomb ポテンシャルをもつ水素原子に対して経路積分を実際に計算することは，単なる一つの可解例の追加ではなく，経路積分法がどこまで複雑な可解系を扱えるかを示す問題でもありました．</p>
+        <p>水素原子を経路積分によって扱うことは，経路積分法の射程を考えるうえで重要な試金石でした．経路積分は，長らく自由粒子や調和振動子など，厳密に実行できる例がごく限られていました．そのため，Coulomb ポテンシャルをもつ水素原子に対して経路積分を実際に計算することは，単なる一つの可解例の追加ではなく，経路積分法がどこまで複雑な可解系を扱えるかを示す問題でもありました．</p>
 
         <p>ただし，水素原子の場合，時間発展核をそのまま評価するよりも，まずエネルギー表示の Coulomb Green's function を導くことを目標にするのが自然です．グリーン関数の極は束縛状態のエネルギー準位を与え，その留数から波動関数を取り出すことができます．この意味で，Schwinger による Coulomb Green's function の表示や，Hostler–Pratt，Hostler による閉じた形のグリーン関数は，経路積分から再導出すべき標準解答として位置づけられます．</p>
 
@@ -751,10 +799,10 @@
       </div>
     </section>
 
-    <section id="sec7">
+    <section id="sec8">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">7</span>水素原子の一般化コヒーレント状態</h2>
+          <h2><span class="section-no">8</span>水素原子の一般化コヒーレント状態</h2>
         </div>
 
         <p>
@@ -788,7 +836,7 @@
 
         <h3>$SO(4,2)$，$SU(1,1)$，KS 変換との関係</h3>
         <p>
-          第4節で見たように，水素原子には $SO(4)$，$SO(3,1)$，$SO(4,1)$，$SO(4,2)$，さらに動径方向の $SU(1,1)$ など，複数の Lie 代数的構造が現れます．このため，一般化コヒーレント状態を作る際にも，どの代数・どの群を基礎にするかで状態の意味が変わります．束縛状態全体を一つの大きな表現として扱うなら $SO(4,2)$ が自然に見えますし，動径量子数の昇降に注目するなら $SU(1,1)$ が自然です．また，KS 変換を通じて四次元調和振動子へ移せば，振動子側の通常のコヒーレント状態や Schwinger boson 表示から水素原子側の構造を読み替えることもできます．</p>
+          第5節で見たように，水素原子には $SO(4)$，$SO(3,1)$，$SO(4,1)$，$SO(4,2)$，さらに動径方向の $SU(1,1)$ など，複数の Lie 代数的構造が現れます．このため，一般化コヒーレント状態を作る際にも，どの代数・どの群を基礎にするかで状態の意味が変わります．束縛状態全体を一つの大きな表現として扱うなら $SO(4,2)$ が自然に見えますし，動径量子数の昇降に注目するなら $SU(1,1)$ が自然です．また，KS 変換を通じて四次元調和振動子へ移せば，振動子側の通常のコヒーレント状態や Schwinger boson 表示から水素原子側の構造を読み替えることもできます．</p>
 
         <p>
           ただし，$SO(4,2)$ を用いれば直ちに Schrödinger が望んだような波束が得られる，というわけではありません．Zlatev–Zhang–Feng は，調和振動子の Schrödinger コヒーレント状態に対応するような $SO(4,2)$ 型の水素原子コヒーレント状態を最も一般的に構成しても，十分に局在して古典 Kepler 軌道を追うという意味では期待通りにならない，と論じました．この結果は，水素原子における「コヒーレント」の意味を慎重に分けて考える必要があることを示しています．</p>
@@ -809,17 +857,17 @@
           第二に，Duru–Kleinert / Ho–Inomata の流れでは，水素原子を直接コヒーレント状態で解くのではなく，KS 変換によって四次元調和振動子へ移してから，調和振動子の可解性を利用します．このときコヒーレント状態は，四次元振動子側の自然な状態であると同時に，Schwinger boson 表示を通じて $SU(1,1)$ や $SO(4,2)$ の生成子を作るための言葉にもなります．</p>
 
         <p>
-          第三に，$SU(1,1)\simeq SO(2,1)$ の Barut–Girardello 型や Perelomov 型コヒーレント状態を用いると，Coulomb 問題の動径方向，あるいは Coulomb–Sturmian 基底を，群論的な経路積分として扱う見方が得られます．これは第4節の $\mathfrak{su}(1,1)$ スペクトル生成代数と第6節の経路積分を結ぶ接点です．したがって，水素原子の一般化コヒーレント状態は，経路積分の「補足話題」ではなく，<strong>どの表現空間・どの時間・どの古典極限を使って Coulomb 問題を可視化するか</strong>という問題として理解できます．</p>
+          第三に，$SU(1,1)\simeq SO(2,1)$ の Barut–Girardello 型や Perelomov 型コヒーレント状態を用いると，Coulomb 問題の動径方向，あるいは Coulomb–Sturmian 基底を，群論的な経路積分として扱う見方が得られます．これは第5節の $\mathfrak{su}(1,1)$ スペクトル生成代数と第7節の経路積分を結ぶ接点です．したがって，水素原子の一般化コヒーレント状態は，経路積分の「補足話題」ではなく，<strong>どの表現空間・どの時間・どの古典極限を使って Coulomb 問題を可視化するか</strong>という問題として理解できます．</p>
         -->
         <div class="note-box">
           この節の要点は，<strong>水素原子の一般化コヒーレント状態は，調和振動子のコヒーレント状態を単純に移植したものではなく，$SO(4,2)$，$SU(1,1)$，KS 変換，作用角変数，恒等分解，古典 Kepler 軌道への局在という複数の要請の交差点にある</strong>ということです．現時点では，目的に応じた複数の構成が併存している状況です．</div>
       </div>
     </section>
 
-    <section id="sec8">
+    <section id="sec9">
       <div class="panel">
         <div class="section-head">
-          <h2><span class="section-no">8</span>参考文献</h2>
+          <h2><span class="section-no">9</span>参考文献</h2>
         </div>
         <div class="ref-grid">
           <div class="ref-card">
@@ -855,6 +903,20 @@
               <li id="ref-Schrodinger_1926d">[Schrödinger_1926d] Schrödinger, E., “Quantisierung als Eigenwertproblem. Dritte Mitteilung: Störungstheorie, mit Anwendung auf den Starkeffekt der Balmerlinien,” <em>Annalen der Physik</em> <strong>385</strong>(13), 437–490 (1926).</li>
               <li id="ref-Schrodinger_1926e">[Schrödinger_1926e] Schrödinger, E., “Quantisierung als Eigenwertproblem. Vierte Mitteilung,” <em>Annalen der Physik</em> <strong>386</strong>(18), 109–139 (1926).</li>
               <li id="ref-Schrodinger_1926f">[Schrödinger_1926f] Schrödinger, E., “An Undulatory Theory of the Mechanics of Atoms and Molecules,” <em>Physical Review</em> <strong>28</strong>(6), 1049–1070 (1926).</li>
+            </ul>
+          </div>
+
+          <div class="ref-card">
+            <h3>関数解析的基礎と物質の安定性</h3>
+            <ul>
+              <li id="ref-Kato_1951">[Kato_1951] Kato, T., “Fundamental Properties of Hamiltonian Operators of Schrödinger Type,” <em>Transactions of the American Mathematical Society</em> <strong>70</strong>, 195–211 (1951).</li>
+              <li id="ref-Kato_1957">[Kato_1957] Kato, T., “On the Eigenfunctions of Many-Particle Systems in Quantum Mechanics,” <em>Communications on Pure and Applied Mathematics</em> <strong>10</strong>, 151–177 (1957).</li>
+              <li id="ref-Kato_1966">[Kato_1966] Kato, T., <em>Perturbation Theory for Linear Operators</em>, Grundlehren der mathematischen Wissenschaften <strong>132</strong>, Springer, Berlin (1966; 2nd ed. 1976).</li>
+              <li id="ref-DysonLenard_1967">[Dyson–Lenard_1967] Dyson, F. J. and Lenard, A., “Stability of Matter. I,” <em>Journal of Mathematical Physics</em> <strong>8</strong>, 423–434 (1967).</li>
+              <li id="ref-LenardDyson_1968">[Lenard–Dyson_1968] Lenard, A. and Dyson, F. J., “Stability of Matter. II,” <em>Journal of Mathematical Physics</em> <strong>9</strong>, 698–711 (1968).</li>
+              <li id="ref-LiebThirring_1975">[Lieb–Thirring_1975] Lieb, E. H. and Thirring, W. E., “Bound for the Kinetic Energy of Fermions Which Proves the Stability of Matter,” <em>Physical Review Letters</em> <strong>35</strong>, 687–689 (1975); erratum/correction <strong>35</strong>, 1116 (1975).</li>
+              <li id="ref-LiebLoss_2001">[Lieb–Loss_2001] Lieb, E. H. and Loss, M., <em>Analysis</em>, 2nd ed., Graduate Studies in Mathematics <strong>14</strong>, American Mathematical Society (2001).</li>
+              <li id="ref-LiebSeiringer_2010">[Lieb–Seiringer_2010] Lieb, E. H. and Seiringer, R., <em>The Stability of Matter in Quantum Mechanics</em>, Cambridge University Press (2010).</li>
             </ul>
           </div>
 
