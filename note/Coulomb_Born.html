@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Coulomb 散乱の段落を更新</title>
+<style>body{max-width:42em;padding:5vw;margin:auto;color:#193247;font:16px/1.9 system-ui}h1{font: bold 1.6em/1.5 serif}blockquote{margin:1.5em 0;padding:1em 1.3em;background:#f6f3eb;border-left:3px solid #996235;font-family:serif}input{max-width:100%}a{background:#193247;color:white;padding:.6em 1em;text-decoration:none}small{color:#506876}</style>
+<small>水素原子をめぐる数理物理の百年　／　10.14</small>
+<h1>正のエネルギーと Coulomb 散乱</h1>
+<p>原稿の HTML を選ぶと，Rutherford 公式の直後の説明を次の文章に差し替えます．文献 [163] はこの文章の末尾に移します．</p>
+<blockquote id="quote"></blockquote>
+<input type="file" id="src" accept=".html,.htm"><p id="status" role="status"></p><a id="save" hidden>修正版を保存</a>
+<p><small>処理はブラウザ内で完結します．原稿の送信や上書きは行いません．</small></p>
+<script>
+const sentence='第一 Born 近似でも，この微分断面積が厳密に再現されます．ただし，厳密な散乱振幅には第一 Born 近似では得られない角度依存の位相因子があり，絶対値の二乗を取ると，その因子が消えるのです';
+function revise(s){
+ const pattern=/(となり，古典力学の Rutherford 公式と一致します)(\s*<a [^>]*href="#b163"[^>]*>\[163\]<\/a>)．量子力学的な散乱振幅には位相の情報があり，絶対値の二乗を取るとその情報が消えます．/g;
+ const matches=s.match(pattern);
+ if(!matches||matches.length!==1)throw Error('対象の段落を一意に確認できませんでした．変更は行っていません．');
+ return s.replace(pattern,(_,lead,cite)=>lead+'．'+sentence+cite+'．');
+}
+const el=id=>document.getElementById(id);
+el('quote').textContent=sentence+' [163]．';
+el('src').onchange=async function(){
+ const link=el('save'),msg=el('status'),file=this.files[0];
+ link.hidden=true;msg.textContent='';if(link.href)URL.revokeObjectURL(link.href);if(!file)return;
+ try{
+ const s=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+ const result=revise(s);
+ link.href=URL.createObjectURL(new Blob([result],{type:'text/html;charset=utf-8'}));
+ link.download=file.name.normalize('NFC').replace(/(\.html?)$/i,'_Born$1');
+ msg.textContent='変更は1箇所です．保存名は '+link.download+' です．';
+ link.hidden=false;
+ }catch(e){msg.textContent=e.message}
+}
+</script></html>
