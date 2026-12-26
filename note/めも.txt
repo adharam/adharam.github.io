@@ -1,6 +1,0 @@
-・著者 adhara_mathphys
-
-・基本的なアイデアと骨格はadhara_mathphys が用意した
-・本文の構成，記法の整理，htmlの整形には生成AI を補助的に用いた．
-・最終的な内容の確認と責任はadhara_mathphys に属する．
-
