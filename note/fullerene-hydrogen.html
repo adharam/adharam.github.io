@@ -43,7 +43,7 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}h1,h2{overflow-wrap:anywhere} [id^="e"]{min-width:0} </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性</h1><p class="subtitle">—— 同じ Lie 代数から，なぜ異なる縮退数が現れるのか</p><div class="meta">著者　<a href="https://twitter.com/adhara_mathphys">adhara_mathphys</a>　｜　初稿日　<time datetime="2022-12-20">2022年12月20日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
+<h1>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性</h1><p class="subtitle">—— 同じ Lie 代数から，なぜ異なる縮退数が現れるのか</p><div class="meta">著者　<a href="https://twitter.com/adhara_mathphys">adhara_mathphys</a>　｜　初稿日　<time datetime="2022-12-20">2022年12月20日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
 <p>球形こまの回転準位の縮退数を低い方から並べると $1,9,25,49,\ldots$ となります．一方，電子のスピンを除いた水素原子の束縛準位では $1,4,9,16,25,\ldots$ です．なぜ回転子の列には $4$ や $16$ が現れないのでしょうか．</p>
 <p>両者の保存量を調べると，どちらにも四次元回転群の Lie 代数 $\mathfrak{so}(4)$ が現れます．まず二組の角運動量がどこから生じるかを計算し，最後に，回転子の姿勢を表す空間と水素原子の運動量空間から得られる球面を比べます．</p>
 </header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　対称性</a><a href="#ch2">2　剛体回転子</a><a href="#ch3">3　水素様原子</a><a href="#ch4">4　縮退数</a><a href="#ch5">5　二重被覆</a><a href="#appendix">付録</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">力学的対称性とは何か</a></li><li><a href="#ch2">Buckminsterfullerene 様剛体回転子の力学的対称性</a></li><li><a href="#ch3">非相対論的水素様原子の力学的対称性</a></li><li><a href="#ch4">回転準位と束縛準位の縮退数</a></li><li><a href="#ch5">二重被覆と縮退数の違い</a></li></ol><a href="#appendix">付録</a>　<a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>力学的対称性とは何か</h2>
@@ -52,6 +52,11 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>したがって $X\Psi$ が零でなければ，元の状態と同じエネルギーをもちます．このような演算子が交換子のもとで Lie 代数 $\mathfrak g$ をなすとき，本稿では $\mathfrak g$ を系の力学的対称性と呼びます．<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup></p>
 <p>さらに保存量を見つけて $\mathfrak g\subsetneq\mathfrak h$ へ拡張できれば，もとの対称性だけでは結びつかなかった状態を関係づけられることがあります．ただし，各エネルギー固有空間が一つの既約表現をなすかどうかは，別に確かめる必要があります．</p>
 </section><section id="ch2"><h2><span>第2章</span>Buckminsterfullerene 様剛体回転子の力学的対称性</h2>
+<h3>剛体の姿勢を指定するには</h3>
+<p>剛体とは，どの二点の間の距離も運動中に変わらないと仮定した物体です．分子の振動を無視し，各原子の相対的な配置を固定すると，分子全体の並進と回転だけが残ります．</p>
+<p>剛体に固定した座標系で，重心から第 $\alpha$ 番目の質点へのベクトルを $\boldsymbol a_\alpha$ とします．実験室から見た位置は，重心の位置 $\boldsymbol X(t)$ と姿勢を表す回転行列 $R(t)$ を使って</p>
+\[\boldsymbol r_\alpha(t)=\boldsymbol X(t)+R(t)\boldsymbol a_\alpha\]
+<p>と書けます．一本の軸の向きは二つの角で指定できますが，その軸のまわりに物体を回しても軸の向きは変わりません．剛体の姿勢を決めるには，この最後の回転角も必要です．以下では重心とともに並進する系で，この三自由度の回転を考えます．</p>
 <h3>切頂二十面体の慣性モーメント</h3>
 <p>Buckminsterfullerene（バックミンスターフラーレン）$\mathrm C_{60}$ は，五角形と六角形からなるサッカーボール状の分子です<a class="cite" id="c1" href="#r1">[1]</a>．その形を切頂二十面体で近似し，各頂点に質量 $1$ の質点を置きます．ここでは剛体に目印を付け，回転後の姿勢を区別します．<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup></p>
 <p>黄金比を $\varphi=(1+\sqrt5)/2$ とします．次の三組の座標で複号を独立に選び，座標を偶置換します<a class="cite" id="c2" href="#r2">[2]</a>．<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup></p>
@@ -62,7 +67,11 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 &amp; (\pm\varphi,\pm2,\pm(2\varphi+1))
 \end{aligned}
 \]</div>
-<p>重心は原点にあり，各頂点の原点からの距離は共通です．$\varphi^2=\varphi+1$ を使うと，その二乗は $R^2=1+9\varphi^2=10+9\varphi$ です．慣性テンソルの定義は</p>
+<p>重心は原点にあり，各頂点の原点からの距離は共通です．$\varphi^2=\varphi+1$ を使うと，その二乗は $R^2=1+9\varphi^2=10+9\varphi$ です．ここで $R$ は外接球の半径を表します．</p>
+<p>回転軸の方向を単位ベクトル $\boldsymbol n$ で指定します．重心からの位置が $\boldsymbol x_\alpha$ の質点と，重心を通る回転軸との距離の二乗は $|\boldsymbol x_\alpha|^2-(\boldsymbol n\cdot\boldsymbol x_\alpha)^2$ です．各質点の質量を掛けて足し合わせたものが，この軸のまわりの<strong>慣性モーメント</strong>です．</p>
+\[I(\boldsymbol n)=\sum_\alpha m_\alpha|\boldsymbol n\times\boldsymbol x_\alpha|^2
+=\sum_{i,j}n_i I_{ij}n_j.\]
+<p>この式で，軸の選び方によらず質量分布だけから決まる実対称行列 $(I_{ij})$ を慣性テンソルと呼びます．今回の単位質量の模型では，その成分は</p>
 <div id="e1" style="scroll-margin-top:7rem">\[
 I_{ij}=\sum_{\alpha=1}^{60}\left(|\boldsymbol x_\alpha|^2\delta_{ij}-x_{\alpha i}x_{\alpha j}\right)
 \]</div>
@@ -70,9 +79,12 @@ I_{ij}=\sum_{\alpha=1}^{60}\left(|\boldsymbol x_\alpha|^2\delta_{ij}-x_{\alpha i
 <div id="e2" style="scroll-margin-top:7rem">\[
 I_{ij}=40R^2\delta_{ij},\qquad I=400+360\varphi\simeq982.492236
 \]</div>
-<p>となります．例えば $x$ 軸からの距離の二乗は $y^2+z^2$ なので，その和には二軸分が寄与します．三つの主慣性モーメントが等しい剛体を<strong>球形こま</strong>と呼びます．どの正規直交基底を選んでも慣性主軸になります．</p>
+<p>となります．例えば $x$ 軸からの距離の二乗は $y^2+z^2$ なので，その和には二軸分が寄与します．三つの主慣性モーメントが等しい剛体を<strong>球形こま</strong>と呼びます．慣性テンソルの固有ベクトルの方向を<strong>慣性主軸</strong>，対応する固有値を主慣性モーメントと呼びます．ここではどの正規直交基底も主軸に選べます．<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup></p>
 <h3>自由回転の古典力学</h3>
-<p>一般の剛体に戻り，剛体に固定した慣性主軸を $A,B,C$，各軸の主慣性モーメントを $I_a,I_b,I_c$ とします<a class="cite" id="c3" href="#r3">[3]</a><a class="cite" id="c4" href="#r4">[4]</a>．重心の並進運動を除くと，角速度 $\boldsymbol\omega=(\omega_a,\omega_b,\omega_c)$ に対する運動エネルギーは</p>
+<p>一般の剛体に戻り，剛体に固定した慣性主軸を $A,B,C$，各軸の主慣性モーメントを $I_a,I_b,I_c$ とします<a class="cite" id="c3" href="#r3">[3]</a>．重心から見た各質点の速度は $\boldsymbol v_\alpha=\boldsymbol\omega\times\boldsymbol x_\alpha$ です．<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>したがって</p>
+\[T=\frac12\sum_\alpha m_\alpha|\boldsymbol\omega\times\boldsymbol x_\alpha|^2,\qquad
+\boldsymbol L=\sum_\alpha m_\alpha\boldsymbol x_\alpha\times(\boldsymbol\omega\times\boldsymbol x_\alpha).\]
+<p>ここで二重外積を展開すると，$\boldsymbol L$ は慣性テンソルを $\boldsymbol\omega$ に作用させたベクトルです．主軸に沿って成分を取れば行列は対角形になります．このとき角速度 $\boldsymbol\omega=(\omega_a,\omega_b,\omega_c)$ に対する運動エネルギーは</p>
 <div id="e3" style="scroll-margin-top:7rem">\[
 H = \sum_{i=a,b,c} \frac{I_i \omega_i^2}{2}
 \]</div>
@@ -84,7 +96,7 @@ L_i = I_i \omega_i
 <div id="e5" style="scroll-margin-top:7rem">\[
 H = \frac{\boldsymbol\omega\cdot\boldsymbol L}{2} = \sum_{i=a,b,c}\frac{L^2_i}{2I_i}
 \]</div>
-<p>となります．重心を原点とする実験室系 $xyz$ に対して，剛体系 $ABC$ の姿勢を Landau–Lifshitz の規約の Euler 角 $(\phi,\theta,\psi)$ で表します．上の点は時間微分です．</p>
+<p>となります．重心を原点とする実験室系 $xyz$ に対して，剛体系 $ABC$ の姿勢を Landau–Lifshitz の規約の Euler 角 $(\phi,\theta,\psi)$ で表します．<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>上の点は時間微分です．</p>
 <div id="e6" style="scroll-margin-top:7rem">\[
 \begin{aligned}
 \omega_a &amp;= \dot\phi\sin\theta \sin\psi + \dot \theta \cos \psi  \\
@@ -112,12 +124,18 @@ L_c &amp;= p_\psi
 \end{aligned}
 \]</div>
 <p>を得ます．</p>
+<h3>自由回転では何が一定なのか</h3>
+<p>外力のモーメントが零なら，実験室で見た角運動量 $\boldsymbol L_{\rm space}$ は一定です．しかし，剛体に描いた軸も回っています．$\boldsymbol L_{\rm space}=R\boldsymbol L_{\rm body}$ を時間微分し，剛体系に戻すと Euler の運動方程式を得ます．</p>
+\[\dot{\boldsymbol L}_{\rm body}+\boldsymbol\omega_{\rm body}\times\boldsymbol L_{\rm body}=0,\qquad
+I_a\dot\omega_a=(I_b-I_c)\omega_b\omega_c.\]
+<p>右の式は $A$ 軸成分です．残りは $a,b,c$ を巡回置換して得られます．一般の剛体では角速度と角運動量の向きが異なるため，剛体系での成分は変化し得ます．球形こまでは $\boldsymbol L=I\boldsymbol\omega$ なので外積が消え，剛体系でも三成分すべてが一定です．この違いが，量子論で二組の生成子がともに保存される理由です．</p>
 <h3>剛体の自由回転を量子化する</h3>
-<p>姿勢を表す回転行列 $R\in SO(3)$ の一価な関数を波動関数とします．剛体の量子論については文献<a class="cite" id="c5" href="#r5">[5]</a><a class="cite" id="c6" href="#r6">[6]</a>も参照してください．Euler 角を $x_j=\phi,\theta,\psi$ と書き，角運動量の式に</p>
+<p>Casimir は1931年の博士論文<a class="cite" id="c4" href="#r4">[4]</a>で剛体の回転を量子力学の立場から研究しました．特に §12,2 では，無限小変換による Hamiltonian の不変性と保存量の関係を古典力学で論じ，外場のない剛体を例に挙げています．以下では，この関係を演算子の交換関係で調べます．</p>
+<p>姿勢を表す回転行列 $R\in SO(3)$ の一価な関数を波動関数とします．Euler 角を $x_j=\phi,\theta,\psi$ と書き，角運動量の式に</p>
 <div id="e9" style="scroll-margin-top:7rem">\[
 p_j = \frac{\hbar}{\mathrm i} \frac{\partial}{\partial x_j}
 \]</div>
-<p>を代入します．<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup></p>
+<p>を代入します．<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup></p>
 <p>定常 Schrödinger 方程式</p>
 <div id="e10" style="scroll-margin-top:7rem">\[
 \hat H(\phi,\theta,\psi) \Psi(\phi,\theta,\psi)= E\Psi(\phi,\theta,\psi)
@@ -192,9 +210,15 @@ L^2 = K^2
 \mathfrak{su}(2)\oplus \mathfrak{su}(2)
 \]</div>
 <p>が対称性として現れます．</p>
+<h3>なぜ素粒子の研究で剛体を考えたのでしょうか</h3>
+<p>剛体の重心を止めても，姿勢を変える自由度は残ります．では，粒子の位置に加えて「向き」を表す変数を導入すれば，粒子の内部状態を運動の言葉で記述できるでしょうか．後藤鉄男の『拡がりをもつ素粒子像』<a class="cite" id="c5" href="#r5">[5]</a>につながる問いです．後藤は1971年の解説<a class="cite" id="c6" href="#r6">[6]</a>の冒頭で，スピンやアイソスピンなどの自由度を，拡がりをもつ粒子像から理解しようとする動機を述べています．</p>
+<p>剛体がこの問題の手がかりになる理由は，<a href="#e22">二組の生成子が互いに可換</a>な点にあります．$R\mapsto gR$ は実験室で物体全体を回す操作です．これに対し $R\mapsto Rh^{-1}$ は，剛体に固定した軸を基準に姿勢を変える操作です．後者の生成子は実験室の回転と可換なので，その量子数を空間の向きと独立に指定できます．この構造を利用して，片方を粒子のスピンに，もう片方を内部のアイソスピンに対応させる模型を考えることができます．<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup></p>
+<p>原・後藤は1965年に，剛体球模型でアイソスピンと電磁場の関係を調べました<a class="cite" id="c7" href="#r7">[7]</a>．一方，原・後藤・Tsai・矢吹の1967年の論文<a class="cite" id="c8" href="#r8">[8]</a>は，非相対論的な剛体の姿勢を Euler 角の代わりに二成分スピノルで表し，回転に対する変換の仕方が式から読み取れるようにしたものです．</p>
+<p>ここで核子のスピンが $1/2$ であることを思い出すと，一つ問題が生じます．<a href="#ch4">第4章</a>で見るように，$SO(3)$ 上の一価な波動関数には整数角運動量しか現れません．<a href="#ch5">第5章</a>の二重被覆 $SU(2)\to SO(3)$ に移り，$f(-q)=-f(q)$ という条件を選ぶと，半整数の表現が現れます．<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup></p>
+<p>例えば左右の量子数がともに $1/2$ なら，スピンの上下と，陽子・中性子の区別を組み合わせた四状態を表せます．ただし，<a href="#e21">二つの二乗和が等しい</a>という制約も同時に受けます．この素朴な模型だけでは，スピンとアイソスピンの大きさが異なる粒子まで一律に扱えません．以下では目印を付けた球形こまに戻り，$f(-q)=f(q)$ を課します．</p>
 </section><section id="ch3"><h2><span>第3章</span>非相対論的水素様原子の力学的対称性</h2>
 <h3>水素様原子の Schrödinger 方程式</h3>
-<p>電荷 $+Ze$ の原子核を原点に固定し，質量 $m_e$ の電子を一つ置きます．スピンと相対論的効果を無視した Hamiltonian は<a class="cite" id="c7" href="#r7">[7]</a><a class="cite" id="c8" href="#r8">[8]</a></p>
+<p>電荷 $+Ze$ の原子核を原点に固定し，質量 $m_e$ の電子を一つ置きます．スピンと相対論的効果を無視した Hamiltonian は<a class="cite" id="c9" href="#r9">[9]</a><a class="cite" id="c10" href="#r10">[10]</a></p>
 <div id="e24" style="scroll-margin-top:7rem">\[
 \hat H = -\frac{\hbar^2\nabla^2}{2m_e}- \frac{ Ze^2}{4\pi\epsilon_0 r} =  \frac{\boldsymbol p^2}{2m_e} - \frac{ \kappa}{r}
 \]</div>
@@ -221,7 +245,7 @@ p_i = \frac{\hbar}{\mathrm i}\frac{\partial}{\partial x_i}
 \]</div>
 <p>です．角運動量の各成分が生成する回転で Hamiltonian は変わりません．このため，軌道角運動量量子数 $\ell$ が同じ一つの多重項には，磁気量子数 $m=-\ell,\ldots,\ell$ に対応する $2\ell+1$ 個の状態があります．では，水素原子の $2s$ と $2p$ のように $\ell$ が違ってもエネルギーが一致するのはなぜでしょうか．</p>
 <h3>Laplace–Runge–Lenz ベクトル</h3>
-<p>クーロンポテンシャルには，もう一つベクトル型の保存量があります．Laplace–Runge–Lenz（LRL）ベクトルを次のように定義します．<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup></p>
+<p>クーロンポテンシャルには，もう一つベクトル型の保存量があります．Laplace–Runge–Lenz（LRL）ベクトルを次のように定義します．<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup></p>
 <div id="e29" style="scroll-margin-top:7rem">\[
 \begin{aligned}
 \boldsymbol M 
@@ -259,7 +283,7 @@ p_i = \frac{\hbar}{\mathrm i}\frac{\partial}{\partial x_i}
 <div id="e33" style="scroll-margin-top:7rem">\[
 \boldsymbol M\cdot\boldsymbol L=\boldsymbol L\cdot\boldsymbol M = 0
 \]</div>
-<p><a href="#e32">三つの交換関係</a>のうち，最後の式で $L_m$ に掛かる係数には $H$ が含まれます．そのため，この六成分だけでは定数を構造定数とする Lie 代数として閉じません．<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup></p>
+<p><a href="#e32">三つの交換関係</a>のうち，最後の式で $L_m$ に掛かる係数には $H$ が含まれます．そのため，この六成分だけでは定数を構造定数とする Lie 代数として閉じません．</p>
 <p>ここで $E&lt;0$ の固有空間に制限します．$L_i,M_i$ はいずれもこの空間を保つので，交換関係と<a href="#e30">二乗和の式</a>で $H$ を数 $E$ に置き換えられます．そこで</p>
 <div id="e34" style="scroll-margin-top:7rem">\[
 \boldsymbol M = \boldsymbol{\tilde M }\sqrt{\frac{-2E}{m_e}}
@@ -346,7 +370,7 @@ E_n = -\frac{1}{2 n^2} \frac{m_e}{\hbar^2}\kappa^2 =  -\frac{1}{2 n^2} \frac{m_e
 <p>単位四元数 $q$ は，純虚四元数 $v$ を $qvq^{-1}$ に移すことで三次元の回転を表します．$q$ と $-q$ は同じ回転を与えるので，</p>
 \[SU(2)\simeq S^3,\qquad SO(3)\simeq S^3/\{q\sim -q\}\]
 <p>です．したがって，回転子の波動関数を $S^3$ に引き戻すと，必ず $f(-q)=f(q)$ を満たします．</p>
-<p>一方，Fock は水素原子の束縛状態の運動量空間での積分方程式を，立体射影と波動関数の重みの変換によって，$S^3$ 上の球面調和関数の積分方程式に帰着しました<a class="cite" id="c9" href="#r9">[9]</a>．ここでは対蹠点を同一視する条件はありません．<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup></p>
+<p>一方，Fock は水素原子の束縛状態の運動量空間での積分方程式を，立体射影と波動関数の重みの変換によって，$S^3$ 上の球面調和関数の積分方程式に帰着しました<a class="cite" id="c11" href="#r11">[11]</a>．ここでは対蹠点を同一視する条件はありません．<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup></p>
 <p>次数 $N$ の球面調和関数 $Y_N$ は，四変数の斉次調和多項式を単位球面に制限したものです．斉次性から</p>
 \[Y_N(-q)=(-1)^NY_N(q),\qquad -\Delta_{S^3}Y_N=N(N+2)Y_N\]
 <p>です．四変数の次数 $N$ の斉次多項式から，半径の二乗と次数 $N-2$ の多項式との積にあたる部分を除くと，調和部分の次元は</p>
@@ -433,19 +457,31 @@ B_3 |l_b,m_b\rangle_b &amp;= m_b \hbar | l_b,m_b\rangle_b
 \]</div>
 <p>であり，次元は $(2l_a+1)(2l_b+1)$ です．</p>
 <p>この表現は常に $SU(2)\times SU(2)$ の表現になります．$(-1,-1)$ の作用は $(-1)^{2(l_a+l_b)}$ なので，$SO(4)$ の表現になる条件は $l_a+l_b$ が整数であることです．さらに $SO(3)\times SO(3)$ の表現になるには，$l_a,l_b$ がそれぞれ整数でなければなりません．<a href="#ch5">第5章</a>の偶奇の条件が，ここでは表現のラベルに対する条件として現れます．</p>
-</section><section id="notes"><h2>脚注</h2><ol><li id="note1">演算子の関係式は共通の不変な定義域で考えます．自己共役生成子 $X$ に対応する反自己共役生成子は $X/(\mathrm i\hbar)$ です． <a href="#note-ref1" aria-label="本文に戻る">↩</a></li><li id="note2">実際の $^{12}\mathrm C_{60}$ では同種核の置換対称性が効きます．電子・振動基底状態では，正二十面体の回転群による核の置換に対して不変な回転状態を選びます<a class="cite" id="c10" href="#r10">[10]</a>．本稿で求めるのは，この制限を課す前の球形こまの縮退数です． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li><li id="note3">$(x,y,z)$ 自身と $(y,z,x),(z,x,y)$ を取ります．三組からそれぞれ $12,24,24$ 個の頂点が得られます． <a href="#note-ref3" aria-label="本文に戻る">↩</a></li><li id="note4">積分測度は $\sin\theta\,d\phi\,d\theta\,d\psi$ に比例します．この測度に対して $-\mathrm i\hbar\partial_\theta$ 単独は対称演算子ではありません．回転を生成する一次微分演算子を先に作り，その二乗から Hamiltonian を組み立てます． <a href="#note-ref4" aria-label="本文に戻る">↩</a></li><li id="note5">空間反転で $\boldsymbol x,\boldsymbol p$ はともに符号を変えます．したがって $\boldsymbol L$ は符号を変えない軸性ベクトル，$\boldsymbol M$ は符号を変える極性ベクトルです． <a href="#note-ref5" aria-label="本文に戻る">↩</a></li><li id="note6">$H$ の冪を掛けた生成子まで含めると，無限次元の代数が現れます．Daboul，Slodowy，Daboul は，この代数と中心のないねじれ Kac–Moody 代数との関係を調べています<a class="cite" id="c11" href="#r11">[11]</a>． <a href="#note-ref6" aria-label="本文に戻る">↩</a></li><li id="note7">射影の尺度 $\sqrt{-2m_eE}$ はエネルギーに依存します．球面上の自由粒子と共有するのは固有関数の空間とその対称性であり，エネルギーの値はそれぞれ異なります． <a href="#note-ref7" aria-label="本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
-<li id="r1"><a href="https://en.wikipedia.org/wiki/Buckminsterfullerene">Buckminsterfullerene - Wikipedia</a> <a href="#c1">↩</a></li>
-<li id="r2"><a href="https://en.wikipedia.org/wiki/Truncated_icosahedron">Truncated icosahedron - Wikipedia</a> <a href="#c2">↩</a></li>
-<li id="r3">Landau–Lifshitz 著『力学』東京図書 <a href="#c3">↩</a></li>
-<li id="r4">H. B. G. Casimir, Rotation of a Rigid Body in Quantum Mechanics (J. B. Wolters, Groningen. 1931). <a href="#c4">↩</a></li>
-<li id="r5">後藤鉄男 著『拡がりをもつ素粒子像』岩波書店 <a href="#c5">↩</a></li>
-<li id="r6"><a href="https://academic.oup.com/ptp/article/37/6/1319/1842539?login=false">Hara, O., Gotō, T., Tsai, S. Y., &amp; Yabuki, H. (1967). A Quantum Theory of the Rigid Body in Terms of a Two-Component Spinor. Progress of Theoretical Physics, 37(6), 1319-1329.</a> <a href="#c6">↩</a></li>
-<li id="r7">Schiff著『量子力学上』吉岡書店 <a href="#c7">↩</a></li>
-<li id="r8">Landau–Lifshitz著『量子力学 1 』東京図書 <a href="#c8">↩</a></li>
-<li id="r9">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c9">↩</a></li>
-<li id="r10">Petrov et al., <a href="https://doi.org/10.1007/s44464-026-00023-x">Quantum scattering of fullerene $^{12}\mathrm C_{60}$ with rare gas atoms and its selection rules for rotational quenching</a>, Discover Quantum Science <b>2</b> (2026), 19, §3． <a href="#c10">↩</a></li>
-<li id="r11"><a href="https://www.sciencedirect.com/science/article/pii/0370269393910036">Daboul, Jamil, Peter Slodowy, and Claudia Daboul. "The hydrogen algebra as centerless twisted Kac-Moody algebra." Physics Letters B 317.3 (1993): 321-328.</a> <a href="#c11">↩</a></li>
-</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2022-12-20">2022年12月20日</time></dt><dd>初稿を執筆しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>LaTeX 原稿をもとに HTML 版を公開しました．慣性テンソルと正準交換関係の式を訂正し，角運動量の合成と球面の対蹠点から縮退数の違いを説明しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+</section><section id="notes"><h2>脚注</h2><ol><li id="note1">演算子の関係式は共通の不変な定義域で考えます．自己共役生成子 $X$ に対応する反自己共役生成子は $X/(\mathrm i\hbar)$ です． <a href="#note-ref1" aria-label="本文に戻る">↩</a></li>
+<li id="note2">実際の $^{12}\mathrm C_{60}$ では同種核の置換対称性が効きます．電子・振動基底状態では，正二十面体の回転群による核の置換に対して不変な回転状態を選びます<a class="cite" id="c12" href="#r12">[12]</a>．本稿で求めるのは，この制限を課す前の球形こまの縮退数です． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li>
+<li id="note3">$(x,y,z)$ 自身と $(y,z,x),(z,x,y)$ を取ります．三組からそれぞれ $12,24,24$ 個の頂点が得られます． <a href="#note-ref3" aria-label="本文に戻る">↩</a></li>
+<li id="note4">一般の実対称行列は直交変換で対角化できます．三つの固有値がすべて異なれば非対称こま，二つだけ等しければ対称こまです．球形こまという名前は慣性テンソルの性質を表します．切頂二十面体そのものを任意の角度だけ回しても，頂点集合が元と一致するとは限りません． <a href="#note-ref4" aria-label="本文に戻る">↩</a></li>
+<li id="note5">角速度ベクトルの向きは瞬間の回転軸を右ねじの規約で表し，大きさは単位時間あたりの回転角を表します．実験室系では $\dot R R^{\mathsf T}$ が反対称行列になります．これは $RR^{\mathsf T}=1$ を微分すれば分かります．この行列の作用を外積で書いたものが $\boldsymbol x\mapsto\boldsymbol\omega\times\boldsymbol x$ です． <a href="#note-ref5" aria-label="本文に戻る">↩</a></li>
+<li id="note6">まず実験室の $z$ 軸のまわりに $\phi$，次に回転後の $x$ 軸のまわりに $\theta$，最後に剛体の $C$ 軸のまわりに $\psi$ だけ回します．$\theta=0$ では最初と最後の回転軸が重なり，$\phi+\psi$ だけが意味をもちます．後の式に現れる $1/\sin\theta$ の発散は，この座標の取り方に由来します． <a href="#note-ref6" aria-label="本文に戻る">↩</a></li>
+<li id="note7">積分測度は $\sin\theta\,d\phi\,d\theta\,d\psi$ に比例します．この測度に対して $-\mathrm i\hbar\partial_\theta$ 単独は対称演算子ではありません．回転を生成する一次微分演算子を先に作り，その二乗から Hamiltonian を組み立てます． <a href="#note-ref7" aria-label="本文に戻る">↩</a></li>
+<li id="note8">アイソスピンは，例えば陽子と中性子を核子の二つの内部状態としてまとめる量子数です．空間を回しても陽子が中性子に変わることはありません．模型で剛体の一方の回転に内部対称性の役割を与えることは，物理的な仮定です． <a href="#note-ref8" aria-label="本文に戻る">↩</a></li>
+<li id="note9">規格化した二成分スピノル $(z_1,z_2)$ は $|z_1|^2+|z_2|^2=1$ を満たし，$S^3$ の点を指定します．対応する行列は $q=\begin{pmatrix}z_1&amp;-\bar z_2\\ z_2&amp;\bar z_1\end{pmatrix}\in SU(2)$ です．姿勢をスピノルで書くだけでは，波動関数の偶奇は決まりません． <a href="#note-ref9" aria-label="本文に戻る">↩</a></li>
+<li id="note10">空間反転で $\boldsymbol x,\boldsymbol p$ はともに符号を変えます．したがって $\boldsymbol L$ は符号を変えない軸性ベクトル，$\boldsymbol M$ は符号を変える極性ベクトルです． <a href="#note-ref10" aria-label="本文に戻る">↩</a></li>
+
+<li id="note11">射影の尺度 $\sqrt{-2m_eE}$ はエネルギーに依存します．球面上の自由粒子と共有するのは固有関数の空間とその対称性であり，エネルギーの値はそれぞれ異なります． <a href="#note-ref11" aria-label="本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
+<li id="r1"><a href="https://en.wikipedia.org/wiki/Buckminsterfullerene">Buckminsterfullerene - Wikipedia</a> <a href="#c1" aria-label="本文に戻る">↩</a></li>
+<li id="r2"><a href="https://en.wikipedia.org/wiki/Truncated_icosahedron">Truncated icosahedron - Wikipedia</a> <a href="#c2" aria-label="本文に戻る">↩</a></li>
+<li id="r3">Landau–Lifshitz 著『力学』東京図書 <a href="#c3" aria-label="本文に戻る">↩</a></li>
+<li id="r4">H. B. G. Casimir, <a href="https://www.lorentz.leidenuniv.nl/history/proefschriften/sources/Casimir_1931.pdf"><i>Rotation of a Rigid Body in Quantum Mechanics</i></a>, Leiden 大学博士論文，J. B. Wolters (1931)，特に §12,2． <a href="#c4" aria-label="本文に戻る">↩</a></li>
+<li id="r5">後藤鉄男『<a href="https://ci.nii.ac.jp/ncid/BN00729189">拡がりをもつ素粒子像</a>』物理学選書，岩波書店（1978年）． <a href="#c5" aria-label="本文に戻る">↩</a></li>
+<li id="r6">後藤鉄男「<a href="https://doi.org/10.24532/soken.44.1_1">拡がりをもつ素粒子の相互作用</a>」『素粒子論研究』<b>44</b>（1971年），1–11，特に §1． <a href="#c6" aria-label="本文に戻る">↩</a></li>
+<li id="r7">O. Hara and T. Goto, <a href="https://doi.org/10.1143/PTP.33.907">Rigid Sphere Model of Elementary Particles and the Electromagnetic Field</a>, Progress of Theoretical Physics <b>33</b> (1965), 907–931． <a href="#c7" aria-label="本文に戻る">↩</a></li>
+<li id="r8"><a href="https://doi.org/10.1143/PTP.37.1319">Hara, O., Gotō, T., Tsai, S. Y., &amp; Yabuki, H. (1967). A Quantum Theory of the Rigid Body in Terms of a Two-Component Spinor. Progress of Theoretical Physics, 37(6), 1319-1329.</a> <a href="#c8" aria-label="本文に戻る">↩</a></li>
+<li id="r9">Schiff著『量子力学上』吉岡書店 <a href="#c9" aria-label="本文に戻る">↩</a></li>
+<li id="r10">Landau–Lifshitz著『量子力学 1 』東京図書 <a href="#c10" aria-label="本文に戻る">↩</a></li>
+<li id="r11">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c11" aria-label="本文に戻る">↩</a></li>
+<li id="r12">Petrov et al., <a href="https://doi.org/10.1007/s44464-026-00023-x">Quantum scattering of fullerene $^{12}\mathrm C_{60}$ with rare gas atoms and its selection rules for rotational quenching</a>, Discover Quantum Science <b>2</b> (2026), 19, §3． <a href="#c12" aria-label="本文に戻る">↩</a></li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>剛体の慣性テンソルと自由回転の説明を補い，Casimir の博士論文と，原・後藤らの素粒子模型を紹介しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>LaTeX 原稿をもとに HTML 版を公開しました．慣性テンソルと正準交換関係の式を訂正し，角運動量の合成と球面の対蹠点から縮退数の違いを説明しました．</dd><dt><time datetime="2022-12-20">2022年12月20日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
