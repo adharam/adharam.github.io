@@ -51,8 +51,8 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>その手がかりは，<strong>三次元球面 $S^3$ が，回転群の等質空間 $SO(4)/SO(3)$ であると同時に，リー群 $SU(2)$ そのものとも見なせる</strong>ことにあります．</p>
 <p>どの次元の球面でも，北極をどこへ回転させるかで球面上の一点を指定できます．ところが $S^3$ では，点そのものを二行二列の行列で表し，二点に対応する行列を掛け合わせて，また球面上の一点を得ることができます．円周 $S^1$ でも複素数の掛け算で同じことができますが，ふだん目にする $S^2$ にはこのようなリー群の構造がありません．</p>
 <p>そこで本稿では，球面上の自由粒子の波動関数を調べながら，最後に，同じ $S^3$ に群上と等質空間上の二通りの Peter–Weyl の定理を適用してみます．まず，球面に拘束された質点の運動から始めます．</p></header>
-<nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　大円</a><a href="#ch2">2　量子化</a><a href="#ch3">3　帯球関数</a><a href="#ch4">4　低次元の例</a><a href="#ch5">5　分離座標</a><a href="#ch6">6　二つの定理</a><a href="#ch7">7　$S^3$ の調和解析</a><a href="#ch8">付録</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">球面に沿って力が働かないとき</a></li><li><a href="#ch2">自由粒子のエネルギーはなぜ離散的か</a></li><li><a href="#ch3">一点を選ぶと Gegenbauer 多項式が現れる</a></li><li><a href="#ch4">円周の Fourier 級数から三次元球面まで</a></li><li><a href="#ch5">同じエネルギーの状態をどう区別するか</a></li><li><a href="#ch6">群上と等質空間上の Peter–Weyl の定理</a></li><li><a href="#ch7">三次元球面 $S^3$ 上の調和解析と Wigner の $D$ 行列</a></li><li><a href="#ch8">付録　水素原子の運動量空間に現れる三次元球面</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
-<section id="ch1"><h2><span>第1章</span>球面に沿って力が働かないとき</h2>
+<nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　古典論</a><a href="#ch2">2　量子論の導入</a><a href="#ch3">3　帯球関数</a><a href="#ch4">4　Fourier 級数の拡張</a><a href="#ch5">5　変数分離</a><a href="#ch6">6　二つの定理</a><a href="#ch7">7　$S^3$ の調和解析</a><a href="#ch8">付録</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">球面上の自由粒子の古典論——拘束力と大円運動</a></li><li><a href="#ch2">量子論の導入——自由粒子のエネルギーはなぜ離散的か</a></li><li><a href="#ch3">極を動かして帯球関数から球面調和関数を構成する</a></li><li><a href="#ch4">$S^1$ 上の Fourier 級数展開を $S^2$ と $S^3$ に拡張する</a></li><li><a href="#ch5">変数分離で同じエネルギーの状態をどう区別するか</a></li><li><a href="#ch6">群上と等質空間上の Peter–Weyl の定理</a></li><li><a href="#ch7">三次元球面 $S^3$ 上の調和解析と Wigner の $D$ 行列</a></li><li><a href="#ch8">付録　水素原子の運動量空間に現れる三次元球面</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
+<section id="ch1"><h2><span>第1章</span>球面上の自由粒子の古典論——拘束力と大円運動</h2>
 <p>半径 $R$ の球面 $S_R^d=\{x\in\mathbb R^{d+1}:x\cdot x=R^2\}$ に，質量 $M$ の質点を拘束します．上付きの $d$ は球面自身の次元です<sup><a id="back1" href="#note1" role="doc-noteref">注1</a></sup>．球面が滑らかで摩擦がなければ，質点が受ける拘束力<sup><a id="back2" href="#note2" role="doc-noteref">注2</a></sup>は法線方向<sup><a id="back3" href="#note3" role="doc-noteref">注3</a></sup>を向きます．</p>
 \[M\ddot x=\lambda x,\qquad x\cdot\dot x=0,\qquad x\cdot\ddot x=-|\dot x|^2.\]
 <p>後ろの二式は拘束条件を二度微分して得られます．力と速度の内積が零なので速さ $v$ は一定です．最初の式と $x$ の内積をとると，$\lambda=-Mv^2/R^2$ と決まります．したがって $v>0$ なら，</p>
@@ -62,7 +62,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>$p=M\dot x$ とおき，$i,j=1,\ldots,d+1$ について $L_{ij}=x_i p_j-x_j p_i$ を作ります．$\dot p$ が $x$ に平行なので $\dot L_{ij}=0$ です．二乗して足すと，</p>
 \[\sum_{i&lt;j}L_{ij}^2=|x|^2|p|^2-(x\cdot p)^2=R^2|p|^2,\qquad H=\frac1{2MR^2}\sum_{i&lt;j}L_{ij}^2.\tag{1}\]
 <p>この式では，どの二軸を選んで回転させても同じ重みで和に入ります．量子力学でも，この対称性が一つのエネルギーに多くの状態が属する理由になります．</p></section>
-<section id="ch2"><h2><span>第2章</span>自由粒子のエネルギーはなぜ離散的か</h2>
+<section id="ch2"><h2><span>第2章</span>量子論の導入——自由粒子のエネルギーはなぜ離散的か</h2>
 <p>単位球面を $S^d$<sup><a id="back6" href="#note6" role="doc-noteref">注6</a></sup>，その上の点を $u=x/R$ とします．スピンをもたない粒子を考え，波動関数を複素数値の一価関数とします．内積には球面の面積を全面積で割った確率測度 $d\mu$ を用います<sup><a id="back7" href="#note7" role="doc-noteref">注7</a></sup>．</p>
 <p>回転の生成子<sup><a id="back8" href="#note8" role="doc-noteref">注8</a></sup> $\widehat L_{ij}=-i\hbar(u_i\partial_{u_j}-u_j\partial_{u_i})$ を式 (1) に入れると，単位球面の Laplace–Beltrami 演算子<sup><a id="back9" href="#note9" role="doc-noteref">注9</a></sup> $\Delta_{S^d}$ を用いて</p>
 \[\widehat H=-\frac{\hbar^2}{2MR^2}\Delta_{S^d},\qquad -\Delta_{S^d}Y=\lambda Y\tag{2}\]
@@ -77,7 +77,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[h_{d,k}=\dim\mathcal H_k=\binom{k+d}{d}-\binom{k+d-2}{d}\tag{4}\]
 <p>です．$k&lt;2$ では第二項を零とします．この分解を繰り返すと球面上の多項式は球面調和関数の有限和になります．多項式は連続関数を一様近似できるので，これで $L^2(S^d)$ の完全系が得られます．</p>
 <aside>一般の波動関数には異なる次数が混ざります．各次数の成分を $\psi_k$ とすれば，時間発展は $\psi(t)=\sum_{k\ge0}e^{-iE_kt/\hbar}\psi_k$ です．一つの次数だけを選ぶと確率密度は時間によらなくなります．</aside></section>
-<section id="ch3"><h2><span>第3章</span>一点を選ぶと Gegenbauer 多項式が現れる</h2>
+<section id="ch3"><h2><span>第3章</span>極を動かして帯球関数から球面調和関数を構成する</h2>
 <p>$d\ge2$ とします．回転 $g\in SO(d+1)$ は関数に $(U(g)Y)(u)=Y(g^{-1}u)$ と作用します．回転は次数と調和性を保ちます．したがって $\mathcal H_k$ の中だけで回転を表すことができます<sup><a id="back13" href="#note13" role="doc-noteref">注13</a></sup>．</p>
 <p>北極 $a$ を一つ選び，$a$ を動かさないすべての回転で不変な $Y$ を探しましょう．このような回転は同じ緯度の点を互いに移すので，$Y$ は $t=a\cdot u=\cos\chi$ だけの関数です．これを<strong>帯球関数</strong>と呼びます．</p>
 <p>角距離 $\chi$<sup><a id="back14" href="#note14" role="doc-noteref">注14</a></sup> で測った緯度面の面積<sup><a id="back15" href="#note15" role="doc-noteref">注15</a></sup>は $\sin^{d-1}\chi$ に比例します．したがって式 (2) は</p>
@@ -90,7 +90,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[\sum_{\nu=1}^{h}\overline{Y_\nu(a)}Y_\nu(u)=h Z_k(a,u).\tag{6}\]
 <p>これが球面調和関数の加法定理です．左辺は関数の値を取り出す再生核<sup><a id="back17" href="#note17" role="doc-noteref">注17</a></sup>なので，極 $a$ を動かして得られる帯球関数は $\mathcal H_k$ 全体を張ります．</p>
 <p>さらに，零でない回転不変部分空間 $W\subset\mathcal H_k$ があれば，その正規直交基底でも同じ議論ができ，核は $(\dim W)Z_k$ になります．するとすべての極に対する $Z_k$ が $W$ に属し，$W=\mathcal H_k$ です．これで各次数が $SO(d+1)$ の<strong>既約表現</strong><sup><a id="back18" href="#note18" role="doc-noteref">注18</a></sup>を与えることも分かりました．調和多項式から回転群の表現までを詳しく学ぶには，野村隆昭の著書<a class="cite" href="#r1">[1]</a>の第6〜8章と第10章が参考になります．</p></section>
-<section id="ch4"><h2><span>第4章</span>円周の Fourier 級数から三次元球面まで</h2>
+<section id="ch4"><h2><span>第4章</span>$S^1$ 上の Fourier 級数展開を $S^2$ と $S^3$ に拡張する</h2>
 <div class="scroll"><table><tr><th>配置空間</th><th>$2MR^2E_k/\hbar^2$</th><th>縮退度</th><th>極で1となる関数</th></tr>
 <tr><td>$S^1$</td><td>$k^2$</td><td>$1$（零次），ほかは $2$</td><td>$\cos k\chi$（反射対称）</td></tr>
 <tr><td>$S^2$</td><td>$k(k+1)$</td><td>$2k+1$</td><td>$P_k(\cos\chi)$</td></tr>
@@ -125,7 +125,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>したがって規格化定数を除けば，</p>
 \[Y_{k\ell m}=(\sin\chi)^\ell C_{k-\ell}^{\ell+1}(\cos\chi)Y_{\ell m}(\omega),\qquad 0\le\ell\le k,\quad |m|\le\ell.\tag{7}\]
 <p>各 $\ell$ に $2\ell+1$ 個あり，$\sum_{\ell=0}^k(2\ell+1)=(k+1)^2$ です．$\ell=0$ のときは $C_k^1(\cos\chi)=\sin((k+1)\chi)/\sin\chi$ です．この三角関数が，後ほど表現行列の対角和としてもう一度現れます．</p></section>
-<section id="ch5"><h2><span>第5章</span>同じエネルギーの状態をどう区別するか</h2>
+<section id="ch5"><h2><span>第5章</span>変数分離で同じエネルギーの状態をどう区別するか</h2>
 <p>$S^2$ では $\widehat L_{12}$ を対角化して $m$ を決めました．ところが $\widehat H$ は各回転生成子と可換ですから，たとえば</p>
 \[Q=a_1\widehat L_{23}^2+a_2\widehat L_{31}^2+a_3\widehat L_{12}^2,\qquad a_1&lt;a_2&lt;a_3\]
 <p>を対角化することもできます．$k=1$ の場合，$u_1,u_2,u_3$ に対する $Q/\hbar^2$ の固有値は順に $a_2+a_3,a_3+a_1,a_1+a_2$ です．一方，$\widehat L_{12}$ なら $u_1\pm i u_2,u_3$ を選びます．三次元の固有空間の中で基底が変わりました．</p>
