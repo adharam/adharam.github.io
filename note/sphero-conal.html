@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Sphero-conal座標と一般化 Lamé 方程式 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role=doc-noteref]{font:.75rem system-ui;margin-inline:.18em}.eq:target,aside:target{background:#fff0bf}.eq{overflow:auto}aside p{font:inherit}details{margin:1rem 0}summary{cursor:pointer;color:var(--accent)}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Sphero-conal座標と一般化 Lamé 方程式</h1><p class="subtitle">—— 高次元球面上の幾何，変数分離，分割差分</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-07-01">2026年7月1日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a>　｜　<a href="https://adharam.github.io/pdf/Sphero-conal座標と一般化%20Lamé%20方程式.pdf">原稿（PDF）</a></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．本文の構成，記法の整理，HTML の整形には，生成AIを補助的に用いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>$\mathbb R^{n+1}$ の単位球面 $S^n$ に sphero-conal 座標<sup><a role="doc-noteref" id="note-ref1" href="#note1">*1</a></sup>を導入し，
+球面 Laplace–Beltrami 固有値方程式を変数分離します．座標変換を表す有理関数恒等式から
+計量と Laplace–Beltrami 作用素を導出し，積型解に対する分離条件を得ます．
+その分離条件は「最高次分割差分が定数」という関数方程式であり，Lagrange 補間によって
+全ての一変数因子が同一の次数 $n-1$ 以下の分離多項式を含む Fuchs 型方程式に従うことが分かります．
+さらに，有限特異点の局所指数，アクセサリパラメータ，多項式解と Lamé 準多項式の違い，
+$n=1,2$ の低次元例を整理します．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　導入</a><a href="#ch2">2　球面調和関数</a><a href="#ch3">3　座標</a><a href="#ch4">4　計量</a><a href="#ch5">5　変数分離</a><a href="#ch6">6　分割差分</a><a href="#ch7">7　一般化Lamé方程式</a><a href="#ch8">8　低次元例</a><a href="#ch9">9　結論</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">導入</a></li><li><a href="#ch2">球面調和関数</a></li><li><a href="#ch3">Sphero-conal 座標の定義と幾何</a></li><li><a href="#ch4">計量と Laplace–Beltrami 作用素</a></li><li><a href="#ch5">積型変数分離</a></li><li><a href="#ch6">分割差分による分離定数の決定</a></li><li><a href="#ch7">一般化 Lamé 方程式</a></li><li><a href="#ch8">低次元での確認</a></li><li><a href="#ch9">結論</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
+<section id="ch1"><h2><span>第1章</span>導入</h2>
+<p>三次元の sphero-conal 座標では，球面上の座標曲線は互いに直交する楕円錐と球面との交線です．
+この座標で球面調和関数を変数分離すると Lamé 方程式が現れます．本稿ではこの構成を
+$S^n\subset\mathbb R^{n+1}$ に拡張し，次の三点を明確にします．</p>
+<ol>
+ <li>座標変換から計量と $\Delta_{S^n}$ をどのように得るか．</li>
+ <li>分離定数がなぜ一つの次数 $n-1$ 以下の多項式に統合されるか．</li>
+ <li>多項式解だけでなく，平方根因子をもつ Lamé 準多項式がなぜ必要か．</li>
+</ol>
+<p>文献 <a class="cite" id="c1-1" href="#r1">[1]</a> は任意次元の sphero-conal 座標を扱い，さらに Laplace 方程式を
+Dunkl 方程式へ拡張しています．本稿はそのうち通常の Laplace 方程式に対応する部分を，前提となる公式から順に導きます．
+したがって，本稿でいう「一般化 Lamé 方程式」は主として高次元化された分離方程式を指し，
+文献 <a class="cite" id="c1-2" href="#r1">[1]</a> の “generalized” が指す Dunkl パラメータによる一般化とは区別します．</p>
+</section>
+<section id="ch2"><h2><span>第2章</span>球面調和関数</h2>
+<p>$n\geq1$ とし，
+\[
+ S^n=\left\{u=(u_1,\dots,u_{n+1})\in\mathbb R^{n+1}\mid \left|u\right|=1\right\}
+\]
+とします．$x=ru$（$r&gt;0$, $u\in S^n$）により</p>
+<div class="eq" id="eq:polar-lap-v2">\[
+\Delta_{\mathbb R^{n+1}}
+ =\frac{\partial^2}{\partial r^2}
+ +\frac{n}{r}\frac{\partial}{\partial r}
+ +\frac{1}{r^2}\Delta_{S^n}\tag{1}
+\]</div>
+<p>です．$G(r,u)=R(r)F(u)$ を $\Delta_{\mathbb R^{n+1}}G=0$ に代入すると</p>
+<div class="eq" id="eq:sphere-general-v2">\[
+\left(\Delta_{S^n}+\lambda\right)F=0,\tag{2}
+\]</div>
+<div class="eq" id="eq:radial-v2">\[
+R''+\frac{n}{r}R'-\frac{\lambda}{r^2}R=0\tag{3}
+\]</div>
+<p>を得ます．</p>
+<p>$-\Delta_{S^n}$ の固有値は</p>
+<div class="eq" id="eq:eigenvalue-v2">\[
+\lambda_l=l(l+n-1),\qquad l\in\mathbb{N}_0\tag{4}
+\]</div>
+<p>であり，対応する固有関数を次数 $l$ の球面調和関数といいます．
+次数 $l$ の斉次調和多項式 $H_l$ は
+$H_l(ru)=r^lH_l(u)$ と書け，その球面への制限が <a href="#eq:eigenvalue-v2">式（4）</a> の固有値 $\lambda_l$ に対応する $-\Delta_{S^n}$ の固有関数になります <a class="cite" id="c2-1" href="#r2">[2]</a>（第6–7章）．逆に球面調和関数は斉次調和多項式へ延長できます．</p>
+<aside><strong>注意 2.1</strong>
+<p>$l\in\mathbb{N}_0$ という条件は単なる「一価性」からではなく，コンパクト多様体 $S^n$ 上の
+楕円型自己共役作用素 $-\Delta_{S^n}$ のスペクトルから生じます．<sup><a role="doc-noteref" id="note-ref2" href="#note2">*2</a></sup></p>
+</aside>
+</section>
+<section id="ch3"><h2><span>第3章</span>Sphero-conal 座標の定義と幾何</h2>
+<p>実数</p>
+<div class="eq" id="eq:eorder-v2">\[
+e_1&gt;e_2&gt;\cdots&gt;e_{n+1}\tag{5}
+\]</div>
+<p>を固定し，</p>
+<div class="eq" id="eq:rhorange-v2">\[
+e_i&gt;\rho_i&gt;e_{i+1},\qquad i=1,\dots,n\tag{6}
+\]</div>
+<p>とします．符号 $\varepsilon_a\in\left\{-1,1\right\}$ を固定した開象限内で</p>
+<div class="eq" id="eq:coordinate-map-v2">\[
+u_a
+ =\varepsilon_a
+ \sqrt{
+ \frac{\displaystyle\prod_{i=1}^{n}(\rho_i-e_a)}
+ {\displaystyle\prod_{\substack{b=1\\b\neq a}}^{n+1}(e_b-e_a)}
+ },
+ \qquad a=1,\dots,n+1\tag{7}
+\]</div>
+<p>と定めます．</p>
+<h3>基本有理関数恒等式</h3>
+<aside id="prop:rational-identity"><strong>命題 3.1</strong>
+<p><a href="#eq:coordinate-map-v2">式（7）</a> で定めた $u_a$ に対して</p>
+<div class="eq" id="eq:rational-identity-v2">\[
+\sum_{a=1}^{n+1}\frac{u_a^2}{t-e_a}
+ =\frac{\displaystyle\prod_{i=1}^{n}(t-\rho_i)}
+ {\displaystyle\prod_{a=1}^{n+1}(t-e_a)}\tag{8}
+\]</div>
+<p>が成り立ちます．</p>
+</aside>
+<p><strong>証明．</strong>　
+右辺を部分分数分解します．$t=e_a$ における留数は
+\[
+ \frac{\prod_i(e_a-\rho_i)}{\prod_{b\neq a}(e_a-e_b)}
+ =\frac{\prod_i(\rho_i-e_a)}{\prod_{b\neq a}(e_b-e_a)}
+ =u_a^2
+\]
+です．両辺の差には有限の極が残らないので，差は多項式です．しかも $t\to\infty$ で両辺とも零に収束するので，この多項式は恒等的に零です．
+　□</p>
+<p><a href="#eq:rational-identity-v2">式（8）</a> の両辺で $t\to\infty$ における $t^{-1}$ の係数を比較すると</p>
+<div class="eq" id="eq:sphere-condition-v2">\[
+\sum_{a=1}^{n+1}u_a^2=1\tag{9}
+\]</div>
+<p>が従います．また <a href="#eq:rational-identity-v2">式（8）</a> に $t=\rho_i$ を代入すると</p>
+<div class="eq" id="eq:cone-v2">\[
+\sum_{a=1}^{n+1}\frac{u_a^2}{\rho_i-e_a}=0,
+ \qquad i=1,\dots,n\tag{10}
+\]</div>
+<p>を得ます．$\rho_i$ を固定した式は原点を頂点とする二次錐面であり，
+その球面との交わりが座標曲面です．</p>
+<aside><strong>注意 3.2</strong>
+<p>$\rho_i=e_i$ または $e_{i+1}$ ではいずれかの $u_a$ が零となり，座標は退化します．
+したがって以下の微分計算は <a href="#eq:rhorange-v2">式（6）</a> の内部で行います．
+各開象限の像に境界を加え，符号の異なる領域を境界で貼り合わせると球面全体が得られます．</p>
+</aside>
+</section>
+<section id="ch4"><h2><span>第4章</span>計量と Laplace–Beltrami 作用素</h2>
+<p>次の多項式を置きます．</p>
+<div class="eq" id="eq:AV-def-v2">\[
+A(t):=\prod_{a=1}^{n+1}(t-e_a),\qquad
+ V_i:=\prod_{\substack{j=1\\j\neq i}}^{n}(\rho_i-\rho_j).\tag{11}
+\]</div>
+<p>符号を固定した座標領域では</p>
+<div class="eq" id="eq:du-v2">\[
+\frac{\partial u_a}{\partial\rho_i}
+ =\frac{u_a}{2(\rho_i-e_a)}.\tag{12}
+\]</div>
+<p>したがって誘導計量 $g_{ij}=\sum_a(\partial_i u_a)(\partial_j u_a)$ は次で与えられます．</p>
+<aside id="prop:metric-v2"><strong>命題 4.1</strong>
+<p>Sphero-conal 座標は直交座標であり，</p>
+<div class="eq" id="eq:metric-v2">\[
+g_{ij}=0\quad(i\neq j),\qquad
+ g_{ii}=-\frac{1}{4}\frac{V_i}{A(\rho_i)}.\tag{13}
+\]</div>
+<p><a href="#eq:rhorange-v2">式（6）</a> のもとで $g_{ii}$ は正です．</p>
+</aside>
+<p><strong>証明．</strong>　
+$R(t):=\sum_a u_a^2/(t-e_a)$ と置きます．$i\neq j$ のとき，<a href="#eq:du-v2">式（12）</a> と $R(\rho_i)=R(\rho_j)=0$（<a href="#eq:cone-v2">式（10）</a>）から
+\[
+ 4g_{ij}
+ =\sum_a\frac{u_a^2}{(\rho_i-e_a)(\rho_j-e_a)}
+ =\frac{R(\rho_i)-R(\rho_j)}{\rho_j-\rho_i}=0
+\]
+です．また，<a href="#eq:rational-identity-v2">式（8）</a> の右辺を $t$ で微分し，$t=\rho_i$ を代入すると，<a href="#eq:AV-def-v2">式（11）</a> の記法で
+\[
+ 4g_{ii}=\sum_a\frac{u_a^2}{(\rho_i-e_a)^2}
+ =-R'(\rho_i)
+ =-\frac{V_i}{A(\rho_i)}
+\]
+です．
+　□</p>
+<p>直交座標の公式
+\[
+ \Delta_{S^n}f
+ =\frac{1}{\sqrt{\det g}}
+ \sum_{i=1}^{n}\frac{\partial}{\partial\rho_i}
+ \left(\sqrt{\det g}\,g^{ii}\frac{\partial f}{\partial\rho_i}\right)
+\]
+に <a href="#eq:metric-v2">式（13）</a> を代入します．まず，$\partial_i=\partial/\partial\rho_i$ と略記します．各差 $\rho_i-\rho_j$ は $V_i$ と $V_j$ に符号を変えて一度ずつ現れるので，
+\[
+ \sqrt{\det g}=2^{-n}\frac{\prod_{i&lt;j}|\rho_i-\rho_j|}{\prod_k\sqrt{|A(\rho_k)|}},
+ \qquad g^{ii}=-\frac{4A(\rho_i)}{V_i}.
+\]
+積の微分で現れる一階微分の係数を求めるため，それぞれの対数を微分します．
+\[
+\begin{aligned}
+\partial_i\log\sqrt{\det g}
+ &amp;=\sum_{j\ne i}\frac1{\rho_i-\rho_j}-\frac{A'(\rho_i)}{2A(\rho_i)},\\
+\partial_i\log g^{ii}
+ &amp;=\frac{A'(\rho_i)}{A(\rho_i)}-\sum_{j\ne i}\frac1{\rho_i-\rho_j}.
+\end{aligned}
+\]
+二式を足すと，ほかの座標を含む和が相殺されます．したがって
+\[
+\frac{\partial_i(\sqrt{\det g}\,g^{ii}\partial_i f)}{\sqrt{\det g}}
+=g^{ii}\left(\partial_i^2 f+\frac{A'(\rho_i)}{2A(\rho_i)}\partial_i f\right).
+\]
+これを $i$ について足し合わせると，</p>
+<div class="eq" id="eq:LB-v2">\[
+\boxed{
+ \Delta_{S^n}
+ =-4\sum_{i=1}^{n}\frac{A(\rho_i)}{V_i}
+ \left[
+ \frac{\partial^2}{\partial\rho_i^2}
+ +\frac12\frac{A'(\rho_i)}{A(\rho_i)}
+ \frac{\partial}{\partial\rho_i}
+ \right]}\tag{14}
+\]</div>
+<p>を得ます．ここで</p>
+<div class="eq" id="eq:logderivative-v2">\[
+\frac{A'(t)}{A(t)}
+ =\sum_{a=1}^{n+1}\frac{1}{t-e_a}\tag{15}
+\]</div>
+<p>です．</p>
+</section>
+<section id="ch5"><h2><span>第5章</span>積型変数分離</h2>
+<p>球面固有値方程式</p>
+<div class="eq" id="eq:sphere-eq-v2">\[
+\left(\Delta_{S^n}+l(l+n-1)\right)F=0\tag{16}
+\]</div>
+<p>に</p>
+<div class="eq" id="eq:product-v2">\[
+F(\rho_1,\dots,\rho_n)=\prod_{i=1}^{n}X_i(\rho_i)\tag{17}
+\]</div>
+<p>を代入します．<a href="#eq:LB-v2">式（14）</a> を用い，各 $X_i$ が零でない局所長方形上で両辺を <a href="#eq:product-v2">式（17）</a> の積 $F$ で割ると</p>
+<div class="eq" id="eq:functional-v2">\[
+l(l+n-1)
+ =\sum_{i=1}^{n}\frac{M_i(\rho_i)}{V_i},\tag{18}
+\]</div>
+<p>ただし</p>
+<div class="eq" id="eq:Mi-v2">\[
+M_i(t)
+ :=4\frac{A(t)}{X_i(t)}
+ \left[X_i''(t)+\frac12\frac{A'(t)}{A(t)}X_i'(t)\right]\tag{19}
+\]</div>
+<p>です．問題は，<a href="#eq:functional-v2">式（18）</a> の右辺が全ての独立変数に依存しないという条件が $M_i$ にどのような制約を課すかということです．</p>
+</section>
+<section id="ch6"><h2><span>第6章</span>分割差分による分離定数の決定</h2>
+<p>$I\subset\left\{1,\dots,n\right\}$，$\left|I\right|=N\geq1$ に対して</p>
+<div class="eq" id="eq:DI-v2">\[
+\mathcal{D}_I[M]
+ :=\sum_{i\in I}\frac{M_i(\rho_i)}
+ {\displaystyle\prod_{j\in I\setminus\left\{i\right\}}(\rho_i-\rho_j)}\tag{20}
+\]</div>
+<p>と定義します．</p>
+<aside id="thm:interpolation-v2"><strong>定理 6.1　最高次分割差分が定数となる関数族</strong>
+<p>互いに交わらない開区間 $J_i$ 上の関数 $M_i:J_i\to\mathbb R$ が</p>
+<div class="eq" id="eq:topdd-v2">\[
+\mathcal{D}_{\left\{1,\dots,n\right\}}[M]=\beta_0\tag{21}
+\]</div>
+<p>を全ての $(\rho_1,\dots,\rho_n)\in J_1\times\cdots\times J_n$ で満たすとします．
+このとき一意な多項式</p>
+<div class="eq" id="eq:P-v2">\[
+P(t)=\beta_0t^{n-1}+\beta_1t^{n-2}+\cdots+\beta_{n-1}\tag{22}
+\]</div>
+<p>が存在して</p>
+<div class="eq" id="eq:MiP-v2">\[
+M_i(t)=P(t),\qquad t\in J_i,\tag{23}
+\]</div>
+<p>が全ての $i$ で成り立ちます．</p>
+</aside>
+<p><strong>証明．</strong>　
+$n=1$ のときは仮定そのものが $M_1=\beta_0$ です．以下では $n\ge2$ とします．各 $J_i$ から節点 $t_i$ を一つずつ選び，$Q$ を
+$Q(t_i)=M_i(t_i)$ を満たす次数 $n-1$ 以下の補間多項式とします．
+Lagrange の補間公式を明記すると
+\[
+ Q(t)=\sum_{i=1}^n M_i(t_i)\prod_{j\ne i}\frac{t-t_j}{t_i-t_j}.
+\]
+各分子の積はモニックな $n-1$ 次多項式なので，$Q$ の $t^{n-1}$ の係数は
+\[
+ \sum_i\frac{M_i(t_i)}{\prod_{j\neq i}(t_i-t_j)}=\beta_0
+\]
+です．固定した $i$ について $t_i$ を任意の $x\in J_i$ に置き換えた補間多項式を $Q_x$ とします．
+$Q_x-Q$ は $n-1$ 個の共通節点で零になり，しかも最高次係数が相殺されるため次数は $n-2$ 以下です．
+ゆえに $Q_x=Q$ であり，$M_i(x)=Q(x)$ です．$i,x$ の任意性から $P:=Q$ が得られ，一意性も明らかです．
+　□</p>
+<aside><strong>定義 6.2</strong>
+<p>完全斉次対称多項式を</p>
+<div class="eq" id="eq:h-def-v2">\[
+h_m(x_1,\dots,x_N)
+ :=\sum_{1\leq i_1\leq\cdots\leq i_m\leq N}
+ x_{i_1}\cdots x_{i_m},\qquad h_0:=1,\tag{24}
+\]</div>
+<p>とし，$m&lt;0$ では $h_m:=0$ とします．</p>
+</aside>
+<aside id="lem:dd-v2"><strong>補題 6.3</strong>
+<p>相異なる $x_1,\dots,x_N$ に対して</p>
+<div class="eq" id="eq:dd-monomial-v2">\[
+\sum_{i=1}^{N}\frac{x_i^m}{\prod_{j\neq i}(x_i-x_j)}
+ =h_{m-N+1}(x_1,\dots,x_N)\tag{25}
+\]</div>
+<p>が成り立ちます．ここで $m\ge0$ とします．特に $0\le m&lt;N-1$ では右辺は零です．</p>
+</aside>
+<p><strong>証明．</strong>　
+$B(t)=\prod_{j=1}^N(t-x_j)$ と置きます．$1/B(t)$ の部分分数分解は
+\[
+ \frac1{B(t)}=\sum_{i=1}^N\frac1{B'(x_i)(t-x_i)},\qquad B'(x_i)=\prod_{j\ne i}(x_i-x_j)
+\]
+です．$t=1/z$ を代入し，両辺を $z$ で割ると，次の恒等式を得ます．</p>
+<div class="eq" id="eq:gen-v2">\[
+\sum_{i=1}^{N}
+ \frac{1}{\prod_{j\neq i}(x_i-x_j)}\frac{1}{1-x_i z}
+ =\frac{z^{N-1}}{\prod_{i=1}^{N}(1-x_i z)}\tag{26}
+\]</div>
+<p><a href="#eq:gen-v2">式（26）</a> の左辺で各項の $1/(1-x_i z)$を等比級数に展開します．一方，右辺では
+\[
+ \prod_i(1-x_i z)^{-1}=\prod_i\sum_{k\ge0}x_i^k z^k=\sum_{q\ge0}h_q(x_1,\ldots,x_N)z^q
+\]
+です．右辺にはさらに $z^{N-1}$ が掛かっているので，$z^m$ の係数は $h_{m-N+1}$ です．
+　□</p>
+<aside id="cor:all-subsets-v2"><strong>系 6.4</strong>
+<p>定理 <a href="#thm:interpolation-v2">6.1</a> のもとで，$I\subset\left\{1,\dots,n\right\}$，$\left|I\right|=N$ に対し</p>
+<div class="eq" id="eq:subset-v2">\[
+\mathcal{D}_I[M]
+ =\sum_{r=0}^{n-N}\beta_r
+ h_{n-N-r}\bigl((\rho_i)_{i\in I}\bigr)\tag{27}
+\]</div>
+<p>です．</p>
+</aside>
+<p><strong>証明．</strong>　
+<a href="#eq:DI-v2">式（20）</a> に <a href="#eq:MiP-v2">式（23）</a> を代入し，<a href="#eq:P-v2">式（22）</a> の各単項式に <a href="#eq:dd-monomial-v2">式（25）</a> を適用します．
+\[
+ \mathcal D_I[M]=\sum_{r=0}^{n-1}\beta_r\sum_{i\in I}
+ \frac{\rho_i^{n-1-r}}{\prod_{j\in I\setminus\{i\}}(\rho_i-\rho_j)}
+ =\sum_{r=0}^{n-1}\beta_r h_{n-N-r}.
+\]
+$r&gt;n-N$ では添字が負になり，その項は消えます．
+　□</p>
+</section>
+<section id="ch7"><h2><span>第7章</span>一般化 Lamé 方程式</h2>
+<p><a href="#eq:functional-v2">式（18）</a> の右辺は，<a href="#eq:DI-v2">式（20）</a> で $I=\{1,\ldots,n\}$ とした分割差分です．したがって，定理 <a href="#thm:interpolation-v2">6.1</a> の仮定 <a href="#eq:topdd-v2">式（21）</a> は，次の値で満たされます．</p>
+<div class="eq" id="eq:beta0-v2">\[
+\beta_0=l(l+n-1)\tag{28}
+\]</div>
+<p>定理の結論 <a href="#eq:MiP-v2">式（23）</a> により，<a href="#eq:Mi-v2">式（19）</a> の $M_i(t)$ は全ての区間で共通の多項式 $P(t)$ に一致します．両辺に $X_i(t)/(4A(t))$ を掛け，<a href="#eq:logderivative-v2">式（15）</a> を用いると，全ての $X_i$ は</p>
+<div class="eq" id="eq:GL-v2">\[
+\boxed{
+ X''(t)
+ +\frac12\sum_{a=1}^{n+1}\frac{1}{t-e_a}X'(t)
+ -\frac{P(t)}{4A(t)}X(t)=0,}
+ \qquad
+ P(t)=\sum_{r=0}^{n-1}\beta_rt^{n-1-r}\tag{29}
+\]</div>
+<p>を満たします．各因子の違いは，$t$ が走る区間 $(e_{i+1},e_i)$ と境界条件にあります．</p>
+<p><a href="#eq:functional-v2">式（18）</a> の導出では，各 $X_i$ が零でない領域で積 $F$ による除算を行いました．しかし，他の変数をそれぞれ一つの非零点に固定して
+<a href="#eq:functional-v2">式（18）</a> を $M_i(t)$ について解けば，右辺は $t$ の一つの多項式となるため，
+同じ $P$ が $X_i(t)\neq0$ の全ての点で成立します．そこで
+\[
+ 4A X_i''+2A'X_i'-PX_i=0
+\]
+という積を割らない形に戻せば，等式は連続性により $X_i$ の零点にも延長されます．</p>
+<h3>Fuchs 型とアクセサリパラメータ</h3>
+<p>有限点 $e_a$ では一階微分係数が単純極，零階係数も高々単純極をもち，従って確定特異点です．
+無限遠では
+\[
+ \frac12\sum_a\frac1{t-e_a}=O(t^{-1}),\qquad
+ \frac{P(t)}{4A(t)}=O(t^{-2})
+\]
+なので無限遠点は高々確定特異点です．よって <a href="#eq:GL-v2">式（29）</a> は
+\[
+ e_1,\dots,e_{n+1},\infty
+\]
+を確定特異点の候補とする Fuchs 型方程式です．<sup><a role="doc-noteref" id="note-ref3" href="#note3">*3</a></sup>
+$\beta_0$ は $l$ により固定され，$\beta_1,\dots,\beta_{n-1}$ がアクセサリパラメータとなります．
+ただし，球面上で大域的に正則な固有関数を求めるとき，これらは任意ではなく，
+各区間端での正則性を同時に満たす多重パラメータ固有値問題によって離散的に選ばれます．</p>
+<h3>局所指数</h3>
+<p>$t=e_a$ で $X\sim(t-e_a)^s$ と置くと指数方程式は</p>
+<div class="eq" id="eq:finite-exponents-v2">\[
+s(s-1)+\frac12s=s\left(s-\frac12\right)=0\tag{30}
+\]</div>
+<p>です．したがって有限特異点の指数は $0$ と $1/2$ です．
+一方，$t\to\infty$ で $X\sim t^s$ と置きます．$A(t)\sim t^{n+1}$，$P(t)/A(t)=\beta_0 t^{-2}+O(t^{-3})$ なので，$t^{s-2}$ の係数を零と置き，<a href="#eq:beta0-v2">式（28）</a> を用いると
+\[
+ s(s-1)+\frac{n+1}{2}s-\frac{l(l+n-1)}4=0.
+\]
+左辺を因数分解すると</p>
+<div class="eq" id="eq:infinity-exponents-v2">\[
+\left(s-\frac l2\right)\left(s+\frac{l+n-1}{2}\right)=0\tag{31}
+\]</div>
+<p>を得ます．大きい方の指数は $l/2$ です．局所変数 $z=1/t$ での指数は，これらの符号を反転した $-l/2$ と $(l+n-1)/2$ です．</p>
+<h3>多項式と Lamé 準多項式</h3>
+<p>各座標の反転に対する偶奇性を固定し，各有限特異点で指数 $0$ または $1/2$ を選ぶため，正則な分離解は一般に</p>
+<div class="eq" id="eq:quasi-v2">\[
+X(t)=\prod_{a=1}^{n+1}\left|t-e_a\right|^{p_a/2}E(t),
+ \qquad p_a\in\left\{0,1\right\}\tag{32}
+\]</div>
+<p>の形をとります．$E$ が多項式であるとき，$X$ を Lamé 準多項式と呼びます．
+全ての $p_a=0$ なら $X=E$ は通常の Heine–Stieltjes 多項式であるが，
+一般の parity（各 Cartesian 座標 $u_a$ に関する偶奇性）を表すには $p_a=1$ の平方根因子が必要です．</p>
+<p>実際，<a href="#eq:coordinate-map-v2">式（7）</a> から
+\[
+ \prod_{i=1}^n|\rho_i-e_a|^{1/2}=|u_a|\prod_{b\ne a}|e_b-e_a|^{1/2}
+\]
+です．したがって $p_a=1$ のとき，開象限ごとに符号 $\varepsilon_a$ を掛ければ $|u_a|$ が $u_a$ に変わり，反転に対して奇の解を作れます．</p>
+<p>文献 <a class="cite" id="c1-3" href="#r1">[1]</a> の記法では，零点の個数を指定する多重指数を $\mathbf{m}$，
+$\left|\mathbf p\right|=\sum_a p_a$ とすると，対応する球面調和多項式の次数は</p>
+<div class="eq" id="eq:degree-parity-v2">\[
+l=2\left|\mathbf m\right|+\left|\mathbf p\right|\tag{33}
+\]</div>
+<p>となります．したがって通常の多項式解だけを扱うと，奇の parity をもつ調和多項式を除外してしまいます．</p>
+</section>
+<section id="ch8"><h2><span>第8章</span>低次元での確認</h2>
+<h3>$n=1$: 円周 $S^1$</h3>
+<p><a href="#eq:beta0-v2">式（28）</a> と <a href="#eq:GL-v2">式（29）</a> に $n=1$ を代入すると $P(t)=\beta_0=l^2$ であり，</p>
+<div class="eq" id="eq:n1-v2">\[
+X''+\frac12\left(\frac1{t-e_1}+\frac1{t-e_2}\right)X'
+ -\frac{l^2}{4(t-e_1)(t-e_2)}X=0\tag{34}
+\]</div>
+<p>となります．特異点は $e_1,e_2,\infty$ の三つであり，$z=(t-e_2)/(e_1-e_2)$，$X(t)=Y(z)$ と置きます．$d/dt=(e_1-e_2)^{-1}d/dz$ を用い，<a href="#eq:n1-v2">式（34）</a> の両辺に $(e_1-e_2)^2 z(1-z)$ を掛けると
+\[
+ z(1-z)Y''+\left(\tfrac12-z\right)Y'+\tfrac{l^2}{4}Y=0
+\]
+となります．これは $a=-l/2$，$b=l/2$，$c=1/2$ の Gauss 超幾何方程式です．
+アクセサリパラメータは存在しません．</p>
+<h3>$n=2$: 通常の Lamé 方程式</h3>
+<p><a href="#eq:beta0-v2">式（28）</a> と <a href="#eq:GL-v2">式（29）</a> に $n=2$ を代入すると
+\[
+ P(t)=l(l+1)t+\beta_1,
+ \qquad
+ A(t)=(t-e_1)(t-e_2)(t-e_3),
+\]
+したがって</p>
+<div class="eq" id="eq:n2-v2">\[
+X''+\frac12\sum_{a=1}^{3}\frac1{t-e_a}X'
+ -\frac{l(l+1)t+\beta_1}{4(t-e_1)(t-e_2)(t-e_3)}X=0\tag{35}
+\]</div>
+<p>を得ます．これは代数形の Lamé 方程式であり，四つの確定特異点をもつ Heun 型方程式の特殊例です．
+$\beta_1$ が一つのアクセサリパラメータとなります．</p>
+<div class="scroll"><table><tr><th>次元 $n$ </th><th> 確定特異点数（一般の場合） </th><th> 型 </th><th> アクセサリパラメータ数</th></tr><tr><td>$1$ </td><td> $3$ </td><td> Gauss 超幾何型 </td><td> $0$</td></tr><tr><td>$2$ </td><td> $4$ </td><td> Lamé / 特殊 Heun 型 </td><td> $1$</td></tr><tr><td>一般 $n$ </td><td> $n+2$ </td><td> Heine–Stieltjes 型 </td><td> $n-1$</td></tr></table></div>
+</section>
+<section id="ch9"><h2><span>第9章</span>結論</h2>
+<p>Sphero-conal 座標の核心は，有理関数恒等式 <a href="#eq:rational-identity-v2">式（8）</a> にあります．
+この恒等式は球面条件，錐面による座標の特徴づけ，直交計量を同時に与え，
+Laplace–Beltrami 作用素 <a href="#eq:LB-v2">式（14）</a> の導出を簡潔にします．</p>
+<p>変数分離後の<a href="#eq:functional-v2">式（18）</a> は，最高次分割差分が定数であることを表します．
+Lagrange 補間を用いると，全ての一変数項が共通多項式 $P$ に一致することが直ちに分かり，
+一般化 Lamé 方程式 <a href="#eq:GL-v2">式（29）</a> が得られます．
+大域的な球面調和関数を構成するには，アクセサリパラメータの固有値条件と，
+指数 $1/2$ を許す Lamé 準多項式を併せて考える必要があります．</p>
+</section><section id="notes"><h2>脚注</h2>
+<ol><li id="note1">本稿では Volkmer <a id="c1-4" class="cite" href="#r1">[1]</a> に従い，<i>sphero-conal</i> と表記します．Ley-Koo <a class="cite" id="c3-1" href="#r3">[3]</a> は半径を含む三次元の座標系に <i>spheroconal</i> <a href="https://www.scielo.org.mx/pdf/rmf/v64n4/0035-001X-rmf-64-04-326.pdf#page=27">（付録，式（A4））</a>，Alonso Izquierdo ら <a class="cite" id="c4-1" href="#r4">[4]</a>は球面 $S^N$ 上の座標系に <i>sphero-conical</i> <a href="https://www.mathnet.ru/links/b3c78a5dd1788585b3915ebcfa5175ad/sigma474.pdf#page=6">（式（4.2））</a> という名称を用いています．<i>sphero-elliptic</i> という呼び方には注意が必要です．例えば Grosche ら <a class="cite" id="c5-1" href="#r5">[5]</a>の表1，II では，$S^3$ 上で極角を一つ取り，残りの $S^2$ に楕円座標を用いる座標系を指します．これは第3章で $n=3$ とした座標系とは異なります． <a href="#note-ref1">↩</a></li>
+<li id="note2">$R=r^l$ を動径方程式に代入すると，$[l(l-1)+nl-\lambda]r^{l-2}=0$ です．これで斉次調和多項式に対応する固有値が分かります．ほかに固有値がないことには，球面調和関数の完全性を用います． <a href="#note-ref2">↩</a></li>
+<li id="note3">$z=1/t$，$Y(z)=X(1/z)$ とすると，$Y'$ の係数は $(3-n)/(2z)+O(1)$，$Y$ の係数は $-P(1/z)/(4z^4 A(1/z))$ です．したがって $n=3$ で $\beta_0=\beta_1=0$ の場合には両係数が正則となり，無限遠点は通常点です． <a href="#note-ref3">↩</a></li></ol></section>
+<section id="refs"><h2>引用文献</h2><ol><li id="r1">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　<a href="#c1-1">↩1</a>　<a href="#c1-2">↩2</a>　<a href="#c1-3">↩3</a>　<a href="#c1-4">↩4</a></li><li id="r2">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　<a href="#c2-1">↩</a></li><li id="r3">E. Ley-Koo, <a href="https://rmf.smf.mx/ojs/index.php/rmf/article/view/Vol.%2064%2C%20Issue%204%2C%20pp.%20326-363">Recent progress in confined atoms and molecules: Superintegrability and symmetry breakings</a>, <i>Revista Mexicana de Física</i> <b>64</b> (2018), 326–363.　<a href="#c3-1">↩</a></li><li id="r4">A. Alonso Izquierdo, M. Á. González León and M. de la Torre Mayado, <a href="https://doi.org/10.3842/SIGMA.2010.017">Solitary Waves in Massive Nonlinear <i>S</i><sup>N</sup>-Sigma Models</a>, <i>SIGMA</i> <b>6</b> (2010), 017, 22 pp.　<a href="#c4-1">↩</a></li><li id="r5">C. Grosche, Kh. H. Karayan, G. S. Pogosyan and A. N. Sissakian, <a href="https://doi.org/10.1088/0305-4470/30/5/025">Quantum motion on the three-dimensional sphere: the ellipso-cylindrical bases</a>, <i>J. Phys. A: Math. Gen.</i> <b>30</b> (1997), 1629–1657.　<a href="#c5-1">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2>
+<dl><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>HTML版を公開しました．計量から Laplace–Beltrami 作用素を導く計算，Lagrange 補間と分割差分の証明，無限遠での指数方程式の導出，円周上の方程式を超幾何型に移す計算を補いました．</dd>
+<dt><time datetime="2026-07-01">2026年7月1日</time></dt><dd>PDF版の初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
