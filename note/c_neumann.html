@@ -43,11 +43,11 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>球面上の振動子はなぜ解けるのか</h1><p class="subtitle">—— C. Neumann 系の保存量と変数分離</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-28">2026年12月28日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time></div>
+<h1>球面上の振動子はなぜ解けるのか</h1><p class="subtitle">—— C. Neumann 系の保存量と変数分離</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-28">2026年12月28日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
-<p>水素原子の Schrödinger 方程式を球座標で解くと，角度の部分には球面調和関数が現れます．角度方向の運動に対応する古典力学の問題として，単位球面上を自由に動く質点を考えます．初速度が零でなければ，軌道は大円です．角運動量が一定なので，質点は原点を通る一つの平面から出られません．</p>
+<p>水素原子の Schrödinger 方程式を球座標で解くと，角度の部分には球面調和関数が現れます．角度方向の運動に対応する古典力学の問題として，単位球面上を自由に動く質点を考えます．初速度が零でなければ，軌道は大円<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>です．角運動量が一定なので，質点は原点を通る一つの平面から出られません．</p>
 <p>ここで，三つの座標軸の方向に，それぞれ強さの違うばねの力を加えます．すると一般には角運動量の向きが時間とともに変わります．それでも，軌道を積分によって求めることができます．何が角運動量の役割を引き受けるのでしょうか．</p>
-<p>本稿では，Carl Neumann<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup> が1859年に研究した球面上の振動子の問題<a class="cite" id="c1" href="#r1">[1]</a>を，二次元球面 $S^2$ 上で考えます．</p>
+<p>本稿では，Carl Neumann<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup> が1859年に研究した球面上の振動子の問題<a class="cite" id="c1" href="#r1">[1]</a>を，二次元球面 $S^2$ 上で考えます．</p>
 </header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面の拘束</a><a href="#ch2">2　保存量</a><a href="#ch3">3　球面楕円座標</a><a href="#ch4">4　Abel 積分</a><a href="#ch5">5　量子系</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">三つの振動子を球面に閉じ込める</a></li><li><a href="#ch2">角運動量から保存量を組み立てる</a></li><li><a href="#ch3">球面楕円座標はどこから出てくるか</a></li><li><a href="#ch4">Abel 積分から時間発展を求める</a></li><li><a href="#ch5">量子化すると Lamé 方程式が現れるか</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>三つの振動子を球面に閉じ込める</h2>
 <p>質量を1とし，位置を $\boldsymbol x=(x_1,x_2,x_3)$，速度を $\boldsymbol p=\dot{\boldsymbol x}$ とします．エネルギーは</p>
 \[
@@ -57,20 +57,20 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[
  \boldsymbol x^2=1,\qquad \boldsymbol x\cdot\boldsymbol p=0
 \]
-<p>を満たす必要があります．位置の制約 $\boldsymbol x^2=1$ を時間微分すると，速度が球面に接する条件 $\boldsymbol x\cdot\boldsymbol p=0$ が得られます．球面から受ける垂直抗力を $\Lambda\boldsymbol x$ と書くと，</p>
+<p>を満たす必要があります．位置の制約 $\boldsymbol x^2=1$ を時間微分すると，速度が球面に接する条件 $\boldsymbol x\cdot\boldsymbol p=0$ が得られます．摩擦のない球面から受ける拘束力<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>を $\Lambda\boldsymbol x$ と書くと，</p>
 \[
  \dot p_i=-a_ix_i+\Lambda x_i,\qquad
  \Lambda=\sum_i a_ix_i^2-\sum_i p_i^2 .
 \]
-<p>最後の式は $\boldsymbol x\cdot\boldsymbol p=0$ をもう一度微分すれば得られます．一つの成分を動かすと，$\Lambda$ を通じて残りの二つの加速度も変わります．各方向のエネルギーを別々に保存することはできません．</p>
+<p>$\Lambda$ の式は $\boldsymbol x\cdot\boldsymbol p=0$ をもう一度微分すれば得られます．一つの成分を動かすと，$\Lambda$ を通じて残りの二つの加速度も変わります．一般には，各方向の振動エネルギーは個別には保存されません．</p>
 <h3>一つの大円に限ってみる</h3>
-<p>初めに $x_3=p_3=0$ とすれば，運動方程式から，すべての時刻で $x_3=p_3=0$ が保たれます．そこで $x_1=\cos\theta,\ x_2=\sin\theta$ と置くと，</p>
+<p>初めに $x_3=p_3=0$ とすれば，運動方程式から，すべての時刻で $x_3=p_3=0$ が保たれます．そこで $x_1=\cos\theta,\ x_2=\sin\theta$<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup> と置くと，</p>
 \[
  H-\frac{a_1}{2}=\frac{\dot\theta^2}{2}
  +\frac{a_2-a_1}{2}\sin^2\theta .
 \]
 <p>$\theta=0$ の近くでは角振動数 $\sqrt{a_2-a_1}$ の微小振動です．三つの $a_i$ に同じ定数を加えても，球面上ではエネルギーの原点がずれるだけです．微小振動の角振動数が係数の差だけで決まるのも，このためです．</p></section><section id="ch2"><h2><span>第2章</span>角運動量から保存量を組み立てる</h2>
-<p>大円上という制限を外します．角運動量の成分を $L_{ij}=x_ip_j-x_jp_i$ と書いて時間微分すると，垂直抗力の項が消えます．</p>
+<p>大円上という制限を外します．角運動量の成分を $L_{ij}=x_ip_j-x_jp_i$ と書いて時間微分すると，拘束力の項が消えます．</p>
 \[
  \dot L_{ij}=(a_i-a_j)x_ix_j .
 \]
@@ -84,7 +84,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
  &=-2x_ip_i=-\frac{d}{dt}x_i^2 .
  \end{aligned}
 \]
-<p>したがって，この和に $x_i^2$ を加えると時間微分が零になります．こうして得られるのが <strong>Uhlenbeck の積分</strong><sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>です<a class="cite" id="c2" href="#r2">[2]</a><a class="cite" id="c8" href="#r8">[8]</a>．</p>
+<p>したがって，この和に $x_i^2$ を加えると時間微分が零になります．こうして得られるのが <strong>Uhlenbeck の積分</strong><sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>です<a class="cite" id="c2" href="#r2">[2]</a><a class="cite" id="c8" href="#r8">[8]</a>．</p>
 \[
  \boxed{F_i=x_i^2+\sum_{j\ne i}\frac{L_{ij}^2}{a_i-a_j}}
 \]
@@ -92,7 +92,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[
  \sum_i F_i=1,\qquad \sum_i a_iF_i=2H .
 \]
-<p>ここで $\sum_{i&lt;j}L_{ij}^2=\boldsymbol p^2$ を使いました．二自由度なので，例えば $H$ と $F_1$ が独立で，Poisson 括弧が零なら十分です．Poisson 括弧は $\{F_1,H\}=\dot F_1=0$ です．$H$ と $F_1$ の独立性を調べるため，北極 $\boldsymbol x=(0,0,1)$ での値を書き下します．</p>
+<p>ここで $\sum_{i&lt;j}L_{ij}^2=\boldsymbol p^2$ を使いました．二自由度なので，例えば $H$ と $F_1$ が独立で，Poisson 括弧が零<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>なら十分です．Poisson 括弧は $\{F_1,H\}=\dot F_1=0$ です．$H$ と $F_1$ の独立性を調べるため，北極 $\boldsymbol x=(0,0,1)$ での値を書き下します．</p>
 \[
  H=\tfrac12(p_1^2+p_2^2+a_3),\qquad F_1=\frac{p_1^2}{a_1-a_3}.
 \]
@@ -108,11 +108,11 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
  a_1&lt;u&lt;a_2&lt;v&lt;a_3,\qquad
  Q(z)=\frac{(z-u)(z-v)}{A(z)},\quad A(z)=\prod_i(z-a_i).
 \]
-<p>$u$ の値を固定すると，$Q(u)=0$ は原点を頂点とする二次錐面の方程式です．その錐面と球面との交線が座標曲線になるので，本稿ではこの座標を球面楕円座標（spheroconical coordinates）と呼びます<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p><p>$Q(z)$ の二通りの表示について，極 $z=a_i$ での留数を比較すると，</p>
+<p>$u$ の値を固定すると，$Q(u)=0$ は原点を頂点とする二次錐面の方程式です．その錐面と球面との交線が座標曲線になるので，本稿ではこの座標を球面楕円座標（spheroconical coordinates）と呼びます<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．</p><p>$Q(z)$ の二通りの表示について，極 $z=a_i$ での留数<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>を比較すると，</p>
 \[
  x_i^2=\frac{(u-a_i)(v-a_i)}{A'(a_i)} .
 \]
-<p>例えば $(a_1,a_2,a_3)=(0,1,2)$，$(u,v)=(1/2,3/2)$ なら，$(x_1^2,x_2^2,x_3^2)=(3/8,1/4,3/8)$ です．符号は決まらないので，まず一つの八分球で考えます．</p>
+<p>例えば $(a_1,a_2,a_3)=(0,1,2)$，$(u,v)=(1/2,3/2)$ なら，$(x_1^2,x_2^2,x_3^2)=(3/8,1/4,3/8)$ です．符号は決まらないので，まず一つの八分球<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>で考えます．</p>
 <h3>保存量の式に零点を代入する</h3>
 <p>分母を通分し，角運動量の二乗を展開すると，</p>
 \[
@@ -122,7 +122,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
  -\left(\sum_i\frac{x_ip_i}{z-a_i}\right)^2 .
  \end{aligned}
 \]
-<p>$Q(u)=0$ なので，$z=u$ を代入すると右辺には負号の付いた平方の項だけが残ります．一方，$x_i^2$ を $u,v$ で表す逆変換を微分すると，$u$ に共役な運動量は</p>
+<p>$Q(u)=0$ なので，$z=u$ を代入すると右辺には負号の付いた平方の項だけが残ります．一方，$x_i^2$ を $u,v$ で表す逆変換を微分すると，$u$ に共役な運動量<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>は</p>
 \[
  p_u=\sum_i p_i\frac{\partial x_i}{\partial u}
  =\frac12\sum_i\frac{x_ip_i}{u-a_i}
@@ -146,7 +146,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[
  \mu^2=-A(z)B(z)
 \]
-<p>の上にあります．$\sum_i F_i=1$ より $B$ は最高次係数が1の二次式です．右辺は五次式ですから，重根がなければ，無限遠点を加えて得られる曲線は種数2の超楕円曲線です．</p>
+<p>の上にあります．$\sum_i F_i=1$ より $B$ は最高次係数が1の二次式です．右辺は五次式ですから，重根がなければ，無限遠点を加えて得られる曲線は種数2の超楕円曲線<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>です．</p>
 <p>$\mu_u,\mu_v$ を使って，二つの速度の式を微分形で書きます．</p>
 \[
  \frac{du}{\mu_u}=\frac{2\,dt}{v-u},\qquad
@@ -174,7 +174,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
  -\frac12\Delta_{S^2}\Psi=E\Psi .
 \]
 <p>ここで $E$ は球面上の自由粒子のエネルギーです．水素原子の束縛エネルギーとは区別してください．球面上の固有値方程式を通常の極角と方位角で分離すると，極角については陪 Legendre 方程式が得られます．第3章の $u,v$ を使うと，何が現れるでしょうか．</p>
-<p>手掛かりは，Volkmer が論文の冒頭で紹介している <i>sphero-conal harmonics</i> です<a class="cite" id="c7" href="#r7">[7]</a>．まず三次元空間で，次数 $\ell$ の斉次調和多項式 $P_\ell$ を考えます．$\boldsymbol x$ を単位ベクトルとすると，斉次性から $P_\ell(r\boldsymbol x)=r^\ell\Psi(\boldsymbol x)$ と書けます．これを三次元の Laplace 方程式に代入すると，</p>
+<p>手掛かりは，Volkmer が論文の冒頭で紹介している <i>sphero-conal harmonics</i> です<a class="cite" id="c7" href="#r7">[7]</a>．まず三次元空間で，次数 $\ell$ の斉次調和多項式<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup> $P_\ell$ を考えます．$\boldsymbol x$ を単位ベクトルとすると，斉次性から $P_\ell(r\boldsymbol x)=r^\ell\Psi(\boldsymbol x)$ と書けます．これを三次元の Laplace 方程式に代入すると，</p>
 \[
  \begin{aligned}
  0&=\left(\frac1{r^2}\partial_r r^2\partial_r
@@ -275,9 +275,21 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>$B_2$ は固有値と二つの分離定数で決まる高々二次の多項式です．$A_4$ の四つの零点はすべて確定特異点です．また，一般の二次式 $B_2$ に対しては，$B_2/(4A_4)$ の主要項が $z^{-2}$ に比例するので，無限遠点も確定特異点です．したがって，確定特異点は合計5個，不確定特異点は0個です．</p>
 <p>表の Lamé 方程式を起点にすると，二つの変化を区別できます．$S^2$ で Neumann 項を加えると無限遠点の種類が変わり，$(4,0)$ から $(3,1)$ へ移ります．自由粒子のまま $S^3$ に移ると有限の確定特異点が一つ増え，$(4,0)$ から $(5,0)$ へ移ります．</p>
 <aside><strong>水素原子との接点</strong><br>水素原子の角度の方程式では，同じ $\ell$ に属する球面調和関数の基底を選び直すことで，Lamé 方程式に出会えます．球面上の自由粒子に異方的な二次ポテンシャルを加えても，球面楕円座標で分離できるという性質は残ります．ところが，分離後の方程式の特異点は変わります．</aside>
-<p>古典系と量子系に共通するのは，$Q(z)$ の二つの零点を座標に選ぶことです．古典 Neumann 系では，分離した運動量の式から種数2の超楕円曲線が得られました．一方，量子系で Lamé 方程式が現れたのは，球面上の自由粒子の固有値方程式を分離したときです．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">Carl Gottfried Neumann（1832–1925）は，ポテンシャル論や積分方程式の研究でも知られています．1861年には対数ポテンシャルを用いて，平面領域の境界で与えられた値をとる調和関数を求める Dirichlet 問題に取り組みました．第5章に登場する Laplace 方程式は，この境界値問題の基礎にもなっています．<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Neumann_Carl/">MacTutor の伝記</a>も参照してください． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li><li id="note2">この積分に名を残す数学者 Karen K. Uhlenbeck は，生物物理学者 <a href="https://en.wikipedia.org/wiki/Olke_C._Uhlenbeck">Olke C. Uhlenbeck</a> と<a href="https://en.wikipedia.org/wiki/Karen_Uhlenbeck#Life_and_career">結婚していた時期があります</a>．Olke の父は，Samuel Goudsmit とともに電子スピンの概念を提唱した物理学者 <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Uhlenbeck/">George E. Uhlenbeck</a> です． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li><li id="note3">球面楕円座標（spheroconical coordinates）は，文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも書かれます．第5章で紹介する Volkmer の論文<a href="#r7">[7]</a>では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を使っています．<p>球面楕円座標の幾何学的な構成は，J. Liouville の1847年の第二論文<a class="cite" id="c9" href="#r9">[9]</a>にさかのぼります．<a href="https://www.numdam.org/item/JMPA_1847_1_12__410_0.pdf#page=34">第19項（442頁）</a>で Liouville は，共焦点二次曲面を定める二つのパラメータを，比を保ったまま零に近づけています．この極限で，同心球面と二つの族の二次錐面からなる直交座標系が得られます．半径を固定すると，二次錐面が球面上に描く二族の曲線が，第3章の $u$ 一定，$v$ 一定の座標曲線に対応します．</p>
+<p>古典系と量子系に共通するのは，$Q(z)$ の二つの零点を座標に選ぶことです．古典 Neumann 系では，分離した運動量の式から種数2の超楕円曲線が得られました．一方，量子系で Lamé 方程式が現れたのは，球面上の自由粒子の固有値方程式を分離したときです．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">大円とは，球の中心を通る平面と球面との交わりです．地球を球とみなすと，赤道や，向かい合う二本の経線をつないだ円が大円にあたります．球面上の自由粒子では，位置 $\boldsymbol x$ と速度 $\boldsymbol p$ はともに一定の角運動量 $\boldsymbol L=\boldsymbol x\times\boldsymbol p$ に垂直です．したがって，初速度が零でなければ，軌道は原点を通り $\boldsymbol L$ に垂直な平面と球面との交わりになります． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li><li id="note2">Carl Gottfried Neumann（1832–1925）は，ポテンシャル論や積分方程式の研究でも知られています．1861年には対数ポテンシャルを用いて，平面領域の境界で与えられた値をとる調和関数を求める Dirichlet 問題に取り組みました．第5章に登場する Laplace 方程式は，この境界値問題の基礎にもなっています．<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Neumann_Carl/">MacTutor の伝記</a>も参照してください． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li><li id="note3">接線方向に直進する質点は球面から離れてしまいます．質点が球面上を動き続けるように球面から受ける力が拘束力です．摩擦がなければ拘束力は球面に垂直なので，単位法線 $\boldsymbol x$ を使って $\Lambda\boldsymbol x$ と書けます．速度は接線方向にあるため，拘束力の仕事率は $\Lambda\boldsymbol x\cdot\boldsymbol p=0$ です．
+<p>拘束力の係数を求めるには，$\boldsymbol x\cdot\boldsymbol p=0$ を微分し，運動方程式を代入します．</p>
+\[
+ 0=\boldsymbol p^2+\boldsymbol x\cdot\dot{\boldsymbol p}
+ =\boldsymbol p^2-\sum_i a_ix_i^2+\Lambda .
+\]
+<p>運動エネルギーを $T$，ポテンシャルエネルギーを $V$ とすると，Neumann 系では $\Lambda=2V-2T$ で，一般に時間とともに変化します．一方，逆二乗項だけをもつ狭義の Rosochatius 系では，$V=\tfrac12\sum_i b_i/x_i^2$ に対して $\boldsymbol x\cdot(-\nabla V)=2V$ となるため，$\Lambda=-2(T+V)$ は一定です．</p> <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li><li id="note4">第1章の $\theta$ は，$x_3=0$ の大円上で $x_1$ 軸の正の向きから $x_2$ 軸の正の向きへ測る角です．通常の球座標では方位角にあたります．Rosochatius 系の記事で $\theta$ と書く天頂角は，$x_3$ 軸の正の向きから測るため，この大円上では常に $\pi/2$ です． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li><li id="note5">この積分に名を残す数学者 Karen K. Uhlenbeck は，生物物理学者 <a href="https://en.wikipedia.org/wiki/Olke_C._Uhlenbeck">Olke C. Uhlenbeck</a> と<a href="https://en.wikipedia.org/wiki/Karen_Uhlenbeck#Life_and_career">結婚していた時期があります</a>．Olke の父は，Samuel Goudsmit とともに電子スピンの概念を提唱した物理学者 <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Uhlenbeck/">George E. Uhlenbeck</a> です． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li><li id="note6">球面上の位置は二つの座標で指定できるため，質点の自由度は2です．局所座標 $q_1,q_2$ とその共役運動量 $p_{q_1},p_{q_2}$ を使うと，Poisson 括弧は
+\[
+ \{F,G\}=\sum_{k=1}^2\left(
+ \frac{\partial F}{\partial q_k}\frac{\partial G}{\partial p_{q_k}}
+ -\frac{\partial F}{\partial p_{q_k}}\frac{\partial G}{\partial q_k}\right)
+\]
+で定義されます．時間を陽に含まない $F$ については Hamilton の運動方程式から $\dot F=\{F,H\}$ が得られます．したがって二自由度では，エネルギー $H$ と独立な保存量をもう一つ見つければ，Liouville 可積分性に必要な二つの可換な保存量がそろいます． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li><li id="note7">球面楕円座標（spheroconical coordinates）は，文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも書かれます．第5章で紹介する Volkmer の論文<a href="#r7">[7]</a>では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を使っています．<p>球面楕円座標の幾何学的な構成は，J. Liouville の1847年の第二論文<a class="cite" id="c9" href="#r9">[9]</a>にさかのぼります．<a href="https://www.numdam.org/item/JMPA_1847_1_12__410_0.pdf#page=34">第19項（442頁）</a>で Liouville は，共焦点二次曲面を定める二つのパラメータを，比を保ったまま零に近づけています．この極限で，同心球面と二つの族の二次錐面からなる直交座標系が得られます．半径を固定すると，二次錐面が球面上に描く二族の曲線が，第3章の $u$ 一定，$v$ 一定の座標曲線に対応します．</p>
 <p>González León らは，球面上の二固定中心問題を扱った論文<a class="cite" id="c10" href="#r10">[10]</a>の序論で，Liouville と，独立に同じ座標を導入した C. Neumann <a href="#r1">[1]</a> に言及しています．同論文の文献 [25] が挙げるのは1846年の第一論文ですが，球面と二次錐面による構成を明記しているのは翌年の第二論文です．</p>
-<p>また，同じ著者らは，球面楕円座標で Hamilton–Jacobi 方程式が変数分離できる $S^2$ 上の力学系を <i>Liouville dynamical systems of Type I</i> と呼んでいます<a class="cite" id="c11" href="#r11">[11]</a>．第3章で変数分離を示した Neumann 系は，その一例です．</p> <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
+<p>また，同じ著者らは，球面楕円座標で Hamilton–Jacobi 方程式が変数分離できる $S^2$ 上の力学系を <i>Liouville dynamical systems of Type I</i> と呼んでいます<a class="cite" id="c11" href="#r11">[11]</a>．第3章で変数分離を示した Neumann 系は，その一例です．</p> <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li><li id="note8">単純極 $z=a_i$ における留数は，$1/(z-a_i)$ の係数です．$Q(z)$ に $z-a_i$ を掛けて $z\to a_i$ とすると，和の表示では $x_i^2$ だけが残ります．分数の表示では，分母に残る積が $\prod_{j\ne i}(a_i-a_j)=A'(a_i)$ なので，本文の逆変換が得られます． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li><li id="note9">三つの座標平面は，球面を $x_1,x_2,x_3$ の符号に応じて八つの領域に分けます．各領域が八分球です．例えば正の八分球では，三つの $x_i$ をすべて正の平方根で復元できます．Neumann 系のポテンシャルは $x_i=0$ でも滑らかなので，質点は領域の境界を横切れます．Rosochatius 系で $b_i&gt;0$ のときは，$b_i/(2x_i^2)$ が発散するため，有限のエネルギーでは対応する境界に到達できません． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li><li id="note10">座標を変えても，微小な変位と運動量の組合せは $\sum_i p_i\,dx_i=p_u\,du+p_v\,dv$ と書けます．$dx_i=(\partial_u x_i)\,du+(\partial_v x_i)\,dv$ を代入して $du$ の係数を比較すると，本文の $p_u$ が得られます．第4章の計量からも分かるように，曲線座標では質量が1でも $p_u$ と $\dot u$ は一般に異なります． <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li><li id="note11">種数は，複素曲線を閉じた曲面として見たときの取っ手の数です．$\mu^2=-A(z)B(z)$ では，通常の $z$ に対して平方根の符号が異なる二点があります．五次式の相異なる五つの零点と無限遠点で二枚の面がつながるため，分岐点は合計6個です．二重被覆に対する Riemann–Hurwitz の公式 $2-2g=2\cdot2-6$ から，種数 $g=2$ が得られます． <a href="#note-ref11" aria-label="注11の本文に戻る">↩</a></li><li id="note12">すべての項の総次数が $\ell$ である多項式を $\ell$ 次の斉次多項式と呼び，さらに Laplace 方程式を満たすとき，斉次調和多項式と呼びます．例えば $x_1^2-x_2^2$ は二次で，Laplacian を作用させると $2-2=0$ です．一方，$x_1^2+x_2^2+x_3^2$ は同じ二次でも，Laplacian が6なので調和多項式ではありません． <a href="#note-ref12" aria-label="注12の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
 <li id="r1">C. Neumann, <i>De problemate quodam mechanico, quod ad primam integralium ultraellipticorum classem revocatur</i>, Journal für die reine und angewandte Mathematik <b>56</b> (1859), 46–63．<a href="https://zbmath.org/?q=an:056.1472cj">ERAM 056.1472cj</a>． <a href="#c1">↩</a></li>
 <li id="r2">O. Babelon and M. Talon, <a href="https://arxiv.org/abs/hep-th/9201035">Separation of variables for the classical and quantum Neumann model</a>．古典系と量子系の変数分離． <a href="#c2">↩</a></li>
 <li id="r3">M. Vuk, <a href="https://arxiv.org/abs/0803.0233">Algebraic integrability of confluent Neumann system</a>．二次係数が一致する場合の保存量と代数曲線． <a href="#c3">↩</a></li>
@@ -287,7 +299,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <li id="r7">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp．<a href="https://sigma-journal.com/2006/Paper071/sigma06-071.pdf">第1節，式 (1.1)，(1.3) および第4節</a>． <a href="#c7">↩</a></li>
 <li id="r8">K. K. Uhlenbeck, <a href="https://celebratio.org/Uhlenbeck_K/article/517/#:~:text=Equivariant%20harmonic%20maps%20into%20spheres">Equivariant harmonic maps into spheres</a>, in <i>Harmonic Maps</i>, Lecture Notes in Mathematics <b>949</b>, Springer (1982), 146–158． <a href="#c8">↩</a></li><li id="r9">J. Liouville, <a href="https://eudml.org/doc/235329">Sur quelques cas particuliers où les équations du mouvement d’un point matériel peuvent s’intégrer; second mémoire</a>, <i>Journal de mathématiques pures et appliquées</i>, 1re série, <b>12</b> (1847), 410–444．特に第19項，441–442頁．<a href="https://www.numdam.org/item/JMPA_1846_1_11__345_0.pdf">第一論文</a>は同誌 <b>11</b> (1846), 345–378． <a href="#c9">↩</a></li>
 <li id="r10">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1704.00030">Orbits in the Problem of Two Fixed Centers on the Sphere</a>, <i>Regular and Chaotic Dynamics</i> <b>22</b> (2017), 520–542．序論および同論文の文献 [25]， [27]． <a href="#c10">↩</a></li>
-<li id="r11">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1810.12028">Equivalence between Type I Liouville dynamical systems in the plane and the sphere</a>, arXiv:1810.12028 (2018)．<a href="https://arxiv.org/pdf/1810.12028#page=4">第4頁</a>． <a href="#c11">↩</a></li><li id="r12">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．本稿の球面楕円座標は同論文の <i>ellipsoidal coordinates</i> に対応します．同論文の <i>Lamé coordinates</i> はその退化例の一つです． <a href="#c12">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>初稿を執筆し，HTML版を公開しました．第4章に超楕円 $\mathrm{al}$ 関数による軌道の表示を加えました．第5章では，球面上の自由粒子から Lamé 方程式を導く過程を補い，$S^2$ の Neumann 系と $S^3$ の自由粒子を含む分離方程式の特異点を表にまとめました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="r11">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1810.12028">Equivalence between Type I Liouville dynamical systems in the plane and the sphere</a>, arXiv:1810.12028 (2018)．<a href="https://arxiv.org/pdf/1810.12028#page=4">第4頁</a>． <a href="#c11">↩</a></li><li id="r12">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．本稿の球面楕円座標は同論文の <i>ellipsoidal coordinates</i> に対応します．同論文の <i>Lamé coordinates</i> はその退化例の一つです． <a href="#c12">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>大円，拘束力，変数分離に使う用語などの脚注を加えました．Rosochatius 系との比較を通じて，拘束力の係数と八分球の境界の違いを説明しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>初稿を執筆し，HTML版を公開しました．第4章に超楕円 $\mathrm{al}$ 関数による軌道の表示を加えました．第5章では，球面上の自由粒子から Lamé 方程式を導く過程を補い，$S^2$ の Neumann 系と $S^3$ の自由粒子を含む分離方程式の特異点を表にまとめました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
