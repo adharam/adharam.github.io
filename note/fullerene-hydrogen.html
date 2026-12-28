@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}h1,h2{overflow-wrap:anywhere} [id^="e"]{min-width:0} </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性</h1><p class="subtitle">—— 同じ Lie 代数から，なぜ異なる縮退数が現れるのか</p><div class="meta">著者　<a href="https://twitter.com/adhara_mathphys">adhara_mathphys</a>　｜　初稿日　<time datetime="2022-12-20">2022年12月20日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
+<p>球形こまの回転準位の縮退数を低い方から並べると $1,9,25,49,\ldots$ となります．一方，電子のスピンを除いた水素原子の束縛準位では $1,4,9,16,25,\ldots$ です．なぜ回転子の列には $4$ や $16$ が現れないのでしょうか．</p>
+<p>両者の保存量を調べると，どちらにも四次元回転群の Lie 代数 $\mathfrak{so}(4)$ が現れます．まず二組の角運動量がどこから生じるかを計算し，最後に，回転子の姿勢を表す空間と水素原子の運動量空間から得られる球面を比べます．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　対称性</a><a href="#ch2">2　剛体回転子</a><a href="#ch3">3　水素様原子</a><a href="#ch4">4　縮退数</a><a href="#ch5">5　二重被覆</a><a href="#appendix">付録</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">力学的対称性とは何か</a></li><li><a href="#ch2">Buckminsterfullerene 様剛体回転子の力学的対称性</a></li><li><a href="#ch3">非相対論的水素様原子の力学的対称性</a></li><li><a href="#ch4">回転準位と束縛準位の縮退数</a></li><li><a href="#ch5">二重被覆と縮退数の違い</a></li></ol><a href="#appendix">付録</a>　<a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>力学的対称性とは何か</h2>
+<p>Hamiltonian $H$ と可換な演算子 $X$ は，$H\Psi=E\Psi$ を満たす状態をどこへ移すでしょうか．</p>
+\[\quad H(X\Psi)=X(H\Psi)=E(X\Psi)\]
+<p>したがって $X\Psi$ が零でなければ，元の状態と同じエネルギーをもちます．このような演算子が交換子のもとで Lie 代数 $\mathfrak g$ をなすとき，本稿では $\mathfrak g$ を系の力学的対称性と呼びます．<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup></p>
+<p>さらに保存量を見つけて $\mathfrak g\subsetneq\mathfrak h$ へ拡張できれば，もとの対称性だけでは結びつかなかった状態を関係づけられることがあります．ただし，各エネルギー固有空間が一つの既約表現をなすかどうかは，別に確かめる必要があります．</p>
+</section><section id="ch2"><h2><span>第2章</span>Buckminsterfullerene 様剛体回転子の力学的対称性</h2>
+<h3>切頂二十面体の慣性モーメント</h3>
+<p>Buckminsterfullerene（バックミンスターフラーレン）$\mathrm C_{60}$ は，五角形と六角形からなるサッカーボール状の分子です<a class="cite" id="c1" href="#r1">[1]</a>．その形を切頂二十面体で近似し，各頂点に質量 $1$ の質点を置きます．ここでは剛体に目印を付け，回転後の姿勢を区別します．<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup></p>
+<p>黄金比を $\varphi=(1+\sqrt5)/2$ とします．次の三組の座標で複号を独立に選び，座標を偶置換します<a class="cite" id="c2" href="#r2">[2]</a>．<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup></p>
+<div id="e0" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+&amp; (0,\pm1,\pm3\varphi) \\
+&amp; (\pm1,\pm(2+\varphi),\pm2\varphi)\\
+&amp; (\pm\varphi,\pm2,\pm(2\varphi+1))
+\end{aligned}
+\]</div>
+<p>重心は原点にあり，各頂点の原点からの距離は共通です．$\varphi^2=\varphi+1$ を使うと，その二乗は $R^2=1+9\varphi^2=10+9\varphi$ です．慣性テンソルの定義は</p>
+<div id="e1" style="scroll-margin-top:7rem">\[
+I_{ij}=\sum_{\alpha=1}^{60}\left(|\boldsymbol x_\alpha|^2\delta_{ij}-x_{\alpha i}x_{\alpha j}\right)
+\]</div>
+<p>です．符号の反転で非対角成分は相殺します．また，座標の巡回置換で頂点集合が変わらないので，$\sum_\alpha x_{\alpha i}^2$ はどの軸についても $60R^2/3=20R^2$ です．したがって</p>
+<div id="e2" style="scroll-margin-top:7rem">\[
+I_{ij}=40R^2\delta_{ij},\qquad I=400+360\varphi\simeq982.492236
+\]</div>
+<p>となります．例えば $x$ 軸からの距離の二乗は $y^2+z^2$ なので，その和には二軸分が寄与します．三つの主慣性モーメントが等しい剛体を<strong>球形こま</strong>と呼びます．どの正規直交基底を選んでも慣性主軸になります．</p>
+<h3>自由回転の古典力学</h3>
+<p>一般の剛体に戻り，剛体に固定した慣性主軸を $A,B,C$，各軸の主慣性モーメントを $I_a,I_b,I_c$ とします<a class="cite" id="c3" href="#r3">[3]</a><a class="cite" id="c4" href="#r4">[4]</a>．重心の並進運動を除くと，角速度 $\boldsymbol\omega=(\omega_a,\omega_b,\omega_c)$ に対する運動エネルギーは</p>
+<div id="e3" style="scroll-margin-top:7rem">\[
+H = \sum_{i=a,b,c} \frac{I_i \omega_i^2}{2}
+\]</div>
+<p>です．角運動量の各成分は</p>
+<div id="e4" style="scroll-margin-top:7rem">\[
+L_i = I_i \omega_i
+\]</div>
+<p>ですから，エネルギーを角運動量で書けば</p>
+<div id="e5" style="scroll-margin-top:7rem">\[
+H = \frac{\boldsymbol\omega\cdot\boldsymbol L}{2} = \sum_{i=a,b,c}\frac{L^2_i}{2I_i}
+\]</div>
+<p>となります．重心を原点とする実験室系 $xyz$ に対して，剛体系 $ABC$ の姿勢を Landau–Lifshitz の規約の Euler 角 $(\phi,\theta,\psi)$ で表します．上の点は時間微分です．</p>
+<div id="e6" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\omega_a &amp;= \dot\phi\sin\theta \sin\psi + \dot \theta \cos \psi  \\
+\omega_b &amp;= \dot\phi\sin\theta \cos\psi - \dot \theta \sin\psi  \\
+\omega_c &amp;= \dot\phi\cos\theta + \dot\psi  \\
+L_a &amp;= I_a(\dot\phi\sin\theta \sin\psi + \dot \theta \cos \psi ) \\
+L_b &amp;= I_b( \dot\phi\sin\theta \cos\psi - \dot \theta \sin\psi)  \\
+L_c &amp;= I_c(\dot\phi\cos\theta + \dot\psi)
+\end{aligned}
+\]</div>
+<p>自由回転の Lagrangian $L$ は運動エネルギーに等しいので，三つの角に共役な一般化運動量は次のようになります．</p>
+<div id="e7" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+p_\phi &amp;= \frac{\partial L}{\partial \dot\phi} = L_a \sin\theta\sin\psi + L_b \sin\theta \cos\psi + L_c \cos\theta   \\
+p_\theta&amp;=\frac{\partial L}{\partial \dot\theta}  = L_a \cos\psi - L_b \sin\psi   \\
+p_\psi&amp;=\frac{\partial L}{\partial \dot\psi}  = L_c
+\end{aligned}
+\]</div>
+<p>第1式から $p_\psi\cos\theta$ を引いて $\sin\theta$ で割ると，$L_a\sin\psi+L_b\cos\psi$ が残ります．これと第2式を連立して解くと，$0&lt;\theta&lt;\pi$ で</p>
+<div id="e8" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+L_a &amp;= p_\phi\frac{\sin\psi}{\sin\theta}  +  p_\theta \cos\psi- p_\psi\frac{\cos\theta}{\sin\theta}\sin\psi   \\
+L_b &amp;= p_\phi\frac{\cos\psi}{\sin\theta}  -  p_\theta \sin\psi- p_\psi\frac{\cos\theta}{\sin\theta}\cos\psi   \\
+L_c &amp;= p_\psi
+\end{aligned}
+\]</div>
+<p>を得ます．</p>
+<h3>剛体の自由回転を量子化する</h3>
+<p>姿勢を表す回転行列 $R\in SO(3)$ の一価な関数を波動関数とします．剛体の量子論については文献<a class="cite" id="c5" href="#r5">[5]</a><a class="cite" id="c6" href="#r6">[6]</a>も参照してください．Euler 角を $x_j=\phi,\theta,\psi$ と書き，角運動量の式に</p>
+<div id="e9" style="scroll-margin-top:7rem">\[
+p_j = \frac{\hbar}{\mathrm i} \frac{\partial}{\partial x_j}
+\]</div>
+<p>を代入します．<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup></p>
+<p>定常 Schrödinger 方程式</p>
+<div id="e10" style="scroll-margin-top:7rem">\[
+\hat H(\phi,\theta,\psi) \Psi(\phi,\theta,\psi)= E\Psi(\phi,\theta,\psi)
+\]</div>
+<p>は，剛体系の角運動量演算子を用いると</p>
+<div id="e11" style="scroll-margin-top:7rem">\[
+\sum_{i=a,b,c}\frac{\hat L^2_i}{2I_i}\Psi(\phi,\theta,\psi)= E\Psi(\phi,\theta,\psi)
+\]</div>
+<p>となります．以下では演算子のハットを適宜省きます．</p>
+<h3>剛体系の角運動量と $\mathfrak{su}(2)$</h3>
+<p>剛体系の成分は空間固定系と逆符号の交換関係を満たします．通常の符号にそろえるため，$(L_1,L_2,L_3)=-(L_a,L_b,L_c)$ と置きます．</p>
+<div id="e12" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+L_1 &amp;= -\frac{\sin\psi}{\sin\theta}\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\phi}  -  \cos\psi\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\theta}+\frac{\cos\theta}{\sin\theta}\sin\psi \frac{\hbar}{\mathrm i}\frac{\partial}{\partial\psi}  \\
+L_2 &amp;= -\frac{\cos\psi}{\sin\theta}\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\phi}  +  \sin\psi \frac{\hbar}{\mathrm i}\frac{\partial}{\partial\theta}+\frac{\cos\theta}{\sin\theta}\cos\psi \frac{\hbar}{\mathrm i}\frac{\partial}{\partial\psi}  \\
+L_3 &amp;= -\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\psi}
+\end{aligned}
+\]</div>
+<p>例えば $L_3=\mathrm i\hbar\partial_\psi$ と $L_1$ の交換子を取ると，$L_1$ の係数だけが微分され，$[L_3,L_1]=\mathrm i\hbar L_2$ となります．一般に，重複する添字 $k$ について和を取ると</p>
+<div id="e13" style="scroll-margin-top:7rem">\[
+[L_i,L_j] = \mathrm i\hbar \epsilon_{ijk} L_k
+\]</div>
+<p>です．これが $\mathfrak{su}(2)$ の交換関係です．係数の微分にも注意して二乗和を計算すると，</p>
+<div id="e14" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+L^2 &amp;= L_1^2 + L_2^2 + L_3^2  \\
+&amp;= -\hbar^2 \left( \frac{1}{\sin^2\theta} \frac{\partial^2}{\partial\phi^2} + \frac{\partial^2}{\partial\theta^2}
++ \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\psi^2} - 2\frac{\cos\theta}{\sin^2\theta}\frac{\partial}{\partial\phi}\frac{\partial}{\partial\psi} + \frac{\cos\theta}{\sin\theta}\frac{\partial}{\partial\theta} \right)
+\end{aligned}
+\]</div>
+<p>となります．$L^2$ は Casimir 演算子なので</p>
+<div id="e15" style="scroll-margin-top:7rem">\[
+\left[L^2, L_i \right] = 0
+\]</div>
+<p>です．球形こまでは</p>
+<div id="e16" style="scroll-margin-top:7rem">\[
+I_1 = I_2 = I_3 =I
+\]</div>
+<p>と置けるため，Hamiltonian は</p>
+<div id="e17" style="scroll-margin-top:7rem">\[
+\hat H = \frac{L^2}{2I}
+\]</div>
+<p>となり，</p>
+<div id="e18" style="scroll-margin-top:7rem">\[
+\left[\hat H, L_i \right] = 0
+\]</div>
+<p>が従います．</p>
+<h3>もう一組の角運動量はどこにあるか</h3>
+<p><a href="#e14">$L^2$ の式</a>に戻ると，$\phi$ と $\psi$ を入れ替えても式が変わりません．そこで $L_i$ の式でこの二つの角を入れ替えた演算子を $K_i$ とします．</p>
+<div id="e19" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+K_1 &amp;= -\frac{\sin\phi}{\sin\theta}\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\psi}  -  \cos\phi\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\theta}+\frac{\cos\theta}{\sin\theta}\sin\phi \frac{\hbar}{\mathrm i}\frac{\partial}{\partial\phi}  \\
+K_2 &amp;= -\frac{\cos\phi}{\sin\theta}\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\psi}  +  \sin\phi \frac{\hbar}{\mathrm i}\frac{\partial}{\partial\theta}+\frac{\cos\theta}{\sin\theta}\cos\phi \frac{\hbar}{\mathrm i}\frac{\partial}{\partial\phi}  \\
+K_3 &amp;= -\frac{\hbar}{\mathrm i}\frac{\partial}{\partial\phi}
+\end{aligned}
+\]</div>
+<p>変数を交換しただけですから，</p>
+<div id="e20" style="scroll-margin-top:7rem">\[
+[K_i,K_j] = \mathrm i\hbar \epsilon_{ijk} K_k
+\]</div>
+<p>が成り立ち，二乗和についても</p>
+<div id="e21" style="scroll-margin-top:7rem">\[
+L^2 = K^2
+\]</div>
+<p>を得ます．さらに，二組の演算子の間には</p>
+<div id="e22" style="scroll-margin-top:7rem">\[
+[L_i,K_j] = 0
+\]</div>
+<p>が成り立ちます．この最後の関係は，姿勢 $R$ に対して実験室側から回す操作と剛体側から回す操作が $(gR)h^{-1}=g(Rh^{-1})$ のように可換であることに対応します．</p>
+<p>したがって $K_i$ も $H$ と可換です．球形こまの自由回転には，互いに可換な二つの Lie 代数の直和</p>
+<div id="e23" style="scroll-margin-top:7rem">\[
+\mathfrak{su}(2)\oplus \mathfrak{su}(2)
+\]</div>
+<p>が対称性として現れます．</p>
+</section><section id="ch3"><h2><span>第3章</span>非相対論的水素様原子の力学的対称性</h2>
+<h3>水素様原子の Schrödinger 方程式</h3>
+<p>電荷 $+Ze$ の原子核を原点に固定し，質量 $m_e$ の電子を一つ置きます．スピンと相対論的効果を無視した Hamiltonian は<a class="cite" id="c7" href="#r7">[7]</a><a class="cite" id="c8" href="#r8">[8]</a></p>
+<div id="e24" style="scroll-margin-top:7rem">\[
+\hat H = -\frac{\hbar^2\nabla^2}{2m_e}- \frac{ Ze^2}{4\pi\epsilon_0 r} =  \frac{\boldsymbol p^2}{2m_e} - \frac{ \kappa}{r}
+\]</div>
+<p>です．ここで $r=|\boldsymbol x|$，$\kappa=Ze^2/(4\pi\epsilon_0)$ としました．核の運動を考慮する場合は，重心運動を分離した後，$m_e$ を換算質量に置き換えます．</p>
+<h3>角運動量ベクトル</h3>
+<p>この章の $\boldsymbol L$ は電子の軌道角運動量です．直交単位ベクトルを $\boldsymbol e_k$ とすると，</p>
+<div id="e25" style="scroll-margin-top:7rem">\[
+\boldsymbol L = \sum_{ijk}\epsilon_{ijk} x_i p_j \boldsymbol e_k
+\]</div>
+<p>となります．ここで</p>
+<div id="e26" style="scroll-margin-top:7rem">\[
+p_i = \frac{\hbar}{\mathrm i}\frac{\partial}{\partial x_i}
+\]</div>
+<p>は運動量演算子で，正準交換関係</p>
+<div id="e27" style="scroll-margin-top:7rem">\[
+[x_i,p_j] = \mathrm{i} \hbar\delta_{i,j}
+\]</div>
+<p>を満たします．球対称なポテンシャルのもとでは</p>
+<div id="e28" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\left[L_i, H \right]  &amp;= 0  \\
+\left[\boldsymbol L^2 , H\right]&amp;= 0
+\end{aligned}
+\]</div>
+<p>です．角運動量の各成分が生成する回転で Hamiltonian は変わりません．このため，軌道角運動量量子数 $\ell$ が同じ一つの多重項には，磁気量子数 $m=-\ell,\ldots,\ell$ に対応する $2\ell+1$ 個の状態があります．では，水素原子の $2s$ と $2p$ のように $\ell$ が違ってもエネルギーが一致するのはなぜでしょうか．</p>
+<h3>Laplace–Runge–Lenz ベクトル</h3>
+<p>クーロンポテンシャルには，もう一つベクトル型の保存量があります．Laplace–Runge–Lenz（LRL）ベクトルを次のように定義します．<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup></p>
+<div id="e29" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\boldsymbol M 
+&amp;=  
+\frac{1}{2m_e}\left ( \boldsymbol p \times \boldsymbol L - \boldsymbol L \times \boldsymbol p \right ) - \frac{\kappa}{r}\boldsymbol x \\
+&amp;= 
+\frac{1}{m_e}\left ( \boldsymbol x \boldsymbol p^2 - (\boldsymbol x\cdot \boldsymbol p)\boldsymbol p - \frac{\hbar}{\mathrm i}\boldsymbol p\right ) - \frac{\kappa}{r}\boldsymbol x
+\end{aligned}
+\]</div>
+<p>第1行の二つの外積は，演算子の順序を考慮して組み合わせています．実際，$[L_i,p_j]=\mathrm i\hbar\sum_k\epsilon_{ijk}p_k$ より</p>
+\[\boldsymbol L\times\boldsymbol p=-\boldsymbol p\times\boldsymbol L+2\mathrm i\hbar\boldsymbol p\]
+<p>です．さらに $\boldsymbol p\times(\boldsymbol x\times\boldsymbol p)$ で位置演算子を左に移すと，$\boldsymbol x\boldsymbol p^2-(\boldsymbol x\cdot\boldsymbol p)\boldsymbol p+2\mathrm i\hbar\boldsymbol p$ となり，第2行を得ます．</p>
+<p>同じ交換関係を用いて二乗和を整理すると，</p>
+<div id="e30" style="scroll-margin-top:7rem">\[
+\boldsymbol M^2 = \frac{2}{m_e}(\boldsymbol L^2 + \hbar^2)H + \kappa^2
+\]</div>
+<p>となります．ここに残った $\hbar^2$ が，後で主量子数を求める際に効いてきます．また，$[p_i,1/r]=\mathrm i\hbar x_i/r^3$ を使うと，運動エネルギーとの交換子とポテンシャルとの交換子が相殺し，</p>
+<div id="e31" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+[M_i, H] &amp;= 0 \\
+\left[\boldsymbol M^2 , H\right] &amp;= 0
+\end{aligned}
+\]</div>
+<p>が成り立ちます．</p>
+<h3>負のエネルギーを固定する</h3>
+<p>二つの保存量の間には次の交換関係があります．</p>
+<div id="e32" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\left[L_i,L_j \right] &amp;=\mathrm i\hbar \sum_{m}\epsilon_{ijm} L_m \\
+\left[M_i,L_j\right] &amp;=\mathrm i\hbar \sum_k\epsilon_{ijk} M_k  \\
+\left[M_i,M_j \right] &amp;= - \frac{2}{m_e} \mathrm i\hbar H \sum_{m} \epsilon_{ijm} L_m
+\end{aligned}
+\]</div>
+<p>さらに，両ベクトルは直交します．</p>
+<div id="e33" style="scroll-margin-top:7rem">\[
+\boldsymbol M\cdot\boldsymbol L=\boldsymbol L\cdot\boldsymbol M = 0
+\]</div>
+<p><a href="#e32">三つの交換関係</a>のうち，最後の式で $L_m$ に掛かる係数には $H$ が含まれます．そのため，この六成分だけでは定数を構造定数とする Lie 代数として閉じません．<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup></p>
+<p>ここで $E&lt;0$ の固有空間に制限します．$L_i,M_i$ はいずれもこの空間を保つので，交換関係と<a href="#e30">二乗和の式</a>で $H$ を数 $E$ に置き換えられます．そこで</p>
+<div id="e34" style="scroll-margin-top:7rem">\[
+\boldsymbol M = \boldsymbol{\tilde M }\sqrt{\frac{-2E}{m_e}}
+\]</div>
+<p>と規格化します．$[M_i,M_j]$ を $-2E/m_e$ で割ると，角運動量と同じ係数が現れます．</p>
+<div id="e35" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\left[L_i,L_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} L_m   \\
+\left[ \tilde M_i, L_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} \tilde M_m   \\
+\left[ \tilde M_i, \tilde M_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} L_m
+\end{aligned}
+\]</div>
+<p>これは $\mathfrak{so}(4)$ の交換関係です．<a href="#appendix">付録</a>で示すように</p>
+<div id="e36" style="scroll-margin-top:7rem">\[
+\mathfrak{su}(2)\oplus\mathfrak{su}(2) \simeq \mathfrak{so}(4)
+\]</div>
+<p>ですから，水素様原子の束縛準位にも，球形こまと同型の Lie 代数が作用します．</p>
+</section><section id="ch4"><h2><span>第4章</span>回転準位と束縛準位の縮退数</h2>
+<h3>球形こまの回転準位</h3>
+<p><a href="#appendix">付録</a>の $\boldsymbol A,\boldsymbol B$ を，ここでは $\boldsymbol L,\boldsymbol K$ と読み替えます．$L^2=K^2$ より二つの表現のラベルは $l_a=l_b=l$ です．さらに，$\phi,\psi$ をそれぞれ $2\pi$ だけ変えても姿勢は同じです．したがって $L_3,K_3$ の固有値はともに $\hbar$ の整数倍であり，$l=0,1,2,\ldots$ となります．</p>
+<p>各 $l$ に対して，回転行列の既約表現の行列要素 $D^l_{mk}(R)$ は，行と列の添字を独立に $-l$ から $l$ まで動かせます．Peter–Weyl の定理により，これらが $L^2(SO(3))$ の完全直交系をなします．したがって縮退数は $(2l+1)^2$，<a href="#e17">Hamiltonian</a> の固有値は</p>
+<div id="e37" style="scroll-margin-top:7rem">\[
+E_l = \frac{\hbar^2 l (l+1)}{2I}
+\]</div>
+<p>です．</p>
+<h3>水素様原子の束縛準位</h3>
+<p><a href="#e34">規格化の定義</a>と<a href="#e30">LRL ベクトルの二乗</a>から，</p>
+<div id="e38" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\tilde {\boldsymbol M}^2 
+&amp;= 
+\frac{m_e}{-2E}\left\{ \frac{2}{m_e}(\boldsymbol L^2 + \hbar^2)E + \kappa^2 \right\} \\
+&amp;= 
+ - \boldsymbol L^2 - \hbar^2 - \frac{m_e\kappa^2}{2E}
+\end{aligned}
+\]</div>
+<p>を得ます．$\boldsymbol L^2$ と $\tilde{\boldsymbol M}^2$ は個別には $\mathfrak{so}(4)$ の Casimir 演算子ではありませんが，その和は $E$ だけで決まります．そこで</p>
+<div id="e39" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\boldsymbol A &amp;= \frac12 \left(\boldsymbol L +\tilde { \boldsymbol M}\right)  \\
+\boldsymbol B &amp;= \frac12 \left(\boldsymbol L -\tilde { \boldsymbol M}\right)
+\end{aligned}
+\]</div>
+<p>と置きます．<a href="#e33">直交性</a>により交差項が消えるので，</p>
+<div id="e40" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\boldsymbol A^2 
+&amp;= 
+\frac{1}{4}\left\{ \boldsymbol L^2 + \tilde {\boldsymbol M}^2 + \boldsymbol L\cdot \tilde{\boldsymbol M} + \tilde{\boldsymbol M}\cdot \boldsymbol L\right\} \\
+&amp;= 
+\frac{1}{4}\left( - \hbar^2 - \frac{m_e\kappa^2}{2E} \right)
+\end{aligned}
+\]</div>
+<p>となります．$\boldsymbol B$ では交差項の符号だけが変わりますから，</p>
+<div id="e41" style="scroll-margin-top:7rem">\[
+\boldsymbol B^2= \frac{1}{4}\left( - \hbar^2 - \frac{m_e\kappa^2}{2E} \right)
+\]</div>
+<p>です．<a href="#e40">$\boldsymbol A^2$</a> と <a href="#e41">$\boldsymbol B^2$</a> が等しいため，ここでも二つのラベルは一致します．共通の値を $\tilde l$ と書くと，</p>
+<div id="e42" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\hbar^2 \tilde l(\tilde l+1) &amp;= \frac{1}{4}\left( - \hbar^2 - \frac{m_e\kappa^2}{2E} \right)
+\end{aligned}
+\]</div>
+<p>です．両辺を $4/\hbar^2$ 倍し，$4\tilde l(\tilde l+1)+1=(2\tilde l+1)^2$ を使えば，</p>
+<div id="e43" style="scroll-margin-top:7rem">\[
+E = -\frac{1}{2(2\tilde l+1)^2} \frac{m_e}{\hbar^2}\kappa^2
+\]</div>
+<p>となります．$\tilde l=0,\tfrac12,1,\tfrac32,\ldots$ に対して $n=2\tilde l+1$ と置くと，束縛準位のエネルギーは</p>
+<div id="e44" style="scroll-margin-top:7rem">\[
+E_n = -\frac{1}{2 n^2} \frac{m_e}{\hbar^2}\kappa^2 =  -\frac{1}{2 n^2} \frac{m_e}{\hbar^2}\left(\frac{Ze^2}{4\pi\epsilon_0}\right)^2
+\]</div>
+<p>です．対応する一つの既約表現の次元は</p>
+<div id="e45" style="scroll-margin-top:7rem">\[
+(2\tilde l+1)^2 = n^2
+\]</div>
+<p>です．</p>
+<h3>一つの準位にどの角運動量が含まれるか</h3>
+<p>実空間の回転を生成するのは $\boldsymbol L=\boldsymbol A+\boldsymbol B$ です．したがって，スピン $j$ の表現空間を $V_j$ と書けば，角運動量の合成則から</p>
+\[V_{\tilde l}\otimes V_{\tilde l}\big|_{\mathrm{diag}\,SU(2)}\simeq\bigoplus_{\ell=0}^{n-1}V_\ell,\qquad \sum_{\ell=0}^{n-1}(2\ell+1)=n^2\]
+<p>を得ます．$\tilde l$ が半整数でも，軌道角運動量 $\ell$ は整数です．例えば $n=2$ では二つの $\tilde l=1/2$ を合成して，$2s$ の一状態と $2p$ の三状態を得ます．</p>
+<p>ここまでの交換関係から決まるのは，可能なエネルギーと既約表現の型です．実際に各 $n$ が現れ，重複がないことは，動径方程式の束縛解から確認できます．原点で正則かつ無限遠で減衰する解は $n_r=n-\ell-1=0,1,\ldots$ のとき各 $(n,\ell)$ につき定数倍を除いて一つです．したがって上の和が準位全体の縮退数になります．</p>
+</section><section id="ch5"><h2><span>第5章</span>二重被覆と縮退数の違い</h2>
+<h3>球面上で対蹠点を区別するか</h3>
+<p>単位四元数 $q$ は，純虚四元数 $v$ を $qvq^{-1}$ に移すことで三次元の回転を表します．$q$ と $-q$ は同じ回転を与えるので，</p>
+\[SU(2)\simeq S^3,\qquad SO(3)\simeq S^3/\{q\sim -q\}\]
+<p>です．したがって，回転子の波動関数を $S^3$ に引き戻すと，必ず $f(-q)=f(q)$ を満たします．</p>
+<p>一方，Fock は水素原子の束縛状態の運動量空間での積分方程式を，立体射影と波動関数の重みの変換によって，$S^3$ 上の球面調和関数の積分方程式に帰着しました<a class="cite" id="c9" href="#r9">[9]</a>．ここでは対蹠点を同一視する条件はありません．<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup></p>
+<p>次数 $N$ の球面調和関数 $Y_N$ は，四変数の斉次調和多項式を単位球面に制限したものです．斉次性から</p>
+\[Y_N(-q)=(-1)^NY_N(q),\qquad -\Delta_{S^3}Y_N=N(N+2)Y_N\]
+<p>です．四変数の次数 $N$ の斉次多項式から，半径の二乗と次数 $N-2$ の多項式との積にあたる部分を除くと，調和部分の次元は</p>
+\[\dim\mathcal H_N(S^3)=\binom{N+3}{3}-\binom{N+1}{3}=(N+1)^2\]
+<p>となります．$N=0,1$ では第2項を零とします．水素様原子では $N=n-1$ がすべて現れます．球形こまでは偶数次 $N=2l$ だけが残ります．</p>
+<p>とくに $N=1$ の四つの座標関数 $q_0,q_1,q_2,q_3$ は，どれも $q\mapsto -q$ で符号を変えます．水素原子の $n=2$ に対応するこの四次元空間は，回転子の姿勢の一価関数にはなりません．冒頭の列から $4$ が抜ける理由です．</p>
+<h3>左右の回転がつくる群</h3>
+<p>$S^3$ 上の作用 $q\mapsto u q v^{-1}$ では，$(u,v)$ と $(-u,-v)$ が同じ変換を与えます．核は $(1,1),(-1,-1)$ の二元なので，有効に作用する群は $SO(4)$ です．対蹠点を同一視すると，左右の符号を別々に変えても同じ作用になり，$SO(3)\times SO(3)$ が得られます．</p>
+<div style="overflow-x:auto"><table><thead><tr><th>比較する量</th><th>球形こま</th><th>水素様原子の束縛状態</th></tr></thead><tbody>
+<tr><th>関数を考える空間</th><td>$SO(3)$</td><td>$S^3$（Fock 変換後）</td></tr>
+<tr><th>左右の作用の有効群</th><td>$SO(3)\times SO(3)$</td><td>$SO(4)$</td></tr>
+<tr><th>Lie 代数</th><td>$\mathfrak{so}(4)$</td><td>$\mathfrak{so}(4)$</td></tr>
+<tr><th>球面調和関数の次数</th><td>$0,2,4,\ldots$</td><td>$0,1,2,\ldots$</td></tr>
+<tr><th>縮退数</th><td>$(2l+1)^2$</td><td>$n^2$</td></tr></tbody></table></div>
+</section><section id="appendix"><h2><span>付録</span>四次元回転群の Lie 代数と既約表現</h2>
+<h3>六つの回転生成子</h3>
+<p>四次元空間の正規直交基底を固定すると，二つの座標軸が張る座標平面は $\binom42=6$ 個あります．それぞれの平面内の回転を生成する演算子は</p>
+<div id="e46" style="scroll-margin-top:7rem">\[
+L_{ij} = x_i p_j - x_jp_i
+\]</div>
+<p>です．$L_{ij}=-L_{ji}$ なので，独立な添字の組として $(2,3),(3,1),(1,2),(1,4),(2,4),(3,4)$ を選べます．正準交換関係を用いると，</p>
+<div id="e47" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\left[L_{ij} ,L_{kl} \right] 
+&amp;= 
+\left[ x_ip_j,x_kp_l\right] - \left[ x_jp_i,x_kp_l\right] - \left[ x_ip_j,x_lp_k\right] + \left[ x_jp_i,x_lp_k\right] \\
+&amp;= 
+\frac{\hbar}{\mathrm i}
+\left\{
+\delta_{jk} L_{il} + \delta_{jl} L_{ki} + \delta_{ik}L_{lj} + \delta_{il} L_{jk}
+\right\}
+\end{aligned}
+\]</div>
+<p>となります．ここで</p>
+<div id="e48" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+(L_1,L_2,L_3)&amp;=(L_{23},L_{31},L_{12}),\\(\tilde M_1,\tilde M_2,\tilde M_3)&amp;=(L_{14},L_{24},L_{34})
+\end{aligned}
+\]</div>
+<p>と書き直すと，<a href="#e35">第3章の交換関係</a>と同じ形になります．</p>
+<div id="e49" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\left[L_i,L_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} L_m     \\
+\left[ \tilde M_i,  L_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} \tilde M_m  \\
+\left[ \tilde M_i, \tilde M_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} L_m
+\end{aligned}
+\]</div>
+<h3>二組の $\mathfrak{su}(2)$ への分解</h3>
+<p>次の線形変換を行います．</p>
+<div id="e50" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\boldsymbol A &amp;= \frac12 \left(\boldsymbol L +\tilde { \boldsymbol M}\right)  \\
+\boldsymbol B &amp;= \frac12 \left(\boldsymbol L -\tilde { \boldsymbol M}\right)
+\end{aligned}
+\]</div>
+<p>逆変換は $\boldsymbol L=\boldsymbol A+\boldsymbol B$，$\tilde{\boldsymbol M}=\boldsymbol A-\boldsymbol B$ です．例えば $4[A_i,B_j]$ を展開すると，$[L_i,L_j]$ と $-[\tilde M_i,\tilde M_j]$ が相殺し，残る二つの交差項も打ち消し合います．同様に計算すると，</p>
+<div id="e51" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+\left[A_i,A_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} A_m  \\
+\left[B_i,B_j \right] &amp;= \mathrm i\hbar \sum_m \epsilon_{ijm} B_m  \\
+\left[A_i,B_j \right] &amp;= 0
+\end{aligned}
+\]</div>
+<p>です．これで $\mathfrak{so}(4)\simeq\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ が示されました．</p>
+<h3>既約表現と二つの Casimir 演算子</h3>
+<p>有限次元複素既約表現は，二つの $\mathfrak{su}(2)$ の既約表現のテンソル積 $V_{l_a}\otimes V_{l_b}$ で与えられます．$l_a,l_b$ はそれぞれ非負の整数または半整数です．独立な二つの Casimir 演算子として $A^2,B^2$ を選べます．</p>
+<p>第1因子では $m_a=-l_a,-l_a+1,\ldots,l_a$ として</p>
+<div id="e52" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+A^2 |l_a,m_a\rangle_a &amp;= l_a(l_a+1)\hbar^2 | l_a,m_a\rangle_a \\
+A_3 |l_a,m_a\rangle_a &amp;= m_a \hbar | l_a,m_a\rangle_a
+\end{aligned}
+\]</div>
+<p>が成り立ちます．同様に第2因子では $m_b=-l_b,-l_b+1,\ldots,l_b$ として</p>
+<div id="e53" style="scroll-margin-top:7rem">\[
+\begin{aligned}
+B^2 |l_b,m_b\rangle_b &amp;= l_b(l_b+1)\hbar^2 | l_b,m_b\rangle_b \\
+B_3 |l_b,m_b\rangle_b &amp;= m_b \hbar | l_b,m_b\rangle_b
+\end{aligned}
+\]</div>
+<p>です．したがって同時固有基底は</p>
+<div id="e54" style="scroll-margin-top:7rem">\[
+|l_a,m_a\rangle_a\otimes |l_b,m_b\rangle_b,\qquad -l_a\le m_a\le l_a,\quad -l_b\le m_b\le l_b
+\]</div>
+<p>であり，次元は $(2l_a+1)(2l_b+1)$ です．</p>
+<p>この表現は常に $SU(2)\times SU(2)$ の表現になります．$(-1,-1)$ の作用は $(-1)^{2(l_a+l_b)}$ なので，$SO(4)$ の表現になる条件は $l_a+l_b$ が整数であることです．さらに $SO(3)\times SO(3)$ の表現になるには，$l_a,l_b$ がそれぞれ整数でなければなりません．<a href="#ch5">第5章</a>の偶奇の条件が，ここでは表現のラベルに対する条件として現れます．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="note1">演算子の関係式は共通の不変な定義域で考えます．自己共役生成子 $X$ に対応する反自己共役生成子は $X/(\mathrm i\hbar)$ です． <a href="#note-ref1" aria-label="本文に戻る">↩</a></li><li id="note2">実際の $^{12}\mathrm C_{60}$ では同種核の置換対称性が効きます．電子・振動基底状態では，正二十面体の回転群による核の置換に対して不変な回転状態を選びます<a class="cite" id="c10" href="#r10">[10]</a>．本稿で求めるのは，この制限を課す前の球形こまの縮退数です． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li><li id="note3">$(x,y,z)$ 自身と $(y,z,x),(z,x,y)$ を取ります．三組からそれぞれ $12,24,24$ 個の頂点が得られます． <a href="#note-ref3" aria-label="本文に戻る">↩</a></li><li id="note4">積分測度は $\sin\theta\,d\phi\,d\theta\,d\psi$ に比例します．この測度に対して $-\mathrm i\hbar\partial_\theta$ 単独は対称演算子ではありません．回転を生成する一次微分演算子を先に作り，その二乗から Hamiltonian を組み立てます． <a href="#note-ref4" aria-label="本文に戻る">↩</a></li><li id="note5">空間反転で $\boldsymbol x,\boldsymbol p$ はともに符号を変えます．したがって $\boldsymbol L$ は符号を変えない軸性ベクトル，$\boldsymbol M$ は符号を変える極性ベクトルです． <a href="#note-ref5" aria-label="本文に戻る">↩</a></li><li id="note6">$H$ の冪を掛けた生成子まで含めると，無限次元の代数が現れます．Daboul，Slodowy，Daboul は，この代数と中心のないねじれ Kac–Moody 代数との関係を調べています<a class="cite" id="c11" href="#r11">[11]</a>． <a href="#note-ref6" aria-label="本文に戻る">↩</a></li><li id="note7">射影の尺度 $\sqrt{-2m_eE}$ はエネルギーに依存します．球面上の自由粒子と共有するのは固有関数の空間とその対称性であり，エネルギーの値はそれぞれ異なります． <a href="#note-ref7" aria-label="本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
+<li id="r1"><a href="https://en.wikipedia.org/wiki/Buckminsterfullerene">Buckminsterfullerene - Wikipedia</a> <a href="#c1">↩</a></li>
+<li id="r2"><a href="https://en.wikipedia.org/wiki/Truncated_icosahedron">Truncated icosahedron - Wikipedia</a> <a href="#c2">↩</a></li>
+<li id="r3">Landau–Lifshitz 著『力学』東京図書 <a href="#c3">↩</a></li>
+<li id="r4">H. B. G. Casimir, Rotation of a Rigid Body in Quantum Mechanics (J. B. Wolters, Groningen. 1931). <a href="#c4">↩</a></li>
+<li id="r5">後藤鉄男 著『拡がりをもつ素粒子像』岩波書店 <a href="#c5">↩</a></li>
+<li id="r6"><a href="https://academic.oup.com/ptp/article/37/6/1319/1842539?login=false">Hara, O., Gotō, T., Tsai, S. Y., &amp; Yabuki, H. (1967). A Quantum Theory of the Rigid Body in Terms of a Two-Component Spinor. Progress of Theoretical Physics, 37(6), 1319-1329.</a> <a href="#c6">↩</a></li>
+<li id="r7">Schiff著『量子力学上』吉岡書店 <a href="#c7">↩</a></li>
+<li id="r8">Landau–Lifshitz著『量子力学 1 』東京図書 <a href="#c8">↩</a></li>
+<li id="r9">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c9">↩</a></li>
+<li id="r10">Petrov et al., <a href="https://doi.org/10.1007/s44464-026-00023-x">Quantum scattering of fullerene $^{12}\mathrm C_{60}$ with rare gas atoms and its selection rules for rotational quenching</a>, Discover Quantum Science <b>2</b> (2026), 19, §3． <a href="#c10">↩</a></li>
+<li id="r11"><a href="https://www.sciencedirect.com/science/article/pii/0370269393910036">Daboul, Jamil, Peter Slodowy, and Claudia Daboul. "The hydrogen algebra as centerless twisted Kac-Moody algebra." Physics Letters B 317.3 (1993): 321-328.</a> <a href="#c11">↩</a></li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2022-12-20">2022年12月20日</time></dt><dd>初稿を執筆しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>LaTeX 原稿をもとに HTML 版を公開しました．慣性テンソルと正準交換関係の式を訂正し，角運動量の合成と球面の対蹠点から縮退数の違いを説明しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
