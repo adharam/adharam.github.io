@@ -55,7 +55,7 @@ html{scroll-padding-top:4.3rem}
 \]
 <p>半直線上の $1/r$ が，有限区間上の $\cot x$ に変わっています．原点付近で $\cot x\sim 1/x$ となることは確かです．けれども，局所的な近似だけで，演算子の最後の項にまで同じ $\ell+1$ が現れる理由を説明できるでしょうか．</p>
 <p>この二つの式を結ぶのは，空間の曲率です．まず水素原子の $2s$ と $2p$ を手がかりに，一次微分演算子が何をしているのかを調べましょう．</p>
-</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　水素原子</a><a href="#ch2">2　因数分解と超対称性</a><a href="#ch3">3　三次元球面</a><a href="#ch4">4　曲率と縮退</a><a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">水素原子の二通りの因数分解</a></li><li><a href="#ch2">因数分解法と超対称性量子力学</a></li><li><a href="#ch3">三次元球面で水素原子を考える</a></li><li><a href="#ch4">曲率が変えるもの，変えないもの</a></li></ol><a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>水素原子の二通りの因数分解</h2>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　水素原子</a><a href="#ch2">2　因数分解と超対称性</a><a href="#ch3">3　三次元球面</a><a href="#ch4">4　曲率と縮退</a><a href="#appendix">付録　無限深井戸</a><a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">水素原子の二通りの因数分解</a></li><li><a href="#ch2">因数分解法と超対称性量子力学</a></li><li><a href="#ch3">三次元球面で水素原子を考える</a></li><li><a href="#ch4">曲率が変えるもの，変えないもの</a></li></ol><a href="#appendix">Appendix　無限深井戸型ポテンシャルの因数分解</a>　｜　<a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>水素原子の二通りの因数分解</h2>
 <p>原子核を固定し，電子の質量を $m$，引力の強さを $\kappa>0$ とします．スピンや相対論的な効果は考えません．</p>
 \[
  \left(-\frac{\hbar^2}{2m}\Delta-\frac{\kappa}{r}\right)\Psi=E\Psi,\qquad
@@ -194,12 +194,48 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
 \]
 <p>エネルギーだけでなく，動径解を結ぶ一次演算子そのものが水素原子の式に戻ります．ただし，固定した $n$ で得られるのは負の束縛準位です．有限の球面で離散的だった正の準位から平坦空間の散乱状態を得るには，$n$ も大きくする極限が必要です．</p>
 <p>冒頭で見比べた二つの式に戻りましょう．球面の半径を大きくすると，$2s$ と $2p$ の準位は縮退したまま平坦空間の値に近づきます．同時に，この二つの状態の動径関数を結ぶ $B_0/R$ も，第1章で使った $A_0$ に近づくのです．</p>
+</section><section id="appendix"><h2><span>Appendix</span>無限深井戸型ポテンシャルの因数分解</h2>
+<p>井戸の内部ではポテンシャルがゼロなのに，因数分解すると，なぜ余接関数が現れるのでしょうか．第3章の三角関数型 Rosen–Morse 系で，まず $\ell=0$ を選び，次に $g\to 0$ としてみましょう．両端で換算動径関数 $u$ が消えるという条件を残すと，</p>
+\[
+ K_0=-\frac{d^2}{dx^2},\qquad 0&lt;x&lt;\pi,\qquad u(0)=u(\pi)=0
+\]
+<p>となります．これは幅 $\pi$ の無限深井戸です．実際には $\ell=g=0$ と直接置けるので，この井戸は三角関数型 Rosen–Morse 系の特別な場合です．$g$ だけをゼロにすると，$\ell&gt;0$ では遠心力項が残ります．</p>
+<h3>井戸の壁が超ポテンシャルにどう現れるか</h3>
+<p>井戸の基底状態は $u_1(x)\propto\sin x$ です．これを消す一次演算子を $B_0=d/dx+W$ とすると，$B_0u_1=0$ から</p>
+\[
+ W(x)=-\frac{u_1'(x)}{u_1(x)}=-\cot x.
+\]
+<p>両端で波動関数がゼロになるため，その対数微分は両端で発散します．一方，$W^2-W'=\cot^2x-\csc^2x=-1$ ですから，二階の演算子に戻すと発散する項は打ち消し合います．</p>
+\[
+ \begin{aligned}
+ B_0&=\frac d{dx}-\cot x,\qquad B_0^\dagger=-\frac d{dx}-\cot x,\\
+ K_0&=B_0^\dagger B_0+1=-\frac{d^2}{dx^2},\\
+ K_1&=B_0 B_0^\dagger+1=-\frac{d^2}{dx^2}+\frac{2}{\sin^2x}.
+ \end{aligned}
+\]
+<p>積の順序を入れ替えた方には，ちょうど $\ell=1$ の遠心力項が現れます．Cooper らの総説<a class="cite" id="c4app" href="#r4">[4]</a>の<a href="https://arxiv.org/pdf/hep-th/9405029#page=16">式 (23)–(25)</a>では，井戸の基底エネルギーを引いているため，ここでの $K_0-1$ と $K_1-1$ が相方の組になります．</p>
+<h3>井戸の第一励起状態はどこへ移るか</h3>
+<p>井戸の固有関数 $\sin(nx)$ のうち，$B_0$ は基底状態を消します．その次の状態に作用させてみると，</p>
+\[
+ B_0\sin(2x)=2\cos(2x)-\cot x\sin(2x)=-2\sin^2x.
+\]
+<p>中央にあった節が消え，$K_1$ の基底状態が得られました．$K_1 B_0=B_0 K_0$ なので，固有値は $4$ のままです．第1章で $2s$ から $2p$ に移った計算と同じことが，ここでは三角関数だけで確かめられます．</p>
+<p>さらに $g=0$ のまま第4章の因数分解を繰り返すと，$K_{n-1}$ の基底状態 $(\sin x)^n$ から井戸の第 $n$ 番目の固有関数を作れます．</p>
+\[
+ B_0^\dagger B_1^\dagger\cdots B_{n-2}^\dagger(\sin x)^n
+ \ \propto\ \sin(nx)\qquad(n\ge 2).
+\]
+<p>このときの固有値は $n^2$ です．幅 $L$ の井戸に戻すには，長さの座標 $y$ に対して $x=\pi y/L$ と置きます．したがって，井戸の底をエネルギーの原点に取ると，</p>
+\[
+ E_n^{\mathrm{well}}=\frac{\hbar^2\pi^2}{2mL^2}n^2,\qquad n=1,2,\ldots
+\]
+<p>ここで $L=\pi R$ とすると，球面の自由粒子の $\ell=0$ の準位とは $\hbar^2/(2mR^2)$ だけずれます．第3章で見たように，球面の物理的な動径ハミルトニアンに対応するのは $K_0-1$ です．井戸の基底状態 $u_1=\sin x$ を球面の波動関数に戻すと，$\sin x$ で割るので定数関数になります．井戸では正の基底エネルギーをもつ解が，球面ではエネルギーゼロの自由粒子を表すわけです．</p>
 </section><section id="refs"><h2>引用文献</h2>
 <ol>
 <li id="r1">J. V. Mallow, A. Gangopadhyaya, J. Bougie and C. Rasinariu, <a href="https://arxiv.org/abs/1909.02704">Inter-relations between additive shape invariant superpotentials</a> (2019)，<a href="https://arxiv.org/pdf/1909.02704#page=4">表 I（p. 4）</a>．表の記号を本稿に合わせるには，Rosen–Morse I では $A=\ell+1$，$B=-g$，Coulomb では表中の $\ell$ を本稿の $\ell+1$ に置き換え，$e^2=2b$ とします． <a href="#c1" aria-label="文献1の引用箇所へ">↩</a></li>
 <li id="r2">E. Schrödinger, <a href="https://inspirehep.net/literature/44635">A method of determining quantum-mechanical eigenvalues and eigenfunctions</a> (1940)．因数分解法の初期の論文． <a href="#c2" aria-label="文献2の引用箇所へ">↩</a></li>
 <li id="r3">L. Infeld and T. E. Hull, <a href="https://doi.org/10.1103/RevModPhys.23.21">The Factorization Method</a>, Rev. Mod. Phys. <b>23</b>, 21 (1951)．因数分解できる微分方程式の分類． <a href="#c3" aria-label="文献3の引用箇所へ">↩</a></li>
-<li id="r4">F. Cooper, A. Khare and U. Sukhatme, <a href="https://arxiv.org/abs/hep-th/9405029">Supersymmetry and Quantum Mechanics</a>．超対称性，形状不変性と可解ポテンシャルの総説． <a href="#c4" aria-label="文献4の引用箇所へ">↩</a></li>
+<li id="r4">F. Cooper, A. Khare and U. Sukhatme, <a href="https://arxiv.org/abs/hep-th/9405029">Supersymmetry and Quantum Mechanics</a>．超対称性，形状不変性と可解ポテンシャルの総説． <a href="#c4" aria-label="文献4の引用箇所へ">↩</a>　<a href="#c4app">付録へ戻る</a></li>
 <li id="r5">A. Pallares-Rivera and M. Kirchbach, <a href="https://arxiv.org/pdf/1202.2021">Symmetry and degeneracy of the curved Coulomb potential on the S³ ball</a>．三次元球面の余接ポテンシャルと縮退． <a href="#c5" aria-label="文献5の引用箇所へ">↩</a></li>
 
 </ol></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
