@@ -243,7 +243,7 @@ d^\ell_{m0}(\beta)\propto(\sin\beta)^{|m|}P_{\ell-|m|}^{(|m|,|m|)}(\cos\beta)
 d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 =\frac{1+\cos\beta}{2}(2\cos\beta-1).
 \]
-<p>第5章の円筒型座標で現れた Jacobi 多項式は，二つの磁気量子数を独立に選んだ Wigner 行列の中に，このように含まれています．</p>
+<p>第5章の円筒型座標で現れた Jacobi 多項式は，二つの磁気量子数を独立に選んだ Wigner 行列の中に，このように含まれています．回転群の表現行列から特殊関数の性質を調べる方法については，<a href="#vilenkin">Vilenkin の単著</a>と，<a href="#vk1">Vilenkin と Klimyk の共著第1巻</a>を参照してください．</p>
 <h3>等質空間版を $SO(4)/SO(3)$ に適用する</h3>
 <p>一方，$(l,r):g\mapsto lgr^{-1}$ によって $SU(2)\times SU(2)$ は $SO(4)$ を二重に覆います<sup><a id="back37" href="#note37" role="doc-noteref">注37</a></sup>．単位行列を固定する条件は $l=r$ です．したがって北極の固定部分群 $SO(3)$ は，被覆群では対角部分群 $\{(h,h)\}$ に対応します．</p>
 <p>二つのスピン $j_L,j_R$ をひとまず独立に選びます．$V_{j_L}^*\otimes V_{j_R}$ を線形写像 $A:V_{j_L}\to V_{j_R}$ の空間とみなすと，対角部分群で不変という条件は</p>
@@ -272,7 +272,7 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 \[\Phi(u)=\frac{M\kappa}{\hbar p_0}\int_{S^3}\frac{\Phi(v)}{|u-v|^2}\,d\mu(v).\]
 <p>核は $[2(1-u\cdot v)]^{-1}$ です．第3章の母関数で $\alpha=1$ として展開し，式 (6) を使うと，次数 $k$ での積分作用素の固有値は $(k+1)/(k+1)^2=1/(k+1)$ です<sup><a id="back42" href="#note42" role="doc-noteref">注42</a></sup>．したがって</p>
 \[n=k+1,\qquad E_n=-\frac{M\kappa^2}{2\hbar^2n^2},\qquad \dim\mathcal H_{n-1}=n^2.\]
-<p>Bargmann <a class="cite" href="#r6">[6]</a> が論じたように，第四の軸を含む回転は元の問題の Laplace–Runge–Lenz ベクトルに結びつきます．通常の空間回転に制限すれば $\ell=0,\ldots,n-1$ となるのは，第7章で見た分解です．</p>
+<p>Bargmann <a class="cite" href="#r6">[6]</a> が論じたように，第四の軸を含む回転は元の問題の Laplace–Runge–Lenz ベクトルに結びつきます．通常の空間回転に制限すれば $\ell=0,\ldots,n-1$ となるのは，第7章で見た分解です．水素原子の束縛状態を求めるさまざまな解法が，四次元の回転対称性を通じてどのように結びつくかについては，Bander と Itzykson の総説第1報<a class="cite" href="#r10">[10]</a>を参照してください．</p>
 <p>ここでの球面はエネルギーに応じて運動量空間から作ったものです．自由粒子では $k(k+2)$ に比例したエネルギーが，ここでは $-1/(k+1)^2$ に比例します．配置空間そのものを球面にした別の問題については，<a href="https://adharam.github.io/note/hydrogen-rosen-morse.html">水素原子を球面に移すと何が変わるか</a>を参照してください．</p></section>
 <section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>球面と球体</strong>　円周 $S^1$ は二つの座標に一つの条件を課した曲線です．同様に $S^2$ は球の表面，$S^3$ は四次元の球体の境界です．内部を含む球体は $|x|\le R$ で表します．球面自体には境界がありません． <a href="#back1" aria-label="注1の本文に戻る">↩</a></li>
 <li id="note2"><strong>拘束力</strong>　位置の制限を保つために球面が質点に及ぼす力です．摩擦がなければ，許される微小変位に垂直なので仕事をしません．$\lambda$ はその強さを決める未定乗数です． <a href="#back2" aria-label="注2の本文に戻る">↩</a></li>
@@ -335,8 +335,9 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 <li id="r6">V. Bargmann, Zur Theorie des Wasserstoffatoms. Bemerkungen zur gleichnamigen Arbeit von V. Fock, Z. Phys. <b>99</b> (1936), 576–582．</li>
 <li id="r7">B.-L. Wang, F. Gao, L.-J. Wang and Y. Sun, <a href="https://arxiv.org/abs/2208.03691">An effective and efficient algorithm for the Wigner rotation matrix at high angular momenta</a>, arXiv:2208.03691 (2022)．</li>
 <li id="r8">T. Ceccherini-Silberstein, F. Scarabotti and F. Tolli, <a href="https://doi.org/10.1007/978-3-030-51607-9"><i>Gelfand Triples and Their Hecke Algebras: Harmonic Analysis for Multiplicity-Free Induced Representations of Finite Groups</i></a>, Springer (2020)．</li>
-<li id="r9">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．</li></ol>
-<h3>表現論と特殊関数の参考書</h3><ul><li>T. Bröcker and T. tom Dieck, <i>Representations of Compact Lie Groups</i>, Springer (1985)．コンパクト群の表現と Peter–Weyl の定理．</li><li>N. Ja. Vilenkin, <i>Special Functions and the Theory of Group Representations</i>, AMS (1968)．回転群の行列要素と球面調和関数．</li></ul>
+<li id="r9">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．</li>
+<li id="r10">M. Bander and C. Itzykson, <a href="https://doi.org/10.1103/RevModPhys.38.330">Group Theory and the Hydrogen Atom (I)</a>, <i>Reviews of Modern Physics</i> <b>38</b> (1966), 330．</li></ol>
+<h3>表現論と特殊関数の参考書</h3><ul><li>T. Bröcker and T. tom Dieck, <i>Representations of Compact Lie Groups</i>, Springer (1985)．コンパクト群の表現と Peter–Weyl の定理．</li><li id="vilenkin">N. Ja. Vilenkin, <i>Special Functions and the Theory of Group Representations</i>, AMS (1968)．回転群の行列要素と球面調和関数．</li><li id="vk1">N. Ja. Vilenkin and A. U. Klimyk, <a href="https://doi.org/10.1007/978-94-011-3538-2"><i>Representation of Lie Groups and Special Functions</i>, Vol. 1, <i>Simplest Lie Groups, Special Functions and Integral Transforms</i></a>, Mathematics and Its Applications 72, Kluwer Academic Publishers (1991)．リー群の表現と群上の調和解析を出発点に，特殊関数と積分変換を扱います．</li></ul>
 <h3 id="reading">リー群と等質空間上の調和解析を学ぶために</h3>
 <ul><li>河添健『<a href="https://www.asakura.co.jp/detail.php?book_code=11551">群上の調和解析</a>』すうがくの風景 1，朝倉書店，2000年．Fourier 変換を群の表現から学ぶための入門書です．</li>
 <li>岡本清郷『<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000001467580">等質空間上の解析学―リー群論的方法による序説</a>』紀伊國屋数学叢書 19，紀伊國屋書店，1980年．球面から上半平面や単位円板へと例を広げられます．</li>
