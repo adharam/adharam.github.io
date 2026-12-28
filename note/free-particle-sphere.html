@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>球面上の自由粒子の量子力学 —— 大円運動から二通りの Peter–Weyl 分解へ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.scroll{overflow:auto}.scroll table{min-width:490px}#toc ol li:last-child{list-style:none}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>球面上の自由粒子の量子力学</h1><p class="subtitle">—— 大円運動から二通りの Peter–Weyl 分解へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
+<p class="meta" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が用意した構成案と原稿をもとに，生成AIを用いて本文を執筆し，数式の整理と HTML の整形を行いました．</p>
+<p>円周に沿って自由に動く粒子を考えます．基底状態の一つ上のエネルギーをもつ波は，右回りと左回りの二つです．二次元球面に移ると，最初の励起準位には三つの独立な状態があります．では，三次元球面ではどうでしょうか．</p>
+<p>答えは四つです．面白いことに，この四つは，ある極の周りで回転しても変わらない一つと，互いに混ざり合う三つに分けられます．一方，二行二列の行列の四つの成分として書くこともできます．</p>
+<p>この $1+3$ と $2\times2$ は，どのように結びつくのでしょうか．まず，球面に拘束された質点の運動から始めます．</p></header>
+<nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　大円</a><a href="#ch2">2　量子化</a><a href="#ch3">3　帯球関数</a><a href="#ch4">4　低次元の例</a><a href="#ch5">5　分離座標</a><a href="#ch6">6　二つの定理</a><a href="#ch7">7　三次元球面</a><a href="#ch8">付録</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">球面に沿って力が働かないとき</a></li><li><a href="#ch2">自由粒子のエネルギーはなぜ離散的か</a></li><li><a href="#ch3">一点を選ぶと Gegenbauer 多項式が現れる</a></li><li><a href="#ch4">円周の Fourier 級数から三次元球面まで</a></li><li><a href="#ch5">同じエネルギーの状態をどう区別するか</a></li><li><a href="#ch6">群上と等質空間上の Peter–Weyl の定理</a></li><li><a href="#ch7">同じ四状態を二通りに数える</a></li><li><a href="#ch8">付録　水素原子の運動量空間に現れる三次元球面</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
+<section id="ch1"><h2><span>第1章</span>球面に沿って力が働かないとき</h2>
+<p>半径 $R$ の球面 $S_R^d=\{x\in\mathbb R^{d+1}:x\cdot x=R^2\}$ に，質量 $M$ の質点を拘束します．上付きの $d$ は球面自身の次元です<sup><a id="back1" href="#note1" role="doc-noteref">注1</a></sup>．球面が滑らかで摩擦がなければ，質点が受ける拘束力<sup><a id="back2" href="#note2" role="doc-noteref">注2</a></sup>は法線方向<sup><a id="back3" href="#note3" role="doc-noteref">注3</a></sup>を向きます．</p>
+\[M\ddot x=\lambda x,\qquad x\cdot\dot x=0,\qquad x\cdot\ddot x=-|\dot x|^2.\]
+<p>後ろの二式は拘束条件を二度微分して得られます．力と速度の内積が零なので速さ $v$ は一定です．最初の式と $x$ の内積をとると，$\lambda=-Mv^2/R^2$ と決まります．したがって $v>0$ なら，</p>
+\[x(t)=x(0)\cos\frac{vt}{R}+\frac Rv\dot x(0)\sin\frac{vt}{R}.\]
+<p>最初の位置と速度が張る二次元平面から質点は出ません．この平面が球面を切り取る円を<strong>大円</strong><sup><a id="back4" href="#note4" role="doc-noteref">注4</a></sup>といいます．周囲の空間から見れば加速度がありますが，球面に沿う成分は零です．これが球面上の自由運動，すなわち等速の測地線運動<sup><a id="back5" href="#note5" role="doc-noteref">注5</a></sup>です．</p>
+<h3>回転の保存量からエネルギーを作る</h3>
+<p>$p=M\dot x$ とおき，$i,j=1,\ldots,d+1$ について $L_{ij}=x_i p_j-x_j p_i$ を作ります．$\dot p$ が $x$ に平行なので $\dot L_{ij}=0$ です．二乗して足すと，</p>
+\[\sum_{i&lt;j}L_{ij}^2=|x|^2|p|^2-(x\cdot p)^2=R^2|p|^2,\qquad H=\frac1{2MR^2}\sum_{i&lt;j}L_{ij}^2.\tag{1}\]
+<p>この式では，どの二軸を選んで回転させても同じ重みで和に入ります．量子力学でも，この対称性が一つのエネルギーに多くの状態が属する理由になります．</p></section>
+<section id="ch2"><h2><span>第2章</span>自由粒子のエネルギーはなぜ離散的か</h2>
+<p>単位球面を $S^d$<sup><a id="back6" href="#note6" role="doc-noteref">注6</a></sup>，その上の点を $u=x/R$ とします．スピンをもたない粒子を考え，波動関数を複素数値の一価関数とします．内積には球面の面積を全面積で割った確率測度 $d\mu$ を用います<sup><a id="back7" href="#note7" role="doc-noteref">注7</a></sup>．</p>
+<p>回転の生成子<sup><a id="back8" href="#note8" role="doc-noteref">注8</a></sup> $\widehat L_{ij}=-i\hbar(u_i\partial_{u_j}-u_j\partial_{u_i})$ を式 (1) に入れると，単位球面の Laplace–Beltrami 演算子<sup><a id="back9" href="#note9" role="doc-noteref">注9</a></sup> $\Delta_{S^d}$ を用いて</p>
+\[\widehat H=-\frac{\hbar^2}{2MR^2}\Delta_{S^d},\qquad -\Delta_{S^d}Y=\lambda Y\tag{2}\]
+<p>となります．境界のないコンパクトな球面では，このラプラシアンの固有値は離散的で，各固有空間は有限次元です<sup><a id="back10" href="#note10" role="doc-noteref">注10</a></sup>．実際に固有関数を作ってみましょう．</p>
+<h3>一つ高い次元の多項式を使う</h3>
+<p>$\mathbb R^{d+1}$ で，すべての項の次数が $k$ にそろった斉次多項式 $P$ を考えます．$r=|x|$ とすると $P(ru)=r^kY(u)$ です．さらに $P$ が調和，すなわち $\Delta_{\mathbb R^{d+1}}P=0$ であるとします．極座標で書けば，</p>
+\[\begin{aligned}0&amp;=\left(\partial_r^2+\frac d r\partial_r+\frac1{r^2}\Delta_{S^d}\right)r^kY(u)\\&amp;=r^{k-2}\{k(k+d-1)Y+\Delta_{S^d}Y\}.\end{aligned}\]
+<p>この $Y$ が次数 $k$ の<strong>球面調和関数</strong>です．高次元の場合には超球面調和関数とも呼びます．それらのなす空間を $\mathcal H_k(S^d)$ と書くと，</p>
+\[\boxed{E_k=\frac{\hbar^2}{2MR^2}k(k+d-1)},\qquad k=0,1,2,\ldots\tag{3}\]
+<p>を得ます．$k=0$ では定数関数が，$k=1$ では座標関数 $u_1,\ldots,u_{d+1}$ が得られます．</p>
+<p>二次になると少し事情が変わります．$x_1x_2$ や $x_1^2-x_2^2$ は調和ですが，$\sum_i x_i^2$ は球面に制限すると定数です．この一つを取り除くと $S^3$ では $10-1=9$ 個が残ります．一般にも斉次多項式の空間 $\mathcal P_k$ から $r^2\mathcal P_{k-2}$ を除く分解<sup><a id="back11" href="#note11" role="doc-noteref">注11</a></sup>があり，縮退度は</p>
+\[h_{d,k}=\dim\mathcal H_k=\binom{k+d}{d}-\binom{k+d-2}{d}\tag{4}\]
+<p>です．$k&lt;2$ では第二項を零とします．この分解を繰り返すと球面上の多項式は球面調和関数の有限和になります．多項式は連続関数を一様近似できるので，これで $L^2(S^d)$ の完全系が得られます．</p>
+<aside>一般の波動関数には異なる次数が混ざります．各次数の成分を $\psi_k$ とすれば，時間発展は $\psi(t)=\sum_{k\ge0}e^{-iE_kt/\hbar}\psi_k$ です．一つの次数だけを選ぶと確率密度は時間によらなくなります．</aside></section>
+<section id="ch3"><h2><span>第3章</span>一点を選ぶと Gegenbauer 多項式が現れる</h2>
+<p>$d\ge2$ とします．回転 $g\in SO(d+1)$ は関数に $(U(g)Y)(u)=Y(g^{-1}u)$ と作用します．回転は次数と調和性を保ちます．したがって $\mathcal H_k$ の中だけで回転を表すことができます<sup><a id="back12" href="#note12" role="doc-noteref">注12</a></sup>．</p>
+<p>北極 $a$ を一つ選び，$a$ を動かさないすべての回転で不変な $Y$ を探しましょう．このような回転は同じ緯度の点を互いに移すので，$Y$ は $t=a\cdot u=\cos\chi$ だけの関数です．これを<strong>帯球関数</strong>と呼びます．</p>
+<p>角距離 $\chi$<sup><a id="back13" href="#note13" role="doc-noteref">注13</a></sup> で測った緯度面の面積<sup><a id="back14" href="#note14" role="doc-noteref">注14</a></sup>は $\sin^{d-1}\chi$ に比例します．したがって式 (2) は</p>
+\[\begin{aligned}\Delta_{S^d}F(\cos\chi)&amp;=\frac1{\sin^{d-1}\chi}\frac d{d\chi}\left(\sin^{d-1}\chi\frac{dF(\cos\chi)}{d\chi}\right)\\&amp;=(1-t^2)F''(t)-dtF'(t),\\0&amp;=(1-t^2)F''-dtF'+k(k+d-1)F.\end{aligned}\]
+<p>最後の式は $\alpha=(d-1)/2$ とした Gegenbauer の微分方程式です．母関数<sup><a id="back15" href="#note15" role="doc-noteref">注15</a></sup>で定めた多項式 $C_k^\alpha$ を使い，北極で値を1にそろえると，</p>
+\[Z_k(a,u)=\frac{C_k^{(d-1)/2}(a\cdot u)}{C_k^{(d-1)/2}(1)}.\tag{5}\]
+<p>最高次から係数を比較すると，下の次数の係数は順に決まります．したがって北極を固定したとき，この不変な方向はちょうど一次元です．</p>
+<h3>一つの関数から固有空間全体へ</h3>
+<p>正規直交基底 $Y_1,\ldots,Y_h$ をとり，$K_k(a,u)=\sum_{\nu=1}^h\overline{Y_\nu(a)}Y_\nu(u)$ とおきます．基底をユニタリ変換しても和は変わりません．特に両方の点を同時に回転しても不変です．対角値 $K_k(a,a)$ は一定で，$a$ について積分すれば $h=h_{d,k}$ です．よって</p>
+\[\sum_{\nu=1}^{h}\overline{Y_\nu(a)}Y_\nu(u)=h Z_k(a,u).\tag{6}\]
+<p>これが球面調和関数の加法定理です．左辺は関数の値を取り出す再生核<sup><a id="back16" href="#note16" role="doc-noteref">注16</a></sup>なので，極 $a$ を動かして得られる帯球関数は $\mathcal H_k$ 全体を張ります．</p>
+<p>さらに，零でない回転不変部分空間 $W\subset\mathcal H_k$ があれば，その正規直交基底でも同じ議論ができ，核は $(\dim W)Z_k$ になります．するとすべての極に対する $Z_k$ が $W$ に属し，$W=\mathcal H_k$ です．これで各次数が $SO(d+1)$ の<strong>既約表現</strong><sup><a id="back17" href="#note17" role="doc-noteref">注17</a></sup>を与えることも分かりました．調和多項式から回転群の表現までを詳しく学ぶには，野村隆昭の著書<a class="cite" href="#r1">[1]</a>の第6〜8章と第10章が参考になります．</p></section>
+<section id="ch4"><h2><span>第4章</span>円周の Fourier 級数から三次元球面まで</h2>
+<div class="scroll"><table><tr><th>配置空間</th><th>$2MR^2E_k/\hbar^2$</th><th>縮退度</th><th>極で1となる関数</th></tr>
+<tr><td>$S^1$</td><td>$k^2$</td><td>$1$（零次），ほかは $2$</td><td>$\cos k\chi$（反射対称）</td></tr>
+<tr><td>$S^2$</td><td>$k(k+1)$</td><td>$2k+1$</td><td>$P_k(\cos\chi)$</td></tr>
+<tr><td>$S^3$</td><td>$k(k+2)$</td><td>$(k+1)^2$</td><td>$\sin((k+1)\chi)/[(k+1)\sin\chi]$</td></tr></table></div>
+<h3>円周では右回りと左回りがある</h3>
+<p>$S^1$ では $-Y''= \lambda Y$ と周期条件 $Y(\phi+2\pi)=Y(\phi)$ から $Y=e^{im\phi}$，$m\in\mathbb Z$ を得ます．$k=|m|>0$ なら二つの向きが同じエネルギーをもちます．$SO(2)$ の回転ではそれぞれが一次元の既約表現です．一点を固定する回転は恒等変換だけなので，第3章の議論から円周を除きました．反射も許せば偶関数 $\cos k\phi$ を選べます．</p>
+<h3>二次元球面では緯度と経度を分ける</h3>
+<p>余緯度<sup><a id="back18" href="#note18" role="doc-noteref">注18</a></sup>を $\theta$，経度を $\phi$ とし，$Y=f(\theta)e^{im\phi}$ とおきます．</p>
+\[\frac1{\sin\theta}(\sin\theta\,f')'+\left[k(k+1)-\frac{m^2}{\sin^2\theta}\right]f=0.\]
+<p>両極で滑らかな解は $f\propto P_k^{|m|}(\cos\theta)$ で，$m=-k,\ldots,k$ です<sup><a id="back19" href="#note19" role="doc-noteref">注19</a></sup>．北極の周りに回しても変わらないのは $m=0$ の一つだけです．これが $C_k^{1/2}=P_k$ に対応します．</p>
+<h3>三次元球面では二次元球面を重ねる</h3>
+<p>$u=(\cos\chi,\sin\chi\,\omega)$，$\omega\in S^2$ とすると，単位球面の線素<sup><a id="back20" href="#note20" role="doc-noteref">注20</a></sup>は $ds^2=d\chi^2+\sin^2\chi\,ds_{S^2}^2$ です．$Y=f(\chi)Y_{\ell m}(\omega)$ を代入すると，</p>
+\[f''+2\cot\chi\,f'+\left[k(k+2)-\frac{\ell(\ell+1)}{\sin^2\chi}\right]f=0.\]
+<p>$f=(\sin\chi)^\ell F(\cos\chi)$ として両極での振る舞いを取り出すと，$F$ の方程式は</p>
+\[(1-t^2)F''-(2\ell+3)tF'+(k-\ell)(k+\ell+2)F=0.\]
+<p>したがって規格化定数を除けば，</p>
+\[Y_{k\ell m}=(\sin\chi)^\ell C_{k-\ell}^{\ell+1}(\cos\chi)Y_{\ell m}(\omega),\qquad 0\le\ell\le k,\quad |m|\le\ell.\tag{7}\]
+<p>各 $\ell$ に $2\ell+1$ 個あり，$\sum_{\ell=0}^k(2\ell+1)=(k+1)^2$ です．$\ell=0$ のときは $C_k^1(\cos\chi)=\sin((k+1)\chi)/\sin\chi$ です．この三角関数が，後ほど表現行列の対角和としてもう一度現れます．</p></section>
+<section id="ch5"><h2><span>第5章</span>同じエネルギーの状態をどう区別するか</h2>
+<p>$S^2$ では $\widehat L_{12}$ を対角化して $m$ を決めました．ところが $\widehat H$ は各回転生成子と可換ですから，たとえば</p>
+\[Q=a_1\widehat L_{23}^2+a_2\widehat L_{31}^2+a_3\widehat L_{12}^2,\qquad a_1&lt;a_2&lt;a_3\]
+<p>を対角化することもできます．$k=1$ の場合，$u_1,u_2,u_3$ に対する $Q/\hbar^2$ の固有値は順に $a_2+a_3,a_3+a_1,a_1+a_2$ です．一方，$\widehat L_{12}$ なら $u_1\pm i u_2,u_3$ を選びます．三次元の固有空間の中で基底が変わりました．</p>
+<p>$Q$ に対応するのが<a href="https://adharam.github.io/note/sphero-conal.html">球面楕円座標</a>です．一般の $S^d$ でも，互いに異なる実数 $a_1&lt;\cdots&lt;a_{d+1}$ を用いて</p>
+\[\sum_{i=1}^{d+1}\frac{u_i^2}{s-a_i}=0\tag{8}\]
+<p>の $d$ 個の根を座標にできます<sup><a id="back21" href="#note21" role="doc-noteref">注21</a></sup>．$S^2$ では分離後に Lamé 方程式が現れます．この座標でポテンシャルを加えた例が，<a href="https://adharam.github.io/note/c_neumann.html">C. Neumann 系</a>や<a href="https://adharam.github.io/note/rosochatius.html">Rosochatius 系</a>です．</p>
+<h3>三次元球面における六つの型</h3>
+<p>丸い球面での直交変数分離<sup><a id="back22" href="#note22" role="doc-noteref">注22</a></sup>を考え，回転や鏡映，座標の並べ替え，各変数の取り直しを区別せず，連続パラメータを含む族を一つの型として数えます．$S^1$ は角度の1種類，$S^2$ は球面極座標と球面楕円座標の2種類です．$S^3$ では Schöbel の表1 <a class="cite" href="#r2">[2]</a> に従って次の6種類に分けられます．</p>
+<div class="scroll"><table><tr><th>座標の型</th><th>構成の手がかり</th></tr>
+<tr><td>楕円型</td><td>式 (8) の四つのパラメータをすべて異なる値にとります．</td></tr>
+<tr><td>扁平回転型（oblate）</td><td>端の二つ，たとえば $a_3,a_4$ を近づけ，その平面の偏角を残します．</td></tr>
+<tr><td>長球回転型（prolate）</td><td>中央の $a_2,a_3$ を近づけ，その平面の偏角を残します．</td></tr>
+<tr><td>円筒型</td><td>直交する二平面の偏角と，二つの半径の比を使います．</td></tr>
+<tr><td>Lamé 部分群型</td><td>角距離 $\chi$ を取り出し，残る $S^2$ に球面楕円座標を使います．</td></tr>
+<tr><td>球面極型</td><td>同じ $S^2$ に通常の極座標を使います．式 (7) の場合です．</td></tr></table></div>
+<p>単に式 (8) に等しい値を代入すると，根の一部を失います．たとえば $a_3,a_4$ が合流すると $u_3^2+u_4^2$ しか見えなくなるので，その内訳を表す偏角を別に残すわけです．こうした極限どうしの関係については <a class="cite" href="#r3">[3]</a> を参照してください．</p>
+<p>円筒型を具体的に書くと，$\mathbb R^4\simeq\mathbb C^2$ で</p>
+\[(z_1,z_2)=(e^{i\phi_1}\cos\eta,e^{i\phi_2}\sin\eta),\quad 0\le\eta\le\pi/2.\]
+<p>角度 $\eta$ を両端以外の値に固定すると，座標面はトーラス<sup><a id="back23" href="#note23" role="doc-noteref">注23</a></sup>になります．</p><p>線素は $d\eta^2+\cos^2\eta\,d\phi_1^2+\sin^2\eta\,d\phi_2^2$ です．二つの角度に対して Fourier 展開すると，残る方程式は</p>
+\[\frac{(\sin\eta\cos\eta\,f')'}{\sin\eta\cos\eta}+\left[k(k+2)-\frac{p^2}{\cos^2\eta}-\frac{q^2}{\sin^2\eta}\right]f=0.\]
+<p>$p,q$ は整数です．両端で滑らかな解は Jacobi 多項式<sup><a id="back24" href="#note24" role="doc-noteref">注24</a></sup>を用いて</p>
+\[f\propto(\cos\eta)^{|p|}(\sin\eta)^{|q|}P_b^{(|q|,|p|)}(\cos 2\eta),\qquad k=2b+|p|+|q|.\]
+<p>$k=1$ なら $b=0$ で，角度の因子を戻すと $z_1,\bar z_1,z_2,\bar z_2$ の四つです．この四つを並べて行列を作ってみましょう．</p></section>
+<section id="ch6"><h2><span>第6章</span>群上と等質空間上の Peter–Weyl の定理</h2>
+<p>$|z_1|^2+|z_2|^2=1$ なら</p>
+\[g=\begin{pmatrix}z_1&amp;-\bar z_2\\z_2&amp;\bar z_1\end{pmatrix}\tag{9}\]
+<p>はユニタリで行列式は1です．逆に $SU(2)$ の行列は第一列を決めれば第二列がこの形に決まります．したがって $S^3$ の点を群の元とみなせます．一方，北極をどこへ移すかで点を指定すれば $S^3=SO(4)/SO(3)$ です．円周も $S^1=U(1)$ という群ですが，$S^2$ 自身にはリー群の構造がありません．球面を群とみなす方法は，一般の次元には持ち越せません．この二通りの見方に応じて，関数を展開する方法も二通りあります．</p>
+<h3>Ⅰ　コンパクトリー群上の Peter–Weyl の定理</h3>
+<p>$G$ をコンパクトリー群<sup><a id="back25" href="#note25" role="doc-noteref">注25</a></sup>とし，正規化した Haar 測度<sup><a id="back26" href="#note26" role="doc-noteref">注26</a></sup>を使います．同値でない既約ユニタリ表現を一つずつ集めたものを $\widehat G$ と書きます．$\pi\in\widehat G$ の表現空間 $V_\pi$ の正規直交基底を $e_a$，次元を $d_\pi$ とします．</p>
+<aside><strong>定理（群版）</strong>　すべての $\pi$ と $1\le a,b\le d_\pi$ にわたる行列要素 $\sqrt{d_\pi}\,\langle e_a,\pi(g)e_b\rangle$ は $L^2(G)$ の完全正規直交系です．左右の作用 $f(g)\mapsto f(l^{-1}gr)$ のもとで，
+\[L^2(G)\simeq\widehat{\bigoplus}_{\pi\in\widehat G}V_\pi^*\otimes V_\pi.\tag{10}\]</aside>
+<p>星印は双対空間，和の上の印は Hilbert 空間としての直和を意味します<sup><a id="back27" href="#note27" role="doc-noteref">注27</a></sup>．行列要素を $\xi(\pi(g)v)$ と書けば，左からの作用は $\xi$ に，右からの作用は $v$ に及びます．左作用だけを見ると，列を一つ選ぶごとに同じ表現 $V_\pi^*$ が現れます．その重複度<sup><a id="back28" href="#note28" role="doc-noteref">注28</a></sup>は $d_\pi$ です．円周群 $U(1)$ ならすべて一次元で，式 (10) は通常の Fourier 級数になります．</p>
+<h3>Ⅱ　コンパクト等質空間上の Peter–Weyl の定理</h3>
+<p>$K$ を $G$ の閉部分群とします．等質空間<sup><a id="back29" href="#note29" role="doc-noteref">注29</a></sup> $G/K$ 上の関数 $F$ は，$f(g)=F(gK)$ とおくと $f(gk)=f(g)$ を満たします．逆にこの右不変性があれば $F$ が一意に定まります．そこで式 (10) の右側で，右からの $K$ の作用で変わらないものだけを残します．</p>
+<aside><strong>定理（等質空間版）</strong>　$G/K$ に $G$ 不変な確率測度を入れると，左 $G$ 作用のもとで
+\[L^2(G/K)\simeq\widehat{\bigoplus}_{\pi\in\widehat G} V_\pi^*\otimes V_\pi^K,\qquad V_\pi^K=\{v:\pi(k)v=v\ \text{for all }k\in K\}.\tag{11}\]</aside>
+<p>実際，行列要素を右から平均すると</p>
+\[\int_K \xi(\pi(gk)v)\,dk=\xi\left(\pi(g)\underbrace{\int_K\pi(k)v\,dk}_{P_Kv}\right).\]
+<p>$P_Kv$ は $K$ 不変で，初めから不変なベクトルは平均しても変わりません．この直交射影によって，群版の $d_\pi$ 本の列から $\dim V_\pi^K$ 本が残ります．すべての既約表現で残る列が高々一本のとき，$(G,K)$ を <strong>Gelfand 対</strong><sup><a id="back30" href="#note30" role="doc-noteref">注30</a></sup>といいます．</p>
+<h3>二次元球面で一本の列を選ぶ</h3>
+<p>$S^2=SO(3)/SO(2)$ では，$K$ は北極の周りの回転群です．角運動量 $\ell$ の表現で，右から角度 $\gamma$ だけ回すと Wigner 行列<sup><a id="back31" href="#note31" role="doc-noteref">注31</a></sup>の第 $n$ 列には $e^{-in\gamma}$ が掛かります．一周平均すると $n=0$ の列だけが残ります．</p>
+\[D^\ell_{m0}(\phi,\theta,0)\ \propto\ \overline{Y_{\ell m}(\theta,\phi)}.\]
+<p>ここでは通常の $z,y,z$ Euler 角の規約を用いました．列は一本でも行は $2\ell+1$ 本あります．さらに左からも $SO(2)$ 不変とすれば $m=0$ が残り，$D^\ell_{00}=P_\ell(\cos\theta)$ です．球面調和関数と帯球関数の違いが行と列に表れています．</p><p>このように，球面上で極を固定して得た帯球関数は，群上に引き戻すと左右からの $K$ の作用で不変な行列要素になります．この見方から一般の等質空間の球関数へ進むには，竹内勝の『現代の球関数』<a class="cite" href="#r4">[4]</a>を参照してください．</p></section>
+<section id="ch7"><h2><span>第7章</span>同じ四状態を二通りに数える</h2>
+<h3>群版を $SU(2)$ に適用する</h3>
+<p>式 (9) の左右から $SU(2)$ の元を掛ける操作は四次元空間の長さを保ちます．したがって丸い球面の確率測度は Haar 測度です．スピン<sup><a id="back32" href="#note32" role="doc-noteref">注32</a></sup> $j=0,\tfrac12,1,\ldots$ の既約表現を $V_j$ とすると，式 (10) から</p>
+\[L^2(S^3)=\widehat{\bigoplus}_{j=0,1/2,\ldots}V_j^*\otimes V_j,\qquad \sqrt{2j+1}\,D^j_{mn}(g),\quad -j\le m,n\le j.\tag{12}\]
+<p>ここではすべての列を使います．行列要素がどの次数に属するかは，最高ウェイト<sup><a id="back33" href="#note33" role="doc-noteref">注33</a></sup>の成分 $D^j_{jj}=z_1^{2j}$ から分かります．これは正則多項式なので $\Delta_{\mathbb R^4}=4\sum_{\nu=1}^2\partial_{z_\nu}\partial_{\bar z_\nu}$ で消えます．左右から回転させて張られる全行列要素も同じ次数の調和多項式です．次元も一致するので</p>
+\[\boxed{\mathcal H_k(S^3)\simeq V_{k/2}^*\otimes V_{k/2}},\qquad k=2j,\qquad -\Delta_{S^3}D^j_{mn}=4j(j+1)D^j_{mn}.\tag{13}\]
+<h3>等質空間版を $SO(4)/SO(3)$ に適用する</h3>
+<p>一方，$(l,r):g\mapsto lgr^{-1}$ によって $SU(2)\times SU(2)$ は $SO(4)$ を二重に覆います<sup><a id="back34" href="#note34" role="doc-noteref">注34</a></sup>．単位行列を固定する条件は $l=r$ です．したがって北極の固定部分群 $SO(3)$ は，被覆群では対角部分群 $\{(h,h)\}$ に対応します．</p>
+<p>二つのスピン $j_L,j_R$ をひとまず独立に選びます．$V_{j_L}^*\otimes V_{j_R}$ を線形写像 $A:V_{j_L}\to V_{j_R}$ の空間とみなすと，対角部分群で不変という条件は</p>
+\[\pi_{j_R}(h)A=A\pi_{j_L}(h)\qquad(h\in SU(2))\]
+<p>です．Schur の補題<sup><a id="back35" href="#note35" role="doc-noteref">注35</a></sup>によれば，$j_L\ne j_R$ なら $A=0$，$j_L=j_R$ なら恒等写像の定数倍です．式 (11) で現れるのは $(j,j)$ だけで，各一回です．$SU(2)$ の既約表現は自己双対なので，双対の取り方によらず式 (13) と同じ表現が得られます．</p>
+<aside>左の $SU(2)$ だけで見ればスピン $j$ が $2j+1$ 回，左右を合わせた $SO(4)$ で見れば $(j,j)$ が一回です．後者の一回に含まれる状態の数は $(2j+1)^2$ 個です．</aside>
+<h3>回転生成子で確かめる</h3>
+<p>第1章の四本の軸を $0,1,2,3$ と振り直し，$\boldsymbol L=(\widehat L_{23},\widehat L_{31},\widehat L_{12})$，$\boldsymbol A=(\widehat L_{01},\widehat L_{02},\widehat L_{03})$ とします．前者は北極を固定し，後者は北極を動かします．$\boldsymbol J_\pm=(\boldsymbol L\pm\boldsymbol A)/2$ とおくと，回転生成子の交換関係から</p>
+\[[J_{\pm,1},J_{\pm,2}]=i\hbar J_{\pm,3},\qquad [J_{+,a},J_{-,b}]=0\]
+<p>となり，第一式は添字を巡回しても成り立ちます．これが互いに可換な二組の角運動量です．各組の二乗和は回転と可換な演算子で，二次の Casimir 演算子と呼ばれます．式 (1) の和を作り直すと，</p>
+\[-\hbar^2\Delta_{S^3}=\boldsymbol L^2+\boldsymbol A^2=2(\boldsymbol J_+^2+\boldsymbol J_-^2).\]
+<p>両方のスピンが $j$ なので，右辺は $4\hbar^2j(j+1)$ となり，式 (13) の係数が確かめられます．一方，北極を固定する回転の生成子は $\boldsymbol L=\boldsymbol J_++\boldsymbol J_-$ です．</p>
+<h3>球面極座標の量子数はどこへ行ったか</h3>
+<p>北極を固定する回転だけに制限すると，角運動量の合成則<sup><a id="back36" href="#note36" role="doc-noteref">注36</a></sup>から</p>
+\[\left.(V_j^*\otimes V_j)\right|_{\mathrm{diag}\,SU(2)}\simeq V_0\oplus V_1\oplus\cdots\oplus V_{2j}.\]
+<p>この $\ell=0,\ldots,2j$ が式 (7) の $\ell$ です．たとえば $k=1$ で $z_1=u_0+iu_1,\ z_2=u_2+iu_3$ と書きます．式 (9) の四成分を足し引きすると，</p>
+\[u_0=\frac{g_{11}+g_{22}}2,\quad u_1=\frac{g_{11}-g_{22}}{2i},\quad u_2=\frac{g_{21}-g_{12}}2,\quad u_3=\frac{g_{21}+g_{12}}{2i}.\]
+<p>共役変換 $g\mapsto hgh^{-1}$ で不変なのは半分のトレース $u_0=\cos\chi$ です．残る三成分は三次元ベクトルとして回転します．これが $2\times2=1+3$ の中身です．</p>
+<p>一般の $j$ でも，表現行列のトレースを指標<sup><a id="back37" href="#note37" role="doc-noteref">注37</a></sup>といいます．$g$ の固有値は $e^{\pm i\chi}$ なので，</p>
+\[\operatorname{tr}D^j(g)=\sum_{m=-j}^j e^{2im\chi}=\frac{\sin((2j+1)\chi)}{\sin\chi}=C_{2j}^1(\cos\chi).\]
+<p>単位行列での値 $2j+1$ で割ると，式 (5) の帯球関数そのものです．<strong>球面上で一つの極を選んで得た Gegenbauer 多項式は，群の上では Wigner 行列の対角成分を足したものだった</strong>のです．</p></section>
+<section id="ch8"><h2><span>付録</span>水素原子の運動量空間に現れる三次元球面</h2>
+<p>最後に，三次元空間の Coulomb 束縛状態で，どこに第7章の表現が現れるかを見ておきます．$H=p^2/(2M)-\kappa/r$，$\kappa>0$ とし，ここでの $M$ は換算質量です．Fock <a class="cite" href="#r5">[5]</a> は $E&lt;0$ に対し $p_0=\sqrt{-2ME}>0$ とおき，運動量を</p>
+\[u=\left(\frac{p_0^2-|p|^2}{p_0^2+|p|^2},\frac{2p_0p}{p_0^2+|p|^2}\right)\in S^3\]
+<p>に写しました．これはステレオ投影の逆写像<sup><a id="back38" href="#note38" role="doc-noteref">注38</a></sup>です．$\Phi(u)=(p^2+p_0^2)^2\widetilde\psi(p)$ とすると，運動量表示の Schrödinger 方程式は</p>
+\[\Phi(u)=\frac{M\kappa}{\hbar p_0}\int_{S^3}\frac{\Phi(v)}{|u-v|^2}\,d\mu(v).\]
+<p>核は $[2(1-u\cdot v)]^{-1}$ です．第3章の母関数で $\alpha=1$ として展開し，式 (6) を使うと，次数 $k$ での積分作用素の固有値は $(k+1)/(k+1)^2=1/(k+1)$ です<sup><a id="back39" href="#note39" role="doc-noteref">注39</a></sup>．したがって</p>
+\[n=k+1,\qquad E_n=-\frac{M\kappa^2}{2\hbar^2n^2},\qquad \dim\mathcal H_{n-1}=n^2.\]
+<p>Bargmann <a class="cite" href="#r6">[6]</a> が論じたように，第四の軸を含む回転は元の問題の Runge–Lenz ベクトルに結びつきます．通常の空間回転に制限すれば $\ell=0,\ldots,n-1$ となるのは，第7章で見た分解です．</p>
+<p>ここでの球面はエネルギーに応じて運動量空間から作ったものです．自由粒子では $k(k+2)$ に比例したエネルギーが，ここでは $-1/(k+1)^2$ に比例します．配置空間そのものを球面にした別の問題については，<a href="https://adharam.github.io/note/hydrogen-rosen-morse.html">水素原子を球面に移すと何が変わるか</a>を参照してください．</p></section>
+<section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>球面と球体</strong>　円周 $S^1$ は二つの座標に一つの条件を課した曲線です．同様に $S^2$ は球の表面，$S^3$ は四次元の球体の境界です．内部を含む球体は $|x|\le R$ で表します．球面自体には境界がありません． <a href="#back1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2"><strong>拘束力</strong>　位置の制限を保つために球面が質点に及ぼす力です．摩擦がなければ，許される微小変位に垂直なので仕事をしません．$\lambda$ はその強さを決める未定乗数です． <a href="#back2" aria-label="注2の本文に戻る">↩</a></li>
+<li id="note3"><strong>接空間と法線</strong>　球面上で点 $x$ を通る曲線の速度を集めた空間が接空間 $T_xS_R^d$ です．$|x|^2=R^2$ を微分すると $x\cdot v=0$ ですから，接空間は半径に垂直です．任意のベクトル $w$ の接成分は $w-(x\cdot w)x/R^2$ です．運動方程式では加速度のこの成分が消えます． <a href="#back3" aria-label="注3の本文に戻る">↩</a></li>
+<li id="note4"><strong>大円と小円</strong>　中心を通る二次元平面で切ると半径 $R$ の大円になります．中心から距離 $h$ だけ離れた平面で切ると，$0&lt;h&lt;R$ なら半径 $\sqrt{R^2-h^2}$ の小円です．地球を球とみなせば赤道と，正反対の二本の経線をつないだ円は大円です．赤道以外の緯線をたどるには，極を除き，球面に沿う向きにも力が要ります． <a href="#back4" aria-label="注4の本文に戻る">↩</a></li>
+<li id="note5"><strong>測地線</strong>　曲面に沿って速度ベクトルを平行移動したまま進む曲線です．十分短い区間では最短経路になります．大円を半周より長く進めば，反対回りの方が短くなります． <a href="#back5" aria-label="注5の本文に戻る">↩</a></li>
+<li id="note6"><strong>丸い計量と曲率</strong>　ここでは周囲の Euclid 空間で測った接ベクトルの長さと角度をそのまま使います．これを標準計量，あるいは丸い計量と呼びます．$d\ge2$ ではどの点でも，どの接二次元平面でも断面曲率は $1/R^2$ です．例えば $S^2_R$ 上で北極と，赤道上で経度が90度違う二点を最短の大円弧で結ぶと，三つの角がすべて直角になります． <a href="#back6" aria-label="注6の本文に戻る">↩</a></li>
+<li id="note7"><strong>$L^2$ と規格化</strong>　$\int |f|^2d\mu&lt;\infty$ を満たす関数を，測度零の集合での違いを無視して集めた空間です．内積を $\int\bar f g\,d\mu$ とします．通常の面積要素 $d\Omega$ で規格化した関数には $\sqrt{|S^d|}$ を掛けます． <a href="#back7" aria-label="注7の本文に戻る">↩</a></li>
+<li id="note8"><strong>生成子</strong>　連続的な変換をパラメータ零で微分して得られる無限小変換です．$u_i\partial_j-u_j\partial_i$ は半径を変えないため，球面の外への関数の延長方法によらず値が決まります． <a href="#back8" aria-label="注8の本文に戻る">↩</a></li>
+<li id="note9"><strong>Laplace–Beltrami 演算子</strong>　計量行列を $(g_{ab})$，逆行列を $(g^{ab})$，行列式を $g$ とすると $\Delta f=g^{-1/2}\sum_{a,b}\partial_a(\sqrt g\,g^{ab}\partial_b f)$ です．球面では回転微分の二乗和に等しく，半径を $R$ 倍すると $R^{-2}$ 倍になります． <a href="#back9" aria-label="注9の本文に戻る">↩</a></li>
+<li id="note10"><strong>離散スペクトル</strong>　閉多様体では $1-\Delta$ の逆がコンパクト作用素になります．これは楕円型正則性と Sobolev 空間のコンパクト埋め込みによります．本文では多項式から完全系を構成して，具体的に確かめます． <a href="#back10" aria-label="注10の本文に戻る">↩</a></li>
+<li id="note11"><strong>調和分解</strong>　単項式を直交させ，$x^\beta$ のノルムの二乗を $\beta!=\prod_i\beta_i!$ と定めると，$x_i$ を掛ける操作の随伴は $\partial_i$ です．従って $r^2$ の乗算の像の直交補空間は $\ker\Delta$ です．$\dim\mathcal P_k$ は次数の配り方の数です． <a href="#back11" aria-label="注11の本文に戻る">↩</a></li>
+<li id="note12"><strong>群の表現</strong>　各元に可逆線形変換を対応させ，$U(gh)=U(g)U(h)$ を満たすものです．関数の引数に逆元を入れると積の順序が合います．内積も保つ場合をユニタリ表現といいます． <a href="#back12" aria-label="注12の本文に戻る">↩</a></li>
+<li id="note13"><strong>角距離，測地距離，弦長</strong>　単位ベクトル $a,u$ のなす角 $\chi=\arccos(a\cdot u)$ を $0\le\chi\le\pi$ にとります．半径 $R$ の球面に沿う最短距離は $R\chi$，空間をまっすぐ結んだ弦の長さは $R|a-u|=2R\sin(\chi/2)$ です．対蹠点 $u=-a$ ではそれぞれ $\pi R$ と $2R$ です．$d\ge2$ では対蹠点を結ぶ最短の半大円が無数にあります． <a href="#back13" aria-label="注13の本文に戻る">↩</a></li>
+<li id="note14"><strong>緯度面と面積要素</strong>　北極を第一軸にとると，$a\cdot u=\cos\chi$ を満たす点では，残りの $d$ 成分の長さが $\sin\chi$ です．従って緯度面は半径 $\sin\chi$ の $(d-1)$ 次元球面です．各方向の長さに同じ倍率がかかるので，単位球面の面積要素は $d\Omega_d=\sin^{d-1}\chi\,d\chi\,d\Omega_{d-1}$ です．特に $S^3$ の全面積は $4\pi\int_0^\pi\sin^2\chi\,d\chi=2\pi^2$ になります． <a href="#back14" aria-label="注14の本文に戻る">↩</a></li>
+<li id="note15"><strong>母関数</strong>　$|s|&lt;1$ で $(1-2ts+s^2)^{-\alpha}=\sum_{k\ge0}C_k^\alpha(t)s^k$ と定めます．$t=1$ を代入すると $C_k^\alpha(1)=(2\alpha)_k/k!$ です．$(a)_k$ は $a$ から順に1ずつ増やした $k$ 個の積です． <a href="#back15" aria-label="注15の本文に戻る">↩</a></li>
+<li id="note16"><strong>再生核</strong>　$f\in\mathcal H_k$ を正規直交基底で展開すれば $\int\overline{K_k(a,u)}f(u)d\mu(u)=f(a)$ です．すべての $K_k(a,\cdot)$ と直交する関数はすべての点で零になります． <a href="#back16" aria-label="注16の本文に戻る">↩</a></li>
+<li id="note17"><strong>既約性</strong>　すべての群の元の作用で保たれる線形部分空間が，零空間と全空間しかないことです．一つの回転で保たれるだけでは条件を満たしません． <a href="#back17" aria-label="注17の本文に戻る">↩</a></li>
+<li id="note18"><strong>余緯度と極の座標特異点</strong>　緯度は赤道から測り，余緯度 $\theta$ は北極から測ります．北極で $\theta=0$，赤道で $\theta=\pi/2$ です．両極ではどの経度も同じ点を指します．方程式に $1/\sin^2\theta$ が現れるのは，経度方向の円が縮んで座標が使えなくなるためです．球面そのものは両極でも滑らかです． <a href="#back18" aria-label="注18の本文に戻る">↩</a></li>
+<li id="note19"><strong>Legendre 陪関数</strong>　$0\le m\le k$ で $P_k^m(t)=(-1)^m(1-t^2)^{m/2}(d/dt)^mP_k(t)$ とします．微分が $k$ 回を超えると零になります．負の磁気量子数の状態は正のものの複素共役から得られます． <a href="#back19" aria-label="注19の本文に戻る">↩</a></li>
+<li id="note20"><strong>線素の計算</strong>　線素の二乗は，無限小の変位の長さの二乗です．$u=(\cos\chi,\sin\chi\,\omega)$ を微分すると $du=(-\sin\chi\,d\chi,\cos\chi\,\omega\,d\chi+\sin\chi\,d\omega)$ です．$\omega\cdot\omega=1$ から $\omega\cdot d\omega=0$ となって交差項が消え，$|du|^2=d\chi^2+\sin^2\chi\,|d\omega|^2$ を得ます． <a href="#back20" aria-label="注20の本文に戻る">↩</a></li>
+<li id="note21"><strong>根による座標</strong>　すべての $u_i$ が非零なら各区間 $(a_i,a_{i+1})$ で左辺は正の無限大から負の無限大まで単調に減少します．各区間に一根ずつあり，$u_i$ の符号は別に指定します． <a href="#back21" aria-label="注21の本文に戻る">↩</a></li>
+<li id="note22"><strong>直交分離</strong>　計量が対角になる局所座標で，固有関数を一変数関数の積として求め，独立な分離定数をそろえられる場合です．一次元は自明な場合に含めます．一般の Euler 角は交差項をもつため，ここでは独立な直交型に数えません． <a href="#back22" aria-label="注22の本文に戻る">↩</a></li>
+<li id="note23"><strong>円筒型座標とトーラス</strong>　$0&lt;\eta&lt;\pi/2$ を固定すると，二つの偏角が独立に一周するので，座標面は半径 $\cos\eta$ と $\sin\eta$ の円周の直積です．この曲面をトーラスといいます．$\eta=\pi/4$ では二つの半径が等しい Clifford トーラスです．両端では一方の円が一点に縮み，もう一方は大円になります． <a href="#back23" aria-label="注23の本文に戻る">↩</a></li>
+<li id="note24"><strong>Jacobi 多項式</strong>　$(-1,1)$ 上で重み $(1-t)^\alpha(1+t)^\beta$ に関して直交する次数 $b$ の多項式です．ここでは $t=\cos2\eta$ とし，両端のべき因子を取り除くとこの重みが現れます． <a href="#back24" aria-label="注24の本文に戻る">↩</a></li>
+<li id="note25"><strong>コンパクトリー群</strong>　群の積と逆元をとる操作が滑らかな多様体で，全体がコンパクトなものです．$SO(n)$ は行列式1の実直交行列，$SU(n)$ は行列式1の複素ユニタリ行列からなります．いずれも行列空間で閉かつ有界です． <a href="#back25" aria-label="注25の本文に戻る">↩</a></li>
+<li id="note26"><strong>Haar 測度</strong>　群の平行移動で変わらない積分を与える測度です．コンパクト群では全体の測度を1にすると一意で，左右いずれの平行移動でも不変です．円周では $d\phi/(2\pi)$ です． <a href="#back26" aria-label="注26の本文に戻る">↩</a></li>
+<li id="note27"><strong>双対とテンソル積</strong>　$V^*$ は $V$ から複素数への線形写像の空間です．$\xi\otimes v$ は $w\mapsto\xi(w)v$ という写像に対応します．Hilbert 直和では，各成分のノルムの二乗和が有限なら無限個の成分を許します． <a href="#back27" aria-label="注27の本文に戻る">↩</a></li>
+<li id="note28"><strong>重複度</strong>　既約分解に同じ型の表現が何回現れるかを数えます．同じ型とは，可逆な基底変換で互いに移ることです．次元3の表現が3回現れれば，その部分は9次元です． <a href="#back28" aria-label="注28の本文に戻る">↩</a></li>
+<li id="note29"><strong>等質空間と固定部分群</strong>　どの点からどの点へも群の作用で移れるとき，作用は推移的といいます．基準点 $a$ を保つ元の全体が固定部分群 $K$ です．$ga=g'a$ と $g^{-1}g'\in K$ は同値なので，一点は剰余類 $gK$ に対応します． <a href="#back29" aria-label="注29の本文に戻る">↩</a></li>
+<li id="note30"><strong>Gelfand 対</strong>　コンパクト群 $G$ と閉部分群 $K$ の組で，両側 $K$ 不変な連続関数 $f(k_1gk_2)=f(g)$ の代数が畳み込み $(f*h)(x)=\int_G f(y)h(y^{-1}x)\,dy$ に関して可換であるものをいいます．群 Fourier 変換では各表現の両側に射影 $P_K$ が掛かり，有限な行列要素の和から各ブロック $\operatorname{End}(V_\pi^K)$ が得られます．この行列代数が可換なのは $V_\pi^K$ の次元が高々1のときなので，式 (11) の重複度が高々1という条件と同値です．$(SO(d+1),SO(d))$ と $(SU(2)\times SU(2),\mathrm{diag}\,SU(2))$ が本稿の例です．<p>有限群の場合，$G/K$ 上の関数に対する表現は，$K$ の自明表現からの誘導表現です．この自明表現を一般の既約表現 $\tau$ に替え，誘導表現に重複がないとき，$(G,K,\tau)$ を Gelfand 三つ組と呼びます．この拡張と，群の作用に可換な演算子を記述する Hecke 代数については，Ceccherini-Silberstein らの著書<a class="cite" href="#r7">[7]</a>が有限群を対象に解説しています．</p> <a href="#back30" aria-label="注30の本文に戻る">↩</a></li>
+<li id="note31"><strong>Wigner の $D$ 行列</strong>　回転の既約表現を，角運動量の第三成分が対角となる基底で書いた行列です．$D^j_{mn}(g)=\langle j,m|\pi_j(g)|j,n\rangle$ の二つの添字は，変換後と変換前の基底を指定します． <a href="#back31" aria-label="注31の本文に戻る">↩</a></li>
+<li id="note32"><strong>スピン $j$</strong>　ここでは $SU(2)$ の既約表現を区別する数です．粒子自身に内部自由度を追加していません．$S^3$ では $g$ と $-g$ が別の点なので，半整数の $j$ も一価な関数を与えます． <a href="#back32" aria-label="注32の本文に戻る">↩</a></li>
+<li id="note33"><strong>最高ウェイト</strong>　対角行列 $\mathrm{diag}(e^{it},e^{-it})$ に対し位相 $e^{2imt}$ を得るベクトルのうち $m$ が最大のものを選びます．$V_j$ は基本表現の $2j$ 次対称テンソル冪で，第一基底ベクトルを $2j$ 個重ねた成分が $g_{11}^{2j}$ です． <a href="#back33" aria-label="注33の本文に戻る">↩</a></li>
+<li id="note34"><strong>二重被覆</strong>　作用の核は $(I,I),(-I,-I)$ です．実際，すべての $g$ で $lg=gr$ なら $l=r$ は中心に属します．像は6次元で連結な $SO(4)$ 全体です．従って $j_L+j_R$ が整数のときに限り表現は $SO(4)$ に降ります．リー代数では $\mathfrak{so}(4)\simeq\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ です． <a href="#back34" aria-label="注34の本文に戻る">↩</a></li>
+<li id="note35"><strong>Schur の補題</strong>　群の作用と両立する線形写像を絡作用素といいます．その核と像は不変なので，既約表現間の非零の絡作用素は同型です．複素有限次元の自己絡作用素は，固有値の一つを引くと核をもつため，もともとスカラー倍です． <a href="#back35" aria-label="注35の本文に戻る">↩</a></li>
+<li id="note36"><strong>角運動量の合成</strong>　二つの表現を同じ回転で同時に動かすと，合成スピンは $|j_L-j_R|$ から $j_L+j_R$ まで1刻みで一度ずつ現れます．積基底から合成基底への変換係数が Clebsch–Gordan 係数です． <a href="#back36" aria-label="注36の本文に戻る">↩</a></li>
+<li id="note37"><strong>指標</strong>　トレースは基底変換で変わらないので，共役な群の元は同じ指標をもちます．$SU(2)$ では共役類は固有値の組で決まり，式 (9) の実部 $\operatorname{Re}z_1=\cos\chi$ がその組を決めます． <a href="#back37" aria-label="注37の本文に戻る">↩</a></li>
+<li id="note38"><strong>ステレオ投影</strong>　球面の一点から直線を引いて赤道面に写す方法です．本文では $u_0=-1$ が無限遠に対応します．$d\Omega=(2p_0/(p^2+p_0^2))^3d^3p$，$d\mu=d\Omega/(2\pi^2)$ です． <a href="#back38" aria-label="注38の本文に戻る">↩</a></li>
+<li id="note39"><strong>核の極限</strong>　母関数の変数を $s&lt;1$ とし，次数 $k$ への作用 $s^k/(k+1)$ を計算してから $s\uparrow1$ とします．分母は $(1-s)^2+s|u-v|^2$ で，$s\ge1/2$ なら核は $2/|u-v|^2$ 以下です．三次元の面積要素は近傍で距離の二乗を含むので，この上界は可積分です． <a href="#back39" aria-label="注39の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
+<li id="r1">野村隆昭『<a href="https://www.nippyo.co.jp/shop/book/7779.html">球面調和函数と群の表現</a>』日本評論社，2018年．</li>
+<li id="r2">K. Schöbel, <a href="https://sigma-journal.com/2014/080/">The Variety of Integrable Killing Tensors on the 3-Sphere</a>, SIGMA <b>10</b> (2014), 080，表1．</li>
+<li id="r3">K. Schöbel and A. P. Veselov, <a href="https://arxiv.org/abs/1307.6132">Separation coordinates, moduli spaces and Stasheff polytopes</a>．</li>
+<li id="r4">竹内勝『<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000001124505">現代の球関数</a>』数学選書，岩波書店，1975年．</li>
+<li id="r5">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Z. Phys. <b>98</b> (1935), 145–154．</li>
+<li id="r6">V. Bargmann, Zur Theorie des Wasserstoffatoms. Bemerkungen zur gleichnamigen Arbeit von V. Fock, Z. Phys. <b>99</b> (1936), 576–582．</li>
+<li id="r7">T. Ceccherini-Silberstein, F. Scarabotti and F. Tolli, <a href="https://doi.org/10.1007/978-3-030-51607-9"><i>Gelfand Triples and Their Hecke Algebras: Harmonic Analysis for Multiplicity-Free Induced Representations of Finite Groups</i></a>, Springer (2020)．</li></ol>
+<h3>表現論と特殊関数の参考書</h3><ul><li>T. Bröcker and T. tom Dieck, <i>Representations of Compact Lie Groups</i>, Springer (1985)．コンパクト群の表現と Peter–Weyl の定理．</li><li>N. Ja. Vilenkin, <i>Special Functions and the Theory of Group Representations</i>, AMS (1968)．回転群の行列要素と球面調和関数．</li></ul></section>
+<section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>初稿を執筆し，HTML 版を作成しました．球面幾何の脚注を補い，球面調和関数，球関数，Gelfand 対の参考文献を加えました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
+
+
