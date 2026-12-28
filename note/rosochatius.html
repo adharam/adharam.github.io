@@ -246,7 +246,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>一般に $\widehat Q_{12}$ と $\widehat Q_{23}$ は，ともに $\widehat H$ と可換ですが，互いには可換とは限りません．二つの演算子とその交換子が生成する二次代数を <strong>Racah 代数</strong>と呼びます．三つの $\mathfrak{su}(1,1)$ 表現のうち，どの二つを先に結合するかという問題にも，同じ代数が現れます<a class="cite" id="c4" href="#r4">[4]</a>．一般の $N$ で，二つの正規直交基底の間の変換係数を記述するのが Racah 多項式です<a class="cite" id="c5" href="#r5">[5]</a>．</p></section><section id="ch5"><h2><span>第5章</span>同じ固有空間を Heun 方程式から求める</h2>
 <p>前章では，三つの軸のどれを極軸に選ぶかを変えました．今度は，連続的に変えられる座標を用いて，同じ二次元の固有空間を調べましょう．</p>
 <h3>座標を定める三つの数</h3>
-<p>$e_1&lt;e_2&lt;e_3$ を選び，$A(t)=\prod_{i=1}^3(t-e_i)$ とします．球面楕円座標（spheroconical coordinates）$u,v$ は</p>
+<p>$e_1&lt;e_2&lt;e_3$ を選び，$A(t)=\prod_{i=1}^3(t-e_i)$ とします．球面楕円座標（spheroconical coordinates）<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup> $u,v$ は</p>
 \[
  \sum_{i=1}^3\frac{x_i^2}{t-e_i}=\frac{(t-u)(t-v)}{A(t)}
 \]
@@ -288,7 +288,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
  F''+\sum_i\frac{\alpha_i+1/2}{t-e_i}F'
  +\frac{[s(s+1)-2E]t+C}{4A(t)}F=0
 \]
-<p>を得ます．ここで $C$ は $\lambda$ に定数を加えたものです<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．有限の三点を一次変換で $0,1,a$ に移せば，標準形の Heun 方程式になります<a class="cite" id="c7" href="#r7">[7]</a>．</p>
+<p>を得ます．ここで $C$ は $\lambda$ に定数を加えたものです<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．有限の三点を一次変換で $0,1,a$ に移せば，標準形の Heun 方程式になります<a class="cite" id="c7" href="#r7">[7]</a>．</p>
 <div class="scroll" role="region" aria-label="球面楕円座標での分離方程式の比較" tabindex="0"><table class="singularities"><thead><tr><th scope="col">球面上の系</th><th scope="col">有限点の指数</th><th scope="col">無限遠点</th><th scope="col">確定</th><th scope="col">不確定</th></tr></thead><tbody><tr><td>自由粒子　Lamé（Heun型）</td><td>$0,1/2$</td><td>確定</td><td>4</td><td>0</td></tr><tr class="pair"><td>Rosochatius（Heun型）</td><td>$\alpha_i/2,(1-\alpha_i)/2$</td><td>確定</td><td>4</td><td>0</td></tr><tr><td>Neumann</td><td>$0,1/2$</td><td>不確定</td><td>3</td><td>1</td></tr><tr><td>Neumann–Rosochatius</td><td>$\alpha_i/2,(1-\alpha_i)/2$</td><td>不確定</td><td>3</td><td>1</td></tr></tbody></table></div>
 <p>表の下二行では $a_i=\gamma e_i$，$\gamma\ne0$ としています．逆変換から $\sum_i e_ix_i^2=\sum_i e_i-u-v$ なので，分離方程式の角括弧に $\gamma t(\sum_i e_i-t)$ が加わります．$4A$ で割っても $-\gamma/(4t)$ が残るため，無限遠点が不確定特異点に変わります．</p>
 <h3>Heun 多項式の次数からエネルギーを読み取る</h3>
@@ -316,7 +316,8 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>球面極座標では二つの次数 $m,n$ に励起をどう配分するかを選び，球面楕円座標では同じ次数の Heun 多項式に対して分離定数を選びました．<strong>エネルギーを変えずに，どの保存量で状態を区別するかを変えられる</strong>という超可積分系の性質を，二つの解の間の具体的な等式として見ることができます．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">文献によっては，二次項も含む系を Rosochatius 系と呼びます．本稿では両方の項がある場合を Neumann–Rosochatius 系と書きます． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
 <li id="note2">Liouville 可積分性には，互いに Poisson 可換な二つの独立な保存量があれば十分です．ここでは $H,Q_{12}$ がその役割を果たします．三つ目の $Q_{23}$ は $H$ と可換ですが，$Q_{12}$ と可換である必要はありません． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
 <li id="note3">$0&lt;b_i&lt;3/4$ では $x_i^{1-\alpha_i}$ の分枝も辺の近くで二乗可積分です．本稿では Friedrichs 拡張に対応する分枝をとります．$b_i$ をすべて零に近づけても $\alpha_i\to1$ で，辺で消える条件が残ります．全球面の自由粒子で許される定数関数は，この条件を満たしません． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
-<li id="note4">具体的には $C=\lambda+(2s-1)\sum_i\alpha_i e_i-s^2\sum_i e_i$ です．$4A W''/W+2A'W'/W-R$ は有限点の極が相殺されるため一次以下の多項式です．無限遠で $W'/W=s/(2t)+(\sum_i\alpha_i e_i)/(2t^2)+O(t^{-3})$ を代入すると，その一次の係数と定数項を求められます． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">M. Vuk, <a href="https://arxiv.org/abs/0803.0233">Algebraic integrability of confluent Neumann system</a>, arXiv:0803.0233． <a href="#c1">↩</a></li>
+<li id="note4">球面楕円座標（spheroconical coordinates）は，文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも呼ばれます．たとえば，<a href="https://doi.org/10.3842/SIGMA.2006.071">H. Volkmer の論文</a>では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を用いています． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li>
+<li id="note5">具体的には $C=\lambda+(2s-1)\sum_i\alpha_i e_i-s^2\sum_i e_i$ です．$4A W''/W+2A'W'/W-R$ は有限点の極が相殺されるため一次以下の多項式です．無限遠で $W'/W=s/(2t)+(\sum_i\alpha_i e_i)/(2t^2)+O(t^{-3})$ を代入すると，その一次の係数と定数項を求められます． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">M. Vuk, <a href="https://arxiv.org/abs/0803.0233">Algebraic integrability of confluent Neumann system</a>, arXiv:0803.0233． <a href="#c1">↩</a></li>
 <li id="r2">G. Arutyunov, J. Russo and A. A. Tseytlin, <a href="https://arxiv.org/abs/hep-th/0311004">Spinning strings in AdS$_5$ × S$^5$: new integrable system relations</a>, arXiv:hep-th/0311004． <a href="#c2">↩</a></li>
 <li id="r3">O. Evnin, H. Demirchian and A. Nersessian, <a href="https://arxiv.org/abs/1711.03297">Klein-Gordonization: mapping superintegrable quantum mechanics to resonant spacetimes</a>, arXiv:1711.03297． <a href="#c3">↩</a></li>
 <li id="r4">V. X. Genest, L. Vinet and A. Zhedanov, <a href="https://arxiv.org/abs/1312.3874">The Racah algebra and superintegrable models</a>, arXiv:1312.3874． <a href="#c4">↩</a></li>
