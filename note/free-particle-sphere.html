@@ -47,8 +47,11 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p class="meta" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が用意した構成案と原稿をもとに，生成AIを用いて本文を執筆し，数式の整理と HTML の整形を行いました．</p>
 <p>円周に沿って自由に動く粒子を考えます．基底状態の一つ上のエネルギーをもつ波は，右回りと左回りの二つです．二次元球面に移ると，最初の励起準位には三つの独立な状態があります．では，三次元球面ではどうでしょうか．</p>
 <p>答えは四つです．面白いことに，この四つは，ある極の周りで回転しても変わらない一つと，互いに混ざり合う三つに分けられます．一方，二行二列の行列の四つの成分として書くこともできます．</p>
-<p>この $1+3$ と $2\times2$ は，どのように結びつくのでしょうか．まず，球面に拘束された質点の運動から始めます．</p></header>
-<nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　大円</a><a href="#ch2">2　量子化</a><a href="#ch3">3　帯球関数</a><a href="#ch4">4　低次元の例</a><a href="#ch5">5　分離座標</a><a href="#ch6">6　二つの定理</a><a href="#ch7">7　三次元球面</a><a href="#ch8">付録</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">球面に沿って力が働かないとき</a></li><li><a href="#ch2">自由粒子のエネルギーはなぜ離散的か</a></li><li><a href="#ch3">一点を選ぶと Gegenbauer 多項式が現れる</a></li><li><a href="#ch4">円周の Fourier 級数から三次元球面まで</a></li><li><a href="#ch5">同じエネルギーの状態をどう区別するか</a></li><li><a href="#ch6">群上と等質空間上の Peter–Weyl の定理</a></li><li><a href="#ch7">同じ四状態を二通りに数える</a></li><li><a href="#ch8">付録　水素原子の運動量空間に現れる三次元球面</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
+<p>この $1+3$ と $2\times2$ は，どのように結びつくのでしょうか．</p>
+<p>その手がかりは，<strong>三次元球面 $S^3$ が，回転群の等質空間 $SO(4)/SO(3)$ であると同時に，リー群 $SU(2)$ そのものとも見なせる</strong>ことにあります．</p>
+<p>どの次元の球面でも，北極をどこへ回転させるかで球面上の一点を指定できます．ところが $S^3$ では，点そのものを二行二列の行列で表し，二点に対応する行列を掛け合わせて，また球面上の一点を得ることができます．円周 $S^1$ でも複素数の掛け算で同じことができますが，ふだん目にする $S^2$ にはこのようなリー群の構造がありません．</p>
+<p>そこで本稿では，球面上の自由粒子の波動関数を調べながら，最後に，同じ $S^3$ に群上と等質空間上の二通りの Peter–Weyl の定理を適用してみます．まず，球面に拘束された質点の運動から始めます．</p></header>
+<nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　大円</a><a href="#ch2">2　量子化</a><a href="#ch3">3　帯球関数</a><a href="#ch4">4　低次元の例</a><a href="#ch5">5　分離座標</a><a href="#ch6">6　二つの定理</a><a href="#ch7">7　$S^3$ の調和解析</a><a href="#ch8">付録</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">球面に沿って力が働かないとき</a></li><li><a href="#ch2">自由粒子のエネルギーはなぜ離散的か</a></li><li><a href="#ch3">一点を選ぶと Gegenbauer 多項式が現れる</a></li><li><a href="#ch4">円周の Fourier 級数から三次元球面まで</a></li><li><a href="#ch5">同じエネルギーの状態をどう区別するか</a></li><li><a href="#ch6">群上と等質空間上の Peter–Weyl の定理</a></li><li><a href="#ch7">三次元球面 $S^3$ 上の調和解析と Wigner の $D$ 行列</a></li><li><a href="#ch8">付録　水素原子の運動量空間に現れる三次元球面</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
 <section id="ch1"><h2><span>第1章</span>球面に沿って力が働かないとき</h2>
 <p>半径 $R$ の球面 $S_R^d=\{x\in\mathbb R^{d+1}:x\cdot x=R^2\}$ に，質量 $M$ の質点を拘束します．上付きの $d$ は球面自身の次元です<sup><a id="back1" href="#note1" role="doc-noteref">注1</a></sup>．球面が滑らかで摩擦がなければ，質点が受ける拘束力<sup><a id="back2" href="#note2" role="doc-noteref">注2</a></sup>は法線方向<sup><a id="back3" href="#note3" role="doc-noteref">注3</a></sup>を向きます．</p>
 \[M\ddot x=\lambda x,\qquad x\cdot\dot x=0,\qquad x\cdot\ddot x=-|\dot x|^2.\]
@@ -185,7 +188,14 @@ e^{i\alpha}\sin\beta/\sqrt2
 <p>$S^2=SO(3)/SO(2)$ では，$K$ は北極の周りの回転群です．角運動量 $\ell$ の表現で，右から角度 $\gamma$ だけ回すと Wigner の $D$ 行列<sup><a id="back34" href="#note34" role="doc-noteref">注34</a></sup>の第 $n$ 列には $e^{-in\gamma}$ が掛かります．一周平均すると $n=0$ の列だけが残ります．</p>
 \[D^\ell_{m0}(\phi,\theta,0)\ \propto\ \overline{Y_{\ell m}(\theta,\phi)}.\]
 <p>ここでは通常の $z,y,z$ Euler 角の規約を用いました．列は一本でも行は $2\ell+1$ 本あります．さらに左からも $SO(2)$ 不変とすれば $m=0$ が残り，$D^\ell_{00}=P_\ell(\cos\theta)$ です．球面調和関数と帯球関数の違いが行と列に表れています．</p><p>このように，球面上で極を固定して得た帯球関数は，群上に引き戻すと左右からの $K$ の作用で不変な行列要素になります．この見方から一般の等質空間の球関数へ進むには，竹内勝の『現代の球関数』<a class="cite" href="#r4">[4]</a>を参照してください．</p></section>
-<section id="ch7"><h2><span>第7章</span>同じ四状態を二通りに数える</h2>
+<section id="ch7"><h2><span>第7章</span>三次元球面 $S^3$ 上の調和解析と Wigner の $D$ 行列</h2>
+<p>第6章では，$S^2$ 上の関数を調べるために，いったん回転群 $SO(3)$ 上の関数を考えました．$S^3$ でも，$SO(4)$ 上の関数から出発して，右 $SO(3)$ 不変なものを選ぶことができます．</p>
+<p><strong>$S^3$ で特別なのは，球面を離れずに群上の調和解析もできることです．</strong>式 (9) によって球面上の点を $SU(2)$ の元と同一視すれば，自由粒子の波動関数は，すでに群上の関数です．</p>
+\[
+\underbrace{S^3\simeq SU(2)}_{\text{群版の式 (10)}}\qquad
+\underbrace{S^3\simeq SO(4)/SO(3)}_{\text{等質空間版の式 (11)}}
+\]
+<p>まず群版から波動関数を具体的に作り，次に等質空間版から，それらが $SO(4)$ のどの既約表現をなすかを確かめましょう．</p>
 <h3>群版を $SU(2)$ に適用する</h3>
 <p>式 (9) の左右から $SU(2)$ の元を掛ける操作は四次元空間の長さを保ちます．したがって丸い球面の確率測度は Haar 測度です．スピン<sup><a id="back35" href="#note35" role="doc-noteref">注35</a></sup> $j=0,\tfrac12,1,\ldots$ の既約表現を $V_j$ とすると，式 (10) から</p>
 \[L^2(S^3)=\widehat{\bigoplus}_{j=0,1/2,\ldots}V_j^*\otimes V_j,\qquad \sqrt{2j+1}\,D^j_{mn}(g),\quad -j\le m,n\le j.\tag{12}\]
