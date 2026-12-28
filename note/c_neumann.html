@@ -42,13 +42,13 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
-</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>球面上の振動子はなぜ解けるのか</h1><p class="subtitle">—— C. Neumann 系の保存量と変数分離</p><div class="meta">著者　adhara_mathphys　｜　執筆日　<time datetime="2026-12-28">2026年12月28日</time></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
 <p>水素原子の Schrödinger 方程式を球座標で解くと，角度の部分には球面調和関数が現れます．角度方向の運動に対応する古典力学の問題として，単位球面上を自由に動く質点を考えます．初速度が零でなければ，軌道は大円です．角運動量が一定なので，質点は原点を通る一つの平面から出られません．</p>
 <p>ここで，三つの座標軸の方向に，それぞれ強さの違うばねの力を加えます．すると一般には角運動量の向きが時間とともに変わります．それでも，軌道を積分によって求めることができます．何が角運動量の役割を引き受けるのでしょうか．</p>
-<p>本稿では，Carl Neumann が1859年に研究した球面上の振動子の問題<a class="cite" id="c1" href="#r1">[1]</a>を，二次元球面 $S^2$ 上で考えます．</p>
-</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面の拘束</a><a href="#ch2">2　保存量</a><a href="#ch3">3　球面楕円座標</a><a href="#ch4">4　Abel 積分</a><a href="#ch5">5　量子系</a><a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">三つの振動子を球面に閉じ込める</a></li><li><a href="#ch2">角運動量から保存量を組み立てる</a></li><li><a href="#ch3">球面楕円座標はどこから出てくるか</a></li><li><a href="#ch4">Abel 積分から時間発展を求める</a></li><li><a href="#ch5">量子化すると Lamé 方程式が現れるか</a></li></ol><a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>三つの振動子を球面に閉じ込める</h2>
+<p>本稿では，Carl Neumann<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup> が1859年に研究した球面上の振動子の問題<a class="cite" id="c1" href="#r1">[1]</a>を，二次元球面 $S^2$ 上で考えます．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面の拘束</a><a href="#ch2">2　保存量</a><a href="#ch3">3　球面楕円座標</a><a href="#ch4">4　Abel 積分</a><a href="#ch5">5　量子系</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">三つの振動子を球面に閉じ込める</a></li><li><a href="#ch2">角運動量から保存量を組み立てる</a></li><li><a href="#ch3">球面楕円座標はどこから出てくるか</a></li><li><a href="#ch4">Abel 積分から時間発展を求める</a></li><li><a href="#ch5">量子化すると Lamé 方程式が現れるか</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>三つの振動子を球面に閉じ込める</h2>
 <p>質量を1とし，位置を $\boldsymbol x=(x_1,x_2,x_3)$，速度を $\boldsymbol p=\dot{\boldsymbol x}$ とします．エネルギーは</p>
 \[
  H=\frac12\sum_{i=1}^3(p_i^2+a_ix_i^2),\qquad a_1&lt;a_2&lt;a_3
@@ -84,7 +84,7 @@ html{scroll-padding-top:4.3rem}
  &=-2x_ip_i=-\frac{d}{dt}x_i^2 .
  \end{aligned}
 \]
-<p>したがって，この和に $x_i^2$ を加えると時間微分が零になります．こうして得られるのが <strong>Uhlenbeck の積分</strong>です<a class="cite" id="c2" href="#r2">[2]</a>．</p>
+<p>したがって，この和に $x_i^2$ を加えると時間微分が零になります．こうして得られるのが <strong>Uhlenbeck の積分</strong><sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>です<a class="cite" id="c2" href="#r2">[2]</a><a class="cite" id="c8" href="#r8">[8]</a>．</p>
 \[
  \boxed{F_i=x_i^2+\sum_{j\ne i}\frac{L_{ij}^2}{a_i-a_j}}
 \]
@@ -108,7 +108,7 @@ html{scroll-padding-top:4.3rem}
  a_1&lt;u&lt;a_2&lt;v&lt;a_3,\qquad
  Q(z)=\frac{(z-u)(z-v)}{A(z)},\quad A(z)=\prod_i(z-a_i).
 \]
-<p>$u$ の値を固定すると，$Q(u)=0$ は原点を頂点とする二次錐面の方程式です．その錐面と球面との交線が座標曲線になるので，本稿ではこの座標を球面楕円座標（spheroconical coordinates）と呼びます．文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも書かれます．第5章で紹介する Volkmer の論文では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を使っています．</p><p>$Q(z)$ の二通りの表示について，極 $z=a_i$ での留数を比較すると，</p>
+<p>$u$ の値を固定すると，$Q(u)=0$ は原点を頂点とする二次錐面の方程式です．その錐面と球面との交線が座標曲線になるので，本稿ではこの座標を球面楕円座標（spheroconical coordinates）と呼びます<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p><p>$Q(z)$ の二通りの表示について，極 $z=a_i$ での留数を比較すると，</p>
 \[
  x_i^2=\frac{(u-a_i)(v-a_i)}{A'(a_i)} .
 \]
@@ -232,7 +232,9 @@ html{scroll-padding-top:4.3rem}
 <p>が得られます．$\gamma=0$ で自由粒子の Lamé 方程式に戻ります．</p>
 <p>一方，Neumann 系（$\gamma=1$）では $-z^2$ の項が残ります．最高階の係数 $4A(z)$ で割ると，$Y$ の係数は無限遠で $-1/(4z)$ を主要項とします．確定特異点であるために必要な $O(z^{-2})$ という条件を満たさず，無限遠は不確定特異点になります．</p>
 <aside><strong>水素原子との接点</strong><br>水素原子の角度の方程式では，同じ $\ell$ に属する球面調和関数の基底を選び直すことで，Lamé 方程式に出会えます．球面上の自由粒子に異方的な二次ポテンシャルを加えても，球面楕円座標で分離できるという性質は残ります．ところが，分離後の方程式の特異点は変わります．</aside>
-<p>古典系と量子系に共通するのは，$Q(z)$ の二つの零点を座標に選ぶことです．古典 Neumann 系では，分離した運動量の式から種数2の超楕円曲線が得られました．一方，量子系で Lamé 方程式が現れたのは，球面上の自由粒子の固有値方程式を分離したときです．</p></section><section id="refs"><h2>引用文献</h2><ol>
+<p>古典系と量子系に共通するのは，$Q(z)$ の二つの零点を座標に選ぶことです．古典 Neumann 系では，分離した運動量の式から種数2の超楕円曲線が得られました．一方，量子系で Lamé 方程式が現れたのは，球面上の自由粒子の固有値方程式を分離したときです．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">Carl Gottfried Neumann（1832–1925）は，ポテンシャル論や積分方程式の研究でも知られています．1861年には対数ポテンシャルを用いて，平面領域の境界で与えられた値をとる調和関数を求める Dirichlet 問題に取り組みました．第5章に登場する Laplace 方程式は，この境界値問題の基礎にもなっています．<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Neumann_Carl/">MacTutor の伝記</a>も参照してください． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li><li id="note2">この積分に名を残す数学者 Karen K. Uhlenbeck は，生物物理学者 <a href="https://en.wikipedia.org/wiki/Olke_C._Uhlenbeck">Olke C. Uhlenbeck</a> と<a href="https://en.wikipedia.org/wiki/Karen_Uhlenbeck#Life_and_career">結婚していた時期があります</a>．Olke の父は，Samuel Goudsmit とともに電子スピンの概念を提唱した物理学者 <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Uhlenbeck/">George E. Uhlenbeck</a> です． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li><li id="note3">球面楕円座標（spheroconical coordinates）は，文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも書かれます．第5章で紹介する Volkmer の論文<a href="#r7">[7]</a>では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を使っています．<p>球面楕円座標の幾何学的な構成は，J. Liouville の1847年の第二論文<a class="cite" id="c9" href="#r9">[9]</a>にさかのぼります．<a href="https://www.numdam.org/item/JMPA_1847_1_12__410_0.pdf#page=34">第19項（442頁）</a>で Liouville は，共焦点二次曲面を定める二つのパラメータを，比を保ったまま零に近づけています．この極限で，同心球面と二つの族の二次錐面からなる直交座標系が得られます．半径を固定すると，二次錐面が球面上に描く二族の曲線が，第3章の $u$ 一定，$v$ 一定の座標曲線に対応します．</p>
+<p>González León らは，球面上の二固定中心問題を扱った論文<a class="cite" id="c10" href="#r10">[10]</a>の序論で，Liouville と，独立に同じ座標を導入した C. Neumann <a href="#r1">[1]</a> に言及しています．同論文の文献 [25] が挙げるのは1846年の第一論文ですが，球面と二次錐面による構成を明記しているのは翌年の第二論文です．</p>
+<p>また，同じ著者らは，球面楕円座標で Hamilton–Jacobi 方程式が変数分離できる $S^2$ 上の力学系を <i>Liouville dynamical systems of Type I</i> と呼んでいます<a class="cite" id="c11" href="#r11">[11]</a>．第3章で変数分離を示した Neumann 系は，その一例です．</p> <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol>
 <li id="r1">C. Neumann, <i>De problemate quodam mechanico, quod ad primam integralium ultraellipticorum classem revocatur</i>, Journal für die reine und angewandte Mathematik <b>56</b> (1859), 46–63．<a href="https://zbmath.org/?q=an:056.1472cj">ERAM 056.1472cj</a>． <a href="#c1">↩</a></li>
 <li id="r2">O. Babelon and M. Talon, <a href="https://arxiv.org/abs/hep-th/9201035">Separation of variables for the classical and quantum Neumann model</a>．古典系と量子系の変数分離． <a href="#c2">↩</a></li>
 <li id="r3">M. Vuk, <a href="https://arxiv.org/abs/0803.0233">Algebraic integrability of confluent Neumann system</a>．二次係数が一致する場合の保存量と代数曲線． <a href="#c3">↩</a></li>
@@ -240,7 +242,9 @@ html{scroll-padding-top:4.3rem}
 <li id="r5">D. Mumford, <i>Tata Lectures on Theta II</i>, Birkhäuser, Boston (1984)．<a href="https://zbmath.org/?q=an:0549.14014">Zbl 0549.14014</a>． <a href="#c5">↩</a></li>
 <li id="r6">S. Matsutani, <a href="https://www.utgjiu.ro/math/sma/v03/p02.pdf">Neumann System and Hyperelliptic al Functions</a>, <i>Surveys in Mathematics and its Applications</i> <b>3</b> (2008), 13–25．特に第4節，定理10．同論文の文献 [14]， [15]， [16] はそれぞれ本稿の [4]， [5]， [1] に対応します． <a href="#c6">↩</a></li>
 <li id="r7">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp．<a href="https://sigma-journal.com/2006/Paper071/sigma06-071.pdf">第1節，式 (1.1)，(1.3) および第4節</a>． <a href="#c7">↩</a></li>
-</ol></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="r8">K. K. Uhlenbeck, <a href="https://celebratio.org/Uhlenbeck_K/article/517/#:~:text=Equivariant%20harmonic%20maps%20into%20spheres">Equivariant harmonic maps into spheres</a>, in <i>Harmonic Maps</i>, Lecture Notes in Mathematics <b>949</b>, Springer (1982), 146–158． <a href="#c8">↩</a></li><li id="r9">J. Liouville, <a href="https://eudml.org/doc/235329">Sur quelques cas particuliers où les équations du mouvement d’un point matériel peuvent s’intégrer; second mémoire</a>, <i>Journal de mathématiques pures et appliquées</i>, 1re série, <b>12</b> (1847), 410–444．特に第19項，441–442頁．<a href="https://www.numdam.org/item/JMPA_1846_1_11__345_0.pdf">第一論文</a>は同誌 <b>11</b> (1846), 345–378． <a href="#c9">↩</a></li>
+<li id="r10">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1704.00030">Orbits in the Problem of Two Fixed Centers on the Sphere</a>, <i>Regular and Chaotic Dynamics</i> <b>22</b> (2017), 520–542．序論および同論文の文献 [25]， [27]． <a href="#c10">↩</a></li>
+<li id="r11">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1810.12028">Equivalence between Type I Liouville dynamical systems in the plane and the sphere</a>, arXiv:1810.12028 (2018)．<a href="https://arxiv.org/pdf/1810.12028#page=4">第4頁</a>． <a href="#c11">↩</a></li></ol></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
