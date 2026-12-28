@@ -49,7 +49,7 @@ html{scroll-padding-top:4.3rem}
 \[
  A_\ell=\frac{d}{dr}-\frac{\ell+1}{r}+\frac{b}{\ell+1}.
 \]
-<p>この式の微分項を除いた部分を，超対称性量子力学では超ポテンシャルと呼びます．Mallow らの論文の<a href="https://arxiv.org/pdf/1909.02704#page=4">表 I</a><a class="cite" id="c1" href="#r1">[1]</a>には，形状不変性をもつ系の超ポテンシャルが一覧にまとめられています．水素原子に対応する Coulomb（項目 c）と，三角関数型 Rosen–Morse ポテンシャル（Rosen–Morse I，項目 4）を見比べてみましょう．後者を本稿の記号で書き，一次微分演算子に戻すと，次の式になります．</p>
+<p>$A_\ell$ から微分項 $d/dr$ を除いた部分 $-(\ell+1)/r+b/(\ell+1)$を，超対称性量子力学では超ポテンシャルと呼びます．Mallow らの論文の<a href="https://arxiv.org/pdf/1909.02704#page=4">表 I</a><a class="cite" id="c1" href="#r1">[1]</a>には，形状不変性をもつ系の超ポテンシャルが一覧にまとめられています．水素原子に対応する Coulomb（項目 c）と，三角関数型 Rosen–Morse ポテンシャル（Rosen–Morse I，項目 4）を見比べてみましょう．Rosen–Morse I の超ポテンシャルを本稿の記号で表し，微分項 $d/dx$ を加えると，次の演算子が得られます．</p>
 \[
  B_\ell=\frac{d}{dx}-(\ell+1)\cot x+\frac{g}{\ell+1}.
 \]
@@ -75,25 +75,34 @@ html{scroll-padding-top:4.3rem}
  (D+W)(-D+W)&=-D^2+W^2+W'.
 \end{aligned}
 \]
-<p>$W=-p/r+b/p$ を代入すると，$W^2$ の交差項がちょうど $-2b/r$ になります．一方，$1/r^2$ の係数は積の順序によって $p(p-1)$ と $p(p+1)$ に分かれます．$p=\ell+1$ と選べば，冒頭の $A_\ell=D+W$ に対して</p>
+<p>$W=-p/r+b/p$ を代入すると，$W^2$ の交差項がちょうど $-2b/r$ になります．一方，$1/r^2$ の係数は$W^2-W'$ では $p(p-1)$，$W^2+W'$ では $p(p+1)$ です．$p=\ell+1$ と選べば，冒頭の $A_\ell=D+W$ に対して</p>
 \[
 \begin{aligned}
  H_\ell&=A_\ell^\dagger A_\ell-\frac{b^2}{(\ell+1)^2},\\
  H_{\ell+1}&=A_\ell A_\ell^\dagger-\frac{b^2}{(\ell+1)^2}.
 \end{aligned}
 \]
-<p>一行目の左から $A_\ell$ を掛け，二行目を使うと</p>
+<p>$H_\ell$ の因数分解式の両辺に左から $A_\ell$ を掛けます．積の括り方を変えると，$H_{\ell+1}$ の因数分解式が現れます．</p>
 \[
- A_\ell H_\ell=H_{\ell+1}A_\ell .
+ \begin{aligned}
+ A_\ell H_\ell
+ &=A_\ell\left(A_\ell^\dagger A_\ell-\frac{b^2}{(\ell+1)^2}\right)\\
+ &=\left(A_\ell A_\ell^\dagger-\frac{b^2}{(\ell+1)^2}\right)A_\ell\\
+ &=H_{\ell+1}A_\ell .
+ \end{aligned}
 \]
 <p>これを絡作用関係といいます．$A_\ell u_\ell$ がゼロでなければ，エネルギーを保ったまま，角運動量量子数が一つ大きい動径方程式の解が得られます．</p>
-<h3>もう一つの式はどこから来るか</h3>
-<p>同じ $H_\ell$ を，一つ手前の組の二行目から読むこともできます．$\ell\geq1$ について</p>
+<h3>$\ell$ を一つ下げる演算子の導出</h3>
+<p>$H_{\ell+1}$ の因数分解式で，添字と分母にある $\ell$ をすべて $\ell-1$ に置き換えます．$\ell\geq1$ のとき，</p>
+\[
+ H_\ell=A_{\ell-1}A_{\ell-1}^\dagger-\frac{b^2}{\ell^2}.
+\]
+<p>ここで，微分項の符号が正になるように $a_\ell=-A_{\ell-1}^\dagger$ と定義します．$a_\ell^\dagger=-A_{\ell-1}$ なので，二つの負号は積を取ると消えます．</p>
 \[
  a_\ell=D+\frac{\ell}{r}-\frac b\ell=-A_{\ell-1}^\dagger,\qquad
  H_\ell=a_\ell^\dagger a_\ell-\frac{b^2}{\ell^2}.
 \]
-<p>こちらの $a_\ell$ は $\ell$ を一つ下げます．二つの分解に現れる定数は異なります．実際，$a_\ell u=0$ の解は $r^{-\ell}e^{br/\ell}$ で，束縛状態にはなりません．因数分解の定数がそのまま最低固有値になるかどうかは，境界条件が決めます．</p>
+<p>絡作用関係 $A_{\ell-1}H_{\ell-1}=H_\ell A_{\ell-1}$ の随伴を取ると，$a_\ell H_\ell=H_{\ell-1}a_\ell$ が得られます．したがって $a_\ell$ は $\ell$ を一つ下げます．</p><p>二つの分解に現れる定数は異なります．実際，$a_\ell u=0$ の解は $r^{-\ell}e^{br/\ell}$ で，束縛状態にはなりません．因数分解の定数がそのまま最低固有値になるかどうかは，境界条件が決めます．</p>
 <aside><b>例　$2s$ から $2p$ へ</b>
 <p>規格化定数を省き，$2s$ の動径関数に $A_0$ を作用させます．</p>
 \[
@@ -103,7 +112,7 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
 &=-\frac{b^2}{2}r^2e^{-br/2}.
 \end{aligned}
 \]
-<p>右辺は $2p$ の換算動径関数に比例します．$2s$ の節 $r=2/b$ が消えました．さらに $A_1$ を作用させるとゼロになります．$n=2$ に $d$ 状態がないことが，微分計算に表れています．ここで操作したのは動径部分だけで，角度部分には対応する球面調和関数を選び直します．</p></aside>
+<p>$A_0u_{2s}$ は $2p$ の換算動径関数に比例します．$2s$ の節 $r=2/b$ が消えました．さらに $A_1$ を作用させるとゼロになります．$n=2$ に $d$ 状態がないことが，微分計算に表れています．ここで操作したのは動径部分だけで，角度部分には対応する球面調和関数を選び直します．</p></aside>
 </section><section id="ch2"><h2><span>第2章</span>因数分解法と超対称性量子力学</h2>
 <p>二階の固有値問題を一次演算子の積に分けて解く因数分解法（factorization method）には，Schrödinger の研究<a class="cite" id="c2" href="#r2">[2]</a> や Infeld と Hull の体系化<a class="cite" id="c3" href="#r3">[3]</a> があります．後に超対称性量子力学（SUSY QM）の言葉で，積の順序が異なる二つの問題を一組として扱えるようになりました<a class="cite" id="c4" href="#r4">[4]</a>．</p>
 \[
@@ -111,18 +120,18 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
  \mathcal H=\{Q,Q^\dagger\}
  =\begin{pmatrix}A^\dagger A&0\\0&AA^\dagger\end{pmatrix}.
 \]
-<p>$Q^2=0$，$[\mathcal H,Q]=0$ です．上の成分に固有値 $\lambda>0$ の規格化された状態 $u$ があれば，$\|Au\|^2=\lambda$ なので，下の成分に $Au/\sqrt\lambda$ という相方が必ずあります．$\lambda=0$ ではこの議論が止まります．このゼロは，共通の定数を差し引いた後のエネルギーです．</p>
+<p>$Q^2=0$，$[\mathcal H,Q]=0$ です．規格化された状態 $u$ が $A^\dagger A u=\lambda u$（$\lambda>0$）を満たすとします．$\|Au\|^2=\lambda$ なので，$v=Au/\sqrt{\lambda}$ は規格化され，$AA^\dagger v=\lambda v$ を満たします．$\lambda=0$ ではこの議論が止まります．このゼロは，共通の定数を差し引いた後のエネルギーです．</p>
 <p>水素原子でさらに都合がよいのは，相方も同じ関数形をもち，$\ell$ を一つずらすだけで得られることです．これを<b>形状不変性</b>といいます．$A_\ell u=0$ を解くと</p>
 \[
  u_{0,\ell}\propto r^{\ell+1}e^{-br/(\ell+1)},\qquad
  \epsilon_{0,\ell}=-\frac{b^2}{(\ell+1)^2}.
 \]
-<p>添字の最初の $0$ は動径の節の数です．この解は境界条件を満たし，$A_\ell^\dagger A_\ell$ の非負性から，固定した $\ell$ で最低の状態と分かります．そこで $\ell=n-1$ の最低状態から出発し，随伴演算子で戻れば</p>
+<p>$u_{0,\ell}$ の第1添字 $0$ は動径の節の数です．この解は境界条件を満たし，$A_\ell^\dagger A_\ell$ の非負性から，固定した $\ell$ で最低の状態と分かります．そこで $\ell=n-1$ の最低状態から出発し，角運動量を一つずつ下げます．$n_r=n-\ell-1$ と書くと，</p>
 \[
  u_{n_r,\ell}\propto A_\ell^\dagger\cdots A_{n-2}^\dagger u_{0,n-1},
  \qquad n=n_r+\ell+1.
 \]
-<p>積が空なら出発状態そのものです．逆に任意の負の固有値で $\ell$ を上げ続けると，下限 $-b^2/(\ell+1)^2$ がいずれその固有値を超えます．したがって途中で必ず一次演算子の核に到達します．これで束縛準位を取りこぼしていないことも分かります．</p>
+<p>演算子は右から順に作用します．例えば $n=3$，$\ell=0$ なら $u_{2,0}\propto A_0^\dagger(A_1^\dagger u_{0,2})$ です．$\ell=n-1$ なら演算子を作用させる必要はありません．逆に任意の負の固有値で $\ell$ を上げ続けると，下限 $-b^2/(\ell+1)^2$ がいずれその固有値を超えます．したがって途中で必ず一次演算子の核に到達します．これで束縛準位を取りこぼしていないことも分かります．</p>
 \[
  E_n=-\frac{m\kappa^2}{2\hbar^2 n^2},\qquad n=1,2,\ldots
 \]
@@ -163,13 +172,17 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
  K_\ell u&=(\mathcal E+1)u .
  \end{aligned}
 \]
-<p>これが三角関数型 Rosen–Morse 方程式です．一次元問題の係数を $a(a+1)$ と書く流儀では，球面上の角運動量が $a=\ell$ を指定します．$K_\ell$ の固有値を物理的なエネルギーに戻すときには，今の $1$ を引く必要があります．</p>
+<p>$K_\ell u=(\mathcal E+1)u$ が三角関数型 Rosen–Morse 方程式です．$\csc^2x$ の係数を $a(a+1)$ と書く記法では，$a=\ell$ に対応します．$K_\ell$ の固有値を $\lambda$ と書くと，$\lambda=\mathcal E+1$ です．したがって物理的なエネルギーは</p>
+\[
+ E=\frac{\hbar^2}{2mR^2}(\lambda-1)
+\]
+<p>となります．この $-1$ は，動径部分を微分したときに $u''+u$ の形で現れた $u$ に由来します．</p>
 </section><section id="ch4"><h2><span>第4章</span>曲率が変えるもの，変えないもの</h2>
 <p>$p=\ell+1$ として，冒頭の $B_\ell$ の微分を除いた部分を $W=-p\cot x+g/p$ と書きます．$\cot^2x=\csc^2x-1$ を使うと</p>
 \[
  W^2-W'=p(p-1)\csc^2x-2g\cot x-p^2+\frac{g^2}{p^2}.
 \]
-<p>交差項から $p$ が消えるためには，定数項が $g/p$ である必要があります．冒頭の二式に同じ分母が現れた理由です．さらに，三角関数の恒等式から定数 $-p^2$ が現れました．</p>
+<p>$W=-p\cot x+c$ と置くと，$W^2$ の交差項は $-2pc\cot x$ です．これが $K_\ell$ の $-2g\cot x$ と一致する条件は $c=g/p$ です．冒頭の二式に同じ分母が現れた理由です．さらに，三角関数の恒等式から定数 $-p^2$ が現れました．</p>
 \[
  \begin{aligned}
  K_\ell&=B_\ell^\dagger B_\ell+C_p,\\
@@ -177,7 +190,7 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
  C_p=p^2-\frac{g^2}{p^2}.
  \end{aligned}
 \]
-<p>$B_\ell u=0$ の解 $u\propto(\sin x)^p e^{-gx/p}$ は両端でゼロとなり，元の波動関数も正則です．$C_p$ は $p$ とともに無限に大きくなるので，今度は正の固有値に対しても，角運動量を上げる操作は必ず止まります．平坦な場合と同様に $n=n_r+\ell+1$ とおくと，$K_\ell$ の固有値は $C_n$ です．</p>
+<p>$B_\ell u=0$ の解 $u\propto(\sin x)^p e^{-gx/p}$ は両端でゼロとなり，元の波動関数も正則です．$C_p$ は $p$ とともに無限に大きくなるので，今度は正の固有値に対しても，角運動量を上げる操作は必ず止まります．平坦な場合と同様に $n=n_r+\ell+1$ とおくと，$K_\ell$ の固有値は $\lambda=C_n=n^2-g^2/n^2$ です．第3章のエネルギーの式にこの $\lambda$ と $g=m\kappa R/\hbar^2$ を代入します．</p>
 <aside><b>三次元球面上の Coulomb 準位</b>
 \[
  \boxed{E_n(R)=\frac{\hbar^2}{2mR^2}(n^2-1)
@@ -213,9 +226,9 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
  K_1&=B_0 B_0^\dagger+1=-\frac{d^2}{dx^2}+\frac{2}{\sin^2x}.
  \end{aligned}
 \]
-<p>積の順序を入れ替えた方には，ちょうど $\ell=1$ の遠心力項が現れます．Cooper らの総説<a class="cite" id="c4app" href="#r4">[4]</a>の<a href="https://arxiv.org/pdf/hep-th/9405029#page=16">式 (23)–(25)</a>では，井戸の基底エネルギーを引いているため，ここでの $K_0-1$ と $K_1-1$ が相方の組になります．</p>
+<p>$K_1=B_0B_0^\dagger+1$ には，ちょうど $\ell=1$ の遠心力項が現れます．Cooper らの総説<a class="cite" id="c4app" href="#r4">[4]</a>の<a href="https://arxiv.org/pdf/hep-th/9405029#page=16">式 (23)–(25)</a>では，井戸の基底エネルギーを引いているため，ここでの $K_0-1$ と $K_1-1$ が相方の組になります．</p>
 <h3>井戸の第一励起状態はどこへ移るか</h3>
-<p>井戸の固有関数 $\sin(nx)$ のうち，$B_0$ は基底状態を消します．その次の状態に作用させてみると，</p>
+<p>井戸の固有関数 $\sin(nx)$ のうち，$B_0$ は基底状態を消します．第一励起状態 $\sin(2x)$ に $B_0$ を作用させると，</p>
 \[
  B_0\sin(2x)=2\cos(2x)-\cot x\sin(2x)=-2\sin^2x.
 \]
@@ -229,7 +242,7 @@ A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
 \[
  E_n^{\mathrm{well}}=\frac{\hbar^2\pi^2}{2mL^2}n^2,\qquad n=1,2,\ldots
 \]
-<p>ここで $L=\pi R$ とすると，球面の自由粒子の $\ell=0$ の準位とは $\hbar^2/(2mR^2)$ だけずれます．第3章で見たように，球面の物理的な動径ハミルトニアンに対応するのは $K_0-1$ です．井戸の基底状態 $u_1=\sin x$ を球面の波動関数に戻すと，$\sin x$ で割るので定数関数になります．井戸では正の基底エネルギーをもつ解が，球面ではエネルギーゼロの自由粒子を表すわけです．</p>
+<p>ここで $L=\pi R$ とすると，井戸の準位は，同じ $n$ をもつ球面上の自由粒子の $\ell=0$ の準位より $\hbar^2/(2mR^2)$ だけ高くなります．第3章で見たように，球面の物理的な動径ハミルトニアンに対応するのは $K_0-1$ です．井戸の基底状態 $u_1=\sin x$ を球面の波動関数に戻すと，$\sin x$ で割るので定数関数になります．井戸では正の基底エネルギーをもつ解が，球面ではエネルギーゼロの自由粒子を表すわけです．</p>
 </section><section id="refs"><h2>引用文献</h2>
 <ol>
 <li id="r1">J. V. Mallow, A. Gangopadhyaya, J. Bougie and C. Rasinariu, <a href="https://arxiv.org/abs/1909.02704">Inter-relations between additive shape invariant superpotentials</a> (2019)，<a href="https://arxiv.org/pdf/1909.02704#page=4">表 I（p. 4）</a>．表の記号を本稿に合わせるには，Rosen–Morse I では $A=\ell+1$，$B=-g$，Coulomb では表中の $\ell$ を本稿の $\ell+1$ に置き換え，$e^2=2b$ とします． <a href="#c1" aria-label="文献1の引用箇所へ">↩</a></li>
