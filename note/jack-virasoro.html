@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Jack 多項式と Virasoro 代数の表現論の関係 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Jack 多項式と Virasoro 代数の表現論の関係</h1><p class="subtitle">—— 長方形のヤング図形はなぜ現れるのか</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-28">2026年12月28日</time><br>公開日　未定　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．数式の検討，証明の補足，文章の整理と HTML 化に生成AIを用いました．</p><p>円周上の多粒子系を解くと，分割を添字にもつ Jack 多項式が現れます．一方，二次元共形場理論で Virasoro 代数の特異ベクトルを調べると，その中から長方形の分割が現れます．レベル $6$ には $11$ 通りの分割があるのに，なぜ横三箱，縦二行の $(3,3)$ を選び出せるのでしょうか．</p>
+<p>三町勝久・山田泰彦による対応<span class="cite">［<a href="#ref1">1</a>，<a href="#ref2">2</a>］</span>を，円周上の積分を使ってたどります．対称関数に慣れた方は<a href="#ch4">第4章</a>から，表現論から入りたい方は<a href="#ch5">第5章</a>から読み始めても構いません．日本語でこの対応をたどるには，白石<span class="cite">［<a href="#ref3">3</a>］</span>の第3・4章と柳田<span class="cite">［<a href="#ref4">4</a>］</span>の第2章が参考になります．柳田の講義ノートでは，§2.2 で多粒子系，§2.3.3 で自由場表示による特異ベクトルの構成を扱っています．</p><p>この対応は $q$ 変形された Virasoro 代数と Macdonald 多項式の関係<span class="cite">［<a href="#ref5">5</a>］</span>にも発展しました．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　分割</a><a href="#ch2">2　Jack 多項式</a><a href="#ch3">3　Sutherland 模型</a><a href="#ch4">4　Selberg 型積分</a><a href="#ch5">5　Virasoro 代数</a><a href="#ch6">6　対応の証明</a><a href="#refs">参考文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">対称多項式と分割</a></li><li><a href="#ch2">Jack 多項式と再生核</a></li><li><a href="#ch3">Sutherland 模型と円周上の内積</a></li><li><a href="#ch4">Selberg 型積分と長方形の分割</a></li><li><a href="#ch5">Virasoro 代数と特異ベクトル</a></li><li><a href="#ch6">特異ベクトルと Jack 多項式の対応</a></li></ol><a href="#refs">参考文献</a>　/　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>対称多項式と分割</h2><h3 id="s1-1">1.1　ヤング図形を転置する</h3><p>非負整数を広い意味で単調減少に並べ，有限個を除いて $0$ とした列 $\lambda=(\lambda_1,\lambda_2,\ldots)$ を分割と呼びます．末尾の $0$ は省きます．サイズ $|\lambda|=\sum_i\lambda_i$ は箱の総数，長さ $\ell(\lambda)$ は空でない行の数です．第 $i$ 行に左から $\lambda_i$ 個の箱を並べると，分割とヤング図形が一対一に対応します．</p>
+<div style="display:flex;align-items:center;justify-content:center;gap:2em;flex-wrap:wrap"><figure style="margin:.6em;text-align:center"><svg width="92" height="56" role="img" aria-label="分割 5,3,1"><rect x="1" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="37" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="55" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="73" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="37" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/></svg><figcaption>$(5,3,1)$</figcaption></figure><figure style="margin:.6em;text-align:center"><svg width="38" height="74" role="img" aria-label="分割 2,2,2,2"><rect x="1" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="55" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="55" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/></svg><figcaption>$(2,2,2,2)$</figcaption></figure><figure style="margin:.6em;text-align:center"><svg width="38" height="128" role="img" aria-label="分割 2,2,2,1,1,1,1"><rect x="1" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="55" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="73" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="91" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="109" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/></svg><figcaption>$(2,2,2,1,1,1,1)$</figcaption></figure></div><p>同じ数の繰り返しを冪で表し，最後の例を $(2^3,1^4)$ と書きます．行と列を入れ替えた図形に対応する共役分割は $\lambda'_j=\#\{i:\lambda_i\ge j\}$ です．</p>
+<div style="display:flex;align-items:center;justify-content:center;gap:2em;flex-wrap:wrap"><figure style="margin:.6em;text-align:center"><svg width="74" height="56" role="img" aria-label="分割 4,2,1"><rect x="1" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="37" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="55" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/></svg><figcaption>$(4,2,1)$</figcaption></figure><figure style="margin:.6em;text-align:center"><svg width="56" height="74" role="img" aria-label="分割 3,2,1,1"><rect x="1" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="37" y="1" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="19" y="19" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="37" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/><rect x="1" y="55" width="18" height="18" fill="#e6f3f0" stroke="#006a70"/></svg><figcaption>$(3,2,1,1)$</figcaption></figure></div><p>したがって $\ell(\lambda')=\lambda_1$ です．特に横 $s$ 箱，縦 $r$ 行の長方形 $(s^r)$ は，転置すると $(r^s)$ になります．</p>
+<h3 id="s1-2">1.2　四つの基底を二変数で見比べる</h3><p>対称多項式の基底と母関数については Vilenkin–Klimyk<span class="cite">［<a href="#ref6">6</a>］</span>および Macdonald<span class="cite">［<a href="#ref7">7</a>］</span>を参照してください．変数の置換に不変な多項式全体を $\mathbb R[x_1,\ldots,x_n]^{S_n}$ と書きます．単項式を置換の軌道に分けると，同じ軌道で係数が等しいことが対称性の必要十分条件です．そこで $\ell(\lambda)\le n$ に対し，異なる並べ替えを一度ずつ足します．</p>
+
+\[ m_{\lambda} = \sum_{(\beta_1,\beta_2,\cdots,\beta_n) \in S_n (\lambda_1,\lambda_2,\cdots,\lambda_n)} x_1^{\beta_1}x_2^{\beta_2}\cdots x_n^{\beta_n}. \]
+<p>二変数で次数 $1$ から $3$ までの単項対称多項式は次の通りです．</p>
+
+\[ \begin{aligned} m_{(1)} &amp;= x_1 + x_2 \\ m_{(2)} &amp;= x_1^2 + x_2^2 \\ m_{(1,1)} &amp;= x_1x_2 \\ m_{(3)} &amp;= x_1^3 + x_2^3 \\ m_{(2,1)} &amp;= x_1^2 x_2 + x_1 x_2^2 \end{aligned} \]
+<p>基本対称多項式は異なる変数を選んで掛け合わせます．</p>
+
+\[ e_k := \sum_{1\le i_1 &lt; i_2 &lt; \cdots &lt; i_k\le n} x_{i_1} x_{i_2}\cdots x_{i_k} = m_{(1^k)} \]
+
+\[ e_{\lambda} := \prod_{i=1}^{\ell(\lambda)}e_{\lambda_i} \]
+<p>対称式の基本定理から $e_1,\ldots,e_n$ は代数的に独立な生成元なので，$\lambda_1\le n$ の積が基底です．</p>
+
+\[ \begin{aligned} e_{(1)} &amp; =e_{1} = x_1 + x_2 \\ e_{(2)} &amp; =e_{2} = x_1x_2 \\ e_{(1,1)} &amp;= e_1^2 = x_1^2 + x_2^2 + 2x_1x_2 \\ e_{(2,1)} &amp;= e_2 e_1 = x_1^2x_2 + x_1x_2^2 \\ e_{(1,1,1)} &amp;= e_1^3 = x_1^3 + x_2^3 + 3(x_1^2x_2 + x_1x_2^2) \end{aligned} \]
+<p>冪和対称多項式は一つの変数の冪を足します．</p>
+
+\[ p_k := \sum_{i=1}^{n} x_{i}^k = m_{(k)} \]
+
+\[ p_{\lambda} := \prod_{i=1}^{\ell(\lambda)}p_{\lambda_i} \]
+
+\[ \begin{aligned} p_{(1)} &amp;= p_{1} = x_1 + x_2 \\ p_{(2)} &amp;= p_{2} = x_1^2 + x_2^2 \\ p_{(1,1)} &amp;= p_1^2 = x_1^2 + x_2^2 + 2x_1x_2 \\ p_{(3)} &amp;= p_{3} = x_1^3 + x_2^3\\ p_{(2,1)} &amp;= p_2p_1 = x_1^3 + x_2^3 + x_1^2x_2 + x_1x_2^2 \end{aligned} \]
+<p>積を展開すると，すべて異なる変数を選ぶ項が $\prod_j m_j!$ 倍の $m_\lambda$ を与えます．ここで $m_j$ は部 $j$ の重複度です．同じ変数を選ぶと部が合併して長さが減るので，長さ順の変換行列は三角です．従って $\ell(\lambda)\le n$ の $p_\lambda$ も基底です．</p>
+<p>一方，完全斉次対称多項式では同じ変数を何度選んでも構いません．</p>
+
+\[ h_k := \sum_{1\le i_1\le\cdots\le i_k \le n} x_{i_1}\cdots x_{i_k} = \sum_{|\lambda|=k} m_{\lambda} \]
+
+\[ h_{\lambda} := \prod_{i=1}^{\ell(\lambda)}h_{\lambda_i} \]
+
+\[ \begin{aligned} h_{(1)} &amp;= h_{1} = x_1 + x_2 \\ h_{(2)} &amp;= h_{2} = x_1^2 + x_2^2 + x_1x_2\\ h_{(1,1)} &amp;= h_1^2 = x_1^2 + x_2^2 + 2x_1x_2 \\ h_{(3)} &amp;= h_{3} = x_1^3 + x_2^3 + x_1^2x_2+x_1x_2^2\\ h_{(2,1)} &amp;= h_2 h_1 = x_1^3 + x_2^3 + 2(x_1^2x_2+x_1x_2^2) \end{aligned} \]
+<p>$\ell(\lambda)\le n$ の $h_\lambda$ が基底になることは，Schur 多項式の Jacobi–Trudi 公式 $s_\lambda=\det(h_{\lambda_i-i+j})$ からもわかります．行列式の各項は高々 $n$ 個の因子の積なのでこの族が全体を張り，次数ごとの個数も次元に一致します．ここでは $h_0=e_0=1$，負の添字の $h_k$ は $0$，空積は $1$ とします．</p>
+<h3 id="s1-3">1.3　支配順序と組合せ論的内積</h3><p>同じサイズの分割に対し，すべての $k\ge1$ で</p>
+
+\[ \sum_{i=1}^k \lambda_i \le \sum_{i=1}^k \mu_i \]
+<p>が成り立つとき $\lambda\le_D\mu$ と書きます．これを支配順序といいます．部分和の大小から反射律と推移律が従い，部分和がすべて等しければ差を取って各部も等しいので反対称律も従います．ただし $(4,1,1)$ と $(3,3)$ では第1部分和と第2部分和で大小が逆転します．従って全順序ではありません．</p>
+<p>以後，次数 $d$ ごとに変数の数を $n\ge d$ まで増やし，余分な変数を $0$ にする写像で同一視します．こうして得た対称関数環 $\Lambda=\mathbb R[p_1,p_2,\ldots]$ では，すべての分割を添字にして内積を定義できます．</p>
+
+\[ \langle p_{\lambda},p_{\mu}\rangle = \delta_{\lambda,\mu} z_{\lambda}. \]
+
+\[ z_{{\lambda}} = \prod_{r=1}^\infty m_r! r^{m_r} \]
+<p>ここで $\lambda=(1^{m_1}2^{m_2}\cdots)$ です．この内積で直交し，$m_\lambda$ を先頭項として支配順序で下の項だけを含む基底が Schur 関数です．有限変数への特殊化は内積を計算した後に行います．</p>
+<h3 id="s1-4">1.4　母関数から冪和展開へ</h3><p>積の各因子から変数を一度だけ選ぶか，繰り返し選ぶかによって二つの母関数が得られます．</p>
+
+\[ \prod_{i=1}^\infty \left(1+x_i t\right) = \sum_{k=0}^\infty e_{k} t^k. \]
+
+\[ \prod_{i=1}^\infty \left(1-x_i t\right)^{-1} = \sum_{k=0}^\infty h_{k} t^k. \]
+<p>後者の対数微分を幾何級数で展開します．</p>
+
+\[ \sum_i\frac{x_i}{1-x_it}=\sum_{k\ge1}p_kt^{k-1}. \]
+<p>定数項を合わせて積分し，指数を取ります．</p>
+
+\[ -\sum_{i=1}^\infty \log\left(1-x_i t\right) = \sum_{k=1}^\infty \frac{p_k t^k}{k} \]
+
+\[ \exp\left( \sum_{k=1}^\infty \frac{p_k t^k}{k} \right) = \prod_{i=1}^\infty \left(1-x_i t\right)^{-1} = \sum_{k=0}^\infty h_{k} t^k \]
+
+\[ \exp\left( \sum_{k=1}^\infty \frac{p_k t^k}{k} \right) = \prod_{k=1}^\infty \exp\left( \frac{p_k t^k}{k} \right) = \prod_{k=1}^\infty \sum_{n_k=0}^\infty \frac{1}{n_k!} \left(\frac{p_k t^k}{k}\right)^{n_k} = \sum_{\lambda} \frac{p_{\lambda}t^{|\lambda|}} {z_{\lambda}} \]
+<p>各 $n_k$ が分割の部 $k$ の重複度です．従って $t^d$ の係数は</p>
+
+\[ h_d=\sum_{|\lambda|=d}\frac{p_\lambda}{z_\lambda} \]
+<p>です．変数をすべての積 $x_i y_j$ に替えると $p_k(xy)=p_k(x)p_k(y)$ なので，次数ごとの恒等式として次式を得ます．</p>
+
+\[ \begin{aligned} \prod_{i,j=1}^\infty \left(1-x_i y_j \right)^{-1} &amp;= \sum_{\lambda} \frac{p_{\lambda}(x_1y_1,x_1y_2,\cdots,x_2y_1,x_2y_2,\cdots)} {z_{\lambda}} \\ &amp;= \sum_{\lambda} \frac{ p_{\lambda}(x) p_{\lambda}(y) } {z_{\lambda}} \end{aligned} \]
+</section><section id="ch2"><h2><span>第2章</span>Jack 多項式と再生核</h2><h3 id="s2-1">2.1　直交性と規格化</h3><p>$\alpha&gt;0$ とし，冪和の内積を次のように変形します．</p>
+
+\[ \langle p_{\lambda},p_{\mu}\rangle_\alpha := \delta_{\lambda,\mu} z_{\lambda} \alpha^{\ell(\lambda)}. \]
+<p>以下では添字の $\le$ は支配順序です．Jack 関数の存在定理<span class="cite">［<a href="#ref7">7</a>，<a href="#ref8">8</a>］</span>によれば，次の三角性，直交性，規格化を満たす基底が一意に存在します．</p>
+
+\[ J_{\lambda}(\alpha) = \sum_{\mu\le\lambda} v_{{\lambda},{\mu}}(\alpha) m_{\mu} \]
+
+\[ v_{{\lambda},{\lambda}}(\alpha)\neq 0 \]
+
+\[ \langle J_{\lambda}(\alpha),J_{\mu}(\alpha) \rangle_\alpha \propto \delta_{\lambda,\mu} \]
+
+\[ J_{(0)}=1 \]
+
+\[ v_{\lambda,(1^{|\lambda|})} = (|\lambda|)! \]
+<p>この規格化を整形式 $J_\lambda$ と呼びます．先頭係数を $1$ にしたものを $P_\lambda$ と書くと，$P_\lambda(1)=s_\lambda$ です．$J_\lambda(1)$ には一般に定数因子が付きます．支配順序を全順序に延長して Gram–Schmidt 法を行えばこの直交基底を計算できます．比較不能な項が混ざらないことには上の存在定理を使っています．</p>
+<h3 id="s2-2">2.2　次数 3 までの計算</h3><p>縦一列の分割は各次数で最小なので，$J_{(1^d)}=d!e_d$ です．</p>
+
+\[ J_{(1)} = v_{1,1}m_1 = m_1 = p_1 \]
+
+\[ J_{(1^2)} = v_{(1^2),(1^2)}m_{(1^2)} = 2m_{(1^2)} = 2e_2 = p_{(1^2)}-p_{2} \]
+
+\[ J_{(1^3)} = v_{(1^3),(1^3)}m_{(1^3)} = 6m_{(1^3)} = 6e_3 = p_{(1^3)}-3p_{(2,1)} + 2p_{3} \]
+<p>次に $J_{(2)}$ の先頭係数を未知数とします．</p>
+
+\[ J_{(2)} = v_{2,(1^2)}m_{(1^2)}+v_{2,2}m_2 = 2m_{(1^2)} + v_{2,2} m_2 =p_{(1^2)}+(v_{2,2}-1)p_{2} \]
+<p>$J_{(1^2)}$ との直交条件に冪和のノルムを代入します．</p>
+
+\[ \langle p_{(1^2)},p_{(1^2)} \rangle_\alpha +(1-v_{2,2})\langle p_{2},p_{2}\rangle_\alpha=0 \]
+
+\[ \langle p_{(1^2)},p_{(1^2)} \rangle_\alpha=2\alpha^2, \langle p_{2},p_{2} \rangle_\alpha=2\alpha \]
+<p>従って $2\alpha^2+2\alpha(1-v_{2,2})=0$ より</p>
+
+\[ J_{(2)} = 2m_{(1^2)} + (1+\alpha) m_2 =p_{(1^2)}+\alpha p_{2} . \]
+<p>となります．同様に $(2,1)$ では $m_{(2,1)}=p_2p_1-p_3$ を使います．</p>
+
+\[ \begin{aligned} J_{(2,1)} &amp;= v_{(2,1),(1^3)}m_{(1^3)} +v_{(2,1),(2,1)}m_{(2,1)} \\ &amp;= p_{(1^3)}-3p_{(2,1)} + 2p_{3} + v_{(2,1),(2,1)}(p_{(2,1)}-p_{3}) \\ &amp;=p_{(1^3)} +( v_{(2,1),(2,1)}-3)p_{(2,1)} +(2- v_{(2,1),(2,1)})p_{3} \end{aligned} \]
+<p>$J_{(1^3)}$ との内積で必要な三つの値は</p>
+
+\[ \langle p_{(1^3)},p_{(1^3)} \rangle_\alpha=6\alpha^3, \langle p_{(2,1)},p_{(2,1)} \rangle_\alpha=2\alpha^2, \langle p_{3},p_{3} \rangle_\alpha=3\alpha \]
+<p>です．先頭係数を $v$ と略すと，直交条件は $6\alpha[\alpha^2+(3-v)\alpha+2-v]=0$，すなわち $(\alpha+1)(\alpha+2-v)=0$ となります．</p>
+
+\[ J_{(2,1)} = 6m_{(1^3)} + (2+\alpha) m_{(2,1)} =p_{(1^3)}+(\alpha-1) p_{(2,1)} -\alpha p_{3}. \]
+<p>最後に $J_{(3)}=p_1^3+A p_2p_1+B p_3$ と置きます．既に求めた二つの三次式との直交条件は</p>
+
+\[ 6\alpha^3-6A\alpha^2+6B\alpha=0,\qquad 6\alpha^3+2A(\alpha-1)\alpha^2-3B\alpha^2=0. \]
+<p>前式の $B=A\alpha-\alpha^2$ を後式に代入すると $(\alpha+2)(3\alpha-A)=0$ です．従って</p>
+
+\[ \begin{aligned} J_{(3)} &amp;= (2\alpha+1)(\alpha+1)m_{3} + 3(\alpha+1)m_{(2,1)} + 6m_{(1^3)} \\ &amp;= p_{(1^3)} + 3\alpha p_{(2,1)} + 2\alpha^2 p_{3} \end{aligned} \]
+<p>となります．</p>
+<h3 id="s2-3">2.3　双対関係</h3><p>$\omega_\gamma$ をすべての冪和生成元を $\gamma$ 倍する環準同型とします．</p>
+
+\[ \omega_{\gamma} p_{r} = \gamma p_{r} \]
+
+\[ \omega_{\gamma} p_{\lambda} = \gamma^{\ell(\lambda)} p_{\lambda} \]
+<p>整形式の Jack 双対定理<span class="cite">［<a href="#ref7">7</a>，<a href="#ref8">8</a>］</span>をこの記法で書くと</p>
+
+\[ \omega_{-1/\alpha} J_{\lambda'}(1/\alpha) = (-1)^{|\lambda|} \alpha^{-| \lambda|} J_{\lambda}(\alpha). \]
+<p>です．後で使う形に直しましょう．$p_k\mapsto(-1)^{k-1}\alpha p_k$ を $\Omega_\alpha$ と書きます．これは $\omega_{-\alpha}$ の後に $x\mapsto-x$ を施す操作です．従って上式で分割を転置し，パラメータを逆数にすれば</p>
+
+\[ \Omega_\alpha J_\lambda(\alpha)=\alpha^{|\lambda|}J_{\lambda'}(1/\alpha). \]
+<p>例えば $p_1^2+\alpha p_2$ は $\alpha^2(p_1^2-p_2)$ に移ります．</p>
+<h3 id="s2-4">2.4　Cauchy 核は何を再生するか</h3><p>次の積を形式的な級数として扱います．</p>
+
+\[ \Pi(x,y;\alpha) := \prod_{i=1}^\infty \prod_{j=1}^\infty (1-x_iy_j)^{-\frac{1}{\alpha}} \]
+<p>第1章の母関数を用いると，分母に冪和のノルムが現れます．</p>
+
+\[ \begin{aligned} \Pi(x,y;\alpha) &amp;= \prod_{j=1}^\infty \exp\left[\sum_{k=1}^\infty \frac{p_k(x)y_j^k}{k\alpha} \right]\\ &amp;= \exp\left[\sum_{k=1}^\infty \frac{p_k(x)p_k(y)}{k\alpha} \right]\\ &amp;= \prod_{k=1}^\infty \exp \left[ \frac{p_k(x)p_k(y)}{k\alpha} \right] \\ &amp;= \prod_{k=1}^\infty \sum_{n_k=0}^\infty \frac{1}{n_k!} \left[ \frac{p_k(x)p_k(y)}{k\alpha} \right]^{n_k} \\ &amp;= \sum_{\lambda} \frac{p_{\lambda}(x) p_{\lambda}(y)}{z_{\lambda}\alpha^{\ell(\lambda)}} \\ &amp;= \sum_{\lambda} \frac{p_{\lambda}(x) p_{\lambda}(y)} {\langle p_{\lambda} , p_{\lambda} \rangle_\alpha} \end{aligned} \]
+<p>従って第2変数で内積を取ると，一項だけが残ります．</p>
+
+\[ \begin{aligned} \langle \Pi(x,\cdot;\alpha),p_{\lambda}(\cdot) \rangle_\alpha &amp;= \sum_{\mu} \frac{p_{\mu}(x) \langle p_{\mu},p_{\lambda} \rangle_\alpha} {\langle p_{\mu} , p_{\mu} \rangle_\alpha} \\ &amp;= p_{\lambda}(x) \end{aligned} \]
+<p>線形性から任意の対称関数 $f$ に対して $\langle\Pi(x,\cdot;\alpha),f\rangle_\alpha=f(x)$ です．これを再生性と呼びます．Jack 基底で展開しても，各係数は同じ再生性で決まります．</p>
+
+\[ \Pi(x,y;\alpha) = \sum_{\lambda} \frac{J_{\lambda}(x) J_{\lambda}(y)} {\langle J_{\lambda} , J_{\lambda} \rangle_\alpha} \]
+</section><section id="ch3"><h2><span>第3章</span>Sutherland 模型と円周上の内積</h2><h3 id="s3-1">3.1　Jack 多項式の固有値</h3><p>$m$ 変数に特殊化し，$\partial_i=\partial/\partial x_i$ とします．Jack 多項式は次の演算子の固有関数です<span class="cite">［<a href="#ref7">7</a>，<a href="#ref8">8</a>］</span>．</p>
+
+\[ D(\alpha) = \frac{\alpha}{2}\sum_{i=1}^m x_i^2 \partial_i^2 + \sum_{1\le i\neq j \le m} \frac{x_i^2}{x_i-x_j}\partial_i \]
+<p>固有値とその記法は</p>
+
+\[ E_{\lambda}(\alpha) = \alpha n(\lambda') - n(\lambda) + (m-1)|\lambda| \]
+
+\[ n(\lambda) = \sum_{i=1}^{l( \lambda)}(i-1)\lambda_i = \frac{1}{2}\sum_{i=1}^{\ell(\lambda')}\lambda_i'(\lambda_i'-1) \]
+<p>です．実際，二変数の項を対にまとめて $(x_i^2\partial_i-x_j^2\partial_j)/(x_i-x_j)$ とすると，指数 $a&gt;b$ の対称化した単項式に対して，先頭係数は $a$ で，残りは指数の差を縮める項です．これは $(u^k-v^k)/(u-v)=\sum_{j=0}^{k-1}u^{k-1-j}v^j$ から従います．$a=b$ のときも係数は $a$ です．従って対角成分は $\alpha\sum_i\binom{\lambda_i}{2}+\sum_i(m-i)\lambda_i$ となり，上の固有値と一致します．</p>
+<p>$\mu&lt;_D\lambda$ のとき，$n(\mu)-n(\lambda)=\sum_{k=1}^{m-1}\sum_{i\le k}(\lambda_i-\mu_i)&gt;0$ です．また $\sum_i(\lambda_i^2-\mu_i^2)$ は部分和に対する総和法を使うと，非負の部分和と非増加列 $\lambda_i+\mu_i$ の隣接差の積の和なので非負です．よって</p>
+
+\[ E_{\mu}(\alpha) &lt; E_{\lambda}(\alpha) \]
+<p>となります．一方，第1章の $(4,1,1)$ と $(3,3)$ はともに $n(\lambda)=3$，$n(\lambda')=6$ で縮退します．</p>
+<h3 id="s3-2">3.2　一階演算子による因数分解</h3><p>$z_j=e^{\mathrm i\theta_j}$，$\beta&gt;0$ とします．円周上の $N$ 粒子の Sutherland 模型<span class="cite">［<a href="#ref9">9</a>］</span>を次の単位で書きます．</p>
+
+\[ H_{S} = \sum_{i=1}^N (z_i\partial_i)^2 - 2\beta(\beta-1)\sum_{1\le j&lt;k\le N} \frac{z_j z_k}{(z_j-z_k)^2} \]
+<p>衝突点を除いて一階の演算子を定めます．</p>
+
+\[ b^\dagger_i := z_i\partial_i + \frac{\beta}{2}\sum_{j\neq i}\frac{z_i+z_j}{z_i-z_j} , \quad b_i := z_i\partial_i - \frac{\beta}{2}\sum_{j\neq i}\frac{z_i+z_j}{z_i-z_j}. \]
+<p>$D_i=z_i\partial_i$，$R_{ij}=(z_i+z_j)/(z_i-z_j)$，$A_i=\frac\beta2\sum_{j\ne i}R_{ij}$ と略すと，$b_i^\dagger b_i=D_i^2-(D_i A_i)-A_i^2$ です．ここで $D_i R_{ij}=-2z_iz_j/(z_i-z_j)^2$，$R_{ij}^2=1+4z_iz_j/(z_i-z_j)^2$ です．三粒子の交差項は通分すると $R_{ij}R_{ik}+R_{ji}R_{jk}+R_{ki}R_{kj}=1$ となります．従って定数の補正は $\frac{\beta^2}{2}[\binom N2+\binom N3]$ となり，</p>
+
+\[ H_S = \sum_i b^\dagger_i b_i + \frac{\beta^2}{12}N(N^2-1) \]
+<p>を得ます．$b_i\psi_0=0$ は $D_i\log\psi_0=A_i$ なので，局所的に枝を選ぶと</p>
+
+\[ \psi_0 = \prod_{j&lt;k}(z_j-z_k)^\beta \prod_{i=1}^N z_i^{-\frac{\beta(N-1)}{2}} \]
+
+\[ E_0 = \frac{\beta^2}{12}N(N^2-1) \]
+<p>です．以下で必要なのは $|\psi_0|^2$ だけです．ここでの因数分解は微分式の恒等式であり，衝突点での自己共役拡張の分類には立ち入りません．</p>
+<h3 id="s3-3">3.3　基底状態をくくり出す</h3>
+\[ \psi = J(z_1,z_2,\cdots,z_N)\psi_0 \]
+<p>と置きます．積の微分で $D_i$ は $D_i+A_i$ に移り，零階項が $E_0$ と相殺します．</p>
+
+\[ \begin{aligned} H &amp;= \psi_0^{-1} H_S \psi_0 - E_0 \\ &amp;= \sum_{i=1}^N \left(z_i\partial_i \right)^2 + \beta \sum_{1\le j&lt;k \le N} \frac{z_j + z_k}{z_j - z_k} (z_j\partial_j-z_k\partial_k) \\ &amp;= H' + (1-\beta(N-1)) P \end{aligned} \]
+
+\[ \begin{aligned} H' &amp;= \sum_{i=1}^N z_i^2\partial_i^2 + 2\beta \sum_{1\le j\neq k \le N} \frac{z_j^2}{z_j-z_k}\partial_j \\ P &amp;= \sum_{i=1}^N z_i \partial_i \end{aligned} \]
+<p>$P$ は斉次次数を測る Euler 演算子で，$H'$ は次数を保ちます．</p>
+
+\[ [H',P] = 0 \]
+
+\[ P m_{\lambda} = |\lambda| m_{\lambda} \]
+
+\[ H' = 2\beta D\left(\frac1\beta\right). \]
+<p>従って $\alpha=1/\beta$ とすると $J_\lambda\psi_0$ のエネルギーは $E_0+2\beta E_\lambda(1/\beta)+(1-\beta(N-1))|\lambda|$ です．</p>
+<h3 id="s3-4">3.4　二つの内積の違い</h3><p>円周上の波動関数の内積から，次の重み付き内積が得られます．</p>
+
+\[ W_N(z)=\prod_{i&lt;j}|z_i-z_j|^{2\beta},\quad d\mu_N=\prod_{j=1}^N\frac{d\theta_j}{2\pi},\quad (F,G)_{N,\beta}=\int_{\mathbb T^N}\overline{F(z)}G(z)W_N(z)\,d\mu_N. \]
+<p>実係数なら $\overline{F(z)}=F(z^{-1})$ です．また $H=W_N^{-1}\sum_i D_i(W_N D_i)$ なので部分積分により $(F,HG)_{N,\beta}=\sum_i(D_iF,D_iG)_{N,\beta}$ です．衝突面を幅 $\varepsilon$ だけ除くと境界項は $O(\varepsilon^{2\beta})$ で消えます．従って固有値が異なれば直交します．異なる次数の直交性は全変数の一斉回転からも従います．</p>
+<p>縮退を含む直交性については筧<span class="cite">［<a href="#ref9">9</a>］</span>を参照してください．ただし，共通の直交基底をもっていても，二つの内積が一つの定数倍で結ばれるとは限りません．例えば $N=1$ で $1,p_1$ の円周ノルムの二乗はともに $1$，組合せ論的な値は $1,\alpha$ です．この違いを保ったまま積分表示を導きましょう．</p>
+</section><section id="ch4"><h2><span>第4章</span>Selberg 型積分と長方形の分割</h2><h3 id="s4-1">4.1　区間上の積分と円周上の積分</h3><p>Euler のベータ積分に変数間の差の積を加えたものが Selberg 積分です．ここでは $a,b,\beta&gt;0$ とします．この範囲では差の積は有界で，両端の冪も可積分です．次の評価公式を引用します<span class="cite">［<a href="#ref10">10</a>］</span>．</p>
+
+\[ \begin{aligned}S_r(a,b,\beta)&amp;=\int_{[0,1]^r}\prod_i t_i^{a-1}(1-t_i)^{b-1}\prod_{i&lt;j}|t_i-t_j|^{2\beta}\,d^rt\\&amp;=\prod_{j=0}^{r-1}\frac{\Gamma(a+j\beta)\Gamma(b+j\beta)\Gamma(1+(j+1)\beta)}{\Gamma(a+b+(r+j-1)\beta)\Gamma(1+\beta)}.\end{aligned} \]
+<p>$r=1$ で $B(a,b)$，$\beta\to0^+$ で $B(a,b)^r$ に戻ります．相互作用が積分値にどう入るか，$r=2,\ a=b=1$ で確かめてみます．対角線で正方形を二分すると</p>
+
+\[ 2\int_0^1dt\int_0^t(t-u)^{2\beta}du=\frac{2}{(2\beta+1)(2\beta+2)} \]
+<p>となり，積公式に $\Gamma(x+1)=x\Gamma(x)$ を使った結果と一致します．</p>
+<p>前章の内積で現れるのは円周版の Dyson 積分<span class="cite">［<a href="#ref10">10</a>，<a href="#ref11">11</a>］</span>です．測度には $1/r!$ を含めません．</p>
+
+\[ Z_{r,\beta}=\int_{\mathbb T^r}W_r\,d\mu_r=\frac{\Gamma(1+r\beta)}{\Gamma(1+\beta)^r}. \]
+<p>例えば $r=2$ では角度差だけを残すと $2^{2\beta}\pi^{-1}\int_0^\pi\sin^{2\beta}u\,du$ となり，ベータ積分とガンマ関数の倍角公式で上式が得られます．以下の証明で必要なのは $0&lt;Z_{r,\beta}&lt;\infty$ だけです．</p>
+<h3 id="s4-2">4.2　複素冪の枝と積分路</h3><p>正整数 $r,s$ に対し $M(z)=(z_1\cdots z_r)^s$ と置き，次の線形汎関数を考えます．</p>
+
+\[ \mathcal I_{r,s}[F]=\frac1{Z_{r,\beta}}\int_{\mathbb T^r}M(z)^{-1}F(z)W_r(z)\,d\mu_r. \]
+<p>$|z_i-z_j|^2=-(z_i-z_j)^2/(z_i z_j)$ です．$\beta$ が正整数なら，$d\theta_i=dz_i/(\mathrm i z_i)$ を用いて次の形に書けます．</p>
+
+\[ \mathcal I_{r,s}[F]=\frac{(-1)^{\beta\binom r2}}{Z_{r,\beta}}\oint\cdots\oint F(z)\prod_{i&lt;j}(z_i-z_j)^{2\beta}\prod_i z_i^{(1-r)\beta-s-1}\frac{dz_i}{2\pi\mathrm i}. \]
+<p>各円は反時計回りです．一つの変数が $r-1$ 個の対に入るので $-(r-1)\beta$，さらに $M^{-1}$ と測度から $-s-1$ が加わります．この場合，積分は Laurent 多項式 $M^{-1}FW_r$ の定数項を取り出す操作です．</p>
+<p>非整数の $\beta$ では，差の冪を個別に複素冪に分けると位相が枝に依存します．複素積分として扱うには枝と積分サイクルの指定が必要です<span class="cite">［<a href="#ref12">12</a>］</span>．本稿では正の実数 $\beta$ に対し，一価な絶対値の重みで定めた $\mathcal I_{r,s}$ を一貫して使います．</p>
+<h3 id="s4-3">4.3　なぜ長方形だけが残るのか</h3><p>$F$ が次数 $d$ なら $z_i\mapsto e^{\mathrm i t}z_i$ で積分は $e^{\mathrm i(d-rs)t}$ 倍されます．従って $d=rs$ 以外の項は消えます．ここから先が一変数の係数抽出と違う点です．</p>
+<p>$\rho=(s^r)$ とします．長さが $r$ 以下のサイズ $rs$ の分割 $\lambda$ では，先頭 $k$ 個の平均は全体の平均 $s$ 以上です．従って $\rho\le_D\lambda$ です．三角性により $r$ 変数で $P_\rho(z;\alpha)=m_\rho(z)=M(z)$ となります．実際，$\rho$ より下の分割はすべて長さが $r$ を超えて消えるからです．</p>
+<p>第3章の固有値の不等式から，同じ次数で $\lambda\ne\rho$ なら $H$ の固有値は $\rho$ のものより大きくなります．そこで $M$ との直交性と $|M|=1$ を使えば</p>
+
+\[ \boxed{\mathcal I_{r,s}[P_\lambda(z;1/\beta)]=\delta_{\lambda,\rho}} \]
+<p>です．長さが $r$ を超える項は特殊化で消えます．この証明では他の分割同士の縮退は問題になりません．</p>
+<p>冒頭の例では $r=2,s=3$ です．サイズ $6$ の分割のうち，二変数で残るのは $(6),(5,1),(4,2),(3,3)$ の四つです．最後の一つだけが $z_1^3z_2^3$ で，ほかの三つはこれと直交します．</p>
+<h3 id="s4-4">4.4　二つの積分表示</h3><p>$\alpha=1/\beta$ とし，$Q_\lambda=P_\lambda/\langle P_\lambda,P_\lambda\rangle_\alpha$ と書きます．第2章の再生核を $P,Q$ で展開し，$z$ 変数で積分します．</p>
+
+\[ \begin{aligned}\mathcal I_{r,s}\left[\prod_{i,j}(1-x_i z_j)^{-\beta}\right]&amp;=\sum_\lambda Q_\lambda(x;\alpha)\mathcal I_{r,s}[P_\lambda(z;\alpha)]\\&amp;=Q_{(s^r)}(x;\alpha).\end{aligned} \]
+<p>形式級数では次数ごとに積分します．有限個の $x_i$ で $\max_i|x_i|&lt;1$ なら一様絶対収束からも交換できます．次に $x$ 側に $\Omega_\alpha$ を作用させると，核の対数は $\sum_{k\ge1}(-1)^{k-1}p_k(x)p_k(z)/k$ に変わります．従って</p>
+
+\[ \mathcal I_{r,s}\left[\prod_{i,j}(1+x_i z_j)\right]=\Omega_\alpha Q_{(s^r)}(x;\alpha)\ \propto\ J_{(r^s)}(x;\beta). \]
+<p>例えば $r=1,s=2$ では単に $z^2$ の係数を取ります．前者は $(\beta^2p_1^2+\beta p_2)/2$，後者は $e_2=(p_1^2-p_2)/2$ です．同じ積分で横二箱と縦二箱の両方が得られました．</p>
+</section><section id="ch5"><h2><span>第5章</span>Virasoro 代数と特異ベクトル</h2><h3 id="s5-1">5.1　最高ウェイト表現と Verma 加群</h3><p>Virasoro 代数の基底を $L_n$（$n\in\mathbb Z$）と中心元 $C$ とし，交換関係を</p>
+
+\[ [L_m,L_n]=(m-n)L_{m+n}+\frac{m^3-m}{12}\delta_{m+n,0}C,\qquad [C,L_n]=0 \]
+<p>とします．$C$ がスカラー $c$ として作用し，次の非零ベクトル $v$ で生成される表現を最高ウェイト表現と呼びます．</p>
+
+\[ L_0v=hv,\qquad L_nv=0\quad(n&gt;0). \]
+<p>これらの条件と交換関係だけから作った普遍的な表現が Verma 加群 $M(c,h)$ です．普遍包絡代数を $C-c,L_0-h,L_1,L_2,\ldots$ が生成する左イデアルで割ることで構成できます．この構成と最高ウェイト表現の一般論については Kac ら<span class="cite">［<a href="#ref13">13</a>］</span>を参照してください．PBW 定理により</p>
+
+\[ L_{-\lambda_1}\cdots L_{-\lambda_\ell}v,\qquad \lambda_1\ge\cdots\ge\lambda_\ell&gt;0 \]
+<p>が空積を含めて基底です．$[L_0,L_{-k}]=kL_{-k}$ なので $L_0$ 固有値は $h+|\lambda|$ です．この差をレベルといい，レベル $d$ の次元は $d$ の分割数です．</p>
+<h3 id="s5-2">5.2　可約性をどう判定するか</h3><p>正のレベルにある非零の $L_0$ 固有ベクトル $\chi$ で，すべての $n&gt;0$ について $L_n\chi=0$ を満たすものを特異ベクトルと呼びます．$[L_1,L_n]=(1-n)L_{n+1}$ なので $L_1,L_2$ だけを調べれば十分です．</p>
+<p>特異ベクトルが生成する部分加群は，そのレベルより下を含まないので真部分加群です．逆に非零の真部分加群を取ります．各元の有限個のレベル成分は $L_0$ の多項式による補間で個別に取り出せます．最小レベルの非零成分は $v$ の倍数ではあり得ず，正のモードを作用させるとレベルが下がるので零になります．従って Verma 加群が既約であることと，正のレベルに特異ベクトルが存在しないことは同値です．</p>
+<p>一方，直和分解した場合，レベル零は一次元なので一方の成分が $v$ を含み，それだけで全体を生成します．この意味で Verma 加群は可約でも直既約です．共形場理論では特異ベクトルが生成する部分加群を除いた商表現が重要です<span class="cite">［<a href="#ref14">14</a>，<a href="#ref15">15</a>］</span>．</p>
+<h3 id="s5-3">5.3　レベル 1 と 2 の例</h3><p>$L_1L_{-1}v=2hv$ なのでレベル $1$ で特異ベクトルがあるのは $h=0$ のときです．次に $\chi=(L_{-1}^2+uL_{-2})v$ と置きます．交換関係から</p>
+
+\[ \begin{aligned}L_1L_{-1}^2v&amp;=2(L_0L_{-1}+L_{-1}L_0)v=(4h+2)L_{-1}v,\\L_2L_{-1}^2v&amp;=3(L_1L_{-1}+L_{-1}L_1)v=6hv.\end{aligned} \]
+<p>$L_1L_{-2}v=3L_{-1}v$，$L_2L_{-2}v=(4h+c/2)v$ を合わせると</p>
+
+\[ 4h+2+3u=0,\qquad 6h+(4h+c/2)u=0. \]
+<p>従って $16h^2+(2c-10)h+c=0$ です．$c=1-6(\sqrt\beta-1/\sqrt\beta)^2$ と書くと，二組の解は</p>
+
+\[ (h,u)=\left(\frac{3\beta-2}{4},-\beta\right),\quad \left(\frac{3/\beta-2}{4},-1/\beta\right) \]
+<p>です．$\beta=1$ では二組が一致します．</p>
+</section><section id="ch6"><h2><span>第6章</span>特異ベクトルと Jack 多項式の対応</h2><h3 id="s6-1">6.1　自由ボソン表示を固定する</h3><p>Mimachi–Yamada<span class="cite">［<a href="#ref1">1</a>，<a href="#ref2">2</a>］</span>の対応を，正の実数 $\beta$ に対して Fock 空間で示します．$q=\sqrt{2\beta}$，$A=q/2-1/q$ と置きます．ここで $q$ は変形パラメータではありません．</p>
+
+\[ [a_m,a_n]=m\delta_{m+n,0},\qquad a_0|a\rangle=a|a\rangle,\qquad a_n|a\rangle=0\quad(n&gt;0). \]
+<p>$\mathcal F_a=\mathbb C[a_{-1},a_{-2},\ldots]|a\rangle$ では $a_n=n\partial/\partial a_{-n}$（$n&gt;0$）です．生成演算子を左に置く正規順序を用いて</p>
+
+\[ L_n=\frac12\sum_{k\in\mathbb Z}:a_{n-k}a_k:-A(n+1)a_n \]
+<p>とします．この自由ボソン表示<span class="cite">［<a href="#ref12">12</a>］</span>の中心電荷と最高ウェイトは $c=1-12A^2$，$h(a)=a(a-2A)/2$ です．実際，二次部分を $T_n$ と書くと $[T_m,a_n]=-na_{m+n}$ です．従って $[T_m,T_n]-(m-n)T_{m+n}$ は全モードと可換で，次数から $m+n=0$ のときだけ定数が残ります．$m&gt;0$ で真空に作用させて $2mT_0$ の寄与を引くと $\frac12\sum_{k=1}^{m-1}k(m-k)=(m^3-m)/12$ です．一次項同士の交換子が $-A^2(m^3-m)$ を加え，交差項は $(m-n)$ 倍の一次項を与えます．</p>
+<p>以後，運動量の符号を次のように選びます．</p>
+
+\[ a=A+\frac{rq}{2}-\frac{s}{q},\qquad h(a)=h_{r,s}=\frac{(r\beta-s)^2-(\beta-1)^2}{4\beta}. \]
+<p>$a$ と $2A-a$ は同じウェイトを与えますが，Verma 加群から $v\mapsto|a\rangle$ で定まる準同型の振る舞いは異なります．例えば $L_{-1}|a\rangle=a\,a_{-1}|a\rangle$ は $a=0$ で消えます．以下では Fock 空間内で直接ベクトルを構成します．</p>
+<h3 id="s6-2">6.2　円周積分でベクトルを作る</h3><p>スクリーニング積分<span class="cite">［<a href="#ref12">12</a>，<a href="#ref16">16</a>］</span>に現れる生成演算子の指数関数を使い，</p>
+
+\[ U(z)=\exp\left(q\sum_{k\ge1}\frac{a_{-k}p_k(z)}k\right),\qquad |\chi_{r,s}\rangle=\mathcal I_{r,s}[U(z)]|a\rangle \]
+<p>と置きます．指数関数を展開すると，$a_{-k}$ と $p_k(z)$ は必ず一緒に現れます．従って一斉回転の議論でレベル $rs$ だけが残り，無限級数は有限和になります．</p>
+<h3 id="s6-3">6.3　正のモードが消えることの証明</h3><p>$n&gt;0$ に対して正規順序をほどきます．</p>
+
+\[ L_n=\sum_{k\ge1}a_{-k}a_{n+k}+\frac12\sum_{k=1}^{n-1}a_ka_{n-k}+(a-A(n+1))a_n. \]
+<p>$a_kU|a\rangle=q p_k(z)U|a\rangle$（$k&gt;0$）より，$p_j=p_j(z)$ と略して</p>
+
+\[ L_nU|a\rangle=\left[q\sum_{k\ge1}a_{-k}p_{n+k}+\beta\sum_{k=1}^{n-1}p_kp_{n-k}+\{n-s+\beta(r-n)\}p_n\right]U|a\rangle. \]
+<p>最後の係数は $q(a-A(n+1))=r\beta-s-n(\beta-1)$ です．この三項が積分で消える仕組みを見ましょう．$B=M^{-1}W_r$，$D_i=-\mathrm i\partial_{\theta_i}$ とします．周期性と第3章の衝突面での評価から</p>
+
+\[ 0=\int_{\mathbb T^r}\sum_i D_i\big(z_i^n B U\big)\,d\mu_r. \]
+<p>$D_i$ が $U$ に作用すると $D_iU=q\sum_{k\ge1}a_{-k}z_i^kU$ です．$z_i^n M^{-1}$ からは $(n-s)z_i^nM^{-1}$ が出ます．残る重みの寄与は</p>
+
+\[ \begin{aligned}\sum_i z_i^n\frac{D_iW_r}{W_r}&amp;=\beta\sum_{i&lt;j}\frac{(z_i^n-z_j^n)(z_i+z_j)}{z_i-z_j}\\&amp;=\beta\left[(r-n)p_n+\sum_{k=1}^{n-1}p_kp_{n-k}\right].\end{aligned} \]
+<p>最後の等号では，差の商を展開して両端の項から $(r-1)p_n$ を得ます．中間項は $\sum_{k=1}^{n-1}\sum_{i\ne j}z_i^kz_j^{n-k}$ なので，対角項を引くと $-(n-1)p_n$ が加わります．従って全微分の積分を真空に作用させると，ちょうど $Z_{r,\beta}L_n|\chi_{r,s}\rangle$ に一致し，すべての $n&gt;0$ で零です．</p>
+<h3 id="s6-4">6.4　二つの辞書と非零性</h3><p>生成演算子の単項式を，次の置換を積に延長して対称関数に移します．真空は $1$ に送ります．</p>
+
+\[ \Phi(a_{-k})=\frac q2p_k(x),\qquad \widetilde\Phi(a_{-k})=\frac{(-1)^{k-1}}q p_k(x). \]
+<p>$\Phi$ では指数の係数が $q^2/2=\beta$，$\widetilde\Phi$ では $(-1)^{k-1}$ になるので，第4章の二つの核がそのまま現れます．</p>
+
+\[ \boxed{\begin{aligned}\Phi(|\chi_{r,s}\rangle)&amp;=Q_{(s^r)}(x;1/\beta)\propto J_{(s^r)}(x;1/\beta),\\\widetilde\Phi(|\chi_{r,s}\rangle)&amp;\propto J_{(r^s)}(x;\beta).\end{aligned}} \]
+<p>右辺は対称関数環で非零です．これで積分が零ベクトルを与える可能性も排除でき，特異性の証明が完了しました．有限変数でレベル $rs$ 全体を忠実に表すには $rs$ 変数あれば十分です．長方形の式だけを非零に保つには，上段は $r$ 変数，下段は $s$ 変数で足ります．</p>
+<h3 id="s6-5">6.5　レベル 2 で二通りの計算を照合する</h3><p>$r=1,s=2$ では $a=q-3/q$ です．積分は $z^2$ の係数なので</p>
+
+\[ |\chi_{1,2}\rangle=\frac12(q^2a_{-1}^2+qa_{-2})|a\rangle. \]
+<p>一方，$L_{-1}^2|a\rangle=(a^2a_{-1}^2+a a_{-2})|a\rangle$，$L_{-2}|a\rangle=(a_{-1}^2/2+(a+A)a_{-2})|a\rangle$ です．第5章の解を代入すると</p>
+
+\[ (L_{-1}^2-\beta^{-1}L_{-2})|a\rangle=\frac{2(\beta-1)(\beta-2)}{\beta^2}\,|\chi_{1,2}\rangle \]
+<p>となります．例えば $a_{-1}^2$ の係数は $a^2-1/(2\beta)=2(\beta-1)(\beta-2)/\beta$ です．$\beta=1,2$ では Verma 加群のこの特異ベクトルの像が消えますが，積分で作った Fock 空間の特異ベクトルは消えません．両者を区別する必要が具体的に見える例です．</p>
+<aside><strong>まとめ</strong><br>長方形が現れる理由は，積分の変数の数が行数 $r$ を，因子 $M^{-1}$ が各行の長さ $s$ を指定することにあります．同じ積分を，Jack 基底では一つの成分を選ぶ操作として，Virasoro 代数では正のモードを全微分に変える操作として読みました．</aside></section><section id="refs"><h2>参考文献</h2><ol><li id="ref1">三町勝久, 山田泰彦, “Singular vectors of Virasoro algebra in terms of Jack symmetric polynomials”, 数理解析研究所講究録, <strong>919</strong> (1995), 68-78.</li>
+<li id="ref2">K. Mimachi, Y. Yamada, “Singular vectors of the Virasoro algebra in terms of Jack symmetric polynomials”, Commun. Math. Phys. <strong>174</strong> (1995), 447-455.</li>
+<li id="ref3">白石潤一, 『量子可積分系入門 Lectures on Quantum Integrable Systems』, サイエンス社, 2003.</li>
+<li id="ref4">柳田伸太郎, 『量子可積分系と対称函数』, <a href="https://www.math.nagoya-u.ac.jp/~yanagida/doc/20101118.pdf">https://www.math.nagoya-u.ac.jp/~yanagida/doc/20101118.pdf</a></li>
+<li id="ref5">J. Shiraishi, H. Kubo, H. Awata, S. Odake,
+“A quantum deformation of the Virasoro algebra and the Macdonald symmetric functions”, Lett. Math. Phys. <strong>38</strong> (1996), 33-51.</li>
+<li id="ref6">N. J. Vilenkin, A. U. Klimyk, “Symmetric Polynomials and Symmetric Functions”, in “Representation of Lie Groups and Special Functions: Recent Advances”, 67-184, Springer, 1995.</li>
+<li id="ref7">I. G. Macdonald, “Symmetric functions and Hall polynomials”, 2nd ed., Oxford Univ. Press, 1995.</li>
+<li id="ref8">R. P. Stanley, “Some combinatorial properties of Jack symmetric functions”, Adv. Math. <strong>77</strong> (1989), 76-115.</li>
+<li id="ref9">筧三郎, 『$1/r^2$ 型相互作用模型の周辺』, 数理解析研究所講究録, <strong>1005</strong> (1997), 72-94.</li>
+<li id="ref10">P. J. Forrester and S. O. Warnaar, “The importance of the Selberg integral”, Bull. Amer. Math. Soc. 45 (2008), 489–534. <a href="https://arxiv.org/abs/0710.3981">https://arxiv.org/abs/0710.3981</a></li>
+<li id="ref11">三町勝久, 『ダイソンからマクドナルドまで - マクドナルド多項式入門 -』, 『代数学百科 I 群論の進化』, 335-437, 朝倉書店, 2004.</li>
+<li id="ref12">A. Tsuchiya, Y. Kanie, “Fock Space Representations of the Virasoro Algebra - Intertwining Operators -”, Publ. RIMS, Kyoto Univ. <strong>22</strong> (1986), 259-327.</li>
+<li id="ref13">Victor G. Kac, Ashok K. Raina, and Natasha Rozhkovskaya. “Bombay lectures on highest weight representations of infinite dimensional Lie algebras”, World scientific, 2013.</li>
+<li id="ref14">疋田泰章, 『共形場理論入門 : 基礎からホログラフィへの道』, 講談社, 2020.</li>
+<li id="ref15">Philippe Di Francesco, Pierre Mathieu, and David Sénéchal. 
+“Conformal field theory”, Springer Science &amp; Business Media, 2012.</li>
+<li id="ref16">H. Awata, “Hidden Algebraic Structure of the Calogero–Sutherland Model, Integral Formula for Jack Polynomial and Their Relativistic Analog”, in “Calogero–Moser–Sutherland Models”, 23-35, Springer, 2000.</li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月28日</dt><dd>初稿を作成．HTML 化に際し，二つの内積の違い，円周積分による長方形の抽出，特異ベクトルの構成とレベル 2 の計算を補いました．本文の引用箇所と参考文献を整理しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
