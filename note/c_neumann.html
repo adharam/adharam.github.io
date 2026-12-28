@@ -159,14 +159,27 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
  \int_{u_0}^{u}\frac{z\,dz}{\mu}+\int_{v_0}^{v}\frac{z\,dz}{\mu}&=-2t .
  \end{aligned}}
 \]
-<p>積分の端点には $\mu$ の符号も含めます．折り返し点では曲線のもう一方の枝へ進みます．時刻 $t$ を与え，この二式から二つの端点を求めるのが <strong>Abel 積分の逆問題</strong>です．得られた $u,v$ を第3章の逆変換に代入し，初期条件から符号を連続的に追えば，球面上の軌道が復元できます．</p><h3>球面上の座標を超楕円関数で書く</h3>
+<h3>二つの積分の値から二点を求める ―― Jacobi の逆問題</h3>
+<p>時刻 $t$ を指定すると，二つの積分の和はそれぞれ $0$ と $-2t$ に決まります．この二つの値から，超楕円曲線 $C$ 上の二点 $P_u=(u,\mu_u)$，$P_v=(v,\mu_v)$ を求めるのが，本稿でいう <strong>Abel 積分の逆問題（Jacobi の逆問題）</strong>です．積分の上端は曲線上の点なので，$u,v$ の値に加えて平方根の枝も指定します．</p>
+<p>なぜ二つの積分を連立させるのでしょうか．種数1の楕円曲線では，一つの積分の値から曲線上の一点を求めます．種数2の曲線 $C$ では，独立な正則微分が二つあり，本稿では</p>
+\[
+ \omega_1=\frac{dz}{\mu},\qquad \omega_2=\frac{z\,dz}{\mu}
+\]
+<p>を選びました．それぞれの微分を初期の二点から現在の二点まで積分し，二点分を足した値を $w_1,w_2$ とします．積分経路を変えると閉曲線に沿う積分（周期）だけ値がずれるので，周期の差を同一視します．こうして得られる $(w_1,w_2)$ の属する空間が，曲線 $C$ の Jacobi 多様体です．</p>
+<p>順序を区別しない二点の組 $\{P_u,P_v\}$ から Jacobi 多様体の一点を求める写像を <strong>Abel–Jacobi 写像</strong>と呼びます．初期の二点を基準にとると，Neumann 系の運動はこの写像によって</p>
+\[
+ (w_1(t),w_2(t))=(0,-2t)\qquad \text{（周期を除いて）}
+\]
+<p>という直線運動に移ります．逆向きにたどれば，一般の値に対して二点の組が一意に決まります．実際の運動では $a_1&lt;u&lt;a_2&lt;v&lt;a_3$ という区間の違いから二点を区別できます．第3章の逆変換に $u,v$ を代入し，初期条件に合わせて各 $x_i$ の符号を追うと，球面上の軌道が復元できます．</p>
+<h3>球面上の座標を超楕円関数で書く</h3>
 <p>二次曲面の幾何とスペクトル理論の関係については Moser の論考<a class="cite" id="c4" href="#r4">[4]</a>が，超楕円曲線の Jacobi 多様体を用いた解法については Mumford の『Tata Lectures on Theta II』<a class="cite" id="c5" href="#r5">[5]</a>が参考になります．では，逆問題を解いて得られる関数は，球面上の位置とどのように結びつくのでしょうか．</p>
 <p>Shigeki Matsutani（松谷）<a class="cite" id="c6" href="#r6">[6]</a>は，超楕円 $\mathrm{al}$ 関数を使ってこの問いに答えています．第3章で $Q(z)$ の分子に現れた二次式を，時刻 $t$ を明記して $U(z,t)=(z-u(t))(z-v(t))$ と置きます．第3章で導いた球面楕円座標 $(u,v)$ から直交座標 $x_i$ への逆変換は，$U$ を用いると</p>
 \[
  x_i(t)^2=\frac{U(a_i,t)}{A'(a_i)}
 \]
 <p>と書けます．多項式 $U(z,t)$ の零点 $u(t),v(t)$ は時間とともに動きますが，分岐点 $a_i$ は固定されています．$U(a_i,t)$ の平方根を分岐点に応じた定数で規格化し，二つの Abel 積分の値を変数として表した関数が，松谷論文で用いられる $\mathrm{al}$ 関数です．平方根の枝は初期条件に合わせます．</p>
-<p>初期時刻から測った Abel 積分の和は，$dz/\mu$ に対しては $0$，$z\,dz/\mu$ に対しては $-2t$ です．したがって，二つの Abel 座標は初期値から $(0,-2t)$ だけ移動します．松谷論文の定理10を種数2の場合に適用すると，Abel 座標が描く直線に沿って三つの $\mathrm{al}$ 関数を評価することで，質点の位置 $(x_1(t),x_2(t),x_3(t))$ が得られます．</p>
+<p>ここで $U(z,t)$ は $u(t)$ と $v(t)$ を入れ替えても変わりません．したがって，位置の二乗 $x_i(t)^2$ を求めるには，Jacobi の逆問題で得られる二点に順序を付ける必要がありません．松谷論文の定理10を本稿の記号で読むと，Abel 座標が描く直線に沿って三つの $\mathrm{al}$ 関数を評価することで，質点の位置が得られます．</p>
+<aside><strong>さらに読むには</strong><br>Neumann 系と超楕円 $\mathrm{al}$ 関数の関係については，松谷茂樹氏の英文著書<a class="cite" id="c13" href="#r13">[13]</a>の第4.2.4.3節に解説があります．楕円関数から超楕円関数への一般化を日本語で学ぶには，同氏の『超楕円関数への招待』<a class="cite" id="c14" href="#r14">[14]</a>の第3章から第5章が参考になります．</aside>
 </section><section id="ch5"><h2><span>第5章</span>量子化すると Lamé 方程式が現れるか</h2>
 <h3>球面上の自由粒子と三次元の調和多項式</h3>
 <p>水素原子の波動関数を動径部分と角度部分に分けると，角度部分は単位球面 $S^2$ 上の自由粒子と同じ固有値問題を満たします．質量と $\hbar$ を1とすると，</p>
@@ -299,7 +312,8 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <li id="r7">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp．<a href="https://sigma-journal.com/2006/Paper071/sigma06-071.pdf">第1節，式 (1.1)，(1.3) および第4節</a>． <a href="#c7">↩</a></li>
 <li id="r8">K. K. Uhlenbeck, <a href="https://celebratio.org/Uhlenbeck_K/article/517/#:~:text=Equivariant%20harmonic%20maps%20into%20spheres">Equivariant harmonic maps into spheres</a>, in <i>Harmonic Maps</i>, Lecture Notes in Mathematics <b>949</b>, Springer (1982), 146–158． <a href="#c8">↩</a></li><li id="r9">J. Liouville, <a href="https://eudml.org/doc/235329">Sur quelques cas particuliers où les équations du mouvement d’un point matériel peuvent s’intégrer; second mémoire</a>, <i>Journal de mathématiques pures et appliquées</i>, 1re série, <b>12</b> (1847), 410–444．特に第19項，441–442頁．<a href="https://www.numdam.org/item/JMPA_1846_1_11__345_0.pdf">第一論文</a>は同誌 <b>11</b> (1846), 345–378． <a href="#c9">↩</a></li>
 <li id="r10">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1704.00030">Orbits in the Problem of Two Fixed Centers on the Sphere</a>, <i>Regular and Chaotic Dynamics</i> <b>22</b> (2017), 520–542．序論および同論文の文献 [25]， [27]． <a href="#c10">↩</a></li>
-<li id="r11">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1810.12028">Equivalence between Type I Liouville dynamical systems in the plane and the sphere</a>, arXiv:1810.12028 (2018)．<a href="https://arxiv.org/pdf/1810.12028#page=4">第4頁</a>． <a href="#c11">↩</a></li><li id="r12">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．本稿の球面楕円座標は同論文の <i>ellipsoidal coordinates</i> に対応します．同論文の <i>Lamé coordinates</i> はその退化例の一つです． <a href="#c12">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>大円，拘束力，変数分離に使う用語などの脚注を加えました．Rosochatius 系との比較を通じて，拘束力の係数と八分球の境界の違いを説明しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>初稿を執筆し，HTML版を公開しました．第4章に超楕円 $\mathrm{al}$ 関数による軌道の表示を加えました．第5章では，球面上の自由粒子から Lamé 方程式を導く過程を補い，$S^2$ の Neumann 系と $S^3$ の自由粒子を含む分離方程式の特異点を表にまとめました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="r11">M. A. González León, J. Mateos Guilarte and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1810.12028">Equivalence between Type I Liouville dynamical systems in the plane and the sphere</a>, arXiv:1810.12028 (2018)．<a href="https://arxiv.org/pdf/1810.12028#page=4">第4頁</a>． <a href="#c11">↩</a></li><li id="r12">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．本稿の球面楕円座標は同論文の <i>ellipsoidal coordinates</i> に対応します．同論文の <i>Lamé coordinates</i> はその退化例の一つです． <a href="#c12">↩</a></li><li id="r13">S. Matsutani, <a href="https://doi.org/10.1007/978-981-97-8163-8"><i>The Weierstrass Sigma Function in Higher Genus and Applications to Integrable Equations</i></a>, Springer Monographs in Mathematics, Springer Nature Singapore (2025)．§4.2.4.3 “Neumann System and Hyperelliptic al Function”． <a href="#c13">↩</a></li>
+<li id="r14">松谷茂樹『<a href="https://www.kindaikagaku.co.jp/book_list/detail/9784764907003/">超楕円関数への招待</a>』近代科学社，2024年．第4章「超楕円関数論」，第5章「超楕円関数の応用」． <a href="#c14">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>大円，拘束力，変数分離に使う用語などの脚注を加えました．Rosochatius 系との比較を通じて，拘束力の係数と八分球の境界の違いを説明しました．第4章に Jacobi の逆問題と Abel–Jacobi 写像の説明を加え，松谷茂樹氏の著書2冊を紹介しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>初稿を執筆し，HTML版を公開しました．第4章に超楕円 $\mathrm{al}$ 関数による軌道の表示を加えました．第5章では，球面上の自由粒子から Lamé 方程式を導く過程を補い，$S^2$ の Neumann 系と $S^3$ の自由粒子を含む分離方程式の特異点を表にまとめました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
