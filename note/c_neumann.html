@@ -45,36 +45,36 @@ html{scroll-padding-top:4.3rem}
 </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>球面上の振動子はなぜ解けるのか</h1><p class="subtitle">—— C. Neumann 系の保存量と変数分離</p><div class="meta">著者　adhara_mathphys　｜　執筆日　<time datetime="2026-12-28">2026年12月28日</time></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
-<p>水素原子の Schrödinger 方程式を球座標で解くと，角度の部分には球面調和関数が現れます．古典力学に戻って，この角度の部分に対応する自由な質点を単位球面上に走らせてみましょう．軌道は大円です．角運動量が一定なので，質点は原点を通る一つの平面から出られません．</p>
-<p>ここで，三つの座標軸の方向に，それぞれ強さの違うばねの力を加えます．すると角運動量の向きは刻々と変わります．それでも，軌道を積分によって求めることができます．何が角運動量の役割を引き受けるのでしょうか．</p>
-<p>今回は，Carl Neumann が1859年に研究したこの問題<a class="cite" id="c1" href="#r1">[1]</a>を，二次元球面 $S^2$ 上で考えます．</p>
-</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面の拘束</a><a href="#ch2">2　保存量</a><a href="#ch3">3　球面楕円座標</a><a href="#ch4">4　Abel 積分</a><a href="#ch5">5　量子系</a><a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">三つの振動子を球面に閉じ込める</a></li><li><a href="#ch2">角運動量から保存量を組み立てる</a></li><li><a href="#ch3">球面楕円座標はどこから出てくるか</a></li><li><a href="#ch4">二つの座標の時計を合わせる</a></li><li><a href="#ch5">量子化すると Lamé 方程式が現れるか</a></li></ol><a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>三つの振動子を球面に閉じ込める</h2>
+<p>水素原子の Schrödinger 方程式を球座標で解くと，角度の部分には球面調和関数が現れます．角度方向の運動に対応する古典力学の問題として，単位球面上を自由に動く質点を考えます．初速度が零でなければ，軌道は大円です．角運動量が一定なので，質点は原点を通る一つの平面から出られません．</p>
+<p>ここで，三つの座標軸の方向に，それぞれ強さの違うばねの力を加えます．すると一般には角運動量の向きが時間とともに変わります．それでも，軌道を積分によって求めることができます．何が角運動量の役割を引き受けるのでしょうか．</p>
+<p>本稿では，Carl Neumann が1859年に研究した球面上の振動子の問題<a class="cite" id="c1" href="#r1">[1]</a>を，二次元球面 $S^2$ 上で考えます．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面の拘束</a><a href="#ch2">2　保存量</a><a href="#ch3">3　球面楕円座標</a><a href="#ch4">4　Abel 積分</a><a href="#ch5">5　量子系</a><a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">三つの振動子を球面に閉じ込める</a></li><li><a href="#ch2">角運動量から保存量を組み立てる</a></li><li><a href="#ch3">球面楕円座標はどこから出てくるか</a></li><li><a href="#ch4">Abel 積分から時間発展を求める</a></li><li><a href="#ch5">量子化すると Lamé 方程式が現れるか</a></li></ol><a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>三つの振動子を球面に閉じ込める</h2>
 <p>質量を1とし，位置を $\boldsymbol x=(x_1,x_2,x_3)$，速度を $\boldsymbol p=\dot{\boldsymbol x}$ とします．エネルギーは</p>
 \[
  H=\frac12\sum_{i=1}^3(p_i^2+a_ix_i^2),\qquad a_1&lt;a_2&lt;a_3
 \]
-<p>です．$a_i$ が正なら，ここまでは独立な三つの調和振動子です．ところが，球面上を動くためには</p>
+<p>です．$a_i$ が正なら，球面の拘束を課す前の系は，互いに独立な三つの調和振動子からなります．ところが，球面上を動くためには</p>
 \[
  \boldsymbol x^2=1,\qquad \boldsymbol x\cdot\boldsymbol p=0
 \]
-<p>を満たさねばなりません．二つ目の式は一つ目を時間微分したものです．球面から受ける垂直抗力を $\Lambda\boldsymbol x$ と書くと，</p>
+<p>を満たす必要があります．位置の制約 $\boldsymbol x^2=1$ を時間微分すると，速度が球面に接する条件 $\boldsymbol x\cdot\boldsymbol p=0$ が得られます．球面から受ける垂直抗力を $\Lambda\boldsymbol x$ と書くと，</p>
 \[
  \dot p_i=-a_ix_i+\Lambda x_i,\qquad
  \Lambda=\sum_i a_ix_i^2-\sum_i p_i^2 .
 \]
 <p>最後の式は $\boldsymbol x\cdot\boldsymbol p=0$ をもう一度微分すれば得られます．一つの成分を動かすと，$\Lambda$ を通じて残りの二つの加速度も変わります．各方向のエネルギーを別々に保存することはできません．</p>
 <h3>一つの大円に限ってみる</h3>
-<p>初めに $x_3=p_3=0$ とすれば，その後も両者は零です．そこで $x_1=\cos\theta,\ x_2=\sin\theta$ と置くと，</p>
+<p>初めに $x_3=p_3=0$ とすれば，運動方程式から，すべての時刻で $x_3=p_3=0$ が保たれます．そこで $x_1=\cos\theta,\ x_2=\sin\theta$ と置くと，</p>
 \[
  H-\frac{a_1}{2}=\frac{\dot\theta^2}{2}
  +\frac{a_2-a_1}{2}\sin^2\theta .
 \]
-<p>$\theta=0$ の近くでは角振動数 $\sqrt{a_2-a_1}$ の微小振動です．三つの $a_i$ に同じ定数を加えても，球面上ではエネルギーの原点がずれるだけです．この例にも係数の差だけが現れています．</p></section><section id="ch2"><h2><span>第2章</span>角運動量から保存量を組み立てる</h2>
+<p>$\theta=0$ の近くでは角振動数 $\sqrt{a_2-a_1}$ の微小振動です．三つの $a_i$ に同じ定数を加えても，球面上ではエネルギーの原点がずれるだけです．微小振動の角振動数が係数の差だけで決まるのも，このためです．</p></section><section id="ch2"><h2><span>第2章</span>角運動量から保存量を組み立てる</h2>
 <p>大円上という制限を外します．角運動量の成分を $L_{ij}=x_ip_j-x_jp_i$ と書いて時間微分すると，垂直抗力の項が消えます．</p>
 \[
  \dot L_{ij}=(a_i-a_j)x_ix_j .
 \]
-<p>右辺に係数の差が掛かっています．そこで $L_{ij}$ を二乗してからこの差で割り，$i$ を固定して足してみます．</p>
+<p>右辺に係数の差が掛かっています．そこで $L_{ij}$ を二乗してから$a_i-a_j$ で割り，$i$ を固定して $j\ne i$ について和をとります．</p>
 \[
  \begin{aligned}
  \frac{d}{dt}\sum_{j\ne i}\frac{L_{ij}^2}{a_i-a_j}
@@ -84,7 +84,7 @@ html{scroll-padding-top:4.3rem}
  &=-2x_ip_i=-\frac{d}{dt}x_i^2 .
  \end{aligned}
 \]
-<p>ちょうど $x_i^2$ の変化で補えます．こうして得られるのが <strong>Uhlenbeck の積分</strong>です<a class="cite" id="c2" href="#r2">[2]</a>．</p>
+<p>したがって，この和に $x_i^2$ を加えると時間微分が零になります．こうして得られるのが <strong>Uhlenbeck の積分</strong>です<a class="cite" id="c2" href="#r2">[2]</a>．</p>
 \[
  \boxed{F_i=x_i^2+\sum_{j\ne i}\frac{L_{ij}^2}{a_i-a_j}}
 \]
@@ -92,13 +92,13 @@ html{scroll-padding-top:4.3rem}
 \[
  \sum_i F_i=1,\qquad \sum_i a_iF_i=2H .
 \]
-<p>ここで $\sum_{i&lt;j}L_{ij}^2=\boldsymbol p^2$ を使いました．二自由度なので，例えば $H$ と $F_1$ が独立で，Poisson 括弧が零なら十分です．後者は $\dot F_1=0$ そのものです．前者は北極 $\boldsymbol x=(0,0,1)$ で確かめられます．この点では</p>
+<p>ここで $\sum_{i&lt;j}L_{ij}^2=\boldsymbol p^2$ を使いました．二自由度なので，例えば $H$ と $F_1$ が独立で，Poisson 括弧が零なら十分です．Poisson 括弧は $\{F_1,H\}=\dot F_1=0$ です．$H$ と $F_1$ の独立性を調べるため，北極 $\boldsymbol x=(0,0,1)$ での値を書き下します．</p>
 \[
  H=\tfrac12(p_1^2+p_2^2+a_3),\qquad F_1=\frac{p_1^2}{a_1-a_3}.
 \]
 <p>$p_1p_2\ne0$ なら運動量に関する二つの勾配は平行になりません．関数が実解析的なので，一般点で独立です．これで Liouville 可積分性がわかりました．</p>
 <aside>係数が一致したらどうなるでしょうか．$a_2\to a_1$ のとき $(a_1-a_2)F_1\to L_{12}^2$ です．実際，$a_1=a_2$ では第3軸まわりの回転対称性が戻り，$L_{12}$ 自身が保存されます<a class="cite" id="c3" href="#r3">[3]</a>．</aside></section><section id="ch3"><h2><span>第3章</span>球面楕円座標はどこから出てくるか</h2>
-<p>保存量が得られても，まだ位置を時刻の関数として書けたわけではありません．そこで，$F_i$ の最初の項と全体を，同じ形の分数にまとめます．</p>
+<p>次に，保存量 $F_i$ を使って位置の時間変化を求めます．準備として，$x_i^2$ と $F_i$ をそれぞれ分子に置いた二つの有理関数を定義します．</p>
 \[
  Q(z)=\sum_i\frac{x_i^2}{z-a_i},\qquad
  R(z)=\sum_i\frac{F_i}{z-a_i}.
@@ -108,7 +108,7 @@ html{scroll-padding-top:4.3rem}
  a_1&lt;u&lt;a_2&lt;v&lt;a_3,\qquad
  Q(z)=\frac{(z-u)(z-v)}{A(z)},\quad A(z)=\prod_i(z-a_i).
 \]
-<p>$Q(u)=0$ は原点を頂点とする二次錐面の方程式です．その錐面と球面との交線が座標曲線になるので，本稿ではこの座標を球面楕円座標（spheroconical coordinates）と呼びます．文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも書かれます．第5章で紹介する Volkmer の論文では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を使っています．各極で留数を比較すると，</p>
+<p>$u$ の値を固定すると，$Q(u)=0$ は原点を頂点とする二次錐面の方程式です．その錐面と球面との交線が座標曲線になるので，本稿ではこの座標を球面楕円座標（spheroconical coordinates）と呼びます．文献によっては <i>sphero-conal coordinates</i> や <i>sphero-elliptic coordinates</i> とも書かれます．第5章で紹介する Volkmer の論文では，動径 $r$ と組み合わせた座標に <i>sphero-conal</i> という名称を使っています．</p><p>$Q(z)$ の二通りの表示について，極 $z=a_i$ での留数を比較すると，</p>
 \[
  x_i^2=\frac{(u-a_i)(v-a_i)}{A'(a_i)} .
 \]
@@ -122,7 +122,7 @@ html{scroll-padding-top:4.3rem}
  -\left(\sum_i\frac{x_ip_i}{z-a_i}\right)^2 .
  \end{aligned}
 \]
-<p>ここで $z=u$ とすれば最初の項が丸ごと消えます．しかも逆変換を微分すると，$u$ に共役な運動量は</p>
+<p>$Q(u)=0$ なので，$z=u$ を代入すると右辺には負号の付いた平方の項だけが残ります．一方，$x_i^2$ を $u,v$ で表す逆変換を微分すると，$u$ に共役な運動量は</p>
 \[
  p_u=\sum_i p_i\frac{\partial x_i}{\partial u}
  =\frac12\sum_i\frac{x_ip_i}{u-a_i}
@@ -132,7 +132,7 @@ html{scroll-padding-top:4.3rem}
  \boxed{4p_u^2=-\frac{B(u)}{A(u)},\qquad
  4p_v^2=-\frac{B(v)}{A(v)}} .
 \]
-<p>$B$ の係数はすべて保存量です．$Q$ の零点を座標に選んだおかげで，一方の運動量を求める式から他方の座標が消えました．これが Hamilton–Jacobi 方程式の変数分離です．</p></section><section id="ch4"><h2><span>第4章</span>二つの座標の時計を合わせる</h2>
+<p>$B$ の係数はすべて保存量です．$Q$ の零点を座標に選んだおかげで，一方の運動量を求める式から他方の座標が消えました．これが Hamilton–Jacobi 方程式の変数分離です．</p></section><section id="ch4"><h2><span>第4章</span>Abel 積分から時間発展を求める</h2>
 <p>第1章の大円上の運動なら，エネルギーの式から $\dot\theta$ を求め，$d\theta/\dot\theta$ を積分すれば経過時間がわかります．同じことを $u$ と $v$ で試みると，一つ問題が生じます．</p>
 <p>逆変換の微分を $ds^2=\sum_i dx_i^2$ に代入すると，交差項は $Q(u)=Q(v)=0$ により消え，</p>
 \[
@@ -147,33 +147,33 @@ html{scroll-padding-top:4.3rem}
  \mu^2=-A(z)B(z)
 \]
 <p>の上にあります．$\sum_i F_i=1$ より $B$ は最高次係数が1の二次式です．右辺は五次式ですから，重根がなければ，無限遠点を加えて得られる曲線は種数2の超楕円曲線です．</p>
-<p>速度の式を並べてみましょう．</p>
+<p>$\mu_u,\mu_v$ を使って，二つの速度の式を微分形で書きます．</p>
 \[
  \frac{du}{\mu_u}=\frac{2\,dt}{v-u},\qquad
  \frac{dv}{\mu_v}=\frac{2\,dt}{u-v}.
 \]
-<p>そのまま足せば右辺は零です．それぞれに $u,v$ を掛けて足すと，今度は分母が消えて $-2\,dt$ になります．初期の二点から曲線に沿って積分すれば，</p>
+<p>二式を加えると右辺は零になります．一方，第1式に $u$，第2式に $v$ を掛けてから加えると，右辺は $-2\,dt$ になります．初期の二点から曲線に沿って積分すれば，</p>
 \[
  \boxed{\begin{aligned}
  \int_{u_0}^{u}\frac{dz}{\mu}+\int_{v_0}^{v}\frac{dz}{\mu}&=0,\\
  \int_{u_0}^{u}\frac{z\,dz}{\mu}+\int_{v_0}^{v}\frac{z\,dz}{\mu}&=-2t .
  \end{aligned}}
 \]
-<p>積分の端点には $\mu$ の符号も含めます．折り返し点では曲線のもう一方の枝へ進みます．時刻 $t$ を与え，この二式から二つの端点を求めるのが <strong>Abel 積分の逆問題</strong>です．得られた $u,v$ を第3章の逆変換に戻し，初期条件から符号を連続的に追えば，球面上の軌道が復元できます．</p><h3>球面上の座標を超楕円関数で書く</h3>
-<p>ここまでの計算を，二次曲面とスペクトル理論の関係からたどるには Moser の論考<a class="cite" id="c4" href="#r4">[4]</a>が，超楕円曲線の Jacobi 多様体の側からたどるには Mumford の『Tata Lectures on Theta II』<a class="cite" id="c5" href="#r5">[5]</a>が参考になります．では，逆問題を解いて得られる関数は，球面上の位置とどのように結びつくのでしょうか．</p>
-<p>Shigeki Matsutani（松谷）<a class="cite" id="c6" href="#r6">[6]</a>は，超楕円 $\mathrm{al}$ 関数を使ってこの問いに答えています．第3章で $Q(z)$ の分子に現れた二次式を，時刻 $t$ を明記して $U(z,t)=(z-u(t))(z-v(t))$ と書きましょう．すると，あの逆変換は</p>
+<p>積分の端点には $\mu$ の符号も含めます．折り返し点では曲線のもう一方の枝へ進みます．時刻 $t$ を与え，この二式から二つの端点を求めるのが <strong>Abel 積分の逆問題</strong>です．得られた $u,v$ を第3章の逆変換に代入し，初期条件から符号を連続的に追えば，球面上の軌道が復元できます．</p><h3>球面上の座標を超楕円関数で書く</h3>
+<p>二次曲面の幾何とスペクトル理論の関係については Moser の論考<a class="cite" id="c4" href="#r4">[4]</a>が，超楕円曲線の Jacobi 多様体を用いた解法については Mumford の『Tata Lectures on Theta II』<a class="cite" id="c5" href="#r5">[5]</a>が参考になります．では，逆問題を解いて得られる関数は，球面上の位置とどのように結びつくのでしょうか．</p>
+<p>Shigeki Matsutani（松谷）<a class="cite" id="c6" href="#r6">[6]</a>は，超楕円 $\mathrm{al}$ 関数を使ってこの問いに答えています．第3章で $Q(z)$ の分子に現れた二次式を，時刻 $t$ を明記して $U(z,t)=(z-u(t))(z-v(t))$ と置きます．第3章で導いた球面楕円座標 $(u,v)$ から直交座標 $x_i$ への逆変換は，$U$ を用いると</p>
 \[
  x_i(t)^2=\frac{U(a_i,t)}{A'(a_i)}
 \]
-<p>と書けます．右辺では，動く二点から作った多項式に，曲線の固定された分岐点 $a_i$ を代入しています．この値の平方根を，分岐点に応じた定数で規格化し，Abel 積分の値を変数として見たものが，ここで使う $\mathrm{al}$ 関数です．平方根の枝は初期条件に合わせます．</p>
-<p>先ほどの二つの積分のうち，一方は一定で，もう一方は時刻に比例して変化しました．したがって，この直線に沿って三つの $\mathrm{al}$ 関数を評価すると，球面上の質点の三つの座標が得られます．これが松谷論文の定理10の位置座標に関する主張を，本稿の種数2の場合に読み直したものです．</p>
+<p>と書けます．多項式 $U(z,t)$ の零点 $u(t),v(t)$ は時間とともに動きますが，分岐点 $a_i$ は固定されています．$U(a_i,t)$ の平方根を分岐点に応じた定数で規格化し，二つの Abel 積分の値を変数として表した関数が，松谷論文で用いられる $\mathrm{al}$ 関数です．平方根の枝は初期条件に合わせます．</p>
+<p>初期時刻から測った Abel 積分の和は，$dz/\mu$ に対しては $0$，$z\,dz/\mu$ に対しては $-2t$ です．したがって，二つの Abel 座標は初期値から $(0,-2t)$ だけ移動します．松谷論文の定理10を種数2の場合に適用すると，Abel 座標が描く直線に沿って三つの $\mathrm{al}$ 関数を評価することで，質点の位置 $(x_1(t),x_2(t),x_3(t))$ が得られます．</p>
 </section><section id="ch5"><h2><span>第5章</span>量子化すると Lamé 方程式が現れるか</h2>
 <h3>球面上の自由粒子と三次元の調和多項式</h3>
 <p>水素原子の波動関数を動径部分と角度部分に分けると，角度部分は単位球面 $S^2$ 上の自由粒子と同じ固有値問題を満たします．質量と $\hbar$ を1とすると，</p>
 \[
  -\frac12\Delta_{S^2}\Psi=E\Psi .
 \]
-<p>ここで $E$ は球面上の自由粒子のエネルギーです．水素原子の束縛エネルギーとは区別してください．この方程式を普段の極角と方位角で分離すると，極角については陪 Legendre 方程式が得られます．第3章の $u,v$ を使うと，何が現れるでしょうか．</p>
+<p>ここで $E$ は球面上の自由粒子のエネルギーです．水素原子の束縛エネルギーとは区別してください．球面上の固有値方程式を通常の極角と方位角で分離すると，極角については陪 Legendre 方程式が得られます．第3章の $u,v$ を使うと，何が現れるでしょうか．</p>
 <p>手掛かりは，Volkmer が論文の冒頭で紹介している <i>sphero-conal harmonics</i> です<a class="cite" id="c7" href="#r7">[7]</a>．まず三次元空間で，次数 $\ell$ の斉次調和多項式 $P_\ell$ を考えます．$\boldsymbol x$ を単位ベクトルとすると，斉次性から $P_\ell(r\boldsymbol x)=r^\ell\Psi(\boldsymbol x)$ と書けます．これを三次元の Laplace 方程式に代入すると，</p>
 \[
  \begin{aligned}
@@ -200,7 +200,7 @@ html{scroll-padding-top:4.3rem}
  \frac{\mathcal D_u U}{U}-\ell(\ell+1)u
  =\frac{\mathcal D_v V}{V}-\ell(\ell+1)v .
 \]
-<p>左辺は $u$ だけ，右辺は $v$ だけの関数です．両辺の共通の値を $-\lambda$ と置くと，どちらの因子も</p>
+<p>左辺は $u$ だけ，右辺は $v$ だけの関数です．両辺の共通の値を $-\lambda$ と置くと，$U$ と $V$ はそれぞれ</p>
 \[
  \boxed{4A(z)Y''+2A'(z)Y'
        +[\lambda-\ell(\ell+1)z]Y=0}
@@ -212,27 +212,27 @@ html{scroll-padding-top:4.3rem}
  x_i=\frac{\operatorname{sgn}(x_i)}{\sqrt{|A'(a_i)|}}
  \sqrt{|u-a_i|}\sqrt{|v-a_i|}.
 \]
-<p>そこで $Y_i(z)=\sqrt{|z-a_i|}$ を代入します．$s_1=a_1+a_2+a_3$ と書けば，</p>
+<p>各因子 $Y_i(z)=\sqrt{|z-a_i|}$ が Lamé 方程式を満たすことを確かめます．$s_1=a_1+a_2+a_3$ と書けば，</p>
 \[
  \frac{\mathcal D_zY_i}{Y_i}
  =-\frac{A(z)}{(z-a_i)^2}+\frac{A'(z)}{z-a_i}
  =\frac{d}{dz}\frac{A(z)}{z-a_i}
  =2z-(s_1-a_i).
 \]
-<p>確かに $\ell=1$ の Lamé 方程式を満たし，分離定数は $\lambda_i=s_1-a_i$ です．三つの状態は同じエネルギー $E=1$ をもちながら，$\lambda_i$ によって区別できます．通常の球面調和関数で磁気量子数 $m$ によって区別していた三次元の固有空間に，別の基底が得られたわけです．</p>
+<p>したがって $Y_i$ は $\ell=1$ の Lamé 方程式を満たし，分離定数は $\lambda_i=s_1-a_i$ です．三つの状態は同じエネルギー $E=1$ をもちながら，$\lambda_i$ によって区別できます．$\ell=1$ の固有空間には，磁気量子数 $m$ で区別される基底と，分離定数 $\lambda_i$ で区別される基底があることがわかります．</p>
 <h3>Neumann 項を加えると何が変わるか</h3>
-<p>座標をそのままにして，$\widehat H_\gamma=-\tfrac12\Delta_{S^2}+\tfrac\gamma2\sum_i a_ix_i^2$ を考えます．第3章の $Q(z)$ を無限遠で展開し，$z^{-2}$ の係数を比べると $\sum_i a_ix_i^2=s_1-u-v$ です．ここで</p>
+<p>球面楕円座標を定める $a_i$ を固定し，二次ポテンシャルの強さを $\gamma$ として，$\widehat H_\gamma=-\tfrac12\Delta_{S^2}+\tfrac\gamma2\sum_i a_ix_i^2$ を考えます．第3章の $Q(z)$ を無限遠で展開し，$z^{-2}$ の係数を比べると $\sum_i a_ix_i^2=s_1-u-v$ です．ここで</p>
 \[
  (u-v)(s_1-u-v)=(s_1u-u^2)-(s_1v-v^2)
 \]
-<p>と分かれるので，先ほどと同じ手順で，今度は</p>
+<p>と分かれるので，自由粒子の場合と同様に $\Psi=U(u)V(v)$ と置くと，分離方程式</p>
 \[
  \mathcal D_zY+\bigl[\lambda-2Ez+\gamma(s_1z-z^2)\bigr]Y=0
 \]
 <p>が得られます．$\gamma=0$ で自由粒子の Lamé 方程式に戻ります．</p>
 <p>一方，Neumann 系（$\gamma=1$）では $-z^2$ の項が残ります．最高階の係数 $4A(z)$ で割ると，$Y$ の係数は無限遠で $-1/(4z)$ を主要項とします．確定特異点であるために必要な $O(z^{-2})$ という条件を満たさず，無限遠は不確定特異点になります．</p>
-<aside><strong>水素原子との接点</strong><br>水素原子の角度の方程式では，同じ $\ell$ に属する球面調和関数の基底を選び直すことで，Lamé 方程式に出会えます．そこに異方的な二次ポテンシャルを加えても，球面楕円座標で分離できるという性質は残ります．ところが，分離後の方程式の特異点は変わります．</aside>
-<p>振り返ると，古典系で座標を決めた $Q(z)$ の零点は，量子系でも同じ役割を果たしました．古典軌道を求めるときに現れた種数2の曲線と，自由粒子の波動関数を求めるときに現れた Lamé 方程式が，それぞれどの計算から生まれたかを見比べてみてください．</p></section><section id="refs"><h2>引用文献</h2><ol>
+<aside><strong>水素原子との接点</strong><br>水素原子の角度の方程式では，同じ $\ell$ に属する球面調和関数の基底を選び直すことで，Lamé 方程式に出会えます．球面上の自由粒子に異方的な二次ポテンシャルを加えても，球面楕円座標で分離できるという性質は残ります．ところが，分離後の方程式の特異点は変わります．</aside>
+<p>古典系と量子系に共通するのは，$Q(z)$ の二つの零点を座標に選ぶことです．古典 Neumann 系では，分離した運動量の式から種数2の超楕円曲線が得られました．一方，量子系で Lamé 方程式が現れたのは，球面上の自由粒子の固有値方程式を分離したときです．</p></section><section id="refs"><h2>引用文献</h2><ol>
 <li id="r1">C. Neumann, <i>De problemate quodam mechanico, quod ad primam integralium ultraellipticorum classem revocatur</i>, Journal für die reine und angewandte Mathematik <b>56</b> (1859), 46–63．<a href="https://zbmath.org/?q=an:056.1472cj">ERAM 056.1472cj</a>． <a href="#c1">↩</a></li>
 <li id="r2">O. Babelon and M. Talon, <a href="https://arxiv.org/abs/hep-th/9201035">Separation of variables for the classical and quantum Neumann model</a>．古典系と量子系の変数分離． <a href="#c2">↩</a></li>
 <li id="r3">M. Vuk, <a href="https://arxiv.org/abs/0803.0233">Algebraic integrability of confluent Neumann system</a>．二次係数が一致する場合の保存量と代数曲線． <a href="#c3">↩</a></li>
