@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>複素構造から見た U(p,q) = O(2p,2q) ∩ Sp(2p+2q,R) | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>複素構造から見た $U(p,q)$</h1>
+<div class="subtitle">\[U(p,q)=O(2p,2q)\cap\mathrm{Sp}(2p+2q,\mathbb R)\]</div>
+<div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-04-26">2026年4月26日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a>　｜　<a href="https://adharam.github.io/pdf/複素構造から見たU(p,q)=O(2p,2q)∩Sp(2p+2q,R).pdf">原稿（PDF）</a></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的なアイデアと数式上の骨格は adhara_mathphys が用意しました．本文の構成，記法の整理，LaTeX 原稿の整形および HTML 化には生成AIを用いました．最終的な内容の確認と責任は adhara_mathphys に属します．</p>
+<p>不定値ユニタリ群 $U(p,q)$ は，複素ベクトル空間上のエルミート形式を保存する群です．ところが，表題の等式の右辺には，実ベクトル空間上の直交群とシンプレクティック群しか現れません．複素線形性はどこに含まれているのでしょうか．</p>
+<p>まず，エルミート形式の実部と虚部を取り出します．次に，この二つの実双線形形式から複素構造を復元します．この手順を追うと，二つの群の交わりが複素構造の中心化群としても記述できることがわかります．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　設定</a><a href="#ch2">2　実部と虚部</a><a href="#ch3">3　複素構造</a><a href="#ch4">4　実化</a><a href="#ch5">5　交わり</a><a href="#ch6">6　中心化群</a><a href="#ch7">7　同一視</a><a href="#ch8">8　幾何学</a><a href="#ch9">9　先行文献</a><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">設定</a></li><li><a href="#ch2">エルミート形式の実部と虚部</a></li><li><a href="#ch3">複素構造</a></li><li><a href="#ch4">複素行列の実化</a></li><li><a href="#ch5">交わりから複素構造が出ること</a></li><li><a href="#ch6">中心化群としての記述</a></li><li><a href="#ch7">$U(p,q)$ との同一視</a></li><li><a href="#ch8">幾何学的な意味</a></li><li><a href="#ch9">先行文献と本ノートの比較</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></nav>
+<section id="ch1"><h2><span>第1章</span>設定</h2>
+<p>$n=p+q$ とし，$n$ 次の実対角行列</p>
+\[H=\operatorname{diag}(\underbrace{1,\ldots,1}_{p},\underbrace{-1,\ldots,-1}_{q})\]
+<p>を考えます．$H$ は $\mathbb C^n$ 上のエルミート形式</p>
+\[h(z,w)=z^\dagger Hw,\qquad z^\dagger=\overline z^{\,t}\]
+<p>を定めます．この形式を保存する複素線形変換全体が不定値ユニタリ群</p>
+\[U(p,q)=\{M\in GL(n,\mathbb C)\mid M^\dagger HM=H\}\]
+<p>です．特に $q=0$ なら通常のユニタリ群 $U(n)=U(n,0)$ が得られます．</p>
+<h3>複素ベクトルを実ベクトルで表す</h3>
+<p>$z=x+iy$ の実部と虚部を縦に並べて，$\mathbb C^n$ を実ベクトル空間 $\mathbb R^{2n}$ と同一視します．</p>
+\[z=x+iy\longleftrightarrow X=\binom{x}{y},\qquad x,y\in\mathbb R^n.\]
+<p>複素行列 $M=A+iB$（$A,B\in M_n(\mathbb R)$）を作用させると，$Mz=(Ax-By)+i(Bx+Ay)$ です．したがって実ベクトルに作用する行列は</p>
+\[\rho(M)=\begin{pmatrix}A&-B\\B&A\end{pmatrix}\]
+<p>です．以下では，実化埋め込み $\rho:GL(n,\mathbb C)\hookrightarrow GL(2n,\mathbb R)$ を通じて複素行列の群を実行列の群と同一視します．表題の左辺は，厳密には $\rho(U(p,q))$ です．</p>
+<h3>二つの実双線形形式を固定する</h3>
+<p>$I_m$ を $m$ 次の単位行列，$\otimes$ をクロネッカー積とし，$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ と置きます．</p>
+\[\begin{aligned}G&=I_2\otimes H=\begin{pmatrix}H&0\\0&H\end{pmatrix},\\[4pt]\Omega&=J\otimes H=\begin{pmatrix}0&H\\-H&0\end{pmatrix}.\end{aligned}\]
+<p>$G$ は符号数 $(2p,2q)$ の対称双線形形式を，$\Omega$ は非退化交代形式，すなわちシンプレクティック形式を表します．それぞれの保存群は</p>
+\[\begin{aligned}O(G)&=\{T\in GL(2n,\mathbb R)\mid T^tGT=G\},\\\mathrm{Sp}(\Omega)&=\{T\in GL(2n,\mathbb R)\mid T^t\Omega T=\Omega\}\end{aligned}\]
+<p>です．</p>
+<aside>交わりを取るには，二つの群を同じ空間上でどう実現するかを指定する必要があります．本稿では $O(2p,2q)=O(G)$，$\mathrm{Sp}(2n,\mathbb R)=\mathrm{Sp}(\Omega)$ と書きます．特に後者が保存する行列は $\Omega=J\otimes H$ です．</aside></section>
+<section id="ch2"><h2><span>第2章</span>エルミート形式の実部と虚部</h2>
+<p>$z=x+iy$，$w=u+iv$ と書きます．$x,y,u,v$ はいずれも $\mathbb R^n$ の元です．第1章のエルミート形式を展開すると，</p>
+\[\begin{aligned}h(z,w)&=(x^t-iy^t)H(u+iv)\\&=x^tHu+y^tHv+i(x^tHv-y^tHu).\end{aligned}\]
+<p>$X=\binom{x}{y}$，$Y=\binom{u}{v}$ を用いて実部と虚部を別々に書くと，</p>
+\[\begin{aligned}g(X,Y)&=\operatorname{Re}h(z,w)=x^tHu+y^tHv=X^tGY,\\\omega(X,Y)&=\operatorname{Im}h(z,w)=x^tHv-y^tHu=X^t\Omega Y.\end{aligned}\]
+<p>したがって $h=g+i\omega$ です．$U(p,q)$ の元は $g$ と $\omega$ を同時に保存します．逆に，この二つを保存する実線形変換は，必ず複素線形になるでしょうか．</p></section>
+<section id="ch3"><h2><span>第3章</span>複素構造</h2>
+<p>次の行列を考えます．</p>
+\[K=J\otimes I_n=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix},\qquad K^2=-I_{2n}.\]
+<p>二乗が $-I_{2n}$ になるので，$K$ は $\mathbb R^{2n}$ 上の複素構造を定めます．$K$ は $(x,y)$ を $(y,-x)$ に移します．複素数で書けば $y-ix=-i(x+iy)$ です．したがって本稿の $K$ は $-i$ 倍に対応します．$K$ と可換な行列は $-K$ とも可換なので，この符号は中心化群に影響しません．</p>
+<p>ここで，第1章の $G$ に右から $K$ を掛けると，</p>
+\[GK=(I_2\otimes H)(J\otimes I_n)=J\otimes H=\Omega.\]
+<p>$H^{-1}=H$ なので $G$ も可逆です．したがって</p>
+\[\boxed{K=G^{-1}\Omega}.\]
+<p>双線形形式で書けば $\omega(X,Y)=g(X,KY)$ です．$Y$ を固定すると，すべての $X$ に対してこの等式を満たす $KY$ は，$g$ の非退化性によって一意に決まります．これが $K=g^{-1}\omega$ という記法の意味です．</p></section>
+<section id="ch4"><h2><span>第4章</span>複素行列の実化</h2>
+<p>第1章で定めた $\rho(M)$ は $K$ と可換です．実際，</p>
+\[\rho(M)K=\begin{pmatrix}B&A\\-A&B\end{pmatrix}=K\rho(M).\]
+<p>逆を確かめます．$T\in GL(2n,\mathbb R)$ を $n$ 次のブロックに分けて $T=\begin{pmatrix}P&Q\\R&S\end{pmatrix}$ と書くと，</p>
+\[TK=\begin{pmatrix}-Q&P\\-S&R\end{pmatrix},\qquad KT=\begin{pmatrix}R&S\\-P&-Q\end{pmatrix}.\]
+<p>対応する成分を比べると，$TK=KT$ は $R=-Q$，$S=P$ と同値です．よって</p>
+\[T=\begin{pmatrix}P&Q\\-Q&P\end{pmatrix}=\rho(P-iQ).\]
+<p>したがって，実線形変換が複素線形変換に由来するための必要十分条件は $K$ と可換なことです．群 $L$ の中で $K$ と可換な元全体を中心化群 $C_L(\{K\})$ と書けば，</p>
+\[C_{GL(2n,\mathbb R)}(\{K\})=\rho(GL(n,\mathbb C))\simeq GL(n,\mathbb C).\]</section>
+<section id="ch5"><h2><span>第5章</span>交わりから複素構造が出ること</h2>
+<p>$T\in O(G)\cap\mathrm{Sp}(\Omega)$ と仮定します．使える条件は</p>
+\[T^tGT=G,\qquad T^t\Omega T=\Omega\]
+<p>の二つです．第3章で得た $K=G^{-1}\Omega$ の右辺に，この二式を代入します．</p>
+\[\begin{aligned}K&=(T^tGT)^{-1}(T^t\Omega T)\\&=T^{-1}G^{-1}(T^t)^{-1}T^t\Omega T\\&=T^{-1}G^{-1}\Omega T=T^{-1}KT.\end{aligned}\]
+<p>左から $T$ を掛ければ $\boxed{TK=KT}$ です．第4章の結果より，$T$ は複素線形です．二つの実双線形形式を保存するという条件だけで，冒頭の問いに答えることができました．</p></section>
+<section id="ch6"><h2><span>第6章</span>中心化群としての記述</h2>
+<p>第5章より，交わりの元はすべて $K$ と可換です．逆に，$K$ と可換だとわかっていれば，二つの形式のうち一方を保存するだけで十分です．</p>
+<h3>直交群の中で考える</h3>
+<p>$T\in C_{O(G)}(\{K\})$ とします．$TK=KT$ を使って $K$ を右端に移すと，</p>
+\[T^t\Omega T=T^tGKT=T^tGTK=GK=\Omega.\]
+<p>したがって $T\in\mathrm{Sp}(\Omega)$ です．</p>
+<h3>シンプレクティック群の中で考える</h3>
+<p>$T\in C_{\mathrm{Sp}(\Omega)}(\{K\})$ とします．今度は $G=\Omega K^{-1}$ と，$T$ が $K^{-1}$ とも可換なことを使います．</p>
+\[T^tGT=T^t\Omega K^{-1}T=T^t\Omega TK^{-1}=\Omega K^{-1}=G.\]
+<p>したがって $T\in O(G)$ です．以上から，</p>
+\[\boxed{\begin{aligned}O(G)\cap\mathrm{Sp}(\Omega)&=C_{O(G)}(\{K\})\\&=C_{\mathrm{Sp}(\Omega)}(\{K\}).\end{aligned}}\]</section>
+<section id="ch7"><h2><span>第7章</span>$U(p,q)$ との同一視</h2>
+<p>最後に，$K$ と可換な直交変換が，ちょうど $U(p,q)$ の元の実化であることを行列で確認します．$M=A+iB$ とすると，</p>
+\[\begin{aligned}M^\dagger HM&=(A^t-iB^t)H(A+iB)\\&=A^tHA+B^tHB+i(A^tHB-B^tHA).\end{aligned}\]
+<p>実部を $D=A^tHA+B^tHB$，虚部を $E=A^tHB-B^tHA$ と置きます．同じ $A,B$ を用いて実行列の積を計算すると，</p>
+\[\begin{aligned}\rho(M)^tG\rho(M)&=\begin{pmatrix}A^t&B^t\\-B^t&A^t\end{pmatrix}\begin{pmatrix}HA&-HB\\HB&HA\end{pmatrix}\\[3pt]&=\begin{pmatrix}D&-E\\E&D\end{pmatrix}.\end{aligned}\]
+<p>$M^\dagger HM=H$ と $\rho(M)^tG\rho(M)=G$ は，どちらも $D=H$，$E=0$ を意味します．第4章と第6章の結果を順に使えば，</p>
+\[\begin{aligned}\rho(U(p,q))&=C_{GL(2n,\mathbb R)}(\{K\})\cap O(G)\\&=C_{O(G)}(\{K\})\\&=O(G)\cap\mathrm{Sp}(\Omega).\end{aligned}\]
+<p>第1章の記法に戻すと，求める等式が得られました．</p>
+\[\boxed{\rho(U(p,q))=O(2p,2q)\cap\mathrm{Sp}(2p+2q,\mathbb R)}\]
+<h3>三つの群の二つずつの交わり</h3>
+<p>実化埋め込み $\rho$ を通じて $GL(n,\mathbb C)$ を $GL(2n,\mathbb R)$ の部分群と同一視します．第6章の二つの中心化群は，それぞれの群と $GL(n,\mathbb C)$ の交わりです．したがって，</p>
+\[\begin{aligned}O(2p,2q)\cap\mathrm{Sp}(2n,\mathbb R)&=O(2p,2q)\cap GL(n,\mathbb C)\\&=\mathrm{Sp}(2n,\mathbb R)\cap GL(n,\mathbb C)\\&=\rho(U(p,q)).\end{aligned}\]
+<p>三つの群からどの二つを選んでも，交わりは同じ群になります．</p></section>
+<section id="ch8"><h2><span>第8章</span>幾何学的な意味</h2>
+<p>エルミート形式 $h=g+i\omega$ の実部は対称双線形形式，虚部はシンプレクティック形式です．この二つから $K=g^{-1}\omega$ によって複素構造を復元できました．一方，$g$ と $K$ がわかれば $\omega(X,Y)=g(X,KY)$ から，$\omega$ と $K$ がわかれば $g(X,Y)=\omega(X,K^{-1}Y)$ から残る一つが決まります．</p>
+<p>第7章で三つの交わりが一致したのは，このように三つの構造のうち二つを保存すれば，残る一つも自動的に保存されるためです．</p>
+<p>特に $q=0$ とすると $H=I_n$，$G=I_{2n}$，$\Omega=J\otimes I_n$ となり，よく知られた等式</p>
+\[U(n)=O(2n)\cap\mathrm{Sp}(2n,\mathbb R)\]
+<p>が得られます．表題の等式は，この関係を不定値エルミート形式に拡張したものです．</p></section>
+<section id="ch9"><h2><span>第9章</span>先行文献と本ノートの比較</h2>
+<h3>正定値の場合</h3>
+<p>Calegari のシンプレクティック幾何の講義ノート <a class="cite" id="c1" href="#r1">[1]</a> の補題1.22では，次の関係を “Two out of three” と呼んでいます．</p>
+\[\begin{aligned}O(2n,\mathbb R)\cap\mathrm{Sp}(2n,\mathbb R)&=O(2n,\mathbb R)\cap GL(n,\mathbb C)\\&=\mathrm{Sp}(2n,\mathbb R)\cap GL(n,\mathbb C)\\&=U(n).\end{aligned}\]
+<h3>不定値の場合</h3>
+<p>Kostant は triality と $SO(4,4)$ の distinguished unitary representation に関する論文 <a class="cite" id="c5" href="#r5">[5]</a> の冒頭で，</p>
+\[U(2,2)=\mathrm{Sp}(8,\mathbb R)\cap O(4,4)\]
+<p>を明記しています．$\mathbb C^4$ 上の符号 $(+,+,-,-)$ のエルミート形式の実部と虚部を考える点は，本稿の出発点と同じです．</p>
+<p>Doran は幾何代数の文脈で，学位論文 <a class="cite" id="c2" href="#r2">[2]</a> の第3.2節，式 (3.68)–(3.69) に</p>
+\[U(p,q)\simeq O(2p,2q)\cap\mathrm{Sp}(p,q,\mathbb R)\]
+<p>という記述を与えています．ここでの $\mathrm{Sp}(p,q,\mathbb R)$ は標準的な記法ではありません．本稿の記法では，混合符号の形式 $\Omega=J\otimes H$ を保存する実シンプレクティック群 $\mathrm{Sp}(\Omega)\simeq\mathrm{Sp}(2p+2q,\mathbb R)$ と解釈するのが自然です．</p>
+<p>Gregorovič <a class="cite" id="c3" href="#r3">[3]</a> は擬エルミート対称空間を説明する例1.18で，次の等式を明記しています<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p>
+\[GL(n,\mathbb C)\cap O(2p,2q)=U(p,q),\qquad n=p+q.\]
+<p>また，この包含関係に対応する対称空間 $O(2p,2q)/U(p,q)$ は，Kobayashi <a class="cite" id="c4" href="#r4">[4]</a> や Neretin <a class="cite" id="c6" href="#r6">[6]</a> の文献で扱われています．</p>
+<p>本稿では，これらの関係に現れる三つの構造を</p>
+\[G=I_2\otimes H,\qquad\Omega=J\otimes H,\qquad K=J\otimes I_n\]
+<p>と同じ実座標で表しました．この表示では，エルミート形式の実部と虚部から複素構造を取り出す計算が $G^{-1}\Omega=K$ の一式にまとまります．</p></section><section id="notes"><h2>脚注</h2><ol><li id="note1">実化埋め込み $\rho$ を明記すると，$\rho(GL(n,\mathbb C))\cap O(2p,2q)=C_{O(2p,2q)}(\{K\})$ です．<a href="#note-ref1">↩</a></li></ol></section><section id="refs"><h2>参考文献</h2><ol>
+<li id="r1">Danny Calegari, <a href="https://math.uchicago.edu/~dannyc/courses/symplectic_topology_2022/symplectic_topology_notes.pdf">Notes on Symplectic Topology</a>, Graduate course notes, University of Chicago (2025). <a href="#c1">↩</a></li>
+<li id="r2">Chris J. L. Doran, <a href="https://www.repository.cam.ac.uk/bitstreams/23354e5b-0187-4b45-9cdf-49ce4af624aa/download">Geometric Algebra and its Application to Mathematical Physics</a>, PhD thesis, University of Cambridge (Feb. 1994). <a href="#c2">↩</a></li>
+<li id="r3">Jan Gregorovič, <a href="https://doi.org/10.1016/j.difgeo.2012.06.006">General Construction of Symmetric Parabolic Structures</a>, Differential Geometry and its Applications 30(5), 450–476 (2012). <a href="https://arxiv.org/abs/1207.0190">arXiv:1207.0190</a> <a href="#c3">↩</a></li>
+<li id="r4">Toshiyuki Kobayashi, <a href="https://doi.org/10.1007/978-3-319-59728-7_13">Global Analysis by Hidden Symmetry</a>, In <i>Representation Theory, Number Theory, and Invariant Theory</i>, eds. J. Cogdell, J.-L. Kim and C.-B. Zhu, Progress in Mathematics 323, Birkhäuser/Springer, 359–397 (2017). <a href="https://arxiv.org/abs/1608.08356">arXiv:1608.08356</a> <a href="#c4">↩</a></li>
+<li id="r5">Bertram Kostant, <a href="https://doi.org/10.1007/978-94-015-7809-7_4">The Principle of Triality and A Distinguished Unitary Representation of SO(4,4)</a>, In <i>Differential Geometrical Methods in Theoretical Physics</i>, eds. K. Bleuler and M. Werner, NATO ASI Series 250, Springer, 65–108 (1988). <a href="#c5">↩</a></li>
+<li id="r6">Yu. A. Neretin, <a href="https://arxiv.org/abs/math/9905014">Pseudoriemannian Symmetric Spaces: One-Type Realizations and Open Embeddings to Grassmannians</a>, Preprint, arXiv:math/9905014 (1999). <a href="#c6">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2>
+<dl><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>HTML版を公開しました．本文を丁寧語に統一し，第4章では複素線形性を確かめるブロック行列の積を，第5章では複素構造の保存を示す途中式を補いました．</dd>
+<dt><time datetime="2026-04-26">2026年4月26日</time></dt><dd>PDF版の初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
