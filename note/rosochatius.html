@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>球面上の三つの斥力と閉じた軌道 —— Rosochatius 系の超可積分性と変数分離 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>球面上の三つの斥力と閉じた軌道</h1><p class="subtitle">—— Rosochatius 系の超可積分性と変数分離</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-28">2026年12月28日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p><p>水素原子の Schrödinger 方程式を球座標で変数分離すると，角度の部分には球面上の自由粒子の問題が現れます．ここでは，この球面を三つの座標平面で切り，切り口に近づくほど強くなる斥力を加えてみます．</p>
+<p>質点は三本の大円に囲まれた球面三角形から出られません．角運動量の向きも，その大きさも一般には一定に保たれません．ところが，どのような初速度を与えても，しばらく経つと質点は最初の位置に，最初と同じ速度で戻ってきます．どうしてこのようなことが起きるのでしょうか．</p>
+<p>本稿では，この運動を記述する <strong>Rosochatius 系</strong>を取り上げます．古典力学の問題を解いたあとで，量子力学では同じエネルギーをもつ状態を何通りに選べるかを調べます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　三つの大円</a><a href="#ch2">2　保存量</a><a href="#ch3">3　周期運動</a><a href="#ch4">4　球面極座標</a><a href="#ch5">5　球面楕円座標</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">球面に三つの逆二乗ポテンシャルを置く</a></li><li><a href="#ch2">角運動量の二乗に何を加えればよいか</a></li><li><a href="#ch3">五次元球面の大円から軌道を求める</a></li><li><a href="#ch4">二つの Jacobi 多項式とエネルギーの縮退</a></li><li><a href="#ch5">同じ固有空間を Heun 方程式から求める</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>球面に三つの逆二乗ポテンシャルを置く</h2>
+<p>質量を $1$ とし，単位球面 $S^2$ 上の位置と速度を $\boldsymbol x,\boldsymbol p$ と書きます．球面の計量によって速度と運動量を同一視すると，二つの拘束条件は</p>
+\[
+ \sum_{i=1}^3 x_i^2=1,\qquad \sum_{i=1}^3 x_ip_i=0
+\]
+<p>です．<a href="c_neumann.html">C. Neumann 系</a>では座標の二乗に比例するポテンシャルを考えました．Eduard Rosochatius が1877年に研究した拡張では，さらに逆二乗の項が加わります<a class="cite" id="c1" href="#r1">[1]</a>．</p>
+\[
+ H_{\mathrm{NR}}=\frac12\sum_{i=1}^3
+ \left(p_i^2+a_ix_i^2+\frac{b_i}{x_i^2}\right).
+\]
+<p>三つの $a_i$ をすべて $a$ にそろえると，二次の項の和は球面上で $a/2$ になります．エネルギーの原点を移せば，</p>
+\[
+ \boxed{H=\frac12\sum_{i=1}^3\left(p_i^2+\frac{b_i}{x_i^2}\right)}
+\]
+<p>が残ります．以下ではこれを狭義の Rosochatius 系と呼びます<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．特に断らない限り $b_i>0$ とします．</p>
+<p>たとえば，赤道 $x_3=0$ から測った緯度を $\delta$ とすると，$x_3=\sin\delta$ です．赤道に近づくと，第3の項は $b_3/(2\delta^2)$ のように発散します．エネルギーを $E$ とすれば，各項は正または零ですから，</p>
+\[
+ |x_i|\geq\sqrt{\frac{b_i}{2E}}
+\]
+<p>です．三つの座標の符号は運動の途中で変わりません．そこで八つの領域のうち，$x_1,x_2,x_3>0$ の部分だけを考えます．</p>
+<h3>質点はどこで静止できるか</h3>
+<p>$g_i=\sqrt{b_i}$ と置きます．Cauchy–Schwarz の不等式を，成分が $x_i$ と $g_i/x_i$ の二つのベクトルに用いると，</p>
+\[
+ (g_1+g_2+g_3)^2
+ \leq\left(\sum_i x_i^2\right)\left(\sum_i\frac{g_i^2}{x_i^2}\right)
+ =2V(\boldsymbol x)
+\]
+<p>となります．等号が成立するのは $g_i/x_i$ が $x_i$ に比例するときです．したがって，</p>
+\[
+ x_i^2=\frac{g_i}{g_1+g_2+g_3},\qquad
+ E_{\min}=\frac12(g_1+g_2+g_3)^2 .
+\]
+<p>三つの強さが等しければ，静止点は $(1,1,1)/\sqrt3$ です．$b_3$ だけを大きくすると，静止点は赤道から離れて北極に近づきます．</p>
+<aside>逆二乗項を一つだけ残すと，よく知られた系になります．$b_1=b_2=0$，$b_3=\omega^2$ とし，北極からの角度を $\theta$ とすると，$V=\tfrac12\omega^2(1+\tan^2\theta)$ です．定数を除いたものが球面上の Higgs 振動子です．この場合は $x_1=0$ や $x_2=0$ を横切れるので，運動の領域は北半球全体に広がります．</aside></section><section id="ch2"><h2><span>第2章</span>角運動量の二乗に何を加えればよいか</h2>
+<p>球面から受ける拘束力を $\Lambda\boldsymbol x$ と書くと，運動方程式は</p>
+\[
+ \dot x_i=p_i,\qquad \dot p_i=\frac{b_i}{x_i^3}+\Lambda x_i
+\]
+<p>です．角運動量 $L_{ij}=x_ip_j-x_jp_i$ を微分すると，拘束力の項は消えますが，</p>
+\[
+ \dot L_{ij}=b_j\frac{x_i}{x_j^3}-b_i\frac{x_j}{x_i^3}
+\]
+<p>が残ります．ここで，右辺の分母に注目します．$x_i^{-3}$ は $x_i^{-2}$ を微分すると現れます．分子も含めて比の二乗を微分してみると，</p>
+\[
+ \begin{aligned}
+ \frac{d}{dt}\frac{x_j^2}{x_i^2}
+ &=\frac{2x_j}{x_i^3}(x_ip_j-x_jp_i)
+ =\frac{2x_j}{x_i^3}L_{ij},\\
+ \frac{d}{dt}\frac{x_i^2}{x_j^2}
+ &=-\frac{2x_i}{x_j^3}L_{ij}.
+ \end{aligned}
+\]
+<p>それぞれに $b_i,b_j$ を掛けた和は，ちょうど $-2L_{ij}\dot L_{ij}$ です．こうして三つの組 $(1,2),(2,3),(3,1)$ のそれぞれについて，</p>
+\[
+ \boxed{Q_{ij}=L_{ij}^2+b_i\frac{x_j^2}{x_i^2}
+                   +b_j\frac{x_i^2}{x_j^2}},\qquad
+ \dot Q_{ij}=0
+\]
+<p>を得ます．二次ポテンシャルも残しておくと，右辺の零は $2(a_i-a_j)x_ix_jL_{ij}$ に変わります．三つの $a_i$ が一致すると，三つの $Q_{ij}$ が一斉に保存量になるわけです．</p>
+<h3>エネルギーを含めて何個あるか</h3>
+<p>角運動量の二乗和は，拘束条件を使うと</p>
+\[
+ \sum_{i&lt;j}L_{ij}^2
+ =\boldsymbol x^2\boldsymbol p^2-(\boldsymbol x\cdot\boldsymbol p)^2
+ =\boldsymbol p^2
+\]
+<p>です．また，$Q_{12}$ と $Q_{31}$ に含まれる $b_1$ の係数を足すと，$(x_2^2+x_3^2)/x_1^2=1/x_1^2-1$ です．残りの二項も同様にして，</p>
+\[
+ 2H=Q_{12}+Q_{23}+Q_{31}+b_1+b_2+b_3
+\]
+<p>となります．したがって $H$ を加えても独立な保存量は高々三つです．</p>
+<p>本当に三つが独立でしょうか．まず $b_i=0$ の場合，$\boldsymbol L=\boldsymbol x\times\boldsymbol p$ の向きは二つの角度で，大きさは速さで自由に指定できます．三成分がどれも零でないところでは，各成分を二乗しても微分の階数は $3$ のままです．</p>
+<p>次に，球面上の位置を保ったまま運動量を $R$ 倍し，</p>
+\[
+ R^{-2}Q_{ij}(\boldsymbol x,R\boldsymbol p)
+ =L_{ij}^2+R^{-2}\left(b_i\frac{x_j^2}{x_i^2}
+ +b_j\frac{x_i^2}{x_j^2}\right)
+\]
+<p>と書きます．$R$ を大きくすると，右辺は微分も含めて $L_{ij}^2$ に近づきます．従って，先ほど零でなかった三次の小行列式は十分大きな $R$ でも零になりません．各式は領域内で実解析的ですから，一般の点で階数は $3$ です．</p>
+<p>二自由度の相空間は四次元です．三つの独立な保存量を固定すると，運動に残された次元は一つです．非静止軌道には少なくとも一次元が必要ですから，これが上限です．この性質を<strong>最大超可積分性</strong>と呼びます<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p></section><section id="ch3"><h2><span>第3章</span>五次元球面の大円から軌道を求める</h2>
+<p>第2章の計算から，正則な共通準位集合のコンパクトな連結成分は円になるとわかります．それでは，その円を一周する時間は何で決まるのでしょうか．ここで，逆二乗ポテンシャルが遠心力から生じることを利用します<a class="cite" id="c2" href="#r2">[2]</a>．</p>
+<h3>三つの平面で極座標をとる</h3>
+<p>六次元の実空間を三つの複素座標で表し，単位球面 $S^5$ 上の点を</p>
+\[
+ Z_i=x_i e^{\mathrm i\varphi_i},\qquad
+ \sum_i |Z_i|^2=\sum_i x_i^2=1
+\]
+<p>と書きます．各 $x_i$ は一つの平面内で測った原点からの距離です．計量と自由粒子の運動エネルギーは</p>
+\[
+ ds^2=\sum_i(dx_i^2+x_i^2d\varphi_i^2),\qquad
+ T=\frac12\sum_i(\dot x_i^2+x_i^2\dot\varphi_i^2)
+\]
+<p>となります．どの $\varphi_i$ も $T$ に陽に現れないので，各平面内の角運動量 $x_i^2\dot\varphi_i=g_i$ は一定です．これをエネルギーに代入すると，第1章の $H$ が得られます．</p>
+<p>運動方程式についても確かめておきます．自由粒子の加速度は球面の法線方向を向き，大きさは速さの二乗 $2E$ です．従って $\ddot Z_i=-2EZ_i$ です．両辺に $e^{-\mathrm i\varphi_i}$ を掛けて実部をとると，</p>
+\[
+ \ddot x_i-x_i\dot\varphi_i^2=-2Ex_i,\qquad
+ \boxed{\ddot x_i=\frac{b_i}{x_i^3}-2Ex_i}.
+\]
+<p>第2章で未定のまま残していた $\Lambda$ も $-2E$ と決まりました．</p>
+<h3>大円を半周すると何が戻るか</h3>
+<p>初期位置を $X_i$，初速度を $P_i$ とします．各平面の原線を選んで初期位相を零とすれば，$\dot Z_i(0)=P_i+\mathrm i g_i/X_i$ です．$\Omega=\sqrt{2E}$ と置くと，大円の方程式は</p>
+\[
+ Z_i(t)=X_i\cos\Omega t+
+ \frac{P_i+\mathrm i g_i/X_i}{\Omega}\sin\Omega t .
+\]
+<p>絶対値の二乗をとるだけで，求める解が得られます．</p>
+\[
+ \boxed{x_i(t)^2=
+ \left(X_i\cos\Omega t+\frac{P_i}{\Omega}\sin\Omega t\right)^2
+ +\frac{b_i}{\Omega^2 X_i^2}\sin^2\Omega t}.
+\]
+<p>正の平方根をとれば，符号を追う必要もありません．大円を半周すると $Z_i$ は $-Z_i$ に移ります．三つの平面で測った距離はすでに元どおりです．各 $x_i^2$ は定数と $\cos 2\Omega t,\sin 2\Omega t$ の一次結合ですから，少なくとも一つが動いていれば最小周期は</p>
+\[
+ \boxed{T_{\mathrm{period}}=\frac{\pi}{\sqrt{2E}}}
+\]
+<p>です．同じエネルギーなら，どの方向に出発しても周期は同じです．</p>
+<aside>たとえば $b_i=1$，$\boldsymbol X=(1,1,1)/\sqrt3$，$\boldsymbol P=(1,-1,0)$ としてみます．$2E=11$ です．大円を四分の一周した時刻には $(x_1^2,x_2^2,x_3^2)=(4,4,3)/11$ となり，さらに四分の一周すると $(1,1,1)/3$ に戻ります．途中では初速度の符号が違うため，$x_1$ と $x_2$ は異なる値をとります．</aside></section><section id="ch4"><h2><span>第4章</span>二つの Jacobi 多項式とエネルギーの縮退</h2>
+<p>ここからは $\hbar=1$ とし，運動エネルギーを $-\Delta_{S^2}/2$ に置き換えます．第1章で選んだ球面三角形に</p>
+\[
+ x_1=\sin\theta\cos\phi,\quad x_2=\sin\theta\sin\phi,\quad
+ x_3=\cos\theta,\qquad 0&lt;\theta,\phi&lt;\frac{\pi}{2}
+\]
+<p>を導入します．$\phi$ は $x_1,x_2$ の比を定める角度です．第3章で消去した三つの位相とは区別してください．</p>
+<p>$\Delta_{S^2}=\partial_\theta^2+\cot\theta\,\partial_\theta+
+(\sin\theta)^{-2}\partial_\phi^2$ を用いると，</p>
+\[
+ \begin{aligned}
+ 2\widehat H&=-\partial_\theta^2-\cot\theta\,\partial_\theta
+ +\frac{b_3}{\cos^2\theta}+\frac{\widehat K_{12}}{\sin^2\theta},\\
+ \widehat K_{12}&=-\partial_\phi^2+
+ \frac{b_1}{\cos^2\phi}+\frac{b_2}{\sin^2\phi}.
+ \end{aligned}
+\]
+<p>$\widehat L_{12}=-\mathrm i\partial_\phi$ ですから，第2章の式で $L_{12}$ をこの演算子に置き換えると，$\widehat K_{12}=\widehat Q_{12}+b_1+b_2$ です．<strong>古典系で作った保存量が，量子系では分離定数を決める演算子になっています．</strong></p>
+<h3>方位角の方程式を解く</h3>
+<p>$\Psi=\Theta(\theta)\Phi(\phi)$ と置き，まず $\widehat K_{12}\Phi=k^2\Phi$ を解きます．これは三角関数型 Pöschl–Teller の問題です<a class="cite" id="c3" href="#r3">[3]</a>．$\phi=0$ の近くで $\Phi\sim\phi^\alpha$ とすると，最も特異な項の係数は $-\alpha(\alpha-1)+b_2$ です．そこで三つの辺について</p>
+\[
+ b_i=\alpha_i(\alpha_i-1),\qquad
+ \alpha_i=\frac{1+\sqrt{1+4b_i}}2
+\]
+<p>と置き，各辺で $x_i^{\alpha_i}$ のように消える解を選びます<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p>
+<p>両端での振る舞いを先に取り出して，</p>
+\[
+ \Phi=(\sin\phi)^{\alpha_2}(\cos\phi)^{\alpha_1}f(z),
+ \qquad z=\cos 2\phi
+\]
+<p>と置きます．$dz/d\phi=-4\sin\phi\cos\phi$ を使い，$a=\alpha_2-\tfrac12$，$b=\alpha_1-\tfrac12$ と書くと，</p>
+\[
+ (1-z^2)f''+[b-a-(a+b+2)z]f'
+ +\frac{k^2-(\alpha_1+\alpha_2)^2}{4}f=0 .
+\]
+<p>Jacobi 多項式 $P_m^{(a,b)}(z)$ の微分方程式では，最後の係数が $m(m+a+b+1)$ です．従って両端で選んだ条件を満たす解は，正規化定数を除いて</p>
+\[
+ f=P_m^{(a,b)},\qquad k=2m+\alpha_1+\alpha_2,
+ \qquad m=0,1,2,\ldots
+\]
+<p>となります．ここでは $k$ を正にとりました．</p>
+<h3>天頂角の方程式も同じ形にする</h3>
+<p>次に残るのは</p>
+\[
+ -\Theta''-\cot\theta\,\Theta'
+ +\left(\frac{k^2}{\sin^2\theta}+\frac{b_3}{\cos^2\theta}\right)\Theta
+ =2E\Theta
+\]
+<p>です．一階微分の項がありますが，$w=\sqrt{\sin\theta}\,\Theta$ と置くと，</p>
+\[
+ -w''+\left(\frac{k^2-1/4}{\sin^2\theta}
+ +\frac{b_3}{\cos^2\theta}\right)w
+ =(2E+\tfrac14)w
+\]
+<p>となります．$k^2-1/4=(k+1/2)(k-1/2)$ なので，方位角の計算で $\alpha_2$ を $k+1/2$ に，$\alpha_1$ を $\alpha_3$ に置き換えればよいことがわかります．</p>
+\[
+ \begin{aligned}
+ \Theta&=(\sin\theta)^k(\cos\theta)^{\alpha_3}
+ P_n^{(k,\alpha_3-1/2)}(\cos2\theta),\\
+ 2E+\tfrac14&=(2n+k+\tfrac12+\alpha_3)^2 .
+ \end{aligned}
+\]
+<p>ここで $s=\alpha_1+\alpha_2+\alpha_3$，$N=m+n$ とまとめると，</p>
+\[
+ \boxed{E_N=\frac12(2N+s)(2N+s+1),\qquad d_N=N+1}.
+\]
+<p>$N$ を固定しても，$m$ は $0$ から $N$ まで選べます．それぞれ $\widehat K_{12}$ の固有値が異なるので，得られた $N+1$ 個の状態は互いに直交します．二段階で用いた Jacobi 多項式の完全性から，この境界条件のもとではこれで全てです．</p>
+<h3>最初の励起準位を二通りに分ける</h3>
+<p>三つの $\alpha_i$ をすべて $2$ としましょう．$b_i=2$ で，基底状態は $\Psi_0=x_1^2x_2^2x_3^2$，$E_0=21$ です．$N=1$ では $E_1=36$ となります．$P_1^{(a,b)}(z)=[a-b+(a+b+2)z]/2$ を代入すると，定数倍を除いて</p>
+\[
+ \begin{array}{c|c|c}
+ (m,n)&k^2&\Psi/\Psi_0\\ \hline
+ (1,0)&36&x_1^2-x_2^2\\
+ (0,1)&16&3x_3^2-1
+ \end{array}
+\]
+<p>です．一方，第1軸を極軸に選べば，$x_2^2-x_3^2$ と $3x_1^2-1$ が得られます．たとえば，</p>
+\[
+ x_2^2-x_3^2=-\tfrac12(x_1^2-x_2^2)-\tfrac12(3x_3^2-1)
+\]
+<p>です．同じ固有空間を，今度は $\widehat K_{23}$ の固有値によって分けたことになります．</p>
+<p>一般に $\widehat Q_{12}$ と $\widehat Q_{23}$ は，ともに $\widehat H$ と可換ですが，互いには可換とは限りません．二つの演算子とその交換子が生成する二次代数を <strong>Racah 代数</strong>と呼びます．三つの $\mathfrak{su}(1,1)$ 表現のうち，どの二つを先に結合するかという問題にも，同じ代数が現れます<a class="cite" id="c4" href="#r4">[4]</a>．一般の $N$ で，二つの正規直交基底の間の変換係数を記述するのが Racah 多項式です<a class="cite" id="c5" href="#r5">[5]</a>．</p></section><section id="ch5"><h2><span>第5章</span>同じ固有空間を Heun 方程式から求める</h2>
+<p>前章では，三つの軸のどれを極軸に選ぶかを変えました．今度は，連続的に変えられる座標を用いて，同じ二次元の固有空間を調べましょう．</p>
+<h3>座標を定める三つの数</h3>
+<p>$e_1&lt;e_2&lt;e_3$ を選び，$A(t)=\prod_{i=1}^3(t-e_i)$ とします．球面楕円座標（spheroconical coordinates）$u,v$ は</p>
+\[
+ \sum_{i=1}^3\frac{x_i^2}{t-e_i}=\frac{(t-u)(t-v)}{A(t)}
+\]
+<p>で定めます．左辺は隣り合う極の間で正の無限大から負の無限大まで単調に減少します．従って $e_1&lt;u&lt;e_2&lt;v&lt;e_3$ です．各極で両辺の留数を比べれば，</p>
+\[
+ x_i^2=\frac{(u-e_i)(v-e_i)}{A'(e_i)}
+\]
+<p>を得ます．Neumann 系では二次ポテンシャルの係数に合わせて $e_i$ を選びました<a class="cite" id="c6" href="#r6">[6]</a>．ここでは <strong>$b_i$ を固定したまま $e_i$ を自由に選べます</strong>．このことを式で確かめます．</p>
+<h3>二つの変数を引き離す</h3>
+<p>逆変換を微分すると $\partial_u x_i=x_i/[2(u-e_i)]$ です．計量の交差項には $\sum_i x_i^2/[(u-e_i)(v-e_i)]$ が現れますが，これは座標を定めた有理関数の $u,v$ での値の差を $v-u$ で割ったものなので零です．対角項は同じ関数の微分から求まります．</p>
+\[
+ ds^2=\frac{v-u}{4A(u)}du^2+\frac{u-v}{4A(v)}dv^2 .
+\]
+<p>$\mathcal D_t=4A(t)\partial_t^2+2A'(t)\partial_t$ と略記すると，この計量の Laplace–Beltrami 作用素と逆二乗項は</p>
+\[
+ \Delta_{S^2}=\frac{\mathcal D_u-\mathcal D_v}{v-u},\qquad
+ \frac{v-u}{x_i^2}=A'(e_i)\left(\frac1{u-e_i}-\frac1{v-e_i}\right)
+\]
+<p>となります．どちらにも同じ差 $v-u$ が現れました．$\Psi=U(u)V(v)$ と置いて固有値方程式に $2(v-u)/\Psi$ を掛けると，</p>
+\[
+ \frac{\mathcal D_u U}{U}-2Eu-R(u)
+ =\frac{\mathcal D_v V}{V}-2Ev-R(v),\qquad
+ R(t)=\sum_i\frac{b_iA'(e_i)}{t-e_i}
+\]
+<p>です．両辺は独立な変数だけに依存します．共通の値を $-\lambda$ と書けば，二つの区間で同じ方程式</p>
+\[
+ \boxed{4A Y''+2A'Y'+[\lambda-2Et-R(t)]Y=0}
+\]
+<p>を解けばよいことになります．</p>
+<h3>Lamé 方程式とどこが違うか</h3>
+<p>自由粒子では $R=0$，全球面の固有値は $2E=\ell(\ell+1)$ です．この場合が通常の代数型 Lamé 方程式です．逆二乗項を戻して，$t=e_i$ の近くで $Y\sim(t-e_i)^\rho$ と置くと，</p>
+\[
+ 4\rho(\rho-1)+2\rho-b_i=0,\qquad
+ \rho=\frac{\alpha_i}{2},\quad\frac{1-\alpha_i}{2}
+\]
+<p>です．有限の三点での指数が，それぞれの $b_i$ に応じて変わります．一方，$4A$ で割ったあとの $Y$ の係数は無限遠で $-E/(2t^2)+O(t^{-3})$ です．従って無限遠も確定特異点です．</p>
+<p>第4章の境界条件に合わせて $Y=W F$，$W(t)=\prod_i|t-e_i|^{\alpha_i/2}$ と置きます．$W'/W=\sum_i\alpha_i/[2(t-e_i)]$ を代入すると，二位の極が消え，</p>
+\[
+ F''+\sum_i\frac{\alpha_i+1/2}{t-e_i}F'
+ +\frac{[s(s+1)-2E]t+C}{4A(t)}F=0
+\]
+<p>を得ます．ここで $C$ は $\lambda$ に定数を加えたものです<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．有限の三点を一次変換で $0,1,a$ に移せば，標準形の Heun 方程式になります<a class="cite" id="c7" href="#r7">[7]</a>．</p>
+<div class="scroll" role="region" aria-label="球面楕円座標での分離方程式の比較" tabindex="0"><table class="singularities"><thead><tr><th scope="col">球面上の系</th><th scope="col">有限点の指数</th><th scope="col">無限遠点</th><th scope="col">確定</th><th scope="col">不確定</th></tr></thead><tbody><tr><td>自由粒子</td><td>$0,1/2$</td><td>確定</td><td>4</td><td>0</td></tr><tr class="pair"><td>Rosochatius</td><td>$\alpha_i/2,(1-\alpha_i)/2$</td><td>確定</td><td>4</td><td>0</td></tr><tr><td>Neumann</td><td>$0,1/2$</td><td>不確定</td><td>3</td><td>1</td></tr><tr><td>Neumann–Rosochatius</td><td>$\alpha_i/2,(1-\alpha_i)/2$</td><td>不確定</td><td>3</td><td>1</td></tr></tbody></table></div>
+<p>表の下二行では $a_i=\gamma e_i$，$\gamma\ne0$ としています．逆変換から $\sum_i e_ix_i^2=\sum_i e_i-u-v$ なので，分離方程式の角括弧に $\gamma t(\sum_i e_i-t)$ が加わります．$4A$ で割っても $-\gamma/(4t)$ が残るため，無限遠点が不確定特異点に変わります．</p>
+<h3>Heun 多項式の次数からエネルギーを読み取る</h3>
+<p>$F$ が $N$ 次の多項式だとします．方程式に $4A$ を掛け，最高次 $t^{N+1}$ の係数を比較すると，</p>
+\[
+ 4N(N-1)+4N(s+\tfrac32)+s(s+1)-2E=0
+\]
+<p>です．整理すると $2E=(2N+s)(2N+s+1)$ となり，第4章の固有値が再び現れます．それでは，縮退した状態を区別する情報はどこにあるのでしょうか．</p>
+<p>第4章と同じ $\alpha_i=2$，$N=1$ を選び，$(e_1,e_2,e_3)=(-1,0,1)$ とします．$A=t^3-t$ です．$F=t-r$ を代入すると，</p>
+\[
+ 10(3t^2-1)+(-30t+C)(t-r)=0 .
+\]
+<p>$t$ の係数と定数項をそれぞれ零と置けば，$C=-30r$，$Cr=-10$ です．従って $r=\pm1/\sqrt3$ の二通りがあります．一方の根は $u$ の区間に，もう一方は $v$ の区間に入ります．どちらの変数に節が一つあるかで二状態を区別できます．</p>
+<p>球面上の関数に戻してみましょう．$W(u)W(v)$ は $\Psi_0$ の定数倍です．残りの因子は座標を定めた式に $t=r$ を代入すれば，</p>
+\[
+ \begin{aligned}
+ (u-r)(v-r)
+ &=r(r-1)x_1^2+(r^2-1)x_2^2+r(r+1)x_3^2\\
+ &=\tfrac13-x_2^2+r(x_3^2-x_1^2)\\
+ &=\frac{1-r}{2}(x_1^2-x_2^2)
+   +\frac{1+3r}{6}(3x_3^2-1)
+ \end{aligned}
+\]
+<p>となります．最後の行に，第4章で Jacobi 多項式から求めた二つの関数がそのまま現れました．</p>
+<p>球面極座標では二つの次数 $m,n$ に励起をどう配分するかを選び，球面楕円座標では同じ次数の Heun 多項式に対して分離定数を選びました．<strong>エネルギーを変えずに，どの保存量で状態を区別するかを変えられる</strong>という超可積分系の性質を，二つの解の間の具体的な等式として見ることができます．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">文献によっては，二次項も含む系を Rosochatius 系と呼びます．本稿では両方の項がある場合を Neumann–Rosochatius 系と書きます． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2">Liouville 可積分性には，互いに Poisson 可換な二つの独立な保存量があれば十分です．ここでは $H,Q_{12}$ がその役割を果たします．三つ目の $Q_{23}$ は $H$ と可換ですが，$Q_{12}$ と可換である必要はありません． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
+<li id="note3">$0&lt;b_i&lt;3/4$ では $x_i^{1-\alpha_i}$ の分枝も辺の近くで二乗可積分です．本稿では Friedrichs 拡張に対応する分枝をとります．$b_i$ をすべて零に近づけても $\alpha_i\to1$ で，辺で消える条件が残ります．全球面の自由粒子で許される定数関数は，この条件を満たしません． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
+<li id="note4">具体的には $C=\lambda+(2s-1)\sum_i\alpha_i e_i-s^2\sum_i e_i$ です．$4A W''/W+2A'W'/W-R$ は有限点の極が相殺されるため一次以下の多項式です．無限遠で $W'/W=s/(2t)+(\sum_i\alpha_i e_i)/(2t^2)+O(t^{-3})$ を代入すると，その一次の係数と定数項を求められます． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">M. Vuk, <a href="https://arxiv.org/abs/0803.0233">Algebraic integrability of confluent Neumann system</a>, arXiv:0803.0233． <a href="#c1">↩</a></li>
+<li id="r2">G. Arutyunov, J. Russo and A. A. Tseytlin, <a href="https://arxiv.org/abs/hep-th/0311004">Spinning strings in AdS$_5$ × S$^5$: new integrable system relations</a>, arXiv:hep-th/0311004． <a href="#c2">↩</a></li>
+<li id="r3">O. Evnin, H. Demirchian and A. Nersessian, <a href="https://arxiv.org/abs/1711.03297">Klein-Gordonization: mapping superintegrable quantum mechanics to resonant spacetimes</a>, arXiv:1711.03297． <a href="#c3">↩</a></li>
+<li id="r4">V. X. Genest, L. Vinet and A. Zhedanov, <a href="https://arxiv.org/abs/1312.3874">The Racah algebra and superintegrable models</a>, arXiv:1312.3874． <a href="#c4">↩</a></li>
+<li id="r5">P. Iliev, <a href="https://arxiv.org/abs/1608.04590">The generic quantum superintegrable system on the sphere and Racah operators</a>, arXiv:1608.04590． <a href="#c5">↩</a></li>
+<li id="r6">O. Babelon and M. Talon, <a href="https://arxiv.org/abs/hep-th/9201035">Separation of variables for the classical and quantum Neumann model</a>, arXiv:hep-th/9201035． <a href="#c6">↩</a></li>
+<li id="r7">F. A. Grünbaum, L. Vinet and A. Zhedanov, <a href="https://arxiv.org/abs/1602.04840">Tridiagonalization and the Heun equation</a>, arXiv:1602.04840． <a href="#c7">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>初稿を執筆し，HTML版を作成しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
