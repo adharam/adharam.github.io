@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>共形変換と光錐の幾何学 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>共形変換と光錐の幾何学</h1><p class="subtitle">—— Minkowski 空間の無限遠に何を付け加えるか</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2020年12月25日<br>公開日　2026年12月29日　｜　最終更新日　2026年12月29日</div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の改訂，数式の整理，HTML の整形を行いました．</p> <p>水素原子や Kepler 問題の本を読んでいると，しばしば $SO(4,2)$ という群が出てきます．この群は，反ド・ジッター空間（Anti-de Sitter 空間，略して AdS）を扱う物理学にも登場します．</p>
+<p>例えば，AdS/CFT 対応では，五次元の反ド・ジッター空間 $\mathrm{AdS}_5$ の等長変換が，その境界で四次元の共形変換として働きます <a class="cite" href="#r6">[6]</a>．ここで $SO(4,2)$ が現れる理由は，$\mathrm{AdS}_5$ を六次元の空間 $\mathbb R^{4,2}$ 内の双曲面として表すとわかります．この双曲面を保つ $SO(4,2)$ の変換は，同じ空間の光錐も保つのです．</p>
+<p>本ノートでは Mirman <a class="cite" href="#r1">[1]</a> と Cordani <a class="cite" href="#r2">[2]</a> を参考に，この群と四次元 Minkowski 空間の共形変換との関係を調べます．</p>
+<p>とくに気になったのは，Cordani の本の114頁 <a class="cite" href="#r2">[2]</a>にある，無限遠に光錐を付け加えるという説明です．光錐を一つ描いてみたとして，その上のどの点に，もとの時空のどの点が移るのでしょうか．手を動かして計算してみると，光錐の上の点を指定するだけでは，少々困ったことが起こります．</p></header><nav class="chapterbar"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　二つの時空</a><a href="#ch2">2　埋込み</a><a href="#ch3">3　無限遠</a><a href="#ch4">4　六次元の変換</a><a href="#ch5">5　特殊共形変換</a><a href="#ch6">6　リー代数</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">二つの時空と光錐</a></li><li><a href="#ch2">四次元の点を六次元で表す</a></li><li><a href="#ch3">無限遠に何を付け加えるか</a></li><li><a href="#ch4">回転，伸長，並進を六次元で書く</a></li><li><a href="#ch5">特殊共形変換の分母が零になったら</a></li><li><a href="#ch6">リー代数の対応を確かめる</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>二つの時空と光錐</h2><p>本ノートでは二つの平坦な時空を扱います．空間成分を三つ，時間成分を一つもつ $\mathbb R^{3,1}$ と，空間成分を四つ，時間成分を二つもつ $\mathbb R^{4,2}$ です．後者では，前者の座標の両側に一つずつ成分を付け加えます．</p>
+\[x=(x^1,x^2,x^3,x^4),\qquad X=(u,x,v),\quad X^0=u,\quad X^5=v.\]
+<p>こう並べたのは，二つの計量テンソルがそれぞれ</p>
+\[\begin{aligned}
+\eta&=\operatorname{diag}(1,1,1,-1),\\
+G&=\operatorname{diag}(1,1,1,1,-1,-1)
+\end{aligned}\]
+<p>となるためです．以後 $x\cdot y=\eta_{\mu\nu}x^\mu y^\nu$，$q(x)=x\cdot x$ と書きます<sup><a role="doc-noteref" href="#note1" id="nr1">注1</a></sup>．六次元の内積は $B(X,Y)=X^{\mathsf T}GY$ とします．</p>
+<h3>光錐の頂点をどう扱うか</h3>
+<p>例えば $x=(1,0,0,1)$ は原点と異なりますが，$q(x)=0$ です．このようなベクトルと原点を合わせた集合を $N^{3,1}$ と書きます．時間 $x^4$ を固定してみると，半径 $|x^4|$ の球面になります．これが光錐という名前の由来です．</p>
+<p>六次元の光錐を使って四次元の共形変換を扱う方法は，Dirac の共形空間の論文 <a class="cite" href="#r4">[4]</a> にも現れます．ここでは</p>
+\[N^{4,2}=\{X\mid Q(X)=u^2+q(x)-v^2=0\}\]
+<p>を考えます．$X$ が光錐上にあれば，$\lambda X$ も光錐上にあります．そこで，原点を通る直線一本を一点とみなすことにします．</p>
+\[\boxed{PN^{4,2}=(N^{4,2}\setminus\{0\})/\mathbb R^\times}\]
+<p>これを射影光錐といい，その点を $[u,x,v]$ と書きます<sup><a role="doc-noteref" href="#note2" id="nr2">注2</a></sup>．六つの成分に方程式が一つあり，さらに倍率一つを自由に選べます．残る自由度は四つです．さて，この四つを $x^1,\ldots,x^4$ とどのように対応させればよいでしょうか．</p></section>
+<section id="ch2"><h2><span>第2章</span>四次元の点を六次元で表す</h2><p>光錐の方程式を $q(x)=(v-u)(v+u)$ と書き直します．この積の形が何度も役に立ちます．</p>
+\[s=u+v,\qquad t=v-u,\qquad Q=q(x)-st.\]
+<p>まず $s\ne0$ とします．六つの成分を一斉に $s$ で割り，$s=1$ としてしまいましょう．このとき $t=q(x)$ ですから，</p>
+\[\boxed{j(x)=\left(\frac{1-q(x)}{2},\,x,\,\frac{1+q(x)}{2}\right)}\]
+<p>となります．逆に $[u,y,v]$ からは $x=y/(u+v)$ が取り出せます．したがって $x\mapsto[j(x)]$ は，四次元の時空と $s\ne0$ の部分との一対一対応です．この部分を Minkowski チャートと呼びます<sup><a role="doc-noteref" href="#note3" id="nr3">注3</a></sup>．</p>
+<h3>なぜ共形変換が出てくるのか</h3>
+<p>$j(x)$ の両端の成分を微分すると，それぞれ $-x\cdot dx$ と $x\cdot dx$ です．二乗して引くと打ち消し合い，</p>
+\[B(dj,dj)=(-x\cdot dx)^2+dx\cdot dx-(x\cdot dx)^2=dx\cdot dx\]
+<p>を得ます．ところが，同じ射影点を表すために $J(x)=f(x)j(x)$ を使ってもよいはずです．$f$ は零にならない滑らかな関数とします．積の微分を行うと，</p>
+\[\begin{aligned}
+ B(dJ,dJ)&=f^2 B(dj,dj)+2f\,df\,B(j,dj)+(df)^2 B(j,j)\\
+ &=f^2 dx\cdot dx .
+\end{aligned}\]
+<p>最後の二項が消えるのは $Q(j)=0$ とその微分によります．代表元を変えると計量に正の関数が掛かります．この自由度を残した計量の集まりを共形類といいます<sup><a role="doc-noteref" href="#note4" id="nr4">注4</a></sup>．</p>
+<p>$g^{\mathsf T}Gg=G$ を満たす行列全体が直交群 $O(4,2)$ です．$g j(x)$ の両端の和を $\sigma(x)$ とし，これが零でなければ $g j(x)=\sigma(x)j(x')$ と書けます．上の計算をそのまま使うと，</p>
+\[dx\cdot dx=B(g\,dj,g\,dj)=\sigma(x)^2\,dx'\cdot dx'.\]
+<p>つまり六次元で内積を保つ変換は，四次元では計量を $\sigma^{-2}$ 倍する共形変換になります．</p></section>
+<section id="ch3"><h2><span>第3章</span>無限遠に何を付け加えるか</h2><p>先ほど割り算をした際に残しておいた $s=0$ の場合を考えます．$q(x)=st=0$ です．ここで $t$ の値に注意しましょう．</p>
+<h3>まだ倍率を決められる場合</h3>
+<p>$t\ne0$ なら，今度は $t=1$ とします．すると</p>
+\[\widetilde N^{3,1}=\left\{\left[-\tfrac12,y,\tfrac12\right]\ \middle|\ q(y)=0\right\}.\]
+<p>これは四次元の光錐の写しです．$y=0$ でも両端の成分が残るので，光錐の頂点も含みます．</p>
+<h3>両端がともに零の場合</h3>
+<p>$s=t=0$ なら $u=v=0$ です．六次元の原点は除いていたので，今度は $y=0$ が許されません．しかも $y$ の倍率は決まっていません．したがって残りは</p>
+\[PN^{3,1}=\{[0,y,0]\mid q(y)=0,\ y\ne0\}\]
+<p>です．$y^4=0$ なら空間成分もすべて零になりますから，$y^4=1$ とできます．すると $(y^1)^2+(y^2)^2+(y^3)^2=1$ です．残っていたのはちょうど二次元球面一つ分の光の方向でした．</p>
+<p>以上をまとめると，集合として</p>
+\[PN^{4,2}\simeq\mathbb R^{3,1}\sqcup\widetilde N^{3,1}\sqcup PN^{3,1}.\]
+<p>この三つがどうつながるかも見ておきましょう．$n=(1,0,0,1)$ とし，光錐の母線上で $y=Rn$ とします．</p>
+\[\left[-\tfrac12,Rn,\tfrac12\right]
+=\left[-\tfrac1{2R},n,\tfrac1{2R}\right]\longrightarrow[0,n,0]\qquad(R\to\infty).\]
+<p>光錐の上をどこまでも進むと，その方向を表す点に近づきます．Cordani のいう「無限遠に光錐を加える」という言葉を読む際，通常の光錐の写しだけを思い浮かべると，この極限の行き先を見落とします．</p>
+<p>この二次元球面については Jadczyk <a class="cite" href="#r3">[3]</a> の6頁に明確な説明があります．同論文ではコンパクト化を $U(2)$ で表し，固有値の一方が $-1$ である行列を調べています．もう一方が $+1$ の場合がここでいう $PN^{3,1}$ に対応し，残りが光錐の写しです．とくに $-I_2$ がその頂点です．</p>
+<h3>本当にコンパクトになったのか</h3>
+<p>正符号の四成分を $p=(u,x^1,x^2,x^3)$，負符号の二成分を $w=(x^4,v)$ とまとめます．六次元の光錐上で $|p|^2=|w|^2$ です．原点を除いたので共通の長さを1にできます．残る同一視は同時に符号を反転することだけです．したがって</p>
+\[PN^{4,2}\simeq(S^3\times S^1)/\{(p,w)\sim(-p,-w)\}.\]
+<p>球面の積はコンパクトであり，その連続像もコンパクトです．また $s=p_1+w_2$（ここで $p_1=u$）はこの積のどの開集合でも恒等的には零になりません．従って $s\ne0$ の部分は稠密です<sup><a role="doc-noteref" href="#note5" id="nr5">注5</a></sup>．これで Minkowski 空間の共形コンパクト化が得られました <a class="cite" href="#r3">[3]</a>．</p></section>
+<section id="ch4"><h2><span>第4章</span>回転，伸長，並進を六次元で書く</h2><p>ここからは，四次元でよく知っている変換を一つずつ六次元に移してみます．計算の間だけ成分を $(s,x,t)$ の順に並べ，この順序で書いたベクトルを $\langle s,x,t\rangle$ で表します．例えば $j(x)=\langle1,x,q(x)\rangle$ です．</p>
+<h3>回転と Lorentz 変換</h3>
+<p>第1，第2成分の回転は</p>
+\[\begin{pmatrix}{x'}^1\\{x'}^2\end{pmatrix}
+=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+\begin{pmatrix}x^1\\x^2\end{pmatrix}\]
+<p>です．$x^2$ は第2成分，$q(x)$ は二次形式です．この回転は四次元の二次形式を変えません．したがって両端の $u,v$ はそのままでよく，六次元でも同じ回転になります．一般に $\Lambda^{\mathsf T}\eta\Lambda=\eta$ なら $\langle s,\Lambda x,t\rangle$ とすれば十分です<sup><a role="doc-noteref" href="#note6" id="nr6">注6</a></sup>．</p>
+<h3>伸長はどの平面の回転か</h3>
+<p>$x\mapsto e^\alpha x$ を実現するには，$x$ を動かさずに分母 $s$ を小さくする手があります．</p>
+\[D_\alpha:\langle s,x,t\rangle\mapsto\langle e^{-\alpha}s,x,e^\alpha t\rangle.\]
+<p>積 $st$ は変わりません．$u,v$ に戻してみると，</p>
+\[\binom{u'}{v'}=
+\begin{pmatrix}\cosh\alpha&-\sinh\alpha\\-\sinh\alpha&\cosh\alpha\end{pmatrix}
+\binom{u}{v}.\]
+<p>四次元の伸長は，第0，第5成分の平面内の双曲回転でした．</p>
+<h3>並進を線形変換にする</h3>
+<p>$x\mapsto x+a$ は原点を動かします．これを線形変換で書くために，$s=1$ であったことを思い出して $x'=x+as$ とします．二乗すると余分な項が二つ現れます．</p>
+\[q(x+as)=q(x)+s(2a\cdot x+q(a)s).\]
+<p>そこで $s'=s$ とし，括弧の中を $t$ に加えれば $q(x')-s't'=q(x)-st$ です．こうして</p>
+\[T_a:\langle s,x,t\rangle\mapsto
+\langle s,x+as,t+2a\cdot x+q(a)s\rangle\]
+<p>を得ます．$a$ を固定すると，右辺は六つの成分について確かに一次式です．</p></section>
+<section id="ch5"><h2><span>第5章</span>特殊共形変換の分母が零になったら</h2><p>$s$ と $t$ を入れ替える変換を $I$ とします．元の座標では $u$ の符号だけを変える鏡映です．</p>
+\[I j(x)=\langle q(x),x,1\rangle.\]
+<p>$q(x)\ne0$ なら四次元での作用は反転 $x\mapsto x/q(x)$ です．$q(x)=0$ なら，ちょうど第3章の $[-1/2,x,1/2]$ に移ります．特に原点と無限遠の光錐の頂点が入れ替わります．</p>
+<h3>反転，並進，もう一度反転</h3>
+<p>特殊共形変換 $K_b=IT_bI$ を計算しましょう．途中では一度も割り算をする必要がありません．</p>
+\[\begin{aligned}
+\langle1,x,q(x)\rangle&\overset{I}{\longmapsto}\langle q(x),x,1\rangle\\
+&\overset{T_b}{\longmapsto}\langle q(x),x+bq(x),1+2b\cdot x+q(b)q(x)\rangle\\
+&\overset{I}{\longmapsto}\langle\Delta_b(x),x+bq(x),q(x)\rangle,\\
+\Delta_b(x)&=1+2b\cdot x+q(b)q(x) .
+\end{aligned}\]
+<p>$\Delta_b(x)\ne0$ なら，初めてここで割り算をして</p>
+\[\boxed{x'=\frac{x+bq(x)}{1+2b\cdot x+q(b)q(x)}}\]
+<p>を得ます．途中で $q(x)=0$ であっても，最後の分母さえ零でなければこの式が使えます．</p>
+<h3>分母が零となる二つの例</h3>
+<p>$\Delta_b(x)=0$ とします．$q(x)\ne0$ なら最後の成分 $t'=q(x)$ で割れます．元の $[u,y,v]$ の順に戻すと像は</p>
+\[\left[-\tfrac12,b+\frac{x}{q(x)},\tfrac12\right],\qquad
+q\!\left(b+\frac{x}{q(x)}\right)=\frac{\Delta_b(x)}{q(x)}=0.\]
+<p>例えば $b=(1,0,0,0)$，$x=-b$ とします．分母も分子も零になりますが，像は $[-1/2,0,1/2]$，すなわち光錐の頂点です．</p>
+<p>では，同じ $b$ に対し $x=(-1/2,0,0,1/2)$ としてみましょう．</p>
+\[q(x)=\tfrac14-\tfrac14=0,\qquad 1+2b\cdot x=1-1=0.\]
+<p>今度は $s'=t'=0$ で，中央の四成分だけが残ります．像は $[0,x,0]$ です．一般にも $q(x)=\Delta_b(x)=0$ なら $2b\cdot x=-1$ より $x\ne0$ です．これが $PN^{3,1}$ を付け加えておきたかった理由です．</p>
+<h3>発散する点の集まりと，その像</h3>
+<p>$q(b)\ne0$ の場合，平方完成すると $\Delta_b(x)=q(b)q(x+b/q(b))$ です．変換前の時空で分母が零になる場所は，頂点を $-b/q(b)$ に移した光錐です<sup><a role="doc-noteref" href="#note7" id="nr7">注7</a></sup>．この光錐を求めただけでは，変換後にどの点へ行くかはまだわかりません．先ほどの二例は同じ光錐上にあります．</p>
+<p>逆変換は $K_{-b}$ です．従って射影光錐上ではどの点にも戻り先があります．第3章で分けた三つの部分を変換がそれぞれ保つわけでもありません．</p></section>
+<section id="ch6"><h2><span>第6章</span>リー代数の対応を確かめる</h2><p>共形生成子と埋込み空間を扱った講義録 <a class="cite" href="#r5">[5]</a> とも比較してみてください．同書では Euclid 空間を主に扱うので，ここでは第1章の計量を使って符号を確かめます．</p>
+<p>最後に，有限変換のパラメータを少しだけ動かします．行列 $A$ に対し $g(\epsilon)=1+\epsilon A+O(\epsilon^2)$ を直交条件に代入すれば</p>
+\[A^{\mathsf T}G+GA=0\]
+<p>です．$GA$ が反対称なので独立な成分は $6\cdot5/2=15$ 個です．これが直交リー代数 $\mathfrak{so}(4,2)$ の次元です．</p>
+<h3>行列単位で書いてみる</h3>
+<p>$e_A$ を標準基底とし，$L_{AB}X=-X_Be_A+X_Ae_B$ と定めます．例えば $L_{12}X=-x^2e_1+x^1e_2$ であり，$\exp(\theta L_{12})$ は第4章の回転です．一方 $L_{05}X=ve_0+ue_5$ です．伸長の式を微分すると符号は逆になります．</p>
+<p>並進では $a=\epsilon e_\mu$ と置くと $\dot s=0$，$\dot t=2x_\mu$ です．特殊共形変換では $s,t$ が入れ替わります．従って $(u,x,v)$ の順に書けば，</p>
+\[\begin{aligned}
+ A_{P_\mu}X&=(-x_\mu,(u+v)e_\mu,x_\mu),\\
+ A_{K_\mu}X&=(x_\mu,(v-u)e_\mu,x_\mu),\\
+ A_DX&=(-v,0,-u).
+\end{aligned}\]
+<p>これを $L_{AB}$ と見比べると，</p>
+\[\boxed{\begin{aligned}
+ A_{P_\mu}&=L_{\mu5}-L_{\mu0},&
+ A_{K_\mu}&=L_{\mu5}+L_{\mu0},\\
+ A_D&=-L_{05},& A_{M_{\mu\nu}}&=L_{\mu\nu}.
+\end{aligned}}\]
+<p>最初の二式の和と差をとれば，$L_{\mu5}$ と $L_{\mu0}$ が取り出せます．従って $4+4+1+6=15$ 個で確かに全体を張ります．</p>
+<h3>四次元での交換関係</h3>
+<p>$\partial_\mu=\partial/\partial x^\mu$ とします．点の動きを微分して得られるベクトル場は</p>
+\[\begin{aligned}
+ P_\mu&=\partial_\mu,&D&=x^\rho\partial_\rho,\\
+ M_{\mu\nu}&=x_\mu\partial_\nu-x_\nu\partial_\mu,&
+ K_\mu&=q(x)\partial_\mu-2x_\mu D .
+\end{aligned}\]
+<p>例えば最後の式では，分子から $q(x)\partial_\mu$ が，分母から $-2x_\mu D$ が出ます．交換子 $[A,B]=AB-BA$ を計算してみます．</p>
+\[\begin{aligned}
+[K_\mu,P_\nu]&=-\partial_\nu(q(x))\partial_\mu
+ +2(\partial_\nu x_\mu)D+2x_\mu\partial_\nu\\
+ &=2M_{\mu\nu}+2\eta_{\mu\nu}D .
+\end{aligned}\]
+<p>ここで $\partial_\nu x_\mu=\eta_{\mu\nu}$ です．同じように計算すると，$V=P,K$ のいずれについても</p>
+\[\begin{aligned}
+[M_{\mu\nu},V_\rho]&=\eta_{\nu\rho}V_\mu-\eta_{\mu\rho}V_\nu,\\
+[M_{\mu\nu},M_{\rho\sigma}]&=\eta_{\nu\rho}M_{\mu\sigma}-\eta_{\mu\rho}M_{\nu\sigma}\\
+&\quad+\eta_{\mu\sigma}M_{\nu\rho}-\eta_{\nu\sigma}M_{\mu\rho},\\
+[D,P_\mu]&=-P_\mu,\qquad [D,K_\mu]=K_\mu,\\
+[D,M_{\mu\nu}]&=[P_\mu,P_\nu]=[K_\mu,K_\nu]=0.
+\end{aligned}\]
+<h3>符号を一つ確かめておく</h3>
+<p>行列の側では $D_\alpha T_a D_{-\alpha}=T_{e^\alpha a}$ です．微分すれば $[A_D,A_{P_\mu}]=A_{P_\mu}$ です．上の $[D,P_\mu]=-P_\mu$ と符号が違います．</p>
+<p>これは点への左作用から得るベクトル場 $\mathcal X_A$ と，関数への作用との違いです．関数に $(U_gf)(x)=f(g^{-1}\cdot x)$ と作用させると $U_gU_h=U_{gh}$ です．逆元が入るため，微分した作用は $-\mathcal X_A$ になります<sup><a role="doc-noteref" href="#note8" id="nr8">注8</a></sup>．従って $A\mapsto-\mathcal X_A$ が交換子を保ちます．四種類の場は係数の次数と一次部分の対称性から独立です<sup><a role="doc-noteref" href="#note9" id="nr9">注9</a></sup>．こうしてこれらの張る共形変換リー代数と $\mathfrak{so}(4,2)$ の同型が得られます．</p>
+<h3>大域的にはどの群が作用するか</h3>
+<p>射影点には $g$ と $-g$ が同じ作用をします．ほかにも同じ作用をする行列があるでしょうか．全点を固定する $g$ をとれば，$gj(x)=\lambda(x)j(x)$ です．$\lambda(x)$ は両端の和なので連続で，しかも一つの行列の固有値です．四次元の時空は連結ですから一定です．$j(0)$，$j(e_\mu)-j(-e_\mu)$，$j(e_1)+j(-e_1)-2j(0)$ は六次元を張ります．従って $g=\lambda I_6$ で，直交条件から $\lambda=\pm1$ です．</p>
+<p>よって六次元の直交群から得られる有効な変換群は $PO(4,2)=O(4,2)/\{\pm I_6\}$ です<sup><a role="doc-noteref" href="#note10" id="nr10">注10</a></sup>．</p>
+<p>冒頭の問いに戻ります．四次元の式で割れなくなったとき，六次元では両端の差で割れることがあります．それもできなければ，中央に残った光の方向が行き先を教えてくれます．どちらも，六次元の線形変換で一本の直線がどの直線に移るかを追いかけた結果です．</p></section><section id="notes"><h2>脚注</h2><ol><li id="note1">同じ添字が上と下に一度ずつ現れたら和をとります．ギリシャ文字の範囲は $1,\ldots,4$，大文字の添字の範囲は $0,\ldots,5$ です．添字を下げると $x_4=-x^4$，$X_5=-v$ となります． <a href="#nr1">↩</a></li><li id="note2">$\mathbb R^\times$ は零以外の実数全体です．負の倍率も許すので $[X]=[-X]$ です．正の倍率だけで割ると，この空間の二重被覆が得られます． <a href="#nr2">↩</a></li><li id="note3">チャートとは空間の一部分に座標を入れることです．ここでは代表元を選ぶ条件 $s=1$ が座標の取り方を決めています． <a href="#nr3">↩</a></li><li id="note4">一般の点 $[X]$ でも光錐の接空間は $X^\perp$ です．その上で内積が退化する方向は $\mathbb RX$ だけです．この方向を除いた $X^\perp/\mathbb RX$ には符号 $(3,1)$ の非退化な内積が入ります．実際，$B(X,Y)=1$ を満たす零的な $Y$ を選ぶと，$X,Y$ の張る平面の符号は $(1,1)$ で，残りがこの商に対応します． <a href="#nr4">↩</a></li><li id="note5">例えば $w$ だけを円周上で少し動かせば，$w_2=-p_1$ を外せます．このように元の空間を稠密な部分空間として含むコンパクトな空間をコンパクト化といいます． <a href="#nr5">↩</a></li><li id="note6">時間を含む平面では，例えば $(x^1,x^4)$ に対し対角成分が $\cosh a$，非対角成分が $\sinh a$ の行列を使います．$\cosh^2a-\sinh^2a=1$ によって二乗の差が保たれます．これが Lorentz ブーストです． <a href="#nr6">↩</a></li><li id="note7">零でない $b$ が $q(b)=0$ を満たす場合には $1+2b\cdot x=0$ という超平面になります．$b=0$ なら恒等変換です． <a href="#nr7">↩</a></li><li id="note8">線形な点作用なら $\mathcal X_A=(AX)^i\partial_i$ です．交換子を座標関数に作用させると $(BA-AB)X$ が得られます．射影してもこの関係は保たれます． <a href="#nr8">↩</a></li><li id="note9">定数項から並進が，線形項のトレースから伸長が決まります．残る線形項は Lorentz 生成子です．二次項 $q(x)b-2(b\cdot x)x$ が恒等的に零なら，$x$ との内積から $-q(x)(b\cdot x)=0$ となり，$b=0$ です． <a href="#nr9">↩</a></li><li id="note10">有効とは，すべての点を固定する群の元が単位元だけであることです．行列式を $+1$ に限れば $SO(4,2)/\{\pm I_6\}$ が作用します．第5章の反転は行列式が $-1$ で，一方，特殊共形変換は反転を二度使うため行列式が $+1$ です． <a href="#nr10">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">Ronald Mirman，<a href='https://ci.nii.ac.jp/ncid/BA85354537'>Quantum Field Theory, Conformal Group Theory, Conformal Field Theory</a>，iUniverse，©2004（CiNii Books の書誌によります）．</li><li id="r2">Bruno Cordani，<a href='https://doi.org/10.1007/978-3-0348-8051-0'>The Kepler Problem</a>，Progress in Mathematical Physics 29，Birkhäuser，2003，とくに p. 114．</li><li id="r3">Arkadiusz Jadczyk，<a href='https://arxiv.org/abs/1008.4703'>On Conformal Infinity and Compactifications of the Minkowski Space</a>，2010，とくに <a href='https://arxiv.org/pdf/1008.4703#page=6'>p. 6</a>．</li><li id="r4">P. A. M. Dirac，<a href='https://doi.org/10.2307/1968455'>Wave Equations in Conformal Space</a>，Annals of Mathematics <b>37</b> (1936)，429–442．</li><li id="r5">David Simmons-Duffin，<a href='https://arxiv.org/abs/1602.07982'>TASI Lectures on the Conformal Bootstrap</a>，2016．</li><li id="r6">O. Aharony，S. S. Gubser，J. Maldacena，H. Ooguri，Y. Oz，<a href="https://arxiv.org/abs/hep-th/9905111">Large N Field Theories, String Theory and Gravity</a>，Physics Reports <b>323</b> (2000)，183–386．とくに <a href="https://arxiv.org/pdf/hep-th/9905111#page=37">arXiv 版 p. 37</a>．</li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>HTML版を公開しました．射影光錐上で特殊共形変換を計算し，共形無限遠の二つの部分とリー代数の符号規約について説明を補いました．</dd><dt>2020年12月25日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
