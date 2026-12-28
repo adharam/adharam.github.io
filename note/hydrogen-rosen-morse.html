@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>水素原子を球面に移すと何が変わるか —— 因数分解から三角関数型 Rosen–Morse ポテンシャルへ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>水素原子を球面に移すと何が変わるか</h1><p class="subtitle">—— 因数分解から三角関数型 Rosen–Morse ポテンシャルへ</p><div class="meta">著者　adhara_mathphys　｜　執筆日　<time datetime="2026-12-28">2026年12月28日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．本文の構成，記法の整理，HTML の整形には，生成AIを補助的に用いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
+<p>水素原子の動径方程式を解いていると，次のような一次微分演算子に出会います．</p>
+\[
+ A_\ell=\frac{d}{dr}-\frac{\ell+1}{r}+\frac{b}{\ell+1}.
+\]
+<p>この式の微分項を除いた部分を，超対称性量子力学では超ポテンシャルと呼びます．Mallow らの論文の<a href="https://arxiv.org/pdf/1909.02704#page=4">表 I</a><a class="cite" id="c1" href="#r1">[1]</a>には，形状不変性をもつ系の超ポテンシャルが一覧にまとめられています．水素原子に対応する Coulomb（項目 c）と，三角関数型 Rosen–Morse ポテンシャル（Rosen–Morse I，項目 4）を見比べてみましょう．後者を本稿の記号で書き，一次微分演算子に戻すと，次の式になります．</p>
+\[
+ B_\ell=\frac{d}{dx}-(\ell+1)\cot x+\frac{g}{\ell+1}.
+\]
+<p>半直線上の $1/r$ が，有限区間上の $\cot x$ に変わっています．原点付近で $\cot x\sim 1/x$ となることは確かです．けれども，局所的な近似だけで，演算子の最後の項にまで同じ $\ell+1$ が現れる理由を説明できるでしょうか．</p>
+<p>この二つの式を結ぶのは，空間の曲率です．まず水素原子の $2s$ と $2p$ を手がかりに，一次微分演算子が何をしているのかを調べましょう．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　水素原子</a><a href="#ch2">2　因数分解と超対称性</a><a href="#ch3">3　三次元球面</a><a href="#ch4">4　曲率と縮退</a><a href="#refs">引用文献</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">水素原子の二通りの因数分解</a></li><li><a href="#ch2">因数分解法と超対称性量子力学</a></li><li><a href="#ch3">三次元球面で水素原子を考える</a></li><li><a href="#ch4">曲率が変えるもの，変えないもの</a></li></ol><a href="#refs">引用文献</a></nav><section id="ch1"><h2><span>第1章</span>水素原子の二通りの因数分解</h2>
+<p>原子核を固定し，電子の質量を $m$，引力の強さを $\kappa>0$ とします．スピンや相対論的な効果は考えません．</p>
+\[
+ \left(-\frac{\hbar^2}{2m}\Delta-\frac{\kappa}{r}\right)\Psi=E\Psi,\qquad
+ \Psi=\frac{u_\ell(r)}r Y_{\ell m_z}(\Omega).
+\]
+<p>体積要素に含まれる $r^2$ が分母の二乗と打ち消し合うので，$u_\ell$ の内積の測度は $dr$ です．$b=m\kappa/\hbar^2$，$\epsilon=2mE/\hbar^2$ とおけば，動径方程式は</p>
+\[
+ H_\ell u_\ell=\epsilon u_\ell,\qquad
+ H_\ell=-\frac{d^2}{dr^2}+\frac{\ell(\ell+1)}{r^2}-\frac{2b}{r}.
+\]
+<p>以下では原点で正則な解を選び，束縛状態には無限遠での二乗可積分性を課します．記号 $\dagger$ は，まず部分積分で得られる形式的随伴を表します．</p>
+<h3>積の順序を入れ替える</h3>
+<p>$D=d/dr$ と書きます．関数 $W$ を掛ける操作と微分の順序を入れ替えると，$DW-WD=W'$ が残ります．したがって</p>
+\[
+\begin{aligned}
+ (-D+W)(D+W)&=-D^2+W^2-W',\\
+ (D+W)(-D+W)&=-D^2+W^2+W'.
+\end{aligned}
+\]
+<p>$W=-p/r+b/p$ を代入すると，$W^2$ の交差項がちょうど $-2b/r$ になります．一方，$1/r^2$ の係数は積の順序によって $p(p-1)$ と $p(p+1)$ に分かれます．$p=\ell+1$ と選べば，冒頭の $A_\ell=D+W$ に対して</p>
+\[
+\begin{aligned}
+ H_\ell&=A_\ell^\dagger A_\ell-\frac{b^2}{(\ell+1)^2},\\
+ H_{\ell+1}&=A_\ell A_\ell^\dagger-\frac{b^2}{(\ell+1)^2}.
+\end{aligned}
+\]
+<p>一行目の左から $A_\ell$ を掛け，二行目を使うと</p>
+\[
+ A_\ell H_\ell=H_{\ell+1}A_\ell .
+\]
+<p>これを絡作用関係といいます．$A_\ell u_\ell$ がゼロでなければ，エネルギーを保ったまま，角運動量量子数が一つ大きい動径方程式の解が得られます．</p>
+<h3>もう一つの式はどこから来るか</h3>
+<p>同じ $H_\ell$ を，一つ手前の組の二行目から読むこともできます．$\ell\geq1$ について</p>
+\[
+ a_\ell=D+\frac{\ell}{r}-\frac b\ell=-A_{\ell-1}^\dagger,\qquad
+ H_\ell=a_\ell^\dagger a_\ell-\frac{b^2}{\ell^2}.
+\]
+<p>こちらの $a_\ell$ は $\ell$ を一つ下げます．二つの分解に現れる定数は異なります．実際，$a_\ell u=0$ の解は $r^{-\ell}e^{br/\ell}$ で，束縛状態にはなりません．因数分解の定数がそのまま最低固有値になるかどうかは，境界条件が決めます．</p>
+<aside><b>例　$2s$ から $2p$ へ</b>
+<p>規格化定数を省き，$2s$ の動径関数に $A_0$ を作用させます．</p>
+\[
+\begin{aligned}
+u_{2s}&=r(2-br)e^{-br/2},\\
+A_0u_{2s}&=\left(D-\frac1r+b\right)u_{2s}\\
+&=-\frac{b^2}{2}r^2e^{-br/2}.
+\end{aligned}
+\]
+<p>右辺は $2p$ の換算動径関数に比例します．$2s$ の節 $r=2/b$ が消えました．さらに $A_1$ を作用させるとゼロになります．$n=2$ に $d$ 状態がないことが，微分計算に表れています．ここで操作したのは動径部分だけで，角度部分には対応する球面調和関数を選び直します．</p></aside>
+</section><section id="ch2"><h2><span>第2章</span>因数分解法と超対称性量子力学</h2>
+<p>二階の固有値問題を一次演算子の積に分けて解く因数分解法（factorization method）には，Schrödinger の研究<a class="cite" id="c2" href="#r2">[2]</a> や Infeld と Hull の体系化<a class="cite" id="c3" href="#r3">[3]</a> があります．後に超対称性量子力学（SUSY QM）の言葉で，積の順序が異なる二つの問題を一組として扱えるようになりました<a class="cite" id="c4" href="#r4">[4]</a>．</p>
+\[
+ Q=\begin{pmatrix}0&0\\ A&0\end{pmatrix},\qquad
+ \mathcal H=\{Q,Q^\dagger\}
+ =\begin{pmatrix}A^\dagger A&0\\0&AA^\dagger\end{pmatrix}.
+\]
+<p>$Q^2=0$，$[\mathcal H,Q]=0$ です．上の成分に固有値 $\lambda>0$ の規格化された状態 $u$ があれば，$\|Au\|^2=\lambda$ なので，下の成分に $Au/\sqrt\lambda$ という相方が必ずあります．$\lambda=0$ ではこの議論が止まります．このゼロは，共通の定数を差し引いた後のエネルギーです．</p>
+<p>水素原子でさらに都合がよいのは，相方も同じ関数形をもち，$\ell$ を一つずらすだけで得られることです．これを<b>形状不変性</b>といいます．$A_\ell u=0$ を解くと</p>
+\[
+ u_{0,\ell}\propto r^{\ell+1}e^{-br/(\ell+1)},\qquad
+ \epsilon_{0,\ell}=-\frac{b^2}{(\ell+1)^2}.
+\]
+<p>添字の最初の $0$ は動径の節の数です．この解は境界条件を満たし，$A_\ell^\dagger A_\ell$ の非負性から，固定した $\ell$ で最低の状態と分かります．そこで $\ell=n-1$ の最低状態から出発し，随伴演算子で戻れば</p>
+\[
+ u_{n_r,\ell}\propto A_\ell^\dagger\cdots A_{n-2}^\dagger u_{0,n-1},
+ \qquad n=n_r+\ell+1.
+\]
+<p>積が空なら出発状態そのものです．逆に任意の負の固有値で $\ell$ を上げ続けると，下限 $-b^2/(\ell+1)^2$ がいずれその固有値を超えます．したがって途中で必ず一次演算子の核に到達します．これで束縛準位を取りこぼしていないことも分かります．</p>
+\[
+ E_n=-\frac{m\kappa^2}{2\hbar^2 n^2},\qquad n=1,2,\ldots
+\]
+</section><section id="ch3"><h2><span>第3章</span>三次元球面で水素原子を考える</h2>
+<p>さて，空間そのものを半径 $R$ の三次元球面 $S^3_R$ に替えましょう．通常の水素原子でも角度変数は二次元球面 $S^2$ 上を動きます．ここでは動径方向まで含めた三次元の空間が曲がっています．</p>
+<p>北極からの測地距離を $r=Rx$ とすると，$0&lt;x&lt;\pi$ で，計量と体積要素は</p>
+\[
+ ds^2=R^2(dx^2+\sin^2x\,d\Omega_2^2),\qquad
+ dV=R^3\sin^2x\,dx\,d\Omega_2.
+\]
+<p>北極から等距離の点を集めた球面の面積は $4\pi R^2\sin^2x$ です．赤道を過ぎると面積は減り，南極で再びゼロになります．この面積が，運動エネルギーとポテンシャルの両方に顔を出します．</p>
+<h3>なぜ余接関数なのか</h3>
+<p>運動エネルギーに Laplace–Beltrami 作用素を使います．</p>
+\[
+ R^2\Delta_{S^3_R}=
+ \frac1{\sin^2x}\frac{\partial}{\partial x}
+ \left(\sin^2x\frac{\partial}{\partial x}\right)
+ +\frac1{\sin^2x}\Delta_{S^2}.
+\]
+<p>両極を除いて調和な中心ポテンシャルを求めると，$(\sin^2x\,V')'=0$ です．したがって $V'$ は $\csc^2x$ に比例し，積分すると $\cot x$ が現れます．北極付近で $-\kappa/r$ に一致し，赤道でゼロとなるように選ぶと</p>
+\[
+ V(x)=-\frac{\kappa}{R}\cot x .
+\]
+<p>南極側では $V\sim+\kappa/(\pi R-r)$ と発散します．閉じた球面でこの形を選ぶと，対蹠点にも逆符号の特異点が入ります．これが以下で扱う球面 Coulomb 問題の大域的な条件です<a class="cite" id="c5" href="#r5">[5]</a>．</p>
+<h3>動径関数を取り替えると残る定数</h3>
+<p>体積要素に合わせて $\Psi=u(x)Y_{\ell m_z}(\Omega)/\sin x$ と置きます．微分を実行すると</p>
+\[
+ \sin^2x\left(\frac{u}{\sin x}\right)'=u'\sin x-u\cos x,
+\]
+\[
+ \frac1{\sin^2x}\left(u'\sin x-u\cos x\right)'
+ =\frac{u''+u}{\sin x}.
+\]
+<p>平坦空間では $u''$ だけだったところに $u$ が一つ残ります．$g=bR$，$\mathcal E=2mR^2E/\hbar^2$ と書けば，</p>
+\[
+ \begin{aligned}
+ K_\ell&=-\frac{d^2}{dx^2}+\frac{\ell(\ell+1)}{\sin^2x}-2g\cot x,\\
+ K_\ell u&=(\mathcal E+1)u .
+ \end{aligned}
+\]
+<p>これが三角関数型 Rosen–Morse 方程式です．一次元問題の係数を $a(a+1)$ と書く流儀では，球面上の角運動量が $a=\ell$ を指定します．$K_\ell$ の固有値を物理的なエネルギーに戻すときには，今の $1$ を引く必要があります．</p>
+</section><section id="ch4"><h2><span>第4章</span>曲率が変えるもの，変えないもの</h2>
+<p>$p=\ell+1$ として，冒頭の $B_\ell$ の微分を除いた部分を $W=-p\cot x+g/p$ と書きます．$\cot^2x=\csc^2x-1$ を使うと</p>
+\[
+ W^2-W'=p(p-1)\csc^2x-2g\cot x-p^2+\frac{g^2}{p^2}.
+\]
+<p>交差項から $p$ が消えるためには，定数項が $g/p$ である必要があります．冒頭の二式に同じ分母が現れた理由です．さらに，三角関数の恒等式から定数 $-p^2$ が現れました．</p>
+\[
+ \begin{aligned}
+ K_\ell&=B_\ell^\dagger B_\ell+C_p,\\
+ K_{\ell+1}&=B_\ell B_\ell^\dagger+C_p,\qquad
+ C_p=p^2-\frac{g^2}{p^2}.
+ \end{aligned}
+\]
+<p>$B_\ell u=0$ の解 $u\propto(\sin x)^p e^{-gx/p}$ は両端でゼロとなり，元の波動関数も正則です．$C_p$ は $p$ とともに無限に大きくなるので，今度は正の固有値に対しても，角運動量を上げる操作は必ず止まります．平坦な場合と同様に $n=n_r+\ell+1$ とおくと，$K_\ell$ の固有値は $C_n$ です．</p>
+<aside><b>三次元球面上の Coulomb 準位</b>
+\[
+ \boxed{E_n(R)=\frac{\hbar^2}{2mR^2}(n^2-1)
+ -\frac{m\kappa^2}{2\hbar^2 n^2}}
+\]
+<p>曲率に由来する $n^2$ と，動径関数の変換に由来する $-1$ は，別々の計算から現れます．</p></aside>
+<p>例えば $n=2$ では，$2s$ と $2p$ がともに $3\hbar^2/(2mR^2)$ だけ上がります．一般にも $\ell=0,\ldots,n-1$ が同じエネルギーをもち，磁気量子数を数えると $\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$ です．準位の間隔は変わっても，縮退度は変わりません．</p>
+<h3>二つの極限で確かめる</h3>
+<p><b>引力を切る．</b> $\kappa=0$ で $L=n-1$ と置けば，$n^2-1=L(L+2)$ です．これは $S^3$ 上の自由粒子の固有値に対応し，定数関数は正しくエネルギーゼロになります．</p>
+<p><b>球面を平らにする．</b> $r$ と $\kappa$ を固定して $R\to\infty$ とします．$g=bR$ も同時に変化することに注意すると，</p>
+\[
+ \frac{B_\ell}{R}=\frac d{dr}-\frac{p}{R}\cot\frac rR+\frac bp
+ \longrightarrow A_\ell .
+\]
+<p>エネルギーだけでなく，動径解を結ぶ一次演算子そのものが水素原子の式に戻ります．ただし，固定した $n$ で得られるのは負の束縛準位です．有限の球面で離散的だった正の準位から平坦空間の散乱状態を得るには，$n$ も大きくする極限が必要です．</p>
+<p>冒頭で見比べた二つの式に戻りましょう．球面の半径を大きくすると，$2s$ と $2p$ の準位は縮退したまま平坦空間の値に近づきます．同時に，この二つの状態の動径関数を結ぶ $B_0/R$ も，第1章で使った $A_0$ に近づくのです．</p>
+</section><section id="refs"><h2>引用文献</h2>
+<ol>
+<li id="r1">J. V. Mallow, A. Gangopadhyaya, J. Bougie and C. Rasinariu, <a href="https://arxiv.org/abs/1909.02704">Inter-relations between additive shape invariant superpotentials</a> (2019)，<a href="https://arxiv.org/pdf/1909.02704#page=4">表 I（p. 4）</a>．表の記号を本稿に合わせるには，Rosen–Morse I では $A=\ell+1$，$B=-g$，Coulomb では表中の $\ell$ を本稿の $\ell+1$ に置き換え，$e^2=2b$ とします． <a href="#c1" aria-label="文献1の引用箇所へ">↩</a></li>
+<li id="r2">E. Schrödinger, <a href="https://inspirehep.net/literature/44635">A method of determining quantum-mechanical eigenvalues and eigenfunctions</a> (1940)．因数分解法の初期の論文． <a href="#c2" aria-label="文献2の引用箇所へ">↩</a></li>
+<li id="r3">L. Infeld and T. E. Hull, <a href="https://doi.org/10.1103/RevModPhys.23.21">The Factorization Method</a>, Rev. Mod. Phys. <b>23</b>, 21 (1951)．因数分解できる微分方程式の分類． <a href="#c3" aria-label="文献3の引用箇所へ">↩</a></li>
+<li id="r4">F. Cooper, A. Khare and U. Sukhatme, <a href="https://arxiv.org/abs/hep-th/9405029">Supersymmetry and Quantum Mechanics</a>．超対称性，形状不変性と可解ポテンシャルの総説． <a href="#c4" aria-label="文献4の引用箇所へ">↩</a></li>
+<li id="r5">A. Pallares-Rivera and M. Kirchbach, <a href="https://arxiv.org/pdf/1202.2021">Symmetry and degeneracy of the curved Coulomb potential on the S³ ball</a>．三次元球面の余接ポテンシャルと縮退． <a href="#c5" aria-label="文献5の引用箇所へ">↩</a></li>
+
+</ol></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
