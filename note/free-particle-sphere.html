@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="adhara_mathphys">
-<title>球面上の自由粒子の量子力学 —— 大円運動から二通りの Peter–Weyl 分解へ | adhara_mathphys</title>
+<title>球面上の自由粒子の量子力学 —— 変数分離に現れる特殊関数を，表現論と調和解析から読み解く | adhara_mathphys</title>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
@@ -43,7 +43,7 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.scroll{overflow:auto}.scroll table{min-width:490px}#toc ol li:last-child{list-style:none}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>球面上の自由粒子の量子力学</h1><p class="subtitle">—— 大円運動から二通りの Peter–Weyl 分解へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
+<h1>球面上の自由粒子の量子力学</h1><p class="subtitle">—— 変数分離に現れる特殊関数を，表現論と調和解析から読み解く</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
 <p class="meta" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が用意した構成案と原稿をもとに，生成AIを用いて本文を執筆し，数式の整理と HTML の整形を行いました．</p>
 <p>円周に沿って自由に動く粒子を考えます．基底状態の一つ上のエネルギーをもつ波は，右回りと左回りの二つです．二次元球面に移ると，最初の励起準位には三つの独立な状態があります．では，三次元球面ではどうでしょうか．</p>
 <p>答えは四つです．面白いことに，この四つは，ある極の周りで回転しても変わらない一つと，互いに混ざり合う三つに分けられます．一方，二行二列の行列の四つの成分として書くこともできます．</p>
@@ -91,6 +91,9 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>これが球面調和関数の加法定理です．左辺は関数の値を取り出す再生核<sup><a id="back17" href="#note17" role="doc-noteref">注17</a></sup>なので，極 $a$ を動かして得られる帯球関数は $\mathcal H_k$ 全体を張ります．</p>
 <p>さらに，零でない回転不変部分空間 $W\subset\mathcal H_k$ があれば，その正規直交基底でも同じ議論ができ，核は $(\dim W)Z_k$ になります．するとすべての極に対する $Z_k$ が $W$ に属し，$W=\mathcal H_k$ です．これで各次数が $SO(d+1)$ の<strong>既約表現</strong><sup><a id="back18" href="#note18" role="doc-noteref">注18</a></sup>を与えることも分かりました．調和多項式から回転群の表現までを詳しく学ぶには，野村隆昭の著書<a class="cite" href="#r1">[1]</a>の第6〜8章と第10章が参考になります．</p></section>
 <section id="ch4"><h2><span>第4章</span>$S^1$ 上の Fourier 級数展開を $S^2$ と $S^3$ に拡張する</h2>
+<p>球面調和関数を具体的に書くために，どの座標を選べばよいでしょうか．第3章で求めた帯球関数は，北極からの角距離だけで決まりました．そこで本章では，$S^2$ と $S^3$ のどちらでも，<strong>北極からの角距離を最初の変数にとる球面極座標（球極座標）</strong>を使います．</p>
+<p>両極を除いて角距離を固定すると，$S^2$ では円周が，$S^3$ では二次元球面が残ります．このため，円周の Fourier 級数で使った関数を $S^2$ で，さらに $S^2$ の球面調和関数を $S^3$ で順に利用できます．これが本稿で球面極座標を中心に取り上げる理由です．</p>
+<p>同じエネルギーの固有空間にも，別の座標で変数分離して得られる基底があります．第5章では分離座標を見渡したあと，$S^3$ の円筒型座標をもう一つの例として取り上げ，第7章で Wigner の $D$ 行列と結びつけます．</p>
 <div class="scroll"><table><tr><th>配置空間</th><th>$2MR^2E_k/\hbar^2$</th><th>縮退度</th><th>極で1となる関数</th></tr>
 <tr><td>$S^1$</td><td>$k^2$</td><td>$1$（零次），ほかは $2$</td><td>$\cos k\chi$（反射対称）</td></tr>
 <tr><td>$S^2$</td><td>$k(k+1)$</td><td>$2k+1$</td><td>$P_k(\cos\chi)$</td></tr>
@@ -293,7 +296,10 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 <li id="note20"><strong>Legendre 陪関数</strong>　$0\le m\le k$ で $P_k^m(t)=(-1)^m(1-t^2)^{m/2}(d/dt)^mP_k(t)$ とします．微分が $k$ 回を超えると零になります．負の磁気量子数の状態は正のものの複素共役から得られます． <a href="#back20" aria-label="注20の本文に戻る">↩</a></li>
 <li id="note21"><strong>線素の計算</strong>　線素の二乗は，無限小の変位の長さの二乗です．$u=(\cos\chi,\sin\chi\,\omega)$ を微分すると $du=(-\sin\chi\,d\chi,\cos\chi\,\omega\,d\chi+\sin\chi\,d\omega)$ です．$\omega\cdot\omega=1$ から $\omega\cdot d\omega=0$ となって交差項が消え，$|du|^2=d\chi^2+\sin^2\chi\,|d\omega|^2$ を得ます． <a href="#back21" aria-label="注21の本文に戻る">↩</a></li>
 <li id="note22"><strong>根による座標</strong>　すべての $u_i$ が非零なら各区間 $(a_i,a_{i+1})$ で左辺は正の無限大から負の無限大まで単調に減少します．各区間に一根ずつあり，$u_i$ の符号は別に指定します． <a href="#back22" aria-label="注22の本文に戻る">↩</a></li>
-<li id="note23"><strong>直交分離</strong>　計量が対角になる局所座標で，固有関数を一変数関数の積として求め，独立な分離定数をそろえられる場合です．一次元は自明な場合に含めます．一般の Euler 角は交差項をもつため，ここでは独立な直交型に数えません． <a href="#back23" aria-label="注23の本文に戻る">↩</a></li>
+<li id="note23"><strong>直交分離</strong>　計量が対角になる局所座標で，固有関数を一変数関数の積として求め，独立な分離定数をそろえられる場合です．一次元は自明な場合に含めます．一般の Euler 角は交差項をもつため，ここでは独立な直交型に数えません．
+<p><strong>分離座標と特殊関数</strong>　座標を変えると，一変数ずつに分けた方程式の形も変わります．例えば $S^2$ の球面極座標では経度の Fourier モードと Legendre 陪関数を組み合わせました．同じ $S^2$ で球面楕円座標を使うと，二つの変数がともに Lamé 方程式に従います．両方の式に共通する分離定数を選び，Lamé 関数の積で球面調和関数を表します．</p>
+<p>$S^3$ でも，北極からの角距離 $\chi$ を残したまま，緯度面 $S^2$ に球面楕円座標を使うことができます．これが表の Lamé 部分群型です．式 (7) の $\chi$ に依存する Gegenbauer 多項式を含む因子はそのままで，$Y_{\ell m}$ の部分を Lamé 関数の積で表した基底に取り替えます．</p>
+<p>一方，$S^3$ 全体に式 (8) の楕円型座標を使うと，四つの有限点 $a_1,\ldots,a_4$ と無限遠点に正則特異点をもつ一般化 Lamé 方程式が現れます．円筒型で現れるのは，第5章で示した Jacobi 多項式です．こうして得られる特殊関数は異なっても，球面全体で滑らかな解を選べば，エネルギーは共通の式 (3) に従います．六つの型の比較は Dawson と Dullin<a class="cite" href="#r9">[9]</a>を参照してください．</p> <a href="#back23" aria-label="注23の本文に戻る">↩</a></li>
 <li id="note24"><strong>円筒型座標とトーラス</strong>　$0&lt;\eta&lt;\pi/2$ を固定すると，二つの偏角が独立に一周するので，座標面は半径 $\cos\eta$ と $\sin\eta$ の円周の直積です．この曲面をトーラスといいます．$\eta=\pi/4$ では二つの半径が等しい Clifford トーラスです．両端では一方の円が一点に縮み，もう一方は大円になります． <a href="#back24" aria-label="注24の本文に戻る">↩</a></li>
 <li id="note25"><strong>Jacobi 多項式</strong>　$(-1,1)$ 上で重み $(1-t)^\alpha(1+t)^\beta$ に関して直交する次数 $b$ の多項式です．ここでは $t=\cos2\eta$ とし，両端のべき因子を取り除くとこの重みが現れます． <a href="#back25" aria-label="注25の本文に戻る">↩</a></li>
 <li id="note26"><strong>リー群上の調和解析と等質空間上の調和解析</strong>　円周上で波を周波数ごとに分ける Fourier 解析を，対称性を手がかりに広げた研究分野です．群 $G$ 上では左右の平行移動に注目し，等質空間 $G/K$ 上では点を動かす $G$ の作用に注目します．例えば $SO(3)$ 上では回転そのものを引数とする関数を，$S^2$ 上では回転によって北極がどこへ移るかだけに依存する関数を扱います．コンパクト群では以下のように離散的な和が現れますが，非コンパクト群では連続パラメータにわたる積分も現れます．<a href="#reading">巻末の参考書</a>もご覧ください． <a href="#back26" aria-label="注26の本文に戻る">↩</a></li>
@@ -328,7 +334,8 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 <li id="r5">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Z. Phys. <b>98</b> (1935), 145–154．</li>
 <li id="r6">V. Bargmann, Zur Theorie des Wasserstoffatoms. Bemerkungen zur gleichnamigen Arbeit von V. Fock, Z. Phys. <b>99</b> (1936), 576–582．</li>
 <li id="r7">B.-L. Wang, F. Gao, L.-J. Wang and Y. Sun, <a href="https://arxiv.org/abs/2208.03691">An effective and efficient algorithm for the Wigner rotation matrix at high angular momenta</a>, arXiv:2208.03691 (2022)．</li>
-<li id="r8">T. Ceccherini-Silberstein, F. Scarabotti and F. Tolli, <a href="https://doi.org/10.1007/978-3-030-51607-9"><i>Gelfand Triples and Their Hecke Algebras: Harmonic Analysis for Multiplicity-Free Induced Representations of Finite Groups</i></a>, Springer (2020)．</li></ol>
+<li id="r8">T. Ceccherini-Silberstein, F. Scarabotti and F. Tolli, <a href="https://doi.org/10.1007/978-3-030-51607-9"><i>Gelfand Triples and Their Hecke Algebras: Harmonic Analysis for Multiplicity-Free Induced Representations of Finite Groups</i></a>, Springer (2020)．</li>
+<li id="r9">S. Dawson and H. Dullin, <a href="https://arxiv.org/abs/2405.08778">Quantum Integrable Systems arising from Separation of Variables on $S^3$</a>, arXiv:2405.08778 (2024)．</li></ol>
 <h3>表現論と特殊関数の参考書</h3><ul><li>T. Bröcker and T. tom Dieck, <i>Representations of Compact Lie Groups</i>, Springer (1985)．コンパクト群の表現と Peter–Weyl の定理．</li><li>N. Ja. Vilenkin, <i>Special Functions and the Theory of Group Representations</i>, AMS (1968)．回転群の行列要素と球面調和関数．</li></ul>
 <h3 id="reading">リー群と等質空間上の調和解析を学ぶために</h3>
 <ul><li>河添健『<a href="https://www.asakura.co.jp/detail.php?book_code=11551">群上の調和解析</a>』すうがくの風景 1，朝倉書店，2000年．Fourier 変換を群の表現から学ぶための入門書です．</li>
@@ -336,7 +343,7 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 <li>N. R. Wallach, <a href="https://libcat.canterbury.ac.nz/Record/301398"><i>Harmonic Analysis on Homogeneous Spaces</i></a>, Pure and Applied Mathematics 19, Marcel Dekker (1973)．等質空間上の関数を群の表現から調べるための専門書です．</li>
 <li>S. Helgason, <a href="https://shop.elsevier.com/books/groups-and-geometric-analysis/helgason/978-0-12-338301-3"><i>Groups and Geometric Analysis: Integral Geometry, Invariant Differential Operators, and Spherical Functions</i></a>, Academic Press (1984)．対称空間の幾何，不変微分作用素，球関数の関係を扱います．</li>
 <li>G. Warner, <i>Harmonic Analysis on Semi-Simple Lie Groups</i>, <a href="https://doi.org/10.1007/978-3-642-50275-0">I</a>, <a href="https://doi.org/10.1007/978-3-642-51640-5">II</a>, Springer (1972)．非コンパクトな半単純リー群上の調和解析へ進むための二巻本です．</li></ul></section>
-<section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>初稿を執筆し，HTML 版を作成しました．球面幾何の脚注を補い，球面調和関数，球関数，Gelfand 対の参考文献を加えました．第4章に，円周上の二重縮退と $O(2)$ の既約表現の関係を追記しました．Wigner の $D$ 行列と Jacobi 多項式の対応を示し，調和解析，誘導表現，Hecke 代数の解説を補いました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>初稿を執筆し，HTML 版を作成しました．球面幾何の脚注を補い，球面調和関数，球関数，Gelfand 対の参考文献を加えました．第4章に，円周上の二重縮退と $O(2)$ の既約表現の関係を追記しました．Wigner の $D$ 行列と Jacobi 多項式の対応を示し，調和解析，誘導表現，Hecke 代数の解説を補いました．球面極座標を中心に扱う理由を第4章に，分離座標と特殊関数の対応を注23に加えました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
