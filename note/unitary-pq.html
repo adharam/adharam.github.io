@@ -45,7 +45,7 @@ html{scroll-padding-top:4.3rem}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>複素構造から見た $U(p,q)$</h1>
 <div class="subtitle">\[U(p,q)=O(2p,2q)\cap\mathrm{Sp}(2p+2q,\mathbb R)\]</div>
-<div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-04-26">2026年4月26日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a>　｜　<a href="https://adharam.github.io/pdf/複素構造から見たU(p,q)=O(2p,2q)∩Sp(2p+2q,R).pdf">原稿（PDF）</a></div>
+<div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-04-26">2026年4月26日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time>　｜　<a href="#history">更新履歴</a>　｜　<a href="https://adharam.github.io/pdf/複素構造から見たU(p,q)=O(2p,2q)∩Sp(2p+2q,R).pdf">原稿（PDF）</a></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的なアイデアと数式上の骨格は adhara_mathphys が用意しました．本文の構成，記法の整理，LaTeX 原稿の整形および HTML 化には生成AIを用いました．最終的な内容の確認と責任は adhara_mathphys に属します．</p>
 <p>不定値ユニタリ群 $U(p,q)$ は，複素ベクトル空間上のエルミート形式を保存する群です．ところが，表題の等式の右辺には，実ベクトル空間上の直交群とシンプレクティック群しか現れません．複素線形性はどこに含まれているのでしょうか．</p>
 <p>まず，エルミート形式の実部と虚部を取り出します．次に，この二つの実双線形形式から複素構造を復元します．この手順を追うと，二つの群の交わりが複素構造の中心化群としても記述できることがわかります．</p>
@@ -55,22 +55,22 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[H=\operatorname{diag}(\underbrace{1,\ldots,1}_{p},\underbrace{-1,\ldots,-1}_{q})\]
 <p>を考えます．$H$ は $\mathbb C^n$ 上のエルミート形式</p>
 \[h(z,w)=z^\dagger Hw,\qquad z^\dagger=\overline z^{\,t}\]
-<p>を定めます．この形式を保存する複素線形変換全体が不定値ユニタリ群</p>
+<p>を定めます．この形式を保存する複素線形変換全体が不定値ユニタリ群<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup></p>
 \[U(p,q)=\{M\in GL(n,\mathbb C)\mid M^\dagger HM=H\}\]
-<p>です．特に $q=0$ なら通常のユニタリ群 $U(n)=U(n,0)$ が得られます．</p>
+<p>です．特に $q=0$ なら通常のユニタリ群 $U(n)=U(n,0)$<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup> が得られます．</p>
 <h3>複素ベクトルを実ベクトルで表す</h3>
 <p>$z=x+iy$ の実部と虚部を縦に並べて，$\mathbb C^n$ を実ベクトル空間 $\mathbb R^{2n}$ と同一視します．</p>
 \[z=x+iy\longleftrightarrow X=\binom{x}{y},\qquad x,y\in\mathbb R^n.\]
 <p>複素行列 $M=A+iB$（$A,B\in M_n(\mathbb R)$）を作用させると，$Mz=(Ax-By)+i(Bx+Ay)$ です．したがって実ベクトルに作用する行列は</p>
 \[\rho(M)=\begin{pmatrix}A&-B\\B&A\end{pmatrix}\]
-<p>です．以下では，実化埋め込み $\rho:GL(n,\mathbb C)\hookrightarrow GL(2n,\mathbb R)$ を通じて複素行列の群を実行列の群と同一視します．表題の左辺は，厳密には $\rho(U(p,q))$ です．</p>
+<p>です．以下では，実化埋め込み<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup> $\rho:GL(n,\mathbb C)\hookrightarrow GL(2n,\mathbb R)$ を通じて複素行列の群を実行列の群と同一視します．表題の左辺は，厳密には $\rho(U(p,q))$ です．</p>
 <h3>二つの実双線形形式を固定する</h3>
 <p>$I_m$ を $m$ 次の単位行列，$\otimes$ をクロネッカー積とし，$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ と置きます．</p>
 \[\begin{aligned}G&=I_2\otimes H=\begin{pmatrix}H&0\\0&H\end{pmatrix},\\[4pt]\Omega&=J\otimes H=\begin{pmatrix}0&H\\-H&0\end{pmatrix}.\end{aligned}\]
-<p>$G$ は符号数 $(2p,2q)$ の対称双線形形式を，$\Omega$ は非退化交代形式，すなわちシンプレクティック形式を表します．それぞれの保存群は</p>
+<p>$G$ は符号数 $(2p,2q)$<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup> の対称双線形形式を，$\Omega$ は非退化交代形式，すなわちシンプレクティック形式を表します<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．それぞれの保存群<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>は</p>
 \[\begin{aligned}O(G)&=\{T\in GL(2n,\mathbb R)\mid T^tGT=G\},\\\mathrm{Sp}(\Omega)&=\{T\in GL(2n,\mathbb R)\mid T^t\Omega T=\Omega\}\end{aligned}\]
 <p>です．</p>
-<aside>交わりを取るには，二つの群を同じ空間上でどう実現するかを指定する必要があります．本稿では $O(2p,2q)=O(G)$，$\mathrm{Sp}(2n,\mathbb R)=\mathrm{Sp}(\Omega)$ と書きます．特に後者が保存する行列は $\Omega=J\otimes H$ です．</aside></section>
+<aside>交わりを取るには，二つの群を同じ空間上でどう実現するかを指定する必要があります．本稿では $O(2p,2q)=O(G)$，$\mathrm{Sp}(2n,\mathbb R)=\mathrm{Sp}(\Omega)$<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup> と書きます．特に後者が保存する行列は $\Omega=J\otimes H$ です<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．</aside></section>
 <section id="ch2"><h2><span>第2章</span>エルミート形式の実部と虚部</h2>
 <p>$z=x+iy$，$w=u+iv$ と書きます．$x,y,u,v$ はいずれも $\mathbb R^n$ の元です．第1章のエルミート形式を展開すると，</p>
 \[\begin{aligned}h(z,w)&=(x^t-iy^t)H(u+iv)\\&=x^tHu+y^tHv+i(x^tHv-y^tHu).\end{aligned}\]
@@ -80,7 +80,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <section id="ch3"><h2><span>第3章</span>複素構造</h2>
 <p>次の行列を考えます．</p>
 \[K=J\otimes I_n=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix},\qquad K^2=-I_{2n}.\]
-<p>二乗が $-I_{2n}$ になるので，$K$ は $\mathbb R^{2n}$ 上の複素構造を定めます．$K$ は $(x,y)$ を $(y,-x)$ に移します．複素数で書けば $y-ix=-i(x+iy)$ です．したがって本稿の $K$ は $-i$ 倍に対応します．$K$ と可換な行列は $-K$ とも可換なので，この符号は中心化群に影響しません．</p>
+<p>二乗が $-I_{2n}$ になるので，$K$ は $\mathbb R^{2n}$ 上の複素構造を定めます<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．$K$ は $(x,y)$ を $(y,-x)$ に移します．複素数で書けば $y-ix=-i(x+iy)$ です．したがって本稿の $K$ は $-i$ 倍に対応します．$K$ と可換な行列は $-K$ とも可換なので，この符号は中心化群に影響しません．</p>
 <p>ここで，第1章の $G$ に右から $K$ を掛けると，</p>
 \[GK=(I_2\otimes H)(J\otimes I_n)=J\otimes H=\Omega.\]
 <p>$H^{-1}=H$ なので $G$ も可逆です．したがって</p>
@@ -93,14 +93,14 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[TK=\begin{pmatrix}-Q&P\\-S&R\end{pmatrix},\qquad KT=\begin{pmatrix}R&S\\-P&-Q\end{pmatrix}.\]
 <p>対応する成分を比べると，$TK=KT$ は $R=-Q$，$S=P$ と同値です．よって</p>
 \[T=\begin{pmatrix}P&Q\\-Q&P\end{pmatrix}=\rho(P-iQ).\]
-<p>したがって，実線形変換が複素線形変換に由来するための必要十分条件は $K$ と可換なことです．群 $L$ の中で $K$ と可換な元全体を中心化群 $C_L(\{K\})$ と書けば，</p>
+<p>したがって，実線形変換が複素線形変換に由来するための必要十分条件は $K$ と可換なことです．群 $L$ の中で $K$ と可換な元全体を中心化群 $C_L(\{K\})$<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup> と書けば，</p>
 \[C_{GL(2n,\mathbb R)}(\{K\})=\rho(GL(n,\mathbb C))\simeq GL(n,\mathbb C).\]</section>
 <section id="ch5"><h2><span>第5章</span>交わりから複素構造が出ること</h2>
 <p>$T\in O(G)\cap\mathrm{Sp}(\Omega)$ と仮定します．使える条件は</p>
 \[T^tGT=G,\qquad T^t\Omega T=\Omega\]
 <p>の二つです．第3章で得た $K=G^{-1}\Omega$ の右辺に，この二式を代入します．</p>
 \[\begin{aligned}K&=(T^tGT)^{-1}(T^t\Omega T)\\&=T^{-1}G^{-1}(T^t)^{-1}T^t\Omega T\\&=T^{-1}G^{-1}\Omega T=T^{-1}KT.\end{aligned}\]
-<p>左から $T$ を掛ければ $\boxed{TK=KT}$ です．第4章の結果より，$T$ は複素線形です．二つの実双線形形式を保存するという条件だけで，冒頭の問いに答えることができました．</p></section>
+<p>この等式は $K$ が共役で変わらないことを表します<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．左から $T$ を掛ければ $\boxed{TK=KT}$ です．第4章の結果より，$T$ は複素線形です．二つの実双線形形式を保存するという条件だけで，冒頭の問いに答えることができました．</p></section>
 <section id="ch6"><h2><span>第6章</span>中心化群としての記述</h2>
 <p>第5章より，交わりの元はすべて $K$ と可換です．逆に，$K$ と可換だとわかっていれば，二つの形式のうち一方を保存するだけで十分です．</p>
 <h3>直交群の中で考える</h3>
@@ -124,7 +124,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <h3>三つの群の二つずつの交わり</h3>
 <p>実化埋め込み $\rho$ を通じて $GL(n,\mathbb C)$ を $GL(2n,\mathbb R)$ の部分群と同一視します．第6章の二つの中心化群は，それぞれの群と $GL(n,\mathbb C)$ の交わりです．したがって，</p>
 \[\begin{aligned}O(2p,2q)\cap\mathrm{Sp}(2n,\mathbb R)&=O(2p,2q)\cap GL(n,\mathbb C)\\&=\mathrm{Sp}(2n,\mathbb R)\cap GL(n,\mathbb C)\\&=\rho(U(p,q)).\end{aligned}\]
-<p>三つの群からどの二つを選んでも，交わりは同じ群になります．</p></section>
+<p>三つの群からどの二つを選んでも，交わりは同じ群になります<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．</p></section>
 <section id="ch8"><h2><span>第8章</span>幾何学的な意味</h2>
 <p>エルミート形式 $h=g+i\omega$ の実部は対称双線形形式，虚部はシンプレクティック形式です．この二つから $K=g^{-1}\omega$ によって複素構造を復元できました．一方，$g$ と $K$ がわかれば $\omega(X,Y)=g(X,KY)$ から，$\omega$ と $K$ がわかれば $g(X,Y)=\omega(X,K^{-1}Y)$ から残る一つが決まります．</p>
 <p>第7章で三つの交わりが一致したのは，このように三つの構造のうち二つを保存すれば，残る一つも自動的に保存されるためです．</p>
@@ -142,19 +142,33 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>Doran は幾何代数の文脈で，学位論文 <a class="cite" id="c2" href="#r2">[2]</a> の第3.2節，式 (3.68)–(3.69) に</p>
 \[U(p,q)\simeq O(2p,2q)\cap\mathrm{Sp}(p,q,\mathbb R)\]
 <p>という記述を与えています．ここでの $\mathrm{Sp}(p,q,\mathbb R)$ は標準的な記法ではありません．本稿の記法では，混合符号の形式 $\Omega=J\otimes H$ を保存する実シンプレクティック群 $\mathrm{Sp}(\Omega)\simeq\mathrm{Sp}(2p+2q,\mathbb R)$ と解釈するのが自然です．</p>
-<p>Gregorovič <a class="cite" id="c3" href="#r3">[3]</a> は擬エルミート対称空間を説明する例1.18で，次の等式を明記しています<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p>
+<p>Gregorovič <a class="cite" id="c3" href="#r3">[3]</a> は擬エルミート対称空間を説明する例1.18で，次の等式を明記しています<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．</p>
 \[GL(n,\mathbb C)\cap O(2p,2q)=U(p,q),\qquad n=p+q.\]
-<p>また，この包含関係に対応する対称空間 $O(2p,2q)/U(p,q)$ は，Kobayashi <a class="cite" id="c4" href="#r4">[4]</a> や Neretin <a class="cite" id="c6" href="#r6">[6]</a> の文献で扱われています．</p>
+<p>また，この包含関係に対応する対称空間 $O(2p,2q)/U(p,q)$<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup> は，Kobayashi <a class="cite" id="c4" href="#r4">[4]</a> や Neretin <a class="cite" id="c6" href="#r6">[6]</a> の文献で扱われています．</p>
 <p>本稿では，これらの関係に現れる三つの構造を</p>
 \[G=I_2\otimes H,\qquad\Omega=J\otimes H,\qquad K=J\otimes I_n\]
-<p>と同じ実座標で表しました．この表示では，エルミート形式の実部と虚部から複素構造を取り出す計算が $G^{-1}\Omega=K$ の一式にまとまります．</p></section><section id="notes"><h2>脚注</h2><ol><li id="note1">実化埋め込み $\rho$ を明記すると，$\rho(GL(n,\mathbb C))\cap O(2p,2q)=C_{O(2p,2q)}(\{K\})$ です．<a href="#note-ref1">↩</a></li></ol></section><section id="refs"><h2>参考文献</h2><ol>
+<p>と同じ実座標で表しました．この表示では，エルミート形式の実部と虚部から複素構造を取り出す計算が $G^{-1}\Omega=K$ の一式にまとまります．</p></section><section id="notes"><h2>脚注</h2><ol><li id="note1"><strong>群と保存群</strong>　変換の合成を積とし，恒等変換と各変換の逆変換を含み，合成してもその集合にとどまるとき，これらの変換は群をなします．積の結合則は写像の合成から従います．例えば $A,B$ がともに $h$ を保存すれば，$h(ABz,ABw)=h(Bz,Bw)=h(z,w)$ です．また $h(Az,Aw)=h(z,w)$ に $z=A^{-1}u,\ w=A^{-1}v$ を代入すると，逆変換も $h$ を保存するとわかります． <a href="#note-ref1" aria-label="注1の本文へ戻る">↩</a></li>
+<li id="note2"><strong>何が不定値なのか</strong>　$U(1,1)$ が保存する量は $|z_1|^2-|z_2|^2$ です．これは正にも負にもなり，$(1,1)$ のように零ベクトル以外でも零になります．一方，すべての $w$ に対して $h(z,w)=0$ なら $z=0$ です．この性質を非退化性といいます．不定値であっても，$H$ が可逆なので非退化です． <a href="#note-ref2" aria-label="注2の本文へ戻る">↩</a></li>
+<li id="note3"><strong>一般線形群と埋め込み</strong>　$GL(n,\mathbb F)$ は，成分を $\mathbb F$（ここでは $\mathbb R$ または $\mathbb C$）にとる可逆な $n$ 次行列全体の群です．実化は $\rho(MN)=\rho(M)\rho(N)$ を満たすので群準同型です．さらに $\rho(M)$ の左上と左下のブロックから $M$ の実部と虚部を読み戻せるので単射です．したがって元の群とその像を同一視できます． <a href="#note-ref3" aria-label="注3の本文へ戻る">↩</a></li>
+<li id="note4"><strong>符号数と不定直交群</strong>　実対称行列を直交対角化したときの正と負の固有値の個数を，重複度を含めて数えます．$G$ には $H$ が二つ並ぶので，各個数が倍になります．$O(r,s)$ が保存する二次形式は，座標を並べ替えれば $\sum_{j=1}^r x_j^2-\sum_{j=r+1}^{r+s}x_j^2$ です．例えば $O(1,1)$ の元 \[B(t)=\begin{pmatrix}\cosh t&\sinh t\\ \sinh t&\cosh t\end{pmatrix}\] は $(1,0)$ を $(\cosh t,\sinh t)$ に移します．$\cosh^2t-\sinh^2t=1$ なので，軌道は双曲線の一方の枝です． <a href="#note-ref4" aria-label="注4の本文へ戻る">↩</a></li>
+<li id="note5"><strong>シンプレクティック形式と面積</strong>　交代形式とは，すべての $X$ について $\omega(X,X)=0$ となる双線形形式です．実数上では $\omega(X,Y)=-\omega(Y,X)$ と同値です．さらに，すべての $Y$ に対して $\omega(X,Y)=0$ なら $X=0$ となるとき，非退化といいます．$n=p=1$ なら $\omega((x,y),(u,v))=xv-yu$ は二つのベクトルが張る平行四辺形の符号付き面積です． <a href="#note-ref5" aria-label="注5の本文へ戻る">↩</a></li>
+<li id="note6"><strong>行列の転置が現れる理由</strong>　二つのベクトルを同時に $T$ で移すと，$g(TX,TY)=(TX)^tG(TY)=X^t(T^tGT)Y$ です．これがすべての $X,Y$ に対して $X^tGY$ と一致する条件が $T^tGT=G$ です．$G$ を $\Omega$ に置き換えても同じ計算ができます． <a href="#note-ref6" aria-label="注6の本文へ戻る">↩</a></li>
+<li id="note7"><strong>実シンプレクティック群</strong>　本稿では $2n$ は実行列の大きさです．二次元では直接計算すると $T^tJT=(\det T)J$ なので，$\mathrm{Sp}(2,\mathbb R)=SL(2,\mathbb R)$ です．ここで $SL$ は行列式が1の行列の群です．高次元では体積を保つだけでは十分ではありません．例えば標準形 $dx_1\wedge dy_1+dx_2\wedge dy_2$ に対し，$x_1$ を2倍，$x_2$ を半分にして $y_1,y_2$ を固定すると，体積は変わりませんが各項の係数が変わります． <a href="#note-ref7" aria-label="注7の本文へ戻る">↩</a></li>
+<li id="note8"><strong>標準形との関係</strong>　$S=\operatorname{diag}(I_n,H)$ と置くと，$H^2=I_n$ より $S^t\Omega S=J\otimes I_n$ です．したがって $T\mapsto S^{-1}TS$ により $\mathrm{Sp}(\Omega)$ は通常の実シンプレクティック群と同型になります．この基底変換では $S^tGS=G$ も成り立ちます．ただし複素構造の表示は $S^{-1}KS$ に変わるので，三つの行列を同じ基底で扱うことが大切です． <a href="#note-ref8" aria-label="注8の本文へ戻る">↩</a></li>
+<li id="note9"><strong>複素構造と複素線形性</strong>　実ベクトル空間に $I^2=-\operatorname{id}$ を満たす実線形写像 $I$ があれば，$(a+ib)X=aX+bIX$ と定めて複素数を掛けられます．実線形な $T$ が複素線形であるには，さらに $T(IX)=I(TX)$ が成り立てば十分です．本稿の座標では $I=-K$ なので，この条件は $TK=KT$ です． <a href="#note-ref9" aria-label="注9の本文へ戻る">↩</a></li>
+<li id="note10"><strong>中心化群と群の中心</strong>　行列群 $L$ の中で，指定した行列 $K$ と掛ける順序を交換できる元を集めます．\[C_L(\{K\})=\{T\in L\mid TK=KT\}.\] $A,B$ が $K$ と可換なら $AB$ も $A^{-1}$ も $K$ と可換なので，これは部分群です．一方，群の中心 $Z(L)$ は $L$ のすべての元と可換な元の集合です．例えば $L=GL(2,\mathbb R)$ で $K=J$ とすると，$J$ は自分自身と可換ですが，$\operatorname{diag}(1,-1)$ とは可換でないので中心には属しません． <a href="#note-ref10" aria-label="注10の本文へ戻る">↩</a></li>
+<li id="note11"><strong>共役と固定部分群</strong>　$TKT^{-1}$ のように，行列を左右から互いに逆の行列で挟む操作を共役といいます．$TKT^{-1}=K$ と $TK=KT$ は同値です．したがって中心化群は，共役作用で $K$ を動かさない変換全体，すなわち $K$ の安定化群です．第5章では $G$ と $\Omega$ を保存すると，この条件が自動的に従います． <a href="#note-ref11" aria-label="注11の本文へ戻る">↩</a></li>
+<li id="note12"><strong>リー群とリー代数</strong>　リー群とは滑らかな多様体でもある群で，積と逆元を取る操作が滑らかなものです．本稿の行列群は一般線形群の閉部分群なので，リー群になります．単位元を通る滑らかな曲線 $T(t)$ の速度 $A=T^\prime(0)$ 全体がリー代数です．$T(0)=I_{2n}$ として本文の保存条件を微分すると，\[A^tG+GA=0,\qquad A^t\Omega+\Omega A=0.\] $\Omega=GK$ を使えば，第二式の左辺は $G(KA-AK)$ です．したがって速度についても $AK=KA$ が従います．複素行列での対応する条件は $X^\dagger H+HX=0$ で，これが $\mathfrak u(p,q)$ を定めます． <a href="#note-ref12" aria-label="注12の本文へ戻る">↩</a></li>
+<li id="note13"><strong>実化した群の交わり</strong>　実化埋め込み $\rho$ を明記すると，$\rho(GL(n,\mathbb C))\cap O(2p,2q)=C_{O(2p,2q)}(\{K\})$ です． <a href="#note-ref13" aria-label="注13の本文へ戻る">↩</a></li>
+<li id="note14"><strong>等質空間と対称空間</strong>　$L=O(G)$，$D=C_L(\{K\})$ と置きます．$T_1KT_1^{-1}=T_2KT_2^{-1}$ となるのは $T_2^{-1}T_1\in D$ のとき，すなわち左剰余類 $T_1D$ と $T_2D$ が一致するときです．したがって $L/D$ の各点は，$K$ を直交変換で移して得られる複素構造に対応します．どの点も群の作用で互いに移り合うので，これを等質空間と呼びます．さらに $K\in O(G)$ で，$\sigma(T)=KTK^{-1}$ は $K^2=-I_{2n}$ より $\sigma^2=\operatorname{id}$ を満たします．この対合の固定部分群がちょうど $D$ であることが，ここでの対称空間の構成です． <a href="#note-ref14" aria-label="注14の本文へ戻る">↩</a></li></ol></section><section id="refs"><h2>参考文献</h2><ol>
 <li id="r1">Danny Calegari, <a href="https://math.uchicago.edu/~dannyc/courses/symplectic_topology_2022/symplectic_topology_notes.pdf">Notes on Symplectic Topology</a>, Graduate course notes, University of Chicago (2025). <a href="#c1">↩</a></li>
 <li id="r2">Chris J. L. Doran, <a href="https://www.repository.cam.ac.uk/bitstreams/23354e5b-0187-4b45-9cdf-49ce4af624aa/download">Geometric Algebra and its Application to Mathematical Physics</a>, PhD thesis, University of Cambridge (Feb. 1994). <a href="#c2">↩</a></li>
 <li id="r3">Jan Gregorovič, <a href="https://doi.org/10.1016/j.difgeo.2012.06.006">General Construction of Symmetric Parabolic Structures</a>, Differential Geometry and its Applications 30(5), 450–476 (2012). <a href="https://arxiv.org/abs/1207.0190">arXiv:1207.0190</a> <a href="#c3">↩</a></li>
 <li id="r4">Toshiyuki Kobayashi, <a href="https://doi.org/10.1007/978-3-319-59728-7_13">Global Analysis by Hidden Symmetry</a>, In <i>Representation Theory, Number Theory, and Invariant Theory</i>, eds. J. Cogdell, J.-L. Kim and C.-B. Zhu, Progress in Mathematics 323, Birkhäuser/Springer, 359–397 (2017). <a href="https://arxiv.org/abs/1608.08356">arXiv:1608.08356</a> <a href="#c4">↩</a></li>
 <li id="r5">Bertram Kostant, <a href="https://doi.org/10.1007/978-94-015-7809-7_4">The Principle of Triality and A Distinguished Unitary Representation of SO(4,4)</a>, In <i>Differential Geometrical Methods in Theoretical Physics</i>, eds. K. Bleuler and M. Werner, NATO ASI Series 250, Springer, 65–108 (1988). <a href="#c5">↩</a></li>
 <li id="r6">Yu. A. Neretin, <a href="https://arxiv.org/abs/math/9905014">Pseudoriemannian Symmetric Spaces: One-Type Realizations and Open Embeddings to Grassmannians</a>, Preprint, arXiv:math/9905014 (1999). <a href="#c6">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2>
-<dl><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>HTML版を公開しました．本文を丁寧語に統一し，第4章では複素線形性を確かめるブロック行列の積を，第5章では複素構造の保存を示す途中式を補いました．</dd>
+<dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>不定直交群，シンプレクティック群，中心化群などの脚注を加え，具体例とリー代数の計算を補いました．</dd>
+<dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>HTML版を公開しました．本文を丁寧語に統一し，第4章では複素線形性を確かめるブロック行列の積を，第5章では複素構造の保存を示す途中式を補いました．</dd>
 <dt><time datetime="2026-04-26">2026年4月26日</time></dt><dd>PDF版の初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
