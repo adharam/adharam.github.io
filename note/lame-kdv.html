@@ -98,17 +98,40 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>このように，有限幅の禁制帯が有限個しかないポテンシャルを有限帯（finite-gap）ポテンシャルと呼びます<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．</p>
 <figure style="margin:2em 0;padding:1em;border:1px solid #a1bec5;border-radius:8px;font:16px/1.8 system-ui;color:#183346;background:#fff">
 <figcaption><b>図1　周期ポテンシャルと Bloch 波の許容帯</b></figcaption>
-<label>次数 ℓ <select id="degree" style="font:inherit"><option>1</option><option selected>2</option></select></label>　<label>楕円母数 m <input type="range" id="param" min="10" max="90" value="50" style="width:34%;vertical-align:middle"></label> <output id="mv"></output>
+<label>次数 ℓ <select id="degree" style="font:inherit"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>　<label>楕円母数 m <input type="range" id="param" min="10" max="90" value="50" style="width:34%;vertical-align:middle"></label> <output id="mv"></output>
 <div id="plots"></div><div id="values" aria-live="polite"></div>
-<small>A は空間の二周期分，B は判別式，C は第一 Brillouin ゾーンに折り返した分散関係です．青緑の帯が許容帯，橙色の帯が有限ギャップです．B の縦の点線と C の横の点線は厳密な端点を表します．B は ±2 から外れた部分を圧縮して表示しています．</small>
-<details><summary>操作と数値計算について</summary>C の赤い点は解析的に求めた端点です．上側は表示範囲で打ち切っています．まず m を 0.50 にして次数を切り替えてください．次に次数2で m を大きくし，第二ギャップの広がりを確認します．横軸の x/T は周期で規格化しているので，実際の周期は数値欄で確認してください．式（6）の振幅を一周期につき256等分および512等分し，中点で一定としたポテンシャルの伝達行列を掛け合わせ，二つの分割数での結果から Richardson 外挿で主要な誤差を除いています．端点は解析式で求め，判別式の曲線は独立に数値計算しています．C では許容帯内の各 E から qT/π = ±arccos(Δ/2)/π を求めます．B の縦軸は絶対値2を超えた分を対数で圧縮します．小さいギャップは画面の解像度以下になることがあります．</details>
+<small>A は空間の二周期分，B は判別式，C は第一 Brillouin ゾーンに折り返した分散関係です．青緑の帯が許容帯，橙色の帯が有限ギャップです．B の縦の点線と C の横の点線はバンド端を表します．B は ±2 から外れた部分を圧縮して表示しています．</small>
+<details><summary>操作と数値計算について</summary>C の赤い点は角運動量の行列から求めた端点です．上側は表示範囲で打ち切っています．まず m を 0.50 にして次数を切り替えてください．次に次数2で m を大きくし，第二ギャップの広がりを確認します．横軸の x/T は周期で規格化しているので，実際の周期は数値欄で確認してください．第1章で固有値を求めた演算子の係数を 0，m，1 とし，L₃ の固有基底で mL₂² + L₃² を対角化します．行列の大きさは (2ℓ+1) 次で，固有値を小さい順に並べたものがバンド端です．次数を5まで上げると，11個の端点が得られます．判別式はポテンシャルの鏡映対称性を使い，半周期の伝達行列の非対角成分 b，c から Δ = 2 + 4bc として計算します．振幅を半周期あたり64，128，256等分（次数4，5では128，256，512等分）し，各区間の中点でポテンシャルを一定として伝達行列を掛け合わせ，Richardson 外挿を二段階行います．C では許容帯内の各 E から qT/π = ±arccos(Δ/2)/π を求めます．B の縦軸は絶対値2を超えた分を対数で圧縮します．小さいギャップは画面の解像度以下になることがあります．</details>
 <noscript>図を操作するには JavaScript を有効にしてください．初期値での許容帯は式（12）の下に記しました．</noscript></figure>
 <script>
 (function(){
 const el=id=>document.getElementById(id);
-function model(l,m,n=512){
- const h=Math.PI/n,N=l*(l+1),r=2*Math.sqrt(1-m+m*m);
- const edges=l===1?[m,1,1+m]:[2+2*m-r,1+m,1+4*m,4+m,2+2*m+r];
+function spectrum(l,m){
+ const n=2*l+1,N=l*(l+1),a=Array.from({length:n},()=>new Float64Array(n));
+ for(let i=0;i<n;i++){
+  const k=i-l;
+  a[i][i]=k*k+m*(N-k*k)/2;
+  if(i+2<n)a[i][i+2]=a[i+2][i]=-m*Math.sqrt((N-k*(k+1))*(N-(k+1)*(k+2)))/4;
+ }
+ for(let sweep=0;sweep<32;sweep++){
+  let changed=false;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   const b=a[i][j];if(Math.abs(b)<1e-15)continue;
+   changed=true;
+   const t=(a[j][j]-a[i][i])/(2*b),u=(t<0?-1:1)/(Math.abs(t)+Math.hypot(1,t)),c=1/Math.hypot(1,u),s=c*u;
+   a[i][i]-=u*b;a[j][j]+=u*b;a[i][j]=a[j][i]=0;
+   for(let k=0;k<n;k++)if(k!==i&&k!==j){
+    let x=a[k][i],y=a[k][j];
+    a[k][i]=a[i][k]=c*x-s*y;a[k][j]=a[j][k]=s*x+c*y;
+   }
+  }
+  if(!changed)break;
+ }
+ return a.map((row,i)=>row[i]).sort((x,y)=>x-y);
+}
+function model(l,m,n=0){
+ const top=!n;if(top)n=l>=4?1024:512;
+ const h=Math.PI/n,N=l*(l+1),edges=spectrum(l,m);
  let T=0,steps=[];
  for(let j=0;j<n;j++){
   const z=m*Math.sin(h*(j+.5))**2,dx=h/Math.sqrt(1-z);
@@ -116,39 +139,48 @@ function model(l,m,n=512){
  }
  function delta(E){
   let a=1,b=0,c=0,d=1;
-  for(const [dx,V] of steps){
+  for(let i=0;i<n/2;i++){const dx=steps[i][0],V=steps[i][1];
    const p=V-E,t=p*dx*dx;
    const u=1+t*(.5+t*(1/24+t/720)),v=dx*(1+t*(1/6+t*(1/120+t/5040)));
    const A=u*a+v*c,B=u*b+v*d;
    c=p*v*a+u*c;d=p*v*b+u*d;a=A;b=B;
   }
-  return a+d;
+  return 2+4*b*c;
  }
- if(n===256)return {delta}; const coarse=model(l,m,256).delta; return {T,steps,edges,delta:E=>(4*delta(E)-coarse(E))/3};
+ if(!top)return {delta};
+ const mid=model(l,m,n/2).delta,lo=model(l,m,n/4).delta;
+ return {T,steps,edges,delta:E=>(64*delta(E)-20*mid(E)+lo(E))/45};
 }
 function draw(){
  const l=+el('degree').value,m=el('param').value/100;
  const {T,steps,edges,delta}=model(l,m);
  el('mv').textContent=m.toFixed(2);
- const max=l===1?4:9, X=e=>48+540*e/max;
+ const max=(l+1)**2,tick=[0,1,1,2,5,4][l],vmax=Math.max(6,l*(l+1)),scale=108/vmax, X=e=>48+540*e/max;
  const start=(title,height)=>'<svg viewBox="0 0 610 '+height+'" style="width:100%;display:block;font:17px system-ui;fill:#183346" role="img" aria-label="'+title+'"><text x="12" y="23" font-weight="bold">'+title+'</text>';
  const line=(x,y,a,b,d='')=>'<path stroke="#71909a" stroke-dasharray="'+d+'" d="M'+x+' '+y+'L'+a+' '+b+'"/>';
  const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
  const curve=pts=>'<polyline stroke="#07556b" stroke-width="2.5" fill="none" points="'+pts.join(' ')+'"/>';
  let s=start('A　V(x)　周期 T = '+T.toFixed(4),191),p=[];
  for(let j=0;j<=2;j++){let x=48+270*j;s+=line(x,38,x,153,'4 4')+label(x,175,j)}
- for(let j=0;j<=6;j+=2)s+=line(48,153-18*j,588,153-18*j)+label(25,159-18*j,j);
- for(let i=0;i<2;i++)for(const [dx,V,x] of steps)p.push((48+270*(i+(x+dx/2)/T))+','+(153-18*V));
+ for(let j=0;j<=vmax;j+=vmax/3)s+=line(48,153-scale*j,588,153-scale*j)+label(25,159-scale*j,j);
+ for(let i=0;i<2;i++)for(const [dx,V,x] of steps)p.push((48+270*(i+(x+dx/2)/T))+','+(153-scale*V));
  s+=curve(p)+label(533,176,'x/T')+'</svg>'+start('B　Δ(E)　判定の境界は +2 と −2',325);
- const Y=v=>166-Math.sign(v)*(Math.abs(v)<=2?Math.abs(v)*35:70+10*Math.log1p(Math.abs(v)-2));
+ const Y=v=>166-Math.sign(v)*(Math.abs(v)<=2?Math.abs(v)*35:70+55*Math.tanh(Math.log1p(Math.abs(v)-2)/5));
  s+='<defs><clipPath id="cut"><rect x="48" y="36" width="540" height="260"/></clipPath></defs>';
  for(let j=0;j<edges.length;j++){
   let x=X(edges[j]),w=X(edges[j+1]||max)-x;
   s+='<rect x="'+x+'" y="36" width="'+w+'" height="260" fill="'+(j%2?'#ffdfb5':'#d5efeb')+'"/>'+line(x,36,x,296,'3 4');
  }
  for(let j=-2;j<=2;j+=2)s+=line(48,Y(j),588,Y(j))+label(25,Y(j)+6,j);
- for(let i=0;i<=max;i++)s+=label(X(i),316,i);
- p=[];for(let i=0;i<=900;i++){let e=max*i/900;p.push(X(e)+','+Y(delta(e)))}
+ for(let i=0;i<=max;i+=tick)s+=label(X(i),316,i);
+ p=[];const grid=[0,...edges,max];
+ for(let j=1;j<grid.length;j++){
+  const n=48+Math.ceil(720*(grid[j]-grid[j-1])/max);
+  for(let i=0;i<=n;i++){
+   const e=grid[j-1]+(grid[j]-grid[j-1])*i/n;
+   p.push(X(e)+','+Y(delta(e)));
+  }
+ }
  s+='<g clip-path="url(#cut)">'+curve(p)+'</g>'+label(550,316,'E')+'</svg>';
  s+=start('C　エネルギーバンド　E(q)',440);
  const by=e=>372-324*e/max,bx=q=>320+256*q;
@@ -156,16 +188,16 @@ function draw(){
   let y=by(edges[j]),v=by(edges[j+1]||max);
   s+='<rect x="64" y="'+v+'" width="512" height="'+(y-v)+'" fill="'+(j%2?'#ffdfb5':'#d5efeb')+'"/>'+line(64,y,576,y,'4 4');
  }
- for(let j=0;j<=max;j++)s+=label(38,by(j)+5,j);
+ for(let j=0;j<=max;j+=tick)s+=label(38,by(j)+5,j);
  for(let j=-1;j<=1;j++)s+=line(bx(j),48,bx(j),372,'4 3')+label(bx(j),396,j);
  s+=line(64,372,576,372)+label(320,425,'結晶波数  qT / π')+label(38,29,'');
  for(let j=0;j<edges.length;j+=2){
   let low=edges[j],hi=edges[j+1]||max,pts=[],neg=[];
-  for(let i=0;i<=480;i++){
-   let E=low+(hi-low)*Math.sin(Math.PI*i/960)**2;
+  for(let i=0;i<=240;i++){
+   let E=low+(hi-low)*Math.sin(Math.PI*i/480)**2;
    let q=Math.acos(Math.max(-1,Math.min(1,delta(E)/2)))/Math.PI;
    if(i===0)q=(j/2)%2;
-   if(i===480&&edges[j+1])q=1-(j/2)%2;
+   if(i===240&&edges[j+1])q=1-(j/2)%2;
    pts.push(bx(q)+','+by(E));neg.push(bx(-q)+','+by(E));
   }
   s+=curve(pts)+curve(neg);
@@ -173,7 +205,12 @@ function draw(){
  edges.forEach((e,j)=>{for(let q of (Math.ceil(j/2)%2?[-1,1]:[0]))s+='<circle cx="'+bx(q)+'" cy="'+by(e)+'" r="4" fill="#ad4823"/>'});
  s+='</svg>';
  el('plots').innerHTML=s;
- el('values').textContent='許容帯　'+edges.map((e,i)=>i%2?'':'['+e.toFixed(4)+', '+(i===edges.length-1?'∞)':edges[i+1].toFixed(4)+']')).filter(Boolean).join(' ∪ ')+'　｜　種数　空間側 1，スペクトル側 '+l;
+ let rows='';
+ for(let i=0;i<edges.length;i+=2){
+  const hi=edges[i+1],gap=edges[i+2]-hi;
+  rows+='<tr><td>'+(i/2+1)+'</td><td>'+edges[i].toFixed(8)+'</td><td>'+(hi===undefined?'∞':hi.toFixed(8))+'</td><td>'+(hi===undefined?'—':gap.toPrecision(5))+'</td></tr>';
+ }
+ el('values').innerHTML='有限ギャップ '+l+' 個　｜　種数　空間側 1，スペクトル側 '+l+'<div class="scroll"><table style="font-size:0.88em;font-variant-numeric:tabular-nums;white-space:nowrap"><tr><th>バンド</th><th>下端</th><th>上端</th><th>直上のギャップ幅</th></tr>'+rows+'</table></div>';
 }
 el('param').oninput=draw;el('degree').onchange=draw;draw();
 })();
