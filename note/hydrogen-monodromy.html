@@ -14,9 +14,9 @@ h2{margin:0 0 24px;padding-bottom:10px;border-bottom:2px solid #326681;font-size
 .guideBox summary{cursor:pointer;background:var(--sand);color:var(--accent);padding:.75em 1em;font:600 1rem/1.6 system-ui,sans-serif}
 .guideBox summary:hover{background:#e4efed}.guideBox summary:focus-visible{outline:2px solid var(--accent)}
 .guideBox>div{padding:0 1em}.guideBox li{margin:.8em 0}
-</style><body><div id="top"></div><header><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理<h1>水素原子の量子数は一意に決まるのか<span>—— 四つの変数分離座標と量子モノドロミー</span></h1><small>著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　2026年12月30日　｜　最終更新日　2026年12月30日　｜　<a href="#history">更新履歴</a></small><p class="meta" style="border-left:3px solid var(--accent);padding-left:1em">執筆と生成AIの利用について<br>本文の執筆，数式の導出，数値解析プログラムと図の作成に生成AIを用いました．</p><p>水素原子の $2s$ 軌道と $2p_z$ 軌道を足したり引いたりしても，エネルギーは変わりません．では，$2s$ と $2p_z$ の和と差をそれぞれ規格化して基底に選ぶと，軌道角運動量の量子数 $\ell$ はどうなるでしょうか．</p>
+#lab4 .line4,#result4{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin:.35rem 0}#lab4 input[type=range]{width:100%;margin:8px 0}#lab4 button:disabled{opacity:.55;cursor:default}#lab4 button:is(#run4,#end4){background:#11666a;color:white}#param4,#result4{font-size:.92rem;color:#155964}#result4{padding:.65em;background:#eaf4f3;min-height:6em}.mat4{display:flex;align-items:center;gap:8px;font:italic 19px Georgia,serif}.mat4 span{display:grid;grid-template-columns:2em 2em;font:18px/1.45 Georgia,serif;text-align:center;border-inline:2px solid;border-radius:9px}#map4{margin:0 auto}#lab4 svg text{font-size:16px}</style><body><div id="top"></div><header><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理<h1>水素原子の量子数は一意に決まるのか<span>—— 四つの変数分離座標と量子モノドロミー</span></h1><small>著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　2026年12月30日　｜　最終更新日　2026年12月30日　｜　<a href="#history">更新履歴</a></small><p class="meta" style="border-left:3px solid var(--accent);padding-left:1em">執筆と生成AIの利用について<br>本文の執筆，数式の導出，数値解析プログラムと図の作成に生成AIを用いました．</p><p>水素原子の $2s$ 軌道と $2p_z$ 軌道を足したり引いたりしても，エネルギーは変わりません．では，$2s$ と $2p_z$ の和と差をそれぞれ規格化して基底に選ぶと，軌道角運動量の量子数 $\ell$ はどうなるでしょうか．</p>
 <p>もう一つ，少し奇妙な問いがあります．同時に測る物理量を決めたあとでさえ，隣の状態へ一歩進むという規則を，どこでも同じように使えるでしょうか．Dullin と Waalkens が水素原子に見いだした格子の欠陥 <a id="cite1-0" href="#r1">[1]</a> を，実際に一周して調べます．</p>
-<p><a href="#walk">格子を一周する ↓</a>　<a href="#plot">焦点を動かす ↓</a></p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　縮退した四つの状態</a><a href="#ch2">2　四つの座標が選ぶ保存量</a><a href="#ch3">3　空いている焦点と分離定数</a><a href="#ch4">4　格子の一升を運ぶ</a><a href="#ch5">5　古典軌道から臨界値を求める</a><a href="#ch6">6　数値計算と量子数の意味</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">縮退した四つの状態</a></li><li><a href="#ch2">四つの座標が選ぶ保存量</a></li><li><a href="#ch3">空いている焦点と分離定数</a></li><li><a href="#ch4">格子の一升を運ぶ</a></li><li><a href="#ch5">古典軌道から臨界値を求める</a></li><li><a href="#ch6">数値計算と量子数の意味</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><article><section><h2 id="ch1"><b>第1章　</b>縮退した四つの状態</h2><p>放物線座標で，水素原子の $n=2$ の状態を見てみましょう．球座標で得られる $2s$ と $2p_z$ の和と差を取り，放物線座標のどちらの変数に節が現れるかを調べます．</p>
+<p><a href="#walk">格子を一周する ↓</a>　<a href="#plot">焦点を動かす ↓</a>　<a href="#experiment3">基本胞を運んで検証する ↓</a></p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　縮退した四つの状態</a><a href="#ch2">2　四つの座標が選ぶ保存量</a><a href="#ch3">3　空いている焦点と分離定数</a><a href="#ch4">4　格子の一升を運ぶ</a><a href="#ch5">5　古典軌道から臨界値を求める</a><a href="#ch6">6　数値計算と量子数の意味</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">縮退した四つの状態</a></li><li><a href="#ch2">四つの座標が選ぶ保存量</a></li><li><a href="#ch3">空いている焦点と分離定数</a></li><li><a href="#ch4">格子の一升を運ぶ</a></li><li><a href="#ch5">古典軌道から臨界値を求める</a></li><li><a href="#ch6">数値計算と量子数の意味</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><article><section><h2 id="ch1"><b>第1章　</b>縮退した四つの状態</h2><p>放物線座標で，水素原子の $n=2$ の状態を見てみましょう．球座標で得られる $2s$ と $2p_z$ の和と差を取り，放物線座標のどちらの変数に節が現れるかを調べます．</p>
 <p>核を固定し，電子のスピンを省きます．電子と原子核の間の Coulomb ポテンシャルを $V(r)=-\kappa/r$ と書きます．原子単位系では，原子番号 $Z$ の水素様原子の結合定数は $\kappa=Z$ です．本稿では水素原子を扱うので，$\kappa=1$ とします．ハミルトニアンと束縛状態のエネルギーは</p>
 \[\hat H=\frac{\hat{\boldsymbol p}^2}{2}-\frac1r,\qquad E_n=-\frac1{2n^2},\quad n=1,2,\ldots\tag{1}\]
 <p>です．球座標では $\ell=0,\ldots,n-1$，$m=-\ell,\ldots,\ell$ ですから，固有空間 $\mathcal H_n$ の次元は $\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$ です．$n=2$ の四状態のうち，$m=0$ の二状態だけを取り出してみましょう．規格化定数 $C=1/(4\sqrt{2\pi})$ を用いると，</p>
@@ -124,9 +124,33 @@ h2{margin:0 0 24px;padding-bottom:10px;border-bottom:2px solid #326681;font-size
 \langle u+1,v-1|\hat G_a|u,v\rangle&=\sqrt{[D-u(u+1)][D-v(v-1)]}.
 \end{aligned}\tag{9}\]
 <p>第二式は $\hat L^2$ の交差項 $\hat J_{+,\mathrm{raise}}\hat J_{-,\mathrm{lower}}$ から出ます．逆向きの要素も同じで，他は零です．式 (9) の実対称三重対角行列の固有値を二分法で求めます．<sup><a id="nref17" href="#fn17">*17</a></sup> 例えば $n=2,m=0$ なら対角成分は $1\pm a$，非対角成分は $1$，従って $g=1\pm\sqrt{1+a^2}$ です．$a=0$ で $0,2$ に戻ります．</p>
+<h3 id="experiment3">数値実験3　量子モノドロミーはどこで消えるか</h3>
+<p>図2では基本胞の運び方をあらかじめ指定しました．図4では，式 (9) から計算した点の並びを使って，移動のたびに基本胞の次の頂点を探します．まず「一周後」を押し，同じ条件で回る向きだけを反転して，右辺のずれを比べてください．</p>
+<details class="guideBox" id="transportGuide"><summary>図4の使い方　閉じた経路を選び，帰着時の行列を読む</summary><div>
+<ol><li><strong>図2と同じ条件から始めます．</strong>　初期値は $n=24,\ \sigma=1/6$ です．青い破線が初めの基本胞，朱色の実線が移動中の基本胞です．緑の線に沿って左下の頂点が動きます．図2と図4では同じ点群に対して異なる経路を使います．縦軸は図3と同じ $y$ です．</li>
+<li><strong>出発点と向きを選びます．</strong>　「出発点」で経路右辺の高さを変えられます．「自動で一周」を途中で止め，前後のボタンかスライダーで一歩ずつ調べてください．「経路を拡大」で四頂点が見やすくなります．</li>
+<li><strong>赤い点を囲むかどうかを比べます．</strong>　「左右にまたがる」では，孤立臨界値があれば赤い点の上下を通ります．「右側だけ」では $m&gt;0$ にとどまります．初期条件で経路や向きを変えると，行列の右上の数がどう変わるでしょうか．</li>
+<li><strong>座標系を変えます．</strong>　左端は球座標，右端は放物線座標で，両端の間はすべて回転楕円体座標です．中央の $\sigma=1/2$ で孤立臨界値が境界に達します．「左右にまたがる」のまま，境界の前後で「一周後」を比べてください．条件を変えると出発点に戻ります．</li>
+<li><strong>「判定不能」なら $n$ を増やします．</strong>　例えば $\sigma=1/6$ で $n=6$ と $24$ を比べてください．$\sigma$ を固定して $n$ を変えると $a/n^2$ は一定で，黒い点の数は $n^2$ に変わります．</li></ol></div></details>
+<div class="box" id="lab4">
+<div class="line4"><label>主量子数 n　<select id="n4"><option>6</option><option>12</option><option selected>24</option><option>36</option><option>48</option></select></label><button id="ref4">図2の条件に戻す</button></div>
+<div class="line4"><button id="s4">球座標</button><button id="c4">境界</button><button id="p4">放物線座標</button></div>
+<input type="range" min="0" max="600" value="100" id="t4" aria-label="図4の座標パラメータ σ"><div id="param4"></div>
+<div class="line4"><label>経路 <select id="route4"><option>左右にまたがる</option><option>右側だけ</option></select></label><label>向き <select id="dir4"><option>反時計回り</option><option>時計回り</option></select></label></div>
+<div class="line4"><label>出発点 <select id="start4"></select></label><label><input type="checkbox" id="zoom4" checked> 経路を拡大</label></div>
+<svg id="map4" viewBox="0 0 640 410" role="img" aria-label="同時スペクトルと基本胞の移動経路"></svg>
+<div class="line4"><button id="run4">自動で一周</button><button id="prev4">一歩戻る</button><button id="next4">一歩進む</button><button id="end4">一周後</button><button id="begin4">出発点</button></div>
+<input type="range" min="0" value="0" id="step4" aria-label="図4の移動の段階">
+<div id="result4" aria-live="polite"></div>
+<small>図4　黒い点は同時固有状態，赤い丸は古典系の孤立臨界値，灰色の丸は消失境界での臨界値です．拡大時は表示範囲外の点を省きます．座標の組は各列を下から数えた $(m,j)$ です．</small></div>
+<h3>どの点を次の頂点に選ぶか</h3>
+<p>基本胞の左辺は同じ列で隣り合う二点を結びます．右辺の下端の番号を $j+d$ とし，出発時は右隣の列で左下の頂点に最も近い高さを選びます．上下に進むときは左右の辺を同じ段数だけ動かし，$d$ を保ちます．</p>
+<p>横へ進むときは，進行方向に沿って下辺の両端の高さを $y_0,y_1$ と読み，次の列で $2y_1-y_0$ に最も近い点を探します．上辺でも独立に同じ計算をします．例えば左へ進むなら，右下から左下へ引いた線を左隣の列まで延ばします．</p>
+<p>出発時と帰着時の段差の差を $k=d_{\mathrm{end}}-d_{\mathrm{start}}$ とします．縦の一歩 $v$ を保ったまま，右向きの一歩が $u+kv$ に変わるので，式 (6) の規約で行列は $\left(\begin{matrix}1&amp;k\\0&amp;1\end{matrix}\right)$ です．$k=0$ は選んだ経路で基本胞が元に戻ったことを意味します．</p>
+<p><strong>判定の限界．</strong> 図4では，孤立臨界値を囲む経路を作る際に中央列で臨界値の上下に各四点以上を要求します．また，予測と候補点の高さの差が候補点から隣の点までの短い方の間隔の44％を超える場合や，基本胞を保てない場合は判定を保留します．点数と許容誤差は図4の数値計算で選んだ目安です．判定不能になる位置は $n$ に依存します．古典系で孤立臨界値が消える位置は，式 (7) から $\sigma=1/2$ と決まります．</p>
 <h3>下から順に数えればよいのでは？</h3>
 <p>もちろん，各列を下から数えれば，全状態に $(n,m,j)$ を割り当てられます．図2では $n=24$ に固定し，各点を $(m,j)$ で指定しました．ところが，臨界値の上側でほぼ水平に並ぶ点を結ぶには，$j+|m|$ を一定に保つ必要があります．臨界値の下側でも $j+|m|$ を一定にすると，$m=0$ で点の並びが折れ曲がります．</p>
-<p>冒頭の問いには二段階の答えがあります．第一に，縮退した空間では，何を同時に測るかによって自然な量子数が変わります．第二に，回転楕円体座標で同時に測る量を $\hat H,\hat L_z,\hat G_a$ に固定しても， $0&lt;a&lt;n^2$ の領域では，<strong>局所的な作用量子数を一組の大域的な格子座標にまとめることができません</strong>．図2で臨界値を囲む経路を一周すると，格子の枠の左下は出発点 $(m,j)=(4,9)$ に戻りますが，右下は $(5,8)$ から $(5,9)$ へ一段上がります．各点に番号を振ることはできても，出発点で選んだ「右隣へ一歩進む」という規則は，一周後に元に戻りません．</p></section><section><h2 id="notes"><b></b>脚注</h2><ol><li id="fn1"><strong>LRL ベクトル．</strong> 式 (1) の単位系で古典的な保存量は $\boldsymbol A=\boldsymbol p\times\boldsymbol L-\boldsymbol r/r$ です．角運動量が軌道面の向きを決めるのに対して，$\boldsymbol A$ は軌道面内で近点を向き，長さは楕円の離心率です．実際，$\boldsymbol A\cdot\boldsymbol r=L^2-r$ から，近点方向と位置ベクトルのなす角を $\nu$ とすると $r=L^2/(1+|\boldsymbol A|\cos\nu)$ を得ます．円軌道では $\boldsymbol A=0$ です．量子力学では運動量と角運動量の成分が一般に可換でないため，式 (3) では外積とその随伴の平均を取ります．放物線座標では，軸方向の成分 $\hat A_z$ の固有値が式 (4) の二つの次数の差を指定します． <a href="#nref1">↩</a></li><li id="fn2">同時対角化とは，複数の演算子に共通する固有ベクトルを基底に選ぶことです．本稿では有限次元の $\mathcal H_n$ 上で行います．全空間で非有界演算子の交換関係を扱う際の定義域の問題を切り離せます． <a href="#nref2">↩</a></li><li id="fn3">各変数の方程式は $[(\lambda_i f_i')'-m^2 f_i/(4\lambda_i)-\lambda_i f_i/(4n^2)]+\beta_i f_i=0$ です．$x=\lambda_i/n$ とし，$x^{|m|/2}e^{-x/2}$ をくくると Laguerre 方程式の次数は $n\beta_i-(|m|+1)/2$ です．式 (3) の $z$ 成分に$\lambda_1,\lambda_2$ に対する分離方程式を代入すると $\beta_2-\beta_1$ が残ります．軸を反転すると差の符号も変わります． <a href="#nref3">↩</a></li><li id="fn4">$Q$ の全係数に同じ定数を加えると，$L^2$ の定数倍が加わるだけです．従って，係数 $e_i$ を一律に $c$ だけ増やすと，固定した $\ell$ での分離定数 $q$ は $c\ell(\ell+1)$ だけ増えます．sphero-conal 系でのモノドロミーの不在について <a id="cite1-5" href="#r1">[1]</a> のプレプリント結論部は予備的な計算と述べています．本稿の証明対象には含めません． <a href="#nref4">↩</a></li><li id="fn5">既稿の核基準の座標を $z_0$ とすると，本稿の焦点中点基準の座標は $z=a-z_0$ です．式 (3) の位置は常に核から測ります．既稿の軸のままなら式 (5) の $+2aA_z$ は $-2aA_{z_0}$ です． <a href="#nref5">↩</a></li><li id="fn6"><strong>量子格子と基本胞．</strong> Dullin と Waalkens は<a href="https://arxiv.org/pdf/1612.00823#page=2">原論文の図1の説明</a>で，主量子数 $n$ を固定したときに $\hat L_z$ と $\hat G_a$ の同時スペクトルが作る格子を <em lang="en">quantum lattice</em>（量子格子），格子上で選んだ二つの基本的な一歩を辺とする一升を <em lang="en">fundamental cell</em>（基本胞）と呼んでいます．本稿の<a href="#walk">図2</a>では，黒い点の集まりが量子格子で，青い破線と朱色の実線はそれぞれ出発時と移動中の基本胞を示します．<br>格子の基底とは，近くの格子点への移動を整数倍の和で表せるように選んだ二つの独立な一歩です．例えば方眼紙なら，右へ一升と上へ一升を選べます．右へ一升の代わりに右上へ一升を選んでも，右上への一歩から上への一歩を引けば右へ進めます．正則値の近くで作用変数を座標に使うと，半古典極限で整数格子が現れます．元の $(m,g)$ 平面では辺の長さも角度も一定ではありません．最短距離の四点を選ぶ操作とは異なります． <a href="#nref6">↩</a></li><li id="fn7"><strong>臨界値と正則値．</strong> エネルギーを固定し，古典軌道に保存量の組 $(L_z,G_a)$ を対応させます．軌道を微小に変えても，二つの値を一次の範囲で独立に変えられない点を臨界点と呼びます．臨界点の像が臨界値（特異値）です．ある値に対応する点の中に臨界点が一つもなければ，その値は正則値です．図2の赤い丸は，古典系の $(0,2a)$ を縦軸の尺度に合わせて $(0,2a/n^2)$ に描いたものです．量子状態を表す黒い点と一致する必要はありません． <a href="#nref7">↩</a></li><li id="fn8">下側の局所的な列の傾きは，$j+|m|/2$ を見ると読み取れます．$m=-1,0,1$ で $j=8,9,9$ とすれば $j+|m|/2$ は $8.5,9,9.5$ と等間隔です．上側では $j+|m|$ が目印です．図2では，$j+|m|/2$ と $j+|m|$ を使い分けて隣の点を選びます．有限の点群だけから位相不変量を自動判定しているわけではありません． <a href="#nref8">↩</a></li><li id="fn9"><strong>モノドロミー（monodromy）．</strong> 数学では，局所的に選んだ解や基底を閉じた経路に沿って延長したとき，出発点で生じる変換をいいます．例えば $w^2=z$ の解を $z=1$ で $w=1$ と選び，原点を避けて $z=e^{i\theta}$ に沿って解析接続すると，$w=e^{i\theta/2}$ は一周後に $-1$ になります．二周すると $1$ に戻ります．<br>水素原子では，古典系で運ぶのはトーラス上の基本閉路の組，量子系で追うのは同時スペクトルの局所的な格子の基底です．図2では式 (6) の変換を同じ向きに $k$ 回繰り返すと $(v,u+kv)$ になり，二周しても元に戻りません．平方根の例と共通するのは，経路の始点と終点が同じでも，途中で連続的に追った対象が変わり得る点です． <a href="#nref9">↩</a></li><li id="fn10"><strong>衝突の正則化．</strong> 核からの距離 $r$ が零になると，Coulomb ポテンシャルは発散します．時間の尺度や座標を変え，衝突を含む運動を滑らかに延長できるようにする操作です．直線軌道も楕円軌道の極限として扱えるようになります． <a href="#nref10">↩</a></li><li id="fn11"><strong>トーラスと基本閉路．</strong> 二次元トーラス $S^1\times S^1$ は，長方形の向かい合う辺どうしを貼り合わせた曲面です．横と縦に一周する二本の道を選ぶと，任意の閉路の巻き方を二つの整数で記録できます．このような一組を基本閉路と呼びます．一本の円を一点に縮めたトーラスでは，その円に沿って一周する道がつぶれます．図2で赤い点を囲む経路は保存量の平面上にあり，トーラス上の閉路とは別のものです． <a href="#nref11">↩</a></li><li id="fn12">focus–focus 型とは，二自由度の可積分系で，独立だった二つの保存量の微分が同時に零になる特異点の一種です．特異点の近くで正準座標と保存量を適切に取り直すと，二つの保存量を $q_1p_2-q_2p_1$ と $q_1p_1+q_2p_2$ の形で表せます．第一の量が平面の回転を，第二の量が位置の拡大と運動量の縮小を生成します． <a href="#nref12">↩</a></li><li id="fn13"><strong>特異簡約（singular reduction）．</strong> 対称性に対応する保存量を固定し，対称変換で移り合う点を一つにまとめる操作を簡約といいます．式 (8) では $L_z=0$ を固定し，$\boldsymbol J_+$ と $\boldsymbol J_-$ を $z$ 軸のまわりに同じ角度だけ回して得られる配置を同一視しました．方位角の差 $\delta$ が残る理由です．<br>通常，一つの配置を回転させて得られる配置の集まりは円です．ところが $u=1$ では両ベクトルが $z$ 軸上にあり，いくら回しても配置は変わりません．回転で得られる集合の次元が一から零に変わるため，すべての点で一律に角度を一つ除くという扱いができません．こうした固定点も含めて簡約し，簡約後の空間の特異な部分を調べるのが特異簡約です． <a href="#nref13">↩</a></li><li id="fn14"><strong>作用変数と半古典量子化．</strong> 一自由度の周期運動では，位相平面 $(q,p)$ 上の閉じた軌道が囲む面積を $2\pi$ で割った量が作用変数です．調和振動子ならエネルギー $E$ と角振動数 $\omega$ に対して $I=E/\omega$ です．多自由度ではトーラス上の基本閉路ごとに作用を定めます．作用の許される値をおよそ $\hbar$ 間隔で選び，古典運動から量子準位を近似するのが本文で用いる半古典量子化です．図2，3では式 (9) に基づいて点を計算し，図3の両端では既知の固有値を直接使います． <a href="#nref14">↩</a></li><li id="fn15">$\mu_i$ は Maslov 指数で，転回点などで生じる位相の補正を表します．閉路と格子の基底をどちらも列で表すと双対側では逆転置が現れます．式 (6) は図で運んだ辺の規約です． <a href="#nref15">↩</a></li><li id="fn16">$[A_i,A_j]=-2iH\sum_k\epsilon_{ijk}L_k$ と式 (1) より $[K_i,K_j]=i\sum_k\epsilon_{ijk}L_k$ です．従って $J_+$ と $J_-$ は互いに可換な二組の角運動量で，各二乗は $(n^2-1)/4=s(s+1)$ です．式 (9) の計算に用いるスピン $s$ は角運動量の表現のラベルで，電子の固有スピンとは別です． <a href="#nref16">↩</a></li><li id="fn17">対角を $d_i$，副対角を $b_i$ とし，$p_1=d_1-x,\ p_i=d_i-x-b_{i-1}^2/p_{i-1}$ とします．零を避けて負の $p_i$ の個数を数えると $x$ 未満の固有値数がわかります．この Sturm 列による判定で区間を52回二分し，$m$ と $-m$ の対称性を利用しています． <a href="#nref17">↩</a></li></ol></section><section><h2 id="refs"><b></b>引用文献</h2><p id="r1">[1] H. R. Dullin and H. Waalkens, “Defect in the Joint Spectrum of Hydrogen Due to Monodromy,” <i>Physical Review Letters</i> <b>120</b>, 020507 (2018)．<a href="https://doi.org/10.1103/PhysRevLett.120.020507">DOI</a> ／ <a href="https://arxiv.org/abs/1612.00823">arXiv:1612.00823</a>．図1，3，Methods を参照． <a href="#cite1-0">↩1</a> <a href="#cite1-1">↩2</a> <a href="#cite1-2">↩3</a> <a href="#cite1-3">↩4</a> <a href="#cite1-4">↩5</a> <a href="#cite1-5">↩6</a></p><p id="r2">[2] J. F. Ogilvie, <a href="https://arxiv.org/abs/1612.05098"><i>The hydrogen atom according to wave mechanics, parts I, II, III, IV, V</i></a> (2016，改訂2017)．第 I–IV 部は座標ごとの振幅関数，第 V 部は複数の軌道表示の解釈． <a href="#cite2-0">↩1</a> <a href="#cite2-1">↩2</a> <a href="#cite2-2">↩3</a> <a href="#cite2-3">↩4</a></p><p id="r3">[3] E. G. Kalnins, W. Miller, Jr. and P. Winternitz, <a href="https://doi.org/10.1137/0130058">“The Group O(4), Separation of Variables and the Hydrogen Atom,”</a> <i>SIAM Journal on Applied Mathematics</i> <b>30</b>, 630–664 (1976)．対称性と変数分離． <a href="#cite3-0">↩1</a></p></section><section><h2 id="history"><b></b>更新履歴</h2><p>2026年12月30日　放物線座標の記事のHTML版に合わせて第1章を改め，量子モノドロミーと特異簡約などの脚注を補い，図1～3に折りたたみ式の操作説明を加えました．図3では球座標から放物線座標まで連続的に比較できます．</p><p>2026年12月29日　初稿を作成し，軌道の断面，格子の移動，同時スペクトルの数値実験を加えました．</p></section><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a><br>© 2026 adhara_mathphys</footer></article></main><a class="up" href="#toc">↑ 目次</a><script>function spectrum(n,t,w=1){
+<p>冒頭の問いには二段階の答えがあります．第一に，縮退した空間では，何を同時に測るかによって自然な量子数が変わります．第二に，回転楕円体座標で同時に測る量を $\hat H,\hat L_z,\hat G_a$ に固定しても， $0&lt;a&lt;n^2$ の領域では，<strong>局所的な作用量子数を一組の大域的な格子座標にまとめることができません</strong>．図2で臨界値を囲む経路を一周すると，格子の枠の左下は出発点 $(m,j)=(4,9)$ に戻りますが，右下は $(5,8)$ から $(5,9)$ へ一段上がります．各点に番号を振ることはできても，出発点で選んだ「右隣へ一歩進む」という規則は，一周後に元に戻りません．</p></section><section><h2 id="notes"><b></b>脚注</h2><ol><li id="fn1"><strong>LRL ベクトル．</strong> 式 (1) の単位系で古典的な保存量は $\boldsymbol A=\boldsymbol p\times\boldsymbol L-\boldsymbol r/r$ です．角運動量が軌道面の向きを決めるのに対して，$\boldsymbol A$ は軌道面内で近点を向き，長さは楕円の離心率です．実際，$\boldsymbol A\cdot\boldsymbol r=L^2-r$ から，近点方向と位置ベクトルのなす角を $\nu$ とすると $r=L^2/(1+|\boldsymbol A|\cos\nu)$ を得ます．円軌道では $\boldsymbol A=0$ です．量子力学では運動量と角運動量の成分が一般に可換でないため，式 (3) では外積とその随伴の平均を取ります．放物線座標では，軸方向の成分 $\hat A_z$ の固有値が式 (4) の二つの次数の差を指定します． <a href="#nref1">↩</a></li><li id="fn2">同時対角化とは，複数の演算子に共通する固有ベクトルを基底に選ぶことです．本稿では有限次元の $\mathcal H_n$ 上で行います．全空間で非有界演算子の交換関係を扱う際の定義域の問題を切り離せます． <a href="#nref2">↩</a></li><li id="fn3">各変数の方程式は $[(\lambda_i f_i')'-m^2 f_i/(4\lambda_i)-\lambda_i f_i/(4n^2)]+\beta_i f_i=0$ です．$x=\lambda_i/n$ とし，$x^{|m|/2}e^{-x/2}$ をくくると Laguerre 方程式の次数は $n\beta_i-(|m|+1)/2$ です．式 (3) の $z$ 成分に$\lambda_1,\lambda_2$ に対する分離方程式を代入すると $\beta_2-\beta_1$ が残ります．軸を反転すると差の符号も変わります． <a href="#nref3">↩</a></li><li id="fn4">$Q$ の全係数に同じ定数を加えると，$L^2$ の定数倍が加わるだけです．従って，係数 $e_i$ を一律に $c$ だけ増やすと，固定した $\ell$ での分離定数 $q$ は $c\ell(\ell+1)$ だけ増えます．sphero-conal 系でのモノドロミーの不在について <a id="cite1-5" href="#r1">[1]</a> のプレプリント結論部は予備的な計算と述べています．本稿の証明対象には含めません． <a href="#nref4">↩</a></li><li id="fn5">既稿の核基準の座標を $z_0$ とすると，本稿の焦点中点基準の座標は $z=a-z_0$ です．式 (3) の位置は常に核から測ります．既稿の軸のままなら式 (5) の $+2aA_z$ は $-2aA_{z_0}$ です． <a href="#nref5">↩</a></li><li id="fn6"><strong>量子格子と基本胞．</strong> Dullin と Waalkens は<a href="https://arxiv.org/pdf/1612.00823#page=2">原論文の図1の説明</a>で，主量子数 $n$ を固定したときに $\hat L_z$ と $\hat G_a$ の同時スペクトルが作る格子を <em lang="en">quantum lattice</em>（量子格子），格子上で選んだ二つの基本的な一歩を辺とする一升を <em lang="en">fundamental cell</em>（基本胞）と呼んでいます．本稿の<a href="#walk">図2</a>では，黒い点の集まりが量子格子で，青い破線と朱色の実線はそれぞれ出発時と移動中の基本胞を示します．<br>格子の基底とは，近くの格子点への移動を整数倍の和で表せるように選んだ二つの独立な一歩です．例えば方眼紙なら，右へ一升と上へ一升を選べます．右へ一升の代わりに右上へ一升を選んでも，右上への一歩から上への一歩を引けば右へ進めます．正則値の近くで作用変数を座標に使うと，半古典極限で整数格子が現れます．元の $(m,g)$ 平面では辺の長さも角度も一定ではありません．最短距離の四点を選ぶ操作とは異なります． <a href="#nref6">↩</a></li><li id="fn7"><strong>臨界値と正則値．</strong> エネルギーを固定し，古典軌道に保存量の組 $(L_z,G_a)$ を対応させます．軌道を微小に変えても，二つの値を一次の範囲で独立に変えられない点を臨界点と呼びます．臨界点の像が臨界値（特異値）です．ある値に対応する点の中に臨界点が一つもなければ，その値は正則値です．図2の赤い丸は，古典系の $(0,2a)$ を縦軸の尺度に合わせて $(0,2a/n^2)$ に描いたものです．量子状態を表す黒い点と一致する必要はありません． <a href="#nref7">↩</a></li><li id="fn8">下側の局所的な列の傾きは，$j+|m|/2$ を見ると読み取れます．$m=-1,0,1$ で $j=8,9,9$ とすれば $j+|m|/2$ は $8.5,9,9.5$ と等間隔です．上側では $j+|m|$ が目印です．図2では，$j+|m|/2$ と $j+|m|$ を使い分けて隣の点を選びます．有限の点群だけから位相不変量を自動判定しているわけではありません． <a href="#nref8">↩</a></li><li id="fn9"><strong>モノドロミー（monodromy）．</strong> 数学では，局所的に選んだ解や基底を閉じた経路に沿って延長したとき，出発点で生じる変換をいいます．例えば $w^2=z$ の解を $z=1$ で $w=1$ と選び，原点を避けて $z=e^{i\theta}$ に沿って解析接続すると，$w=e^{i\theta/2}$ は一周後に $-1$ になります．二周すると $1$ に戻ります．<br>水素原子では，古典系で運ぶのはトーラス上の基本閉路の組，量子系で追うのは同時スペクトルの局所的な格子の基底です．図2では式 (6) の変換を同じ向きに $k$ 回繰り返すと $(v,u+kv)$ になり，二周しても元に戻りません．平方根の例と共通するのは，経路の始点と終点が同じでも，途中で連続的に追った対象が変わり得る点です． <a href="#nref9">↩</a></li><li id="fn10"><strong>衝突の正則化．</strong> 核からの距離 $r$ が零になると，Coulomb ポテンシャルは発散します．時間の尺度や座標を変え，衝突を含む運動を滑らかに延長できるようにする操作です．直線軌道も楕円軌道の極限として扱えるようになります． <a href="#nref10">↩</a></li><li id="fn11"><strong>トーラスと基本閉路．</strong> 二次元トーラス $S^1\times S^1$ は，長方形の向かい合う辺どうしを貼り合わせた曲面です．横と縦に一周する二本の道を選ぶと，任意の閉路の巻き方を二つの整数で記録できます．このような一組を基本閉路と呼びます．一本の円を一点に縮めたトーラスでは，その円に沿って一周する道がつぶれます．図2で赤い点を囲む経路は保存量の平面上にあり，トーラス上の閉路とは別のものです． <a href="#nref11">↩</a></li><li id="fn12">focus–focus 型とは，二自由度の可積分系で，独立だった二つの保存量の微分が同時に零になる特異点の一種です．特異点の近くで正準座標と保存量を適切に取り直すと，二つの保存量を $q_1p_2-q_2p_1$ と $q_1p_1+q_2p_2$ の形で表せます．第一の量が平面の回転を，第二の量が位置の拡大と運動量の縮小を生成します． <a href="#nref12">↩</a></li><li id="fn13"><strong>特異簡約（singular reduction）．</strong> 対称性に対応する保存量を固定し，対称変換で移り合う点を一つにまとめる操作を簡約といいます．式 (8) では $L_z=0$ を固定し，$\boldsymbol J_+$ と $\boldsymbol J_-$ を $z$ 軸のまわりに同じ角度だけ回して得られる配置を同一視しました．方位角の差 $\delta$ が残る理由です．<br>通常，一つの配置を回転させて得られる配置の集まりは円です．ところが $u=1$ では両ベクトルが $z$ 軸上にあり，いくら回しても配置は変わりません．回転で得られる集合の次元が一から零に変わるため，すべての点で一律に角度を一つ除くという扱いができません．こうした固定点も含めて簡約し，簡約後の空間の特異な部分を調べるのが特異簡約です． <a href="#nref13">↩</a></li><li id="fn14"><strong>作用変数と半古典量子化．</strong> 一自由度の周期運動では，位相平面 $(q,p)$ 上の閉じた軌道が囲む面積を $2\pi$ で割った量が作用変数です．調和振動子ならエネルギー $E$ と角振動数 $\omega$ に対して $I=E/\omega$ です．多自由度ではトーラス上の基本閉路ごとに作用を定めます．作用の許される値をおよそ $\hbar$ 間隔で選び，古典運動から量子準位を近似するのが本文で用いる半古典量子化です．図2，3では式 (9) に基づいて点を計算し，図3の両端では既知の固有値を直接使います． <a href="#nref14">↩</a></li><li id="fn15">$\mu_i$ は Maslov 指数で，転回点などで生じる位相の補正を表します．閉路と格子の基底をどちらも列で表すと双対側では逆転置が現れます．式 (6) は図で運んだ辺の規約です． <a href="#nref15">↩</a></li><li id="fn16">$[A_i,A_j]=-2iH\sum_k\epsilon_{ijk}L_k$ と式 (1) より $[K_i,K_j]=i\sum_k\epsilon_{ijk}L_k$ です．従って $J_+$ と $J_-$ は互いに可換な二組の角運動量で，各二乗は $(n^2-1)/4=s(s+1)$ です．式 (9) の計算に用いるスピン $s$ は角運動量の表現のラベルで，電子の固有スピンとは別です． <a href="#nref16">↩</a></li><li id="fn17">対角を $d_i$，副対角を $b_i$ とし，$p_1=d_1-x,\ p_i=d_i-x-b_{i-1}^2/p_{i-1}$ とします．零を避けて負の $p_i$ の個数を数えると $x$ 未満の固有値数がわかります．この Sturm 列による判定で区間を52回二分し，$m$ と $-m$ の対称性を利用しています． <a href="#nref17">↩</a></li></ol></section><section><h2 id="refs"><b></b>引用文献</h2><p id="r1">[1] H. R. Dullin and H. Waalkens, “Defect in the Joint Spectrum of Hydrogen Due to Monodromy,” <i>Physical Review Letters</i> <b>120</b>, 020507 (2018)．<a href="https://doi.org/10.1103/PhysRevLett.120.020507">DOI</a> ／ <a href="https://arxiv.org/abs/1612.00823">arXiv:1612.00823</a>．図1，3，Methods を参照． <a href="#cite1-0">↩1</a> <a href="#cite1-1">↩2</a> <a href="#cite1-2">↩3</a> <a href="#cite1-3">↩4</a> <a href="#cite1-4">↩5</a> <a href="#cite1-5">↩6</a></p><p id="r2">[2] J. F. Ogilvie, <a href="https://arxiv.org/abs/1612.05098"><i>The hydrogen atom according to wave mechanics, parts I, II, III, IV, V</i></a> (2016，改訂2017)．第 I–IV 部は座標ごとの振幅関数，第 V 部は複数の軌道表示の解釈． <a href="#cite2-0">↩1</a> <a href="#cite2-1">↩2</a> <a href="#cite2-2">↩3</a> <a href="#cite2-3">↩4</a></p><p id="r3">[3] E. G. Kalnins, W. Miller, Jr. and P. Winternitz, <a href="https://doi.org/10.1137/0130058">“The Group O(4), Separation of Variables and the Hydrogen Atom,”</a> <i>SIAM Journal on Applied Mathematics</i> <b>30</b>, 630–664 (1976)．対称性と変数分離． <a href="#cite3-0">↩1</a></p></section><section><h2 id="history"><b></b>更新履歴</h2><p>2026年12月30日　放物線座標の記事のHTML版に合わせて第1章を改め，量子モノドロミーと特異簡約などの脚注を補い，図1～4に折りたたみ式の操作説明を加えました．図3に両極限を含め，図4に格子点から基本胞の移動先を求める数値実験を加えました．</p><p>2026年12月29日　初稿を作成し，軌道の断面，格子の移動，同時スペクトルの数値実験を加えました．</p></section><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a><br>© 2026 adhara_mathphys</footer></article></main><a class="up" href="#toc">↑ 目次</a><script>function spectrum(n,t,w=1){
 if(w===0||t===0)return Array.from({length:n},(_,m)=>Array.from({length:n-m},(_,i)=>w===0?2*(2*i-(n-m-1))/n:(m+i)*(m+i+1)/(n*n)));
 let j=(n-1)/2, J=j*(j+1), rows=[];
 for(let m=0;m<n;m++){
@@ -220,4 +244,98 @@ let closed=[];
 window.addEventListener('beforeprint',()=>{closed=guides.filter(g=>!g.open);closed.forEach(g=>g.open=true)});
 window.addEventListener('afterprint',()=>closed.forEach(g=>g.open=false));
 })();
-</script></body></html>
+</script><script>(()=>{function track(S,t,side,reverse,start){
+ const n=S.length, col=m=>S[Math.abs(m)], val=(m,j)=>col(m)?.[j],near=(a,y)=>a.reduce((p,x,i)=>Math.abs(x-y)<Math.abs(a[p]-y)?i:p,0);
+ const R=Math.max(2,Math.round(n/7)), L=side?1:-R, c=2*t;
+ const fail=msg=>{throw Error(msg)}, sparse='経路に必要な格子点が不足しています．主量子数を大きくしてください．';
+ const a=col(R+1), z=col(0);
+ let lo=a[Math.floor(a.length*.22)],hi=a[Math.floor(a.length*.69)];
+ if(!side&&t>0&&t<.5){
+   if(z.filter(y=>y>c).length<4||z.filter(y=>y<c).length<4)fail('赤い点の上下に十分な格子点がありません．主量子数を増やすか，σ を 1/6 に近づけてください．');
+   lo=Math.min(lo,(c+z[0])/2);hi=Math.max(hi,(c+z[n-1])/2);
+ }
+ let line=(m,y)=>near(col(m),y),b=line(R,lo),h=line(R,hi);
+ if(h-b<2||R-L<2||h>=col(R).length-1)fail(sparse);
+ let j=start<0?Math.floor((b+h)/2):start;
+ if(j<b||j>h)fail('出発点を経路の右辺に置いてください．');
+ const base=[[R,j]];
+ function go(m,k){let [x,y]=base.at(-1);if(m!==x)base.push([m,y]);while(y!==k){y+=Math.sign(k-y);base.push([m,y])}}
+ go(R,h);for(let m=R-1;m>=L;m--)go(m,line(m,hi));
+ go(L,line(L,lo));for(let m=L+1;m<=R;m++)go(m,line(m,lo));go(R,j);
+ if(reverse)base.reverse();
+ const init=near(col(R+1),val(R,j))-j;
+ let d=init,frames=[];
+ function predict(m,k,dir,d){
+   let x=dir>0?m:m+1, y=dir>0?k:k+d;
+   let p=val(x,y),q=val(x+dir,y+dir*d),arr=col(x+2*dir),w=2*q-p;
+   if(!Number.isFinite(w))fail(sparse);
+   let l=near(arr,w),err=Math.abs(arr[l]-w),gap=Math.min(Math.abs((arr[l-1]??Infinity)-arr[l]),Math.abs((arr[l+1]??Infinity)-arr[l]));
+   if(err>gap*.44)fail('横の辺の延長先を一意に選べません．主量子数を増やすか，経路を変えてください．');
+   return dir*(l-y-dir*d)
+ }
+ for(let i=0;i<base.length;i++){
+   let [m,k]=base[i];
+   if(i){let [x,y]=base[i-1],dir=m-x;
+     if(dir){let f=predict(x,y,dir,d),g=predict(x,y+1,dir,d);
+       if(f!==g)fail('上辺と下辺の延長先が隣り合いません．主量子数を増やしてください．');
+       d=f}
+   }
+   if(k<0||k+d<0||val(m,k+1)==null||val(m+1,k+d+1)==null)fail(sparse);
+   frames.push([m,k,d])
+ }
+ return {frames,R,b,h,shift:d-init}
+}
+let n,t,S,trip,warning,clock,idx=0;
+const E=k=>el(k+'4'), set=(k,v)=>E(k).textContent=v;
+function pause(){clearInterval(clock);clock=null;set('run','自動で一周')}
+function change(reset=true){
+ pause();idx=0;warning='';trip=null;
+ let N=+E('n').value,T=E('t').value/600;
+ if(n!==N||t!==T){n=N;t=T;S=spectrum(n,t,1-t)}
+ set('param','σ = '+(t===1/6?'1/6':+t.toFixed(4))+'　'+(t===0?'球座標':t===1?'放物線座標':'回転楕円体座標')+'　'+(t===.5?'消失境界':t>0&&t<.5?'孤立臨界値あり':'孤立臨界値なし'));
+ const start=E('start');
+ if(reset)start.innerHTML='<option value="-1">自動</option>';
+ try{trip=track(S,t,E('route').selectedIndex===1,E('dir').selectedIndex===1,reset?-1:+start.value)}
+ catch(e){warning=e.message}
+ if(trip&&reset){let {R,b,h,frames}=trip;
+ start.innerHTML=Array.from({length:h-b+1},(_,i)=>'<option value="'+(b+i)+'">('+R+', '+(b+i)+')</option>').join('');
+ start.value=frames[0][1]}
+ start.disabled=start.options.length<2;
+ for(let k of ['step','prev','next','end','begin','run','zoom'])E(k).disabled=!trip;
+ E('step').max=trip?trip.frames.length-1:0;
+ show(0)
+}
+function show(i){
+ const frames=trip?.frames||[],end=frames.length-1;
+ idx=trip?Math.min(end,Math.max(0,i)):0;E('step').value=idx;
+ const zoom=trip&&E('zoom').checked;
+ function corners([m,j,d]){return [[m,j],[m+1,j+d],[m+1,j+d+1],[m,j+1],[m,j]]}
+ const val=([m,j])=>S[Math.abs(m)][j], all=frames.flatMap(corners),ys=zoom?all.map(val):S.flat();
+ let l=zoom?Math.min(...all.map(a=>a[0]))-1:-n,r=zoom?trip.R+2:n;
+ let lo=Math.min(...ys),hi=Math.max(...ys, ...(!zoom&&t>0&&t<=.5?[2*t]:[])),pad=(hi-lo)*.1;lo-=pad;hi+=pad;
+ const X=x=>60+555*(x-l)/(r-l),Y=y=>365-330*(y-lo)/(hi-lo),point=a=>[X(a[0]),Y(val(a))],
+ dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+ line=(a,c,w,d='')=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" points="'+a.join(' ')+'"/>',
+ label=(x,y,z)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+z+'</text>';
+ let svg=label(45,20,'y')+label(628,397,'m');
+ for(let k=0;k<=5;k++){let y=lo+(hi-lo)*k/5;svg+=label(28,Y(y)+5,y.toFixed(2))+line([[56,Y(y)],[618,Y(y)]],'#d8e4e8',1)}
+ for(let m=l;m<=r;m++){
+ if(m%Math.ceil((r-l)/14)===0)svg+=label(X(m),391,m);
+ for(let y of S[Math.abs(m)]||[])if(y>=lo&&y<=hi)svg+=dot(X(m),Y(y),zoom?3:n>30?1.6:2.5,'#24394b')}
+ if(t>0&&t<=.5&&l<=0&&lo<=2*t&&hi>=2*t)svg+=dot(X(0),Y(2*t),6,t===.5?'#888':'#ce283b');
+ if(trip){
+ let [m,j,d]=frames[idx],k=trip.shift;
+ svg+=line(frames.map(point),'#32917d',2)+line(corners(frames[idx]).map(point),'#e45420',4)+line(corners(frames[0]).map(point),'#1744b0',3,'5 4')+dot(...point(frames[idx]),4,'#e45420');
+ E('result').innerHTML='<div>'+idx+' / '+end+'　左下 ('+m+', '+j+')　右下 ('+(m+1)+', '+(j+d)+')<br>段差 d = '+d+'　'+(idx===end?(k===0?'元の枠と一致':'右辺が '+Math.abs(k)+' 段'+(k>0?'上':'下')+'へ'):'一周後に行列を表示')+'</div>'+(idx===end?'<div class="mat4">M = <span aria-label="行列の第1行 1 '+k+' 第2行 0 1"><b>1</b><b>'+k+'</b><b>0</b><b>1</b></span></div>':'')
+ }else set('result','判定不能　'+warning);
+ E('map').innerHTML=svg
+}
+for(let [key,v] of [['s',0],['c',300],['p',600],['ref',100]])E(key).onclick=()=>{if(key==='ref'){E('n').value=24;E('route').selectedIndex=E('dir').selectedIndex=0;E('zoom').checked=true}E('t').value=v;change()};
+for(let k of ['route','n','dir'])E(k).onchange=()=>change();
+E('start').onchange=()=>change(false);
+E('t').oninput=()=>change();
+E('zoom').onchange=()=>show(idx);
+for(let [key,move] of [['begin',-999],['end',999],['prev',-1],['next',1]])E(key).onclick=()=>{pause();show(idx+move)};
+E('step').oninput=()=>{pause();show(+E('step').value)};
+E('run').onclick=()=>{if(clock)return pause();if(idx===trip.frames.length-1)show(0);set('run','一時停止');clock=setInterval(()=>{show(idx+1);if(idx===trip.frames.length-1)pause()},300)};
+change();})();</script></body></html>
