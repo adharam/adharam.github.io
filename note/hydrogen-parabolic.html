@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>水素様原子の放物線座標による変数分離解法 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>水素様原子の放物線座標による変数分離解法</h1><p class="subtitle">—— 二つのラゲール陪多項式と節面の形</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-09-11">2026年9月11日</time><br>HTML版作成日　2026年12月30日</div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys の原稿をもとに，生成AIを用いて数式の検算，解説の加筆，HTML の整形，図の作成と数値計算プログラムの実装を行いました．</p><p>水素原子の $2s$ 軌道には球形の節面があり，$2p_z$ 軌道には平面の節があります．ところが，同じエネルギーを持つ二つの波動関数を足したり引いたりすると，節面を放物面にすることができます．なぜ放物面が現れるのでしょうか．</p>
+<p>放物線座標を使うと，二つの変数について同じ形の微分方程式が現れます．解を表す多項式の次数を一方から他方へ移すと，エネルギーを保ったまま節面の向きが変わります．<a href="#lab">第7章の図</a>で確かめてみましょう．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　座標</a><a href="#ch3">3　計量</a><a href="#ch4">4　変数分離</a><a href="#ch5">5　ラゲール方程式</a><a href="#ch6">6　束縛状態</a><a href="#ch7">7　図と数値計算</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">クーロンポテンシャルと束縛状態</a></li><li><a href="#ch2">焦点を共有する二組の放物面</a></li><li><a href="#ch3">線素からラプラシアンを求める</a></li><li><a href="#ch4">クーロン項を二つの方程式に分ける</a></li><li><a href="#ch5">端点での振る舞いとラゲール陪多項式</a></li><li><a href="#ch6">エネルギー，波動関数と縮重度</a></li><li><a href="#ch7">多項式の零点から節面を読む</a>　<a href="#guide">グラフの使い方</a>　<a href="#stark">シュタルク効果</a>　<a href="#scattering">クーロン散乱</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><style>#lab label{display:inline-block;margin:4px 14px 4px 0}#lab input{vertical-align:middle;accent-color:#136764}#lab button,#lab select{font:inherit;background:white;color:#155254;border:1px solid #90adaa;border-radius:4px;padding:2px 9px}#lab svg{display:block;background:white;width:100%;margin:.5em 0}#lab output{font-variant-numeric:tabular-nums}</style><section id="ch1"><h2><span>第1章</span>クーロンポテンシャルと束縛状態</h2>
+<p>原子番号 $Z$ の原子核と電子一個からなる系を考えます．重心運動を分離し，核から見た電子の位置を $\boldsymbol r=(x,y,z)$，その長さを $r$ とします．換算質量<sup><a role="doc-noteref" href="#fn1" id="back1">注1</a></sup>を $M$ と書くと，スピンを考えない非相対論的な束縛状態の方程式は</p>
+\[
+\left(-\frac{\hbar^2}{2M}\nabla^2-\frac{\kappa}{r}\right)\Psi=E\Psi,\quad
+\kappa=\frac{Ze^2}{4\pi\epsilon_0},\quad E&lt;0 \tag{1}
+\]
+<p>です．球座標では角運動量の大きさの二乗と $z$ 成分を指定します．放物線座標では $z$ 成分を残し，もう一つの量を別の保存量に取り替えます<sup><a role="doc-noteref" href="#fn2" id="back2">注2</a></sup>．以下では原稿と同じく Schiff の教科書<a class="cite" href="#ref1" id="cite1">[1]</a>を参考に，微分方程式から解を構成します．</p></section><section id="ch2"><h2><span>第2章</span>焦点を共有する二組の放物面</h2>
+<p>円柱座標の動径を $\rho=\sqrt{x^2+y^2}$ として，</p>
+\[
+\lambda_1=r+z,\qquad\lambda_2=r-z,\qquad 0\leq\phi&lt;2\pi \tag{2}
+\]
+<p>と定めます．$r\geq |z|$ より両方の変数が非負です．和と差を取ると $r=(\lambda_1+\lambda_2)/2$，$z=(\lambda_1-\lambda_2)/2$ です．また $\lambda_1\lambda_2=r^2-z^2=\rho^2$ なので，</p>
+\[
+x=\sqrt{\lambda_1\lambda_2}\cos\phi,\quad y=\sqrt{\lambda_1\lambda_2}\sin\phi,\quad z=\frac{\lambda_1-\lambda_2}{2}.\tag{3}
+\]
+<p>$\lambda_1=c&gt;0$ を固定すると $\lambda_2=\rho^2/c$ です．同様に $\lambda_2=d&gt;0$ を固定した場合も計算すると，</p>
+\[
+z=\frac c2-\frac{\rho^2}{2c},\qquad z=-\frac d2+\frac{\rho^2}{2d}.\tag{4}
+\]
+<p>前者は下向き，後者は上向きに開きます．どちらも焦点は原点です<sup><a role="doc-noteref" href="#fn3" id="back3">注3</a></sup>．$y=0$ の断面で交点の接線の傾きを掛けると $(-x/c)(x/d)=-1$ です．</p>
+<p><strong>図1の操作</strong>　まず $\lambda_2$ を固定し，$\lambda_1$ を増やしてください．黒点は赤褐色の放物線に沿って右上へ移動します．逆に $\lambda_1$ を固定して $\lambda_2$ を増やすと，青緑の放物線に沿って右下へ移動します．二つの値を等しくすると，式 (3) のとおり黒点は $x$ 軸上に来ます．図の下には黒点の座標と原点からの距離 $r$ を表示します．</p>
+<div id="labGeo"><label>λ₁ = <output id="cv"></output> <input id="c" type="range" min=".5" max="5" step=".1" value="3"></label>　<label>λ₂ = <output id="dv"></output> <input id="d" type="range" min=".5" max="5" step=".1" value="1"></label>
+<figure><svg style="width:100%;display:block" id="geo" viewBox="0 0 560 330" role="img" aria-label="下向きと上向きの放物線と交点"></svg><figcaption>図1　放物面の断面．青緑が λ₁ 一定，赤褐色が λ₂ 一定です．スライダーで右側の交点を動かせます．長さの単位は任意です．<br><output id="point"></output></figcaption></figure></div></section><section id="ch3"><h2><span>第3章</span>線素からラプラシアンを求める</h2>
+<p>$ds^2=d\rho^2+dz^2+\rho^2d\phi^2$ に，</p>
+\[
+d\rho=\frac{\lambda_2d\lambda_1+\lambda_1d\lambda_2}{2\sqrt{\lambda_1\lambda_2}},\qquad dz=\frac{d\lambda_1-d\lambda_2}{2}
+\]
+<p>を代入します．二つの平方から生じる交差項が打ち消し合うので，座標軸は互いに直交します．各変数の微小変化を長さに換算する係数は，$S=\lambda_1+\lambda_2$ と書くと</p>
+\[
+h_i=\frac12\sqrt{\frac S{\lambda_i}}\ (i=1,2),\qquad h_\phi=\sqrt{\lambda_1\lambda_2},\qquad J=h_1h_2h_\phi=\frac S4 .\tag{5}
+\]
+<p>したがって体積要素は $dV=J\,d\lambda_1d\lambda_2d\phi$ です．直交曲線座標の公式<sup><a role="doc-noteref" href="#fn4" id="back4">注4</a></sup>に $J/h_i^2=\lambda_i$ と $J/h_\phi^2=S/(4\lambda_1\lambda_2)$ を入れ，$\partial_i=\partial/\partial\lambda_i$ と略記すると，</p>
+\[
+\nabla^2=\frac4S\left[\partial_1(\lambda_1\partial_1)+\partial_2(\lambda_2\partial_2)
++\frac14\left(\frac1{\lambda_1}+\frac1{\lambda_2}\right)\partial_\phi^2\right].\tag{6}
+\]</section><section id="ch4"><h2><span>第4章</span>クーロン項を二つの方程式に分ける</h2>
+<p>$p_0=\sqrt{-2ME}$，$\alpha=p_0/\hbar$，$a=\hbar^2/(M\kappa)$ とおきます．式 (1) は</p>
+\[
+\left(\nabla^2+\frac4{aS}-\alpha^2\right)\Psi=0
+\]
+<p>です．両辺に $S/4$ を掛けると，クーロン項が定数 $1/a$ になります．残るエネルギー項も $-\alpha^2\lambda_1/4$ と $-\alpha^2\lambda_2/4$ の和です．</p>
+<h3>方位角の分離</h3>
+<p>$\Psi=f(\lambda_1)g(\lambda_2)\Phi(\phi)$ とおきます．積で割ると $\phi$ に依存し得るのは $\Phi''/\Phi$ だけです．この比は定数で，周期条件 $\Phi(\phi+2\pi)=\Phi(\phi)$ より</p>
+\[
+\Phi''=-m^2\Phi,\qquad\Phi=e^{im\phi},\quad m\in\mathbb Z .\tag{7}
+\]
+<p>この基底で $L_z=-i\hbar\partial_\phi$ の固有値は $m\hbar$ です．</p>
+<h3>残る二変数の分離</h3>
+\[
+D_\lambda=\frac d{d\lambda}\left(\lambda\frac d{d\lambda}\right)-\frac{m^2}{4\lambda}-\frac{\alpha^2\lambda}{4}
+\]
+<p>と書けば，方程式は</p>
+\[
+\frac{D_{\lambda_1}f}{f}+\frac1a=-\frac{D_{\lambda_2}g}{g}=\nu .
+\]
+<p>左辺は $\lambda_1$ だけ，中央の式は $\lambda_2$ だけの関数です．二変数を独立に変えても等しいので，共通値 $\nu$ は定数です<sup><a role="doc-noteref" href="#fn5" id="back5">注5</a></sup>．すなわち，</p>
+\[
+(D_{\lambda_1}+b_1)f=0,\quad(D_{\lambda_2}+b_2)g=0,\qquad b_1=\frac1a-\nu,\quad b_2=\nu .\tag{8}
+\]
+<p>二つの方程式を結ぶ条件は $b_1+b_2=1/a$ です．どのような分け方が許されるかを境界条件から決めます．</p></section><section id="ch5"><h2><span>第5章</span>端点での振る舞いとラゲール陪多項式</h2>
+<p>$\mu_i=\alpha\lambda_i$，$q=|m|$ とします．$\tilde f(\mu_1)=f(\lambda_1)$，$\tilde g(\mu_2)=g(\lambda_2)$ のいずれも $F$ と書き，添字を省きます．$d/d\lambda=\alpha\,d/d\mu$ より，式 (8) を $\alpha\mu$ で割ると，</p>
+\[
+F''+\frac1\mu F'+\left(-\frac{q^2}{4\mu^2}-\frac14+\frac{b}{\alpha\mu}\right)F=0 .\tag{9}
+\]
+<h3>解の形をどう選ぶか</h3>
+<p>$\mu=0$ の近くで $F\sim\mu^s$ とすると，最低次の係数は $s^2-q^2/4$ です．軸上で正則な解には $s=q/2$ を選びます<sup><a role="doc-noteref" href="#fn6" id="back6">注6</a></sup>．一方，無限遠では $F''-F/4\simeq0$ から減衰する指数因子 $e^{-\mu/2}$ がわかります．そこで</p>
+\[
+F=wL,\quad w=e^{-\mu/2}\mu^{q/2},\qquad u=\frac{w'}w=\frac q{2\mu}-\frac12
+\]
+<p>とおきます．積の微分をまとめると，</p>
+\[
+\frac{F''+F'/\mu}{w}=L''+\left(2u+\frac1\mu\right)L'
++\left(u'+u^2+\frac u\mu\right)L ,
+\]
+\[
+u'+u^2+\frac u\mu=\frac{q^2}{4\mu^2}-\frac{q+1}{2\mu}+\frac14 .
+\]
+<p>式 (9) の逆二乗項と定数項が消え，ラゲールの陪微分方程式を得ます<a href="#ref2" id="cite2" class="cite">[2]</a>．</p>
+\[
+\mu L''+(q+1-\mu)L'+kL=0,\qquad k=\frac b\alpha-\frac{q+1}{2} .\tag{10}
+\]
+<h3>なぜ多項式になるのか</h3>
+<p>原点で正則な解を $L=\sum_{j=0}^\infty c_j\mu^j$ と展開し，$\mu^j$ の係数を比較します．</p>
+\[
+c_{j+1}=\frac{j-k}{(j+1)(j+q+1)}c_j .\tag{11}
+\]
+<p>$k$ が非負整数なら $c_{k+1}=0$ となり，以後の係数もすべて消えます．それ以外の場合，原点で正則な解は正の実軸上で $e^\mu$ を含む増大項を持ちます<sup><a role="doc-noteref" href="#fn7" id="back7">注7</a></sup>．先に取り出した $e^{-\mu/2}$ を掛けても二乗可積分になりません．したがって $L$ は定数倍を除いて $L_k^{(q)}$ です．</p></section><section id="ch6"><h2><span>第6章</span>エネルギー，波動関数と縮重度</h2>
+<p>二つの多項式の次数を $N_1,N_2$ とすると，式 (10) より</p>
+\[
+N_1=\frac{1/a-\nu}{\alpha}-\frac{q+1}{2},\qquad
+N_2=\frac{\nu}{\alpha}-\frac{q+1}{2}.
+\]
+<p>和を取れば $\nu$ が消えます．主量子数 $N$ とエネルギーは</p>
+\[
+N=N_1+N_2+|m|+1,\qquad \alpha_N=\frac1{Na},\qquad
+E_N=-\frac{M\kappa^2}{2\hbar^2N^2}.\tag{12}
+\]
+<p>一方，差を取ると $(1/a-2\nu)/\alpha_N=N_1-N_2$ です．エネルギーが等しくても，二つの次数の差で状態を区別できます．</p>
+<h3>規格化した解</h3>
+<p>$\mu_i=\alpha_N\lambda_i$ を用い，各因子を次のように規格化します<sup><a role="doc-noteref" href="#fn8" id="back8">注8</a></sup>．</p>
+\[
+U_k^{(q)}(t)=\sqrt{\frac{k!}{(k+q)!}}\,e^{-t/2}t^{q/2}L_k^{(q)}(t).
+\]
+\[
+\boxed{\Psi_{N_1,N_2,m}=\sqrt{\frac{\alpha_N^3}{\pi N}}\,
+e^{im\phi}U_{N_1}^{(q)}(\mu_1)U_{N_2}^{(q)}(\mu_2)} .\tag{13}
+\]
+<p>指数因子の積は $e^{-r/(Na)}$，べき因子の積は $(\rho/Na)^q$ です．基底状態では $N_1=N_2=m=0$ なので，$\Psi=e^{-r/a}/\sqrt{\pi a^3}$ に戻ります．</p>
+<h3>同じエネルギーを持つ状態を数える</h3>
+<p>$N$ と $m$ を決めると $N_2=N-|m|-1-N_1$ です．したがって $N_1$ は $0$ から $N-|m|-1$ までの $N-|m|$ 通りです．符号の異なる $m$ を別々に数えると，スピンを除いた縮重度は</p>
+\[
+\sum_{m=-(N-1)}^{N-1}(N-|m|)=N+2\sum_{m=1}^{N-1}(N-m)=N^2 .\tag{14}
+\]
+<p>例えば $N=2$ では $m=0$ に二状態，$m=\pm1$ に各一状態があります．球座標で数えた $2s$ 一状態と $2p$ 三状態と同じ四次元の空間です．</p></section><section id="ch7"><h2><span>第7章</span>多項式の零点から節面を読む</h2>
+<p>$N=2$，$m=0$ では $L_0^{(0)}(t)=1$，$L_1^{(0)}(t)=1-t$ です．$(N_1,N_2)=(1,0)$ と $(0,1)$ の解は順に</p>
+\[
+e^{-r/(2a)}\left(1-\frac{r+z}{2a}\right),\qquad
+e^{-r/(2a)}\left(1-\frac{r-z}{2a}\right)
+\]
+<p>に比例します．和は $(2-r/a)e^{-r/(2a)}$，差は $-(z/a)e^{-r/(2a)}$ に比例し，冒頭の $2s$ と $2p_z$ が得られます．一方，最初の解の節は $r+z=2a$，すなわち $z=a-\rho^2/(4a)$ です．</p>
+<h3 id="guide">グラフの使い方</h3>
+<p>図2と図3は連動しています．図2の横軸で読み取った零点が，図3のどこに現れるかを追ってみましょう．</p>
+<ol>
+<li><strong>「初期状態」で零点と頂点を対応させます．</strong>　$N=2,m=0,N_1=1,N_2=0$ では，図2の青緑の曲線が $t=1$ で横軸を横切ります．したがって $\lambda_1=Na\,t=2a$ です．式 (4) より，図3の下向きの放物線は原点の上方 $z=a$ に頂点を持ちます．</li>
+<li><strong>「次数を交換」で上下を見比べます．</strong>　$N_1$ と $N_2$ を入れ替えると，今度は赤褐色の曲線に同じ零点が現れます．$\lambda_1$ と $\lambda_2$ の交換は $z\mapsto-z$ に相当するので，頂点は $z=-a$ に移ります．エネルギー比 $E/|E_1|=-1/N^2$ は変わりません．</li>
+<li><strong>主量子数を $N=3$ にし，$m=0$ のまま $N_1$ を $0,1,2$ と変えます．</strong>　$N_2=N-|m|-1-N_1$ は自動的に決まります．節面は全部で二枚あり，下向きの枚数が一枚ずつ増えます．$N_1=N_2=1$ では図2の曲線は重なりますが，同じ零点が $\lambda_1$ と $\lambda_2$ に一つずつあるため，図3には向きの異なる二枚の節面が現れます．</li>
+<li><strong>磁気量子数を $m=1$ にします．</strong>　$N=3$ では放物面の枚数が一枚に減り，今度は $z$ 軸全体で波動関数が消えます．図2の原点での零は $t^{|m|/2}$ によるもので，多項式の正の零点には数えません．</li>
+</ol>
+<p>操作欄の $\nu a$ は分離定数を無次元化した値で，$[N_2+(|m|+1)/2]/N$ に等しくなります．$N$ と $m$ を固定して $N_1$ を変えると，同じエネルギーの状態を分離定数で区別できることがわかります．</p>
+<div id="lab"><aside><label>主量子数 N <select id="n"></select></label><label>磁気量子数 m <select id="m"></select></label><label>N₁ <select id="k"></select></label><button id="swap">次数を交換</button> <button id="reset">初期状態</button><br><output id="state" aria-live="polite"></output></aside>
+<figure><svg id="plot" viewBox="0 0 650 270" role="img" aria-label="ラゲール関数と正の零点"></svg><figcaption>図2　横軸は無次元変数 t，縦軸は式 (13) の因子 U です．青緑の実線が第1因子，赤褐色の破線が第2因子です．次数が同じときは重なります．丸印は正の零点です．</figcaption></figure>
+<p>図2の零点 $t_j$ は $\lambda_i=Na\,t_j$ に対応します．図3では同じ色の線で節面の断面を示します．$m\ne0$ では $\rho^{|m|}$ によってさらに $z$ 軸上で波動関数が消えます．</p>
+<h3>図3の表示を切り替える</h3>
+<p>「波動関数の実部」では節面を横切るときの符号の変化を，「確率密度」では $|\Psi|^2$ が零になる位置を見比べてください．「節を表示」を外すと補助線だけが消え，濃淡から節の位置を探せます．中央の黒点は原子核の位置を示す目印です．</p>
+<p>「表示半幅」は原点から図の端までの距離です．例えば $10a$ なら，横も縦も $-10a$ から $10a$ までを表示します．値を小さくすると核の近くを拡大でき，大きくすると外側の節面まで見渡せます．表示範囲を変えても量子状態は変わりません．</p>
+<label>表示 <select id="mode"><option value="0">波動関数の実部</option><option value="1">確率密度</option></select></label><label><input type="checkbox" id="nodes" checked>節を表示</label>
+<label>表示半幅 <input type="range" id="zoom" min="1" max="5" step=".25" value="2.5"><output id="width"></output></label>
+<figure><canvas id="map" width="600" height="600" style="width:100%;max-width:600px;display:block;margin:auto" aria-label="波動関数の xz 断面"></canvas><figcaption>図3　原子核を中心とする $y=0$ 断面．右が $+x$，上が $+z$ です．<span id="key"></span> 淡い部分も見えるように表示範囲内の最大絶対値で割り，平方根を取って濃淡を付けています．異なる図の濃さは直接比較できません．</figcaption></figure></div>
+<p>$x&lt;0$ では $\phi=\pi$ なので，実部には $(-1)^m$ が掛かります．$m$ の符号を変えると波動関数は複素共役になりますが，この断面の実部と確率密度は変わりません．別の座標での分離解は<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">回転楕円体座標の記事</a>でも比較できます．</p>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),A='#006a70',B='#ad4924',line=(p,c,d='none')=>'<path fill="none" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+d+'" d="'+p+'"/>',label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="16" fill="#182d41">'+s+'</text>',curve=(n,f)=>Array.from({length:n+1},(_,i)=>(i?'L':'M')+f(i/n).join(' ')).join('');
+function geo(){
+let c=+el('c').value,d=+el('d').value,x=Math.sqrt(c*d),z=(c-d)/2;
+el('cv').value=c.toFixed(1);el('dv').value=d.toFixed(1);
+el('geo').innerHTML=line('M10 165H550M280 8V322','#ccdada')+label(540,155,'x')+label(290,20,'z')+label(263,184,'O')+[c,d].map((v,i)=>line(curve(300,t=>[10+540*t,165+(i?-23:23)*(((540*t-270)/46)**2/v-v)]),i?B:A)).join('')+'<circle cx="'+(280+46*x)+'" cy="'+(165-46*z)+'" r="5" fill="#182d41"/>';
+el('point').value='x = '+x.toFixed(2)+'　z = '+z.toFixed(2)+'　r = '+((c+d)/2).toFixed(2)}
+el('c').oninput=el('d').oninput=geo;geo();
+function L(k,q,t){let a=0,b=1;for(let j=1;j<=k;j++) [a,b]=[b,((2*j-1+q-t)*b-(j-1+q)*a)/j];return b}
+function roots(k,q,T){let out=[],a=0;for(let j=1;j<=2000;j++){let b=j*T/2000;if(L(k,q,a)*L(k,q,b)<=0&&L(k,q,a)!==0){let u=a,v=b;for(let i=0;i<45;i++){let w=(u+v)/2;if(L(k,q,u)*L(k,q,w)<=0)v=w;else u=w}out.push((u+v)/2)}a=b}return out}
+function U(k,q){let s=1;for(let i=1;i<=q;i++)s/=Math.sqrt(k+i);return t=>s*Math.exp(-t/2)*t**(q/2)*L(k,q,t)}
+const opts=(id,a,b,v)=>{el(id).innerHTML=Array.from({length:b-a+1},(_,i)=>'<option>'+(a+i)+'</option>').join('');el(id).value=Math.max(a,Math.min(b,v))};
+function draw(){
+let n=+el('n').value,m=+el('m').value,q=Math.abs(m),k=+el('k').value,h=n-q-1-k,T=4*n,F=U(k,q),G=U(h,q),R=[roots(k,q,T),roots(h,q,T)],W=n*(+el('zoom').value),density=+el('mode').value;
+el('state').value='N₁ = '+k+'　N₂ = '+h+'　E / |E₁| = −1/'+n*n+'　νa = '+((h+(q+1)/2)/n).toFixed(4);
+let s=line('M45 12V245M45 126H630','#bacaca')+label(15,24,'1')+label(8,242,'−1')+label(634,132,'t');
+for(let i=0;i<=4;i++)s+=label(40+145*i,265,i*n)+line('M'+(45+145*i)+' 122v8','#879999');
+[F,G].forEach((f,i)=>{let color=i?B:A;s+=line(curve(800,t=>[45+580*t,126-110*f(T*t)]),color,i?'7 5':'none');for(let t of R[i])s+='<circle cx="'+(45+580*t/T)+'" cy="126" r="'+(i?3:5)+'" stroke="'+color+'" fill="white"/>'});el('plot').innerHTML=s;
+el('width').value=(W*n)+' a';el('key').textContent=density?'青緑が濃いほど確率密度が大きくなります．':'青緑が正，赤褐色が負，白が零です．';
+let ctx=el('map').getContext('2d'),img=ctx.createImageData(600,600),vals=new Float64Array(360000),peak=0;
+for(let j=0;j<600;j++)for(let i=0;i<600;i++){let x=(i-299.5)*W/300,z=(299.5-j)*W/300,r=Math.sqrt(x*x+z*z),v=F(r+z)*G(r-z)*(x<0&&q%2?-1:1);vals[j*600+i]=v;peak=Math.max(peak,Math.abs(v))}
+vals.forEach((v,i)=>{let t=Math.abs(v)/peak;if(!density)t=Math.sqrt(t);let c=density||v>=0?[0,95,104]:[176,65,30];for(let j=0;j<3;j++)img.data[4*i+j]=255+(c[j]-255)*t;img.data[4*i+3]=255});
+ctx.putImageData(img,0,0);ctx.lineWidth=1.6;
+if(el('nodes').checked){R.forEach((rs,j)=>{ctx.strokeStyle=j?B:A;for(let t of rs){ctx.beginPath();for(let i=0;i<=600;i++){let x=(i-300)*W/300;ctx.lineTo(i,300+(j?-1:1)*150*(x*x/t-t)/W)}ctx.stroke()}});if(q){ctx.fillStyle='#182d41';ctx.fillRect(299,0,2,600)}}
+ctx.font='18px sans-serif';ctx.fillStyle='#182d41';ctx.fillText('+z',310,22);ctx.fillText('+x',566,292);ctx.fillText('−x',10,292);ctx.fillText('−z',310,590);ctx.strokeStyle='white';ctx.beginPath();ctx.arc(300,300,4,0,2*Math.PI);ctx.fill();ctx.stroke()}
+function sync(){let n=+el('n').value;opts('m',1-n,n-1,+el('m').value);opts('k',0,n-1-Math.abs(+el('m').value),+el('k').value);draw()}
+function reset(){opts('n',1,8,2);opts('m',-1,1,0);opts('k',0,1,1);el('zoom').value=2.5;el('nodes').checked=true;el('mode').value=0;draw()}
+el('swap').onclick=()=>{el('k').value=+el('n').value-1-Math.abs(+el('m').value)-el('k').value;draw()};
+el('reset').onclick=reset;el('n').onchange=el('m').onchange=sync;for(let id of ['k','zoom','mode','nodes'])el(id).oninput=draw;reset()
+})();
+</script>
+<h3 id="stark">放物線座標とシュタルク効果</h3>
+<p>「次数を交換」で見比べた二状態に，$z$ 方向の弱い一様電場を加えるとどうなるでしょうか．固定核近似で電場を $\mathcal E$ とすると，電子のポテンシャルエネルギーには $e\mathcal E z$ が加わります．第4章と同じく方程式に $S/4$ を掛けたとき，座標に依存する部分は</p>
+\[
+\frac{S}{4}z=\frac{(\lambda_1+\lambda_2)(\lambda_1-\lambda_2)}8
+=\frac{\lambda_1^2-\lambda_2^2}{8}
+\]
+<p>となります．電場を加えても二変数の項が分かれるため，放物線座標が役立ちます．電場によってスペクトル線が分裂したり移動したりする現象をシュタルク効果といいます．</p>
+<p>1926年，Schrödinger は摂動論の応用として水素原子のシュタルク効果を扱い<a class="cite" id="cite6" href="#ref6">[6]</a>，Epstein は分裂したスペクトル線の位置と強度を計算しました<a class="cite" id="cite7" href="#ref7">[7]</a>．Waller は電場の強さの二乗に比例するエネルギー補正を調べました<a class="cite" id="cite8" href="#ref8">[8]</a>．</p>
+<p>図3は電場を加える前の状態です．同じ $N$ の状態の間で $z$ の行列要素を考えると，方位角の積分から $m$ が一致する項だけが残ります．さらに $z\,dV$ に含まれる因子は $(\lambda_1^2-\lambda_2^2)/8$ です．第1項では第2因子の直交性から $N_2$ が，第2項では第1因子の直交性から $N_1$ が一致します．和 $N_1+N_2$ は固定されているので，どちらの場合も両方の次数が一致します．したがって，この基底では摂動の行列が対角になり，一次のエネルギー補正は $e\mathcal E\langle z\rangle$ であり，上下を反転すると $\langle z\rangle$ の符号が逆になります．初期状態と次数を交換した状態は，電場がないときには縮退していますが，弱い電場のもとでは一次の補正が互いに逆向きに働きます．</p>
+
+<h3 id="scattering">クーロン散乱で放物線座標が役立つ理由</h3>
+<p>束縛状態では，原点付近で正則であり，無限遠で減衰する解を選びました．一方，正のエネルギー $E=\hbar^2 k^2/(2M)$ を持つ粒子の散乱では，粒子がどの方向から入射するかを指定します．ここでは入射粒子の進行方向を $+z$ 方向とし，波数を $k&gt;0$ とします．</p>
+<p>放物線座標が役立つ理由は，入射方向に沿って進む平面波と，原点から外向きに広がる球面波の位相を比べるとわかります．自由な平面波の位相は $kz$，外向き球面波の位相は $kr$ です．両者の差は，入射方向から測った角度を $\theta$ とすると，</p>
+\[
+kr-kz=k(r-z)=k\lambda_2=2kr\sin^2\frac{\theta}{2}
+\]
+<p>です．つまり，<a href="#labGeo">図1</a>の赤褐色の放物線を $z$ 軸のまわりに回転して得られる面は，二つの自由波の位相差が一定の面です．</p>
+<p>この関係から，平面波の因子を取り出して，残りを $\lambda_2$ だけの関数とする形を試すのが自然です<a class="cite" id="cite9" href="#ref9">[9]</a>．実際，</p>
+\[
+\Psi=e^{ikz}F(\lambda_2)
+=e^{ik\lambda_1/2}\left[e^{-ik\lambda_2/2}F(\lambda_2)\right]
+\]
+<p>は第4章の $m=0$ の分離形です．式 (1) に代入すると，平面波を二回微分して生じる $-k^2$ の項はエネルギー項と打ち消し合い，残る各項には共通因子 $e^{ikz}/r$ が現れます．この因子を除けば，未知関数 $F$ についての一変数の常微分方程式だけが残ります．入射方向を指定したまま，角運動量ごとの部分波を足し合わせずに散乱を扱える点が利点です．</p>
+<p>ただし，クーロン力は遠方まで及ぶため，入射波にも散乱波にも対数的な位相の補正が生じます．上で取り出した $e^{ikz}$ は，計算の基準となる自由波の因子です．実際の入射波には $F$ に由来する位相の補正も含まれます．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="fn1">電子質量を $m_e$，核質量を $M_c$ とすると，$M=m_eM_c/(m_e+M_c)$ です．固定核近似では $M=m_e$ とします．このとき長さの尺度 $a$ は Bohr 半径を $Z$ で割ったものです． <a href="#back1">↩ 戻る</a></li><li id="fn2">クーロン系では角運動量に加えて Runge–Lenz ベクトルが保存されます．放物線座標ではその $z$ 成分と $L_z$ を同時に対角化できます．回転対称性だけでは異なる軌道角運動量の間の縮退を説明できません．複数の座標での分離と高度な縮退には，この追加の対称性が関わっています<a id="cite3" href="#ref3">[3]</a>． <a href="#back2">↩ 戻る</a></li><li id="fn3">放物線は焦点と準線からの距離が等しい点の集合です．$r+z=c$ は $r=c-z$ を意味し，原点からの距離が平面 $z=c$ までの距離に等しくなります．もう一方の準平面は $z=-d$ です．軸上では方位角は定まりません． <a href="#back3">↩ 戻る</a></li><li id="fn4">$u=(\lambda_1,\lambda_2,\phi)$ に対して $\nabla^2 F=J^{-1}\sum_j\partial_{u_j}[(J/h_j^2)\partial_{u_j}F]$ です．勾配の成分は $h_j^{-1}\partial_{u_j}F$，その方向に垂直な面の面積係数は $J/h_j$ です．両者の積が括弧内に現れます． <a href="#back4">↩ 戻る</a></li><li id="fn5">解で割る計算は零点を避けた区間で行います．分母を払った微分方程式は連続性により内部の零点でも成り立ちます．$\nu$ は長さの逆数の次元を持ちます． <a href="#back5">↩ 戻る</a></li><li id="fn6">$q=0$ では指数が重なり，第二解は対数的に発散します．通常のクーロン問題では軸上で有限な解を選びます．$q&gt;0$ では二つのべき因子と方位角因子を合わせると，定数倍を除いて $(x\pm iy)^q$ となります． <a href="#back6">↩ 戻る</a></li><li id="fn7">正則解は合流型超幾何関数 ${}_1F_1(-k;q+1;\mu)$ に比例します．増大項は $\Gamma(q+1)e^\mu\mu^{-k-q-1}/\Gamma(-k)$ です．ガンマ関数の逆数は非正整数で零になるため，この項が消える条件と級数の停止条件は一致します<a id="cite4" href="#ref4">[4]</a>． <a href="#back7">↩ 戻る</a></li><li id="fn8">ラゲール陪多項式の直交関係から $\int_0^\infty U_k^2\,dt=1$ です．三項漸化式で $tL_k^{(q)}$ を展開すると同次数の係数は $2k+q+1$ なので，$\int_0^\infty tU_k^2\,dt=2k+q+1$ です<a id="cite5" href="#ref5">[5]</a>．式 (5) の体積要素は $(\mu_1+\mu_2)d\mu_1d\mu_2d\phi/(4\alpha_N^3)$ です．二つの一次モーメントの和が $2N$ となり，式 (13) の係数を得ます． <a href="#back8">↩ 戻る</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="ref1">L. I. Schiff, <i>Quantum Mechanics</i>, McGraw-Hill. <a href="#cite1">↩ 戻る</a></li><li id="ref2">NIST DLMF, <a href="https://dlmf.nist.gov/18.8">§18.8 Differential Equations</a>. <a href="#cite2">↩ 戻る</a></li><li id="ref3">E. G. Kalnins, W. Miller, Jr. and P. Winternitz, <a href="https://doi.org/10.1137/0130058">The Group O(4), Separation of Variables and the Hydrogen Atom</a>, <i>SIAM J. Appl. Math.</i> 30 (1976), 630–664. <a href="#cite3">↩ 戻る</a></li><li id="ref4">NIST DLMF, <a href="https://dlmf.nist.gov/13.7">§13.7 Asymptotic Expansions for Large Argument</a>. <a href="#cite4">↩ 戻る</a></li><li id="ref5">NIST DLMF, <a href="https://dlmf.nist.gov/18.3">§18.3 Definitions</a>, <a href="https://dlmf.nist.gov/18.9">§18.9 Recurrence Relations and Derivatives</a>. <a href="#cite5">↩ 戻る</a></li><li id="ref6">E. Schrödinger, <a href="https://doi.org/10.1002/andp.19263851302">Quantisierung als Eigenwertproblem (Dritte Mitteilung)</a>, <i>Annalen der Physik</i>, 4. Folge <b>80</b>（通巻 385）, 437–490 (1926). <a href="#cite6">↩ 戻る</a></li>
+<li id="ref7">P. S. Epstein, <a href="https://doi.org/10.1103/PhysRev.28.695">The Stark Effect from the Point of View of Schroedinger's Quantum Theory</a>, <i>Physical Review</i> <b>28</b>, 695–710 (1926). <a href="#cite7">↩ 戻る</a></li>
+<li id="ref8">I. Waller, <a href="https://doi.org/10.1007/BF01397605"><i>Zeitschrift für Physik</i> <b>38</b>, 635–646 (1926)</a>（水素の二次シュタルク効果）．<a href="#cite8">↩ 戻る</a></li><li id="ref9">H. Murayama, <a href="https://hitoshi.berkeley.edu/221b/scattering4.pdf"><i>221B Lecture Notes: Scattering Theory IV</i></a>, §1 “Coulomb scattering”, University of California, Berkeley. <a href="#cite9">↩ 戻る</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>原稿をHTML化し，境界条件の解説，規格化の計算，操作できる図とその読み方，シュタルク効果とクーロン散乱に関する解説と文献を加えました．</dd><dt>2026年9月11日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
