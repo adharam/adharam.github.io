@@ -97,6 +97,7 @@ M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 <p>一般にも各偶奇で $k=0,\ldots,N$ の $N+1$ 解があります．同じ偶奇で $\beta_1$ が一致すれば端点で同じ指数を選ぶ局所解は定数倍なので，根の異なる解は異なる固有値を持ちます．従って同じ偶奇の解は一変数作用素 $D_t-\lambda t$ の固有関数として独立です（積では片方の変数を全解が非零の点に固定します）．偶奇の異なる解も反射で区別できます．$l=2h$ なら $(h+1)+3h$，$l=2h+1$ なら $3(h+1)+h$ となり，どちらも $2l+1$ です．</p>
 </section><section id="ch5"><h2><span>第5章</span>数値実験 ―― 球面と二つの区間</h2><p>まず「二次の例」を選び，球を上下左右にドラッグしてください．下のグラフで丸印を付けた零点が，球面上では二本の閉曲線になります．次に $k$ を変えると，零点が属する区間と，閉曲線が囲む軸が変わります．「座標線」を重ねると，節線がどちらの曲線族に沿うかを確認できます．</p>
 <div id="lab">
+<div style="background:#edf4f8;padding:6px 12px;margin-bottom:10px;border-left:3px solid #245a78"><strong id="count" aria-live="polite"></strong></div>
 <div class="ctrl"><label>次数 l <select id="deg"></select></label><label>偶奇 p <select id="par"></select></label><label>根の数 k <select id="idx"></select></label><button id="two">二次の例</button></div>
 <label>中央の極 e₂　<output id="ev"></output> <input type="range" id="mid" min="-80" max="80" value="0"></label>
 <div class="pair"><canvas id="ball" width="600" height="600" aria-label="回転できる球面調和関数"></canvas><div>
@@ -104,7 +105,7 @@ M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 <div style="background:linear-gradient(90deg,#135489,#fffaf2,#c34229);height:10px;margin-top:1em"></div><div style="display:flex;justify-content:space-between"><span>−1</span><span>0</span><span>＋1</span></div>
 <div id="info"></div><canvas id="plot" width="680" height="390" aria-label="二つの区間のLamé関数"></canvas>
 </div></div></div>
-<p class="meta">図1　青は負，朱は正，白は零付近です．球面の色には立体感のため陰影を付けました．軸名は正の向きを示し，背面では薄くなります．折れ線図は左から $\rho_2,\rho_1$ の順です．各区間で別々に最大絶対値を1に換算し，球面も標本点での最大絶対値で割っています．<sup id="a4"><a href="#n4">*4</a></sup></p>
+<p class="meta">図1　解の番号は偶奇 p の選択欄の順に，各 p の中では k の小さい順に付けています．青は負，朱は正，白は零付近です．球面の色には立体感のため陰影を付けました．軸名は正の向きを示し，背面では薄くなります．折れ線図は左から $\rho_2,\rho_1$ の順です．各区間で別々に最大絶対値を1に換算し，球面も標本点での最大絶対値で割っています．<sup id="a4"><a href="#n4">*4</a></sup></p>
 <h3>座標を変えても残る節線</h3>
 <p>$e_1=1,e_3=-1$ を固定しています．$l=3$，$p=111$ では $N=0$ なので，中央の極を動かしても $F=u_1u_2u_3$ のままです．一方，$p=100$ では $u_1=0$ の大円を残して錐面の節線が動きます．$l$ が同じでも，座標を変えたときの応答はこのように異なります．</p>
 </section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．局所指数は Frobenius 法 <a id="c6" href="#r6">[6]</a> で求めます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li><li id="r3">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　 <a href="#c3">↩ 本文</a></li><li id="r4">G. Dassios, <a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1"><i>Ellipsoidal Harmonics: Theory and Applications</i></a>, Cambridge University Press, 2012. <a href="https://doi.org/10.1017/CBO9781139017749">doi:10.1017/CBO9781139017749</a>　 <a href="#c4">↩ 本文</a><a href="#class4">　↩ 分類</a></li><li id="r5">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　 <a href="#c5">↩ 本文</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　 <a href="#c6">↩ 本文</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.15#E2">§31.15 Stieltjes Polynomials, Eq. (31.15.2)</a>. <a href="#c7">↩ 本文</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成しました．</p></section><script>function solve(l,p,k,b){
@@ -138,8 +139,13 @@ function field(x,y,z){
  for(let i=0;i<C.length;i++){let c=C[i];v*=c[0]*x*x+c[1]*y*y+c[2]*z*z}
  return v
 }
+function position(l,parity,k){
+ const list=modes(l)
+ return 1+Number(k)+list.slice(0,list.indexOf(parity)).reduce((n,t)=>n+1+(l-t.split('1').length+1)/2,0)
+}
 function update(){
  let l=+deg.value,p=Array.from(par.value,Number),b=mid.value/100
+ $('count').textContent='l = '+l+'　｜　全 '+(2*l+1)+' 個（2l＋1）のうち '+position(l,par.value,idx.value)+' 番目'
  m=solve(l,p,+idx.value,b)
  m.C=m.s.map(t=>[(t-b)*(t+1),t*t-1,(t-1)*(t-b)])
  max=0
