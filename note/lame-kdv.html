@@ -45,7 +45,7 @@ html{scroll-padding-top:4.3rem}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 
 <h1>Lamé方程式はなぜKdV方程式に現れるのか</h1><p class="subtitle">—— 球面調和関数から有限帯ポテンシャルへ</p>
-<div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　2026年12月30日　｜　最終更新日　2026年12月29日</div>
+<div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　2026年12月29日　｜　最終更新日　2026年12月29日</div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が主題と参照するノートを指定し，生成AIを用いて本文の執筆，数式の整理，数値計算・作図プログラムの作成と HTML の整形を行いました．</p>
 <p>水素原子の三つの $p$ 軌道と，結晶中の電子のエネルギーバンドと，浅い水路を伝わる周期波．この三つの問題で，同じ微分方程式を解くことがあります．</p>
 <p>たとえば単位球面上の座標関数 $x_1,x_2,x_3$ は，次数1の実球面調和関数です．これらを球面楕円座標で変数分離すると，一方の座標について，それぞれ Jacobi の楕円関数 $\mathrm{sn},\mathrm{cn},\mathrm{dn}$ が現れます．この三つをエネルギーの低い順に並べ直すと，次の表ができます．</p>
