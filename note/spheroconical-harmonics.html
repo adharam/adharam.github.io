@@ -46,7 +46,7 @@ sup a[role=doc-noteref]{font:.75rem system-ui;margin-inline:.18em}.eq:target,asi
 <h1>球面調和関数の sphero-conal 座標表示</h1><p class="subtitle">—— Lamé 関数の零点から球面上の節線を描く</p>
 <div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
 <p class="meta" style="border-left:3px solid var(--accent);padding-left:1em">執筆と生成AIの利用について<br>本文の執筆，数式の導出，数値解析プログラムと図の作成に生成AIを用いました．</p>
-<p>球面調和関数といえば，経線と緯線に沿って符号の変わる実関数を思い浮かべるかもしれません．同じ固有値のまま，節線を楕円錐と球面の交線に変えることもできます．こうして得られる <i>spheroconical harmonics</i> を，二つの区間に分けて計算します．</p><p><a href="#ch5">球面を回してみる ↓</a></p></header>
+<p>球面調和関数といえば，経線と緯線に沿って符号の変わる実関数を思い浮かべるかもしれません．同じ固有値のまま，節線を楕円錐と球面の交線に変えることもできます．こうして得られる <i>spheroconical harmonics</i> を，二つの区間に分けて計算します．</p><p><a href="#orthogonality">二つの区間での直交性 ↓</a>　<a href="#ch5">球面を回してみる ↓</a></p></header>
 <nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　動径と角度の分離</a><a href="#ch2">2　二つの錐面と球面の計量</a><a href="#ch3">3　Lamé 微分方程式の導出</a><a href="#ch4">4　零点から分離定数を求める</a><a href="#ch5">5　数値実験 ―― 球面と二つの区間</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">動径と角度の分離</a></li><li><a href="#ch2">二つの錐面と球面の計量</a></li><li><a href="#ch3">Lamé 微分方程式の導出</a></li><li><a href="#ch4">零点から分離定数を求める</a></li><li><a href="#ch5">数値実験 ―― 球面と二つの区間</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
 <section id="ch1"><h2><span>第1章</span>動径と角度の分離</h2><p>三次元の Laplace 方程式から始めます．$x=ru$，$u\in S^2$ として，$G(x)=R(r)F(u)$ を代入すると，
 \[0=\Delta G=\frac{F}{r^2}(r^2R')'+\frac{R}{r^2}\Delta_{S^2}F.\]
@@ -89,12 +89,67 @@ P(t)=\prod_{j=1}^N(t-s_j),\quad p_a\in\{0,1\}\]
 </section><section id="ch4"><h2><span>第4章</span>零点から分離定数を求める</h2><p>式（4）に単純零点 $s_j$ を代入します．$E=(t-s_j)H_j$ と書けば $E''(s_j)/E'(s_j)=2H_j'(s_j)/H_j(s_j)$ です．積の対数微分を取ると，
 \[ f_j=\sum_{k\ne j}\frac{2}{s_j-s_k}+
 \sum_a\frac{p_a+1/2}{s_j-e_a}=0 .\tag{6}\]
-式（6）は Stieltjes 多項式の零点の平衡条件 <a id="c7" href="#r7">[7]</a> です．DLMF の式（31.15.2）で $\gamma_a=p_a+1/2$ とし，両辺を2倍すると一致します．区間 $(e_2,e_1)$ に $k$ 個，$(e_3,e_2)$ に $N-k$ 個の根を置きます．順序を保ったまま各根を左右の隣点（端では固定極）の間で動かすと，$f_j$ は単調減少します．そこで一根ずつ二分法で更新し，全根の最大移動量が $10^{-14}$ 未満になるまで反復します．<sup id="a3"><a href="#n3">*3</a></sup></p>
+式（6）は Stieltjes 多項式の零点の平衡条件 <a id="c7" href="#r7">[7]</a> です．DLMF の式（31.15.2）で $\gamma_a=p_a+1/2$ とし，両辺を2倍すると一致します．区間 $(e_2,e_1)$ に $k$ 個，$(e_3,e_2)$ に $N-k$ 個の根を置きます．順序を保ったまま各根を左右の隣点（端では固定極）の間で動かすと，$f_j$ は単調減少します．指定した個数の根を各区間に置く解の存在と一意性は，Stieltjes の定理によります（Szegő <a id="c8" href="#r8">[8]</a>，§6.8）．本稿ではこの単調性を利用し，一根ずつ二分法で更新し，全根の最大移動量が $10^{-14}$ 未満になるまで反復します．<sup id="a3"><a href="#n3">*3</a></sup></p>
 <p>なぜ零点だけで十分でしょうか．$D_tE/E$ は有理関数で，$e_a$ での極は指数条件で，$s_j$ での極は式（6）で消えます．無限遠で $E=t^{l/2}(1-M/t+\cdots)$ と展開すると，残る一次式の定数項は
 \[\beta_1=(4l-2)M-l^2\sum_a e_a,\quad
 M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 例えば $l=2$，$p=(0,0,0)$ では $A'(s)=0$ です．$(e_1,e_2,e_3)=(1,0,-1)$ なら $s=\pm1/\sqrt3$，$\beta_1=\pm2\sqrt3$ となります．この二解と $u_1u_2,u_2u_3,u_3u_1$ で五状態です．</p>
 <p>一般にも各偶奇で $k=0,\ldots,N$ の $N+1$ 解があります．同じ偶奇で $\beta_1$ が一致すれば端点で同じ指数を選ぶ局所解は定数倍なので，根の異なる解は異なる固有値を持ちます．従って同じ偶奇の解は一変数作用素 $D_t-\lambda t$ の固有関数として独立です（積では片方の変数を全解が非零の点に固定します）．偶奇の異なる解も反射で区別できます．$l=2h$ なら $(h+1)+3h$，$l=2h+1$ なら $3(h+1)+h$ となり，どちらも $2l+1$ です．</p>
+<h3 id="orthogonality">同じ次数の多項式が，二つの区間のそれぞれで直交する</h3>
+<p>ここまでで $2l+1$ 個の解が揃いました．それらは球面上で互いに直交します．これは Volkmer <a id="c5b" href="#r5">[5]</a> の定理3で，球面を $S^2$，Dunkl パラメータをすべて零とした場合です．ところが，球面上で積分する前に，一変数の段階ですでに興味深い直交性があります．</p>
+<h4>まず，通常の Legendre 多項式と比べます</h4>
+<p>Legendre 多項式をここだけ $L_n$ と書きます．よく知られた関係は
+\[\int_{-1}^1 L_n(t)L_m(t)\,dt=\frac{2}{2n+1}\delta_{nm}.\]
+一つの区間で，次数の異なる多項式を並べています．例えば $L_0=1$ と $L_2=(3t^2-1)/2$ の積分は零です．一般に，正の重みに関して次数 $N-1$ 以下の全多項式と直交するモニックな $N$ 次多項式は一つしかありません．二つあれば，その差は $N-1$ 次以下で，しかも自分自身と直交するからです．</p>
+<p>一方，式（5）では $l$ と偶奇 $p$ を固定すると $N=(l-\sum_a p_a)/2$ も固定されます．上の区間に入る根の数 $k=0,\dots,N$ によって多項式を $P_{N,k}$ と区別しましょう．これらは<strong>すべて同じ $N$ 次</strong>でありながら，異なる $k$ 同士で次の二式を同時に満たします．</p>
+<div class="eq">\[
+\begin{gathered}
+I_1=(e_2,e_1),\qquad I_2=(e_3,e_2),\qquad
+w_p(t)=\prod_{a=1}^3|t-e_a|^{p_a-1/2},\\
+\boxed{\begin{aligned}
+\int_{I_1}P_{N,k}P_{N,j}\,w_p\,dt&=0,\\
+\int_{I_2}P_{N,k}P_{N,j}\,w_p\,dt&=0
+\end{aligned}}\qquad(k\ne j).
+\end{gathered}\tag{8}
+\]</div>
+<p>これが Felder–Willwacher <a id="c9" href="#r9">[9]</a> のいう同時直交性（joint orthogonality）の例です．同論文の §2.1 では $a_i=p_i+1/2$ に対応します（極を並べる順序に合わせて添字を付け替えます）．各多項式が直交する相手は同じ組のほかの $N$ 個です．低次多項式のすべてに直交するという条件は課していません．</p>
+<h4>一次式が二つある例</h4>
+<p>先ほどの $l=2$，$p=000$，$(e_1,e_2,e_3)=(1,0,-1)$ に戻ります．$N=1$ で，
+\[P_{1,0}=t+1/\sqrt3,\qquad P_{1,1}=t-1/\sqrt3.\]
+右の区間で積を取ると，零点 $1/\sqrt3$ の左右で符号が変わります．実際，
+\[\int_0^1\frac{t^2-1/3}{\sqrt{t(1-t^2)}}\,dt
+=-\frac23\left[\sqrt{t(1-t^2)}\right]_0^1=0.\]
+左の区間でも被積分関数を $(t^2-1/3)/\sqrt{|t|(1-t^2)}$ とすれば，偶関数なので積分は同じく零です．左右の積分が互いに打ち消し合う必要はありません．しかも $P_{1,0}$ は右の区間で常に正ですから，ここで定数関数とは直交しません．この定数関数は $l=0$ の解の多項式部分です．従って，球面上で直交する二つの次数を選んでも，一変数の各区間で直交するとは限らないことも分かります．</p>
+<h4>証明1　各区間で境界項を消す</h4>
+<p>$P_k=P_{N,k}$，$h=\prod_a|t-e_a|^{p_a/2}$，$E_k=hP_k$ と略記し，分離定数を $\beta^{(k)}$ と書きます．$B=\sqrt{|A|}$，$\sigma=\operatorname{sgn}A$ と置くと，各区間の内部では $A=\sigma B^2$ なので，式（4）は
+\[4\sigma(BE_k')'=\frac{\lambda t+\beta^{(k)}}{B}E_k\]
+となります．両辺に $E_j$ を掛け，$j,k$ を入れ替えた式を引きます．同じ $l$ なので $\lambda t$ が消え，
+\[4\sigma\frac{d}{dt}\{B(E_jE_k'-E_kE_j')\}
+=(\beta^{(k)}-\beta^{(j)})\frac{E_jE_k}{B}.\tag{9}\]
+ここで平方根を含む $E_k$ の導関数は端点で発散することがあります．そこで括弧の中を先に計算します．</p>
+<div class="eq">\[
+B(E_jE_k'-E_kE_j')=Bh^2(P_jP_k'-P_kP_j').
+\]</div>
+<p>$h'$ を含む二項が消えました．$t\to e_a$ で $Bh^2$ は $|t-e_a|^{p_a+1/2}$ の定数倍に漸近し，多項式の部分は有界です．従って両端の境界項は零です．また $h^2/B=w_p$ の端点の指数は最小でも $-1/2$ なので積分は収束します．式（9）を各区間で別々に積分すると
+\[(\beta^{(k)}-\beta^{(j)})\int_{I_i}P_jP_k w_p\,dt=0.\]
+先に示したように同じ偶奇で $k\ne j$ なら分離定数は異なり，式（8）が従います．異なる $l$ を比べると式（9）に $\lambda$ の差が残るため，この議論をそのまま使うことはできません．</p>
+<h4>証明2　球面の面積要素に戻す</h4>
+<p>球極座標では $d\Omega=\sin\theta\,d\theta\,d\phi$ なので，積型の関数の内積は二つの積分の積に分かれます．同じ $l$ でも方位角の因子が異なれば，三角関数の直交性だけで内積は零です．これに対し，第2章で求めた一つの八分球の面積要素は，$x=\rho_1,\ y=\rho_2$ と書くと
+\[d\Omega=\frac{x-y}{4\sqrt{|A(x)A(y)|}}\,dx\,dy.\]
+分子の $x-y$ が二つの変数を結び付けています．式（3）から
+\[\prod_a u_a^{2p_a}=C_p h(x)^2h(y)^2,\qquad
+ C_p=\prod_a|A'(e_a)|^{-p_a}.\]
+同じ偶奇の二解の積は八分球ごとに同じ値を取るので，式（5）の規格化では
+\[\langle F_k,F_j\rangle_{S^2}
+=2C_p\int_{I_1}\!\!\int_{I_2}(x-y)Q(x)Q(y)\,dy\,dx,\quad
+Q(t)=P_k(t)P_j(t)w_p(t).\]
+係数は八分球の個数 $8$ と面積要素の $1/4$ から来ています．$M_i=\int_{I_i}Q(t)\,dt$，$T_i=\int_{I_i}tQ(t)\,dt$ とすれば，
+\[\boxed{\langle F_k,F_j\rangle_{S^2}=2C_p(T_1M_2-M_1T_2).}\tag{10}\]
+$k\ne j$ では式（8）より $M_1=M_2=0$ です．$T_1,T_2$ の値を計算しなくても，二項がそれぞれ消えます．積型の解に対する直交関係については Felder–Willwacher <a id="c9b" href="#r9">[9]</a> の §3，式（10）も参照してください．</p>
+<p>偶奇が違えば，どれか一つの $u_a$ の反転で積の符号だけが変わるので球面積分は零です．次数が違えば，球面上で部分積分して得られる $-\Delta_{S^2}$ の対称性と固有値の違いから直交します．以上をまとめると，球面上のノルムで割った実関数 $\widehat F$ は
+\[\int_{S^2}\widehat F_{l,p,k}\widehat F_{l',p',k'}\,d\Omega
+=\delta_{ll'}\delta_{pp'}\delta_{kk'} .\]
+ここで $\delta_{pp'}$ は三つの偶奇がすべて一致するときだけ1です．次の図では色を見比べやすくするため，最大絶対値を基準にしています．定数倍で直交性は保たれますが，図の関数の二乗積分が1になるとは限りません．</p>
 </section><section id="ch5"><h2><span>第5章</span>数値実験 ―― 球面と二つの区間</h2><p>まず「二次の例」を選び，球を上下左右にドラッグしてください．下のグラフで丸印を付けた零点が，球面上では二本の閉曲線になります．次に $k$ を変えると，零点が属する区間と，閉曲線が囲む軸が変わります．「座標線」を重ねると，節線がどちらの曲線族に沿うかを確認できます．</p>
 <p><a href="#polar">球極座標の実球面調和関数と比較する ↓</a></p><div id="lab">
 <div style="background:#edf4f8;padding:6px 12px;margin-bottom:10px;border-left:3px solid #245a78"><strong id="count" aria-live="polite"></strong></div>
@@ -127,7 +182,8 @@ M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 </div></div></div>
 <p class="meta">図2　球極座標の実球面調和関数．次数は図1と連動します．視点は別々に回せます．両図の番号はそれぞれの基底内での順番で，同じ番号が同じ関数を表すとは限りません．図1と同様，半径を一定にして符号と大きさを色で示しています．</p>
 <p>$l=2$，$m=2$ で余弦から正弦に切り替えてみてください．$P_2^2(\cos\theta)=3\sin^2\theta$ なので，余弦型は $3(u_1^2-u_2^2)$，正弦型は $6u_1u_2$ です．二つの節面は極軸のまわりに45度回転します．後者は図1の $p=110$ と定数倍を除いて一致します．一方，図1で $p=000$ を選ぶと，中央の極の位置に応じて節線の形そのものが変わります．</p>
-</section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．局所指数は Frobenius 法 <a id="c6" href="#r6">[6]</a> で求めます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li><li id="r3">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　 <a href="#c3">↩ 本文</a></li><li id="r4">G. Dassios, <a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1"><i>Ellipsoidal Harmonics: Theory and Applications</i></a>, Cambridge University Press, 2012. <a href="https://doi.org/10.1017/CBO9781139017749">doi:10.1017/CBO9781139017749</a>　 <a href="#c4">↩ 本文</a><a href="#class4">　↩ 分類</a></li><li id="r5">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　 <a href="#c5">↩ 本文</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　 <a href="#c6">↩ 本文</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.15#E2">§31.15 Stieltjes Polynomials, Eq. (31.15.2)</a>. <a href="#c7">↩ 本文</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成しました．</p></section><script>function solve(l,p,k,b){
+</section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．局所指数は Frobenius 法 <a id="c6" href="#r6">[6]</a> で求めます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li><li id="r3">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　 <a href="#c3">↩ 本文</a></li><li id="r4">G. Dassios, <a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1"><i>Ellipsoidal Harmonics: Theory and Applications</i></a>, Cambridge University Press, 2012. <a href="https://doi.org/10.1017/CBO9781139017749">doi:10.1017/CBO9781139017749</a>　 <a href="#c4">↩ 本文</a><a href="#class4">　↩ 分類</a></li><li id="r5">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　 <a href="#c5">↩ 準多項式</a>　<a href="#c5b">↩ 直交基底</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　 <a href="#c6">↩ 本文</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.15#E2">§31.15 Stieltjes Polynomials, Eq. (31.15.2)</a>. <a href="#c7">↩ 本文</a></li><li id="r8">G. Szegő, <a href="https://doi.org/10.1090/coll/023"><i>Orthogonal Polynomials</i></a>, 4th ed., American Mathematical Society Colloquium Publications 23, 1975, §6.8.　<a href="#c8">↩ 零点の配置</a></li>
+<li id="r9">G. Felder and T. Willwacher, <a href="https://doi.org/10.1112/jlms/jdv006">Jointly Orthogonal Polynomials</a>, <i>Journal of the London Mathematical Society</i> <b>91</b> (2015), no. 3, 750–768. <a href="https://arxiv.org/abs/1304.4482">arXiv:1304.4482</a>．　<a href="#c9">↩ 同時直交性</a>　<a href="#c9b">↩ 積型の内積</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成し，二つの区間での同時直交性と球面上の直交性の証明を加えました．</p></section><script>function solve(l,p,k,b){
  const e=[1,b,-1],n=(l-p[0]-p[1]-p[2])/2,s=[]
  for(let i=0;i<n;i++)s.push(i<n-k?-1+(1+b)*(i+1)/(n-k+1):b+(1-b)*(i-n+k+1)/(k+1))
  for(let it=0;it<300;it++){
