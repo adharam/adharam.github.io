@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Lamé方程式はなぜKdV方程式に現れるのか —— 球面調和関数から有限帯ポテンシャルへ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+
+<h1>Lamé方程式はなぜKdV方程式に現れるのか</h1><p class="subtitle">—— 球面調和関数から有限帯ポテンシャルへ</p>
+<div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　未定　｜　最終更新日　2026年12月29日</div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が主題と参照するノートを指定し，生成AIを用いて本文の執筆，数式の整理，数値計算・作図プログラムの作成と HTML の整形を行いました．</p>
+<p>水素原子の三つの $p$ 軌道と，結晶中の電子のエネルギーバンドと，浅い水路を伝わる周期波．この三つの問題で，同じ微分方程式を解くことがあります．</p>
+<p>たとえば単位球面上の座標関数 $x_1,x_2,x_3$ は，次数1の実球面調和関数です．これらを球面楕円座標で変数分離すると，一方の座標について，それぞれ Jacobi の楕円関数 $\mathrm{sn},\mathrm{cn},\mathrm{dn}$ が現れます．この三つをエネルギーの低い順に並べ直すと，次の表ができます．</p>
+<div class="scroll"><table><tr><th>球面上の関数</th><th>分離した因子</th><th>固有値</th><th>周期系での位置</th></tr><tr><td>$x_3$</td><td>$\mathrm{dn}$</td><td>$m$</td><td>第一バンドの下端</td></tr><tr><td>$x_2$</td><td>$\mathrm{cn}$</td><td>$1$</td><td>第一バンドの上端</td></tr><tr><td>$x_1$</td><td>$\mathrm{sn}$</td><td>$1+m$</td><td>第二バンドの下端</td></tr></table></div>
+<p>ここで $0&lt;m&lt;1$ です．球面上では三つとも同じ角運動量をもつのに，表の固有値はなぜ異なるのでしょうか．また，三つの値の間にあるエネルギーには，どのような意味があるのでしょうか．この二つの問いを解き，最後に，この表を時間の経過とともに変えずに保つ KdV 方程式の役割を考えます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面調和関数</a><a href="#ch2">2　三つの形</a><a href="#ch3">3　Bloch の定理</a><a href="#ch4">4　バンド端</a><a href="#ch5">5　KdV と進行波</a><a href="#ch6">6　二つの曲線</a><a href="#ch7">7　超楕円積分の還元</a><a href="#notes">脚注</a><a href="#refs">参考文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">三つの軌道を区別する分離定数</a></li><li><a href="#ch2">代数型から Weierstrass 型，Jacobi 型へ</a></li><li><a href="#ch3">一周期だけ解いて，結晶全体のバンドを知る</a></li><li><a href="#ch4">球面上の三つの解は，なぜバンドの端に来るのか</a></li><li><a href="#ch5">KdV 方程式に Lamé 作用素が現れる二つの理由</a></li><li><a href="#ch6">楕円関数のポテンシャルから，なぜ超楕円曲線が現れるのか</a></li><li><a href="#ch7">Hyperelliptic reduction —— 種数2から種数1への写像</a></li></ol><div style="padding-top:.7em;border-top:1px solid #b7cdd0;font-weight:bold"><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></div></nav><section id="ch1"><h2><span>第1章</span>三つの軌道を区別する分離定数</h2><p><a href="https://adharam.github.io/note/水素原子をめぐる数理物理の百年_20261226.html">水素原子をめぐる数理物理の百年</a>で振り返ったように，中心力場では波動関数の角度部分を独立に調べることができます．<a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>と共通の問題は</p>
+\[-\Delta_{S^2}Y=\ell(\ell+1)Y,\qquad \ell=0,1,2,\ldots\tag{1}\]
+<p>です．一つの $\ell$ に対して解空間は $2\ell+1$ 次元です．球極座標では，この空間で角運動量の第3成分を対角化します．ほかの演算子を選ぶ自由が残っています<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p>
+<p><a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal 座標と一般化 Lamé 方程式</a>の式（35）を使いましょう．$e_1&lt;e_2&lt;e_3$ とし，$\sum_i x_i^2/(t-e_i)=0$ の二根を $t_1,t_2$ とします．分母を払って $t=e_i$ と置くと</p>
+\[x_i^2=\frac{(e_i-t_1)(e_i-t_2)}{\prod_{j\ne i}(e_i-e_j)},\qquad e_1\le t_1\le e_2\le t_2\le e_3.\tag{2}\]
+<p>したがって座標関数自身が平方根二つの積に分離します<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．一般に $Y=X(t_1)X(t_2)$ の各因子について，$A(t)=\prod_i(t-e_i)$，$N=\ell(\ell+1)$ と書くと</p>
+\[4A X''+2A'X'+(\lambda-Nt)X=0,\qquad \lambda=-\beta_1.\tag{3}\]
+<p>これが <strong>Lamé 方程式の代数型</strong>です<a class="cite" id="c1-1" href="#r1">[1]</a>．$\lambda$ は二つの因子に共通の分離定数です．$\hbar=1$ とし，$L_i$ を各軸まわりの角運動量とすると，$\sum_i e_iL_i^2$ の固有値にあたります．実際，$\ell=1$ では $L_i^2x_i=0$，$L_j^2x_i=x_i$（$j\ne i$）ですから，$\lambda=\sum_{j\ne i}e_j$ です．式（3）に $X=\sqrt{|t-e_i|}$ を代入しても同じ値になります．</p>
+<p><a href="https://adharam.github.io/note/spheroconical-harmonics.html">球面調和関数の可視化</a>では，この選択で節線がどう変わるかを見ることができます．ここで異なるのは $\lambda$ であり，水素原子のエネルギーが三つに分裂したわけではありません．</p></section><section id="ch2"><h2><span>第2章</span>代数型から Weierstrass 型，Jacobi 型へ</h2><p>Lamé 方程式のいくつかの表示を見比べるには，Arscott の教科書<a class="cite" id="c2-1" href="#r2">[2]</a>の第IX章（191–236頁）が参考になります．ここでは球面上で得た分離定数を追いながら，三つの表示の間を行き来してみましょう．</p>
+<h3>一階微分を消す変数の選び方</h3>
+<p>$t=t(s)$，$y(s)=X(t(s))$ とします．$t'^2=4A(t)$ となる変数を選ぶと，微分して $t''=2A'(t)$ です．このため</p>
+\[\frac{d^2y}{ds^2}=4A(t)X_{tt}+2A'(t)X_t,\qquad -y''+Nt(s)y=\lambda y.\tag{4}\]
+<p>変数変換を決める積分 $s=\int dt/(2\sqrt{A(t)})$ は楕円積分です．その逆関数をどう表示するかで，二つの楕円関数型が得られます<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p>
+<h3>Weierstrass 型</h3>
+<p>$b=(e_1+e_2+e_3)/3$，$a_i=e_i-b$ とします．$t=b+w$ と平行移動すると二次の項が消え，</p>
+\[w'^2=4w^3-g_2w-g_3,\quad g_2=-4\sum_{i&lt;j}a_i a_j,\quad g_3=4a_1a_2a_3.\]
+<p>したがって $w=\wp(s+s_0;g_2,g_3)$ と書けます．式（4）は</p>
+\[\boxed{-y''+N\wp(s+s_0)y=(\lambda-Nb)y.}\tag{5}\]
+<p>実軸上で正則な結晶ポテンシャルを考えるとき，原点に二重極をもつ $\wp(s)$ をそのまま用いると問題が変わります．ここでは $\wp(s_0)=a_1$ となる純虚半周期を選びます<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p>
+<h3>Jacobi 型</h3>
+<p>$d=e_3-e_1$，$m=(e_2-e_1)/d$，$z=(t-e_1)/d$，$x=\sqrt d\,s$ とおきます．$m$ は楕円母数で，母数を $k^2$ と書く場合の $k$ が楕円率です．以後 $\mathrm{sn}\,x=\mathrm{sn}(x\mid m)$ と略します．</p>
+\[\left(\frac{dz}{dx}\right)^2=4z(m-z)(1-z).\]
+<p>$z=m\sin^2\phi$ を代入すると $\phi'=\sqrt{1-m\sin^2\phi}$ です．そこで</p>
+\[x=\int_0^\phi\frac{d\theta}{\sqrt{1-m\sin^2\theta}},\quad \mathrm{sn}\,x=\sin\phi,\quad \mathrm{cn}\,x=\cos\phi,\quad \mathrm{dn}\,x=\phi'.\tag{6}\]
+<p>これで $t=e_1+dm\,\mathrm{sn}^2x$ が得られました．式（4）を $d$ で割り，改めて未知関数を $\psi(x)$ と書けば</p>
+\[\boxed{H_\ell\psi=E\psi,\quad H_\ell=-\partial_x^2+Nm\,\mathrm{sn}^2x,\quad E=\frac{\lambda-Ne_1}{d}.}\tag{7}\]
+<p>二つの表示を直接結ぶ式は $\wp(s+s_0)=a_1+dm\,\mathrm{sn}^2(\sqrt d\,s\mid m)$ です．両辺は同じ二階方程式 $w''=6w^2-g_2/2$ を満たし，初期値も $(a_1,0)$ で一致します．逆に $z=m\,\mathrm{sn}^2x$ を独立変数に戻せば，根が $0,m,1$ の代数型になります<a class="cite" id="c1-2" href="#r1">[1]</a>．</p>
+<aside>三つの表示で変わるのは独立変数と固有値の原点・尺度です．一方，球面全体で滑らかな関数を求めるか，実直線上で Bloch 波を求めるかは，方程式とは別に選ぶ条件です．</aside></section><section id="ch3"><h2><span>第3章</span>一周期だけ解いて，結晶全体のバンドを知る</h2><p>式（6）で $\phi=\pi/2$ となる $x$ を $K(m)$ とします．$x$ が $T=2K(m)$ 増すと $\phi$ は $\pi$ 増えます．したがって $\mathrm{sn}$ と $\mathrm{cn}$ は符号を変え，$\mathrm{dn}$ とポテンシャルは元に戻ります．</p>
+<p>物性物理では，格子の一周期だけ平行移動しても Hamiltonian が変わらないことから，エネルギーと並進を同時に対角化します<a class="cite" id="c3-1" href="#r3">[3]</a>．これが一次元の Bloch の定理です．</p>
+\[\psi_q(x+T)=e^{iqT}\psi_q(x),\qquad \psi_q(x)=e^{iqx}p_q(x),\quad p_q(x+T)=p_q(x).\tag{8}\]
+<p>$q$ は結晶波数です<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．では，ある $E$ を指定したとき，実数の $q$ が存在するかどうかをどう判定すればよいでしょうか．</p>
+<h3>Floquet 判別式</h3>
+<p>一般に，$y''+a(x)y=0$ で $a(x)$ が実周期関数であるものを Hill 方程式と呼びます．たとえば $a(x)=E-2h\cos 2x$ とすると Mathieu 方程式，$a(x)=E-Nm\,\mathrm{sn}^2x$ とすると式（7）です．Arscott<a class="cite" id="c2-2" href="#r2">[2]</a>の第VII章（141–152頁）では Hill 方程式を扱っています．以下の判定法は，どちらのポテンシャルにも使えます．</p>
+<p>初期値 $(\psi,\psi')=(1,0),(0,1)$ の解をそれぞれ $C,S$ とし，一周期の伝達行列を作ります<a class="cite" id="c4-1" href="#r4">[4]</a>．</p>
+\[M(E)=\begin{pmatrix}C(T)&amp;S(T)\\C'(T)&amp;S'(T)\end{pmatrix},\qquad \Delta(E)=\mathrm{tr}\,M(E).\]
+<p>Wronskian $CS'-C'S$ は，微分すると $CS''-C''S=0$ ですから初期値1を保ちます．よって $\det M=1$ で，並進の固有値 $\rho$ は $\rho^2-\Delta\rho+1=0$ を満たします．$\rho=e^{iqT}$ と書ける条件は</p>
+\[\Delta(E)=2\cos(qT),\qquad \boxed{|\Delta(E)|\le 2}.\tag{9}\]
+<p>これが許容帯です．$|\Delta|>2$ では一方の解が一周期ごとに増大し，他方が減衰するので，両方向に有界な非零解がありません<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．$\Delta=2$ は周期解，$\Delta=-2$ は反周期解に対応します．曲線が $\pm2$ に触れて許容域に戻るだけなら，そこには幅のある禁制帯が開きません．</p></section><section id="ch4"><h2><span>第4章</span>球面上の三つの解は，なぜバンドの端に来るのか</h2><p>式（2）の $t_1$ に第2章の $t$ を入れると，$\sqrt{|t_1-e_i|}$ は順に $\sqrt{dm}\,|\mathrm{sn}\,x|,\sqrt{dm}\,|\mathrm{cn}\,x|,\sqrt d\,\mathrm{dn}\,x$ になります．滑らかに符号をつないで，式（6）を微分しましょう．</p>
+\[\mathrm{sn}'=\mathrm{cn}\,\mathrm{dn},\quad \mathrm{cn}'=-\mathrm{sn}\,\mathrm{dn},\quad \mathrm{dn}'=-m\,\mathrm{sn}\,\mathrm{cn}.\]
+<p>たとえば $\mathrm{sn}''=-(1+m)\mathrm{sn}+2m\,\mathrm{sn}^3$ です．三つとも計算すると</p>
+\[H_1\mathrm{dn}=m\,\mathrm{dn},\quad H_1\mathrm{cn}=\mathrm{cn},\quad H_1\mathrm{sn}=(1+m)\mathrm{sn}.\tag{10}\]
+<p>零点のない $\mathrm{dn}$ は周期的な最低状態です．$\mathrm{cn}$ と $\mathrm{sn}$ は反周期的で，ともにゾーン境界 $q=\pi/T$ にあります．同じ並進固有値 $-1$ をもつ二つの定在波のエネルギー差が，第一禁制帯の幅 $m$ です．$\mathrm{sn}$ はポテンシャルが最大の $x=K$ で振幅が大きく，$\mathrm{cn}$ はそこで零になります．結晶で Bragg 反射が起きるときの二つの定在波を，ここでは厳密な関数で比べられます<a class="cite" id="c3-2" href="#r3">[3]</a>．</p>
+<h3>その上にもう一つ禁制帯はないのでしょうか</h3>
+<p>式（10）だけでは，もっと高いエネルギーにある禁制帯を排除できません．ここで Ince の周期 Lamé 関数の研究<a class="cite" id="c5-1" href="#r5">[5]</a><a class="cite" id="c6-1" href="#r6">[6]</a>が効いてきます．正整数 $\ell$ で開く有限ギャップは高々 $\ell$ 個で，実母数 $0&lt;m&lt;1$ では，実際に最初の $\ell$ 個が開きます．どのギャップが開くかについては Haese-Hill，Hallnäs，Veselov の定理を参照してください<a class="cite" id="c7-1" href="#r7">[7]</a>．したがって</p>
+\[\sigma(H_1)=[m,1]\cup[1+m,\infty).\tag{11}\]
+<p>このように，有限幅の禁制帯が有限個しかないポテンシャルを有限帯（finite-gap）ポテンシャルと呼びます<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．</p>
+<figure style="margin:2em 0;padding:1em;border:1px solid #a1bec5;border-radius:8px;font:16px/1.8 system-ui;color:#183346;background:#fff">
+<figcaption><b>図1　周期ポテンシャルと Bloch 波の許容帯</b></figcaption>
+<label>次数 ℓ <select id="degree" style="font:inherit"><option>1</option><option selected>2</option></select></label>　<label>楕円母数 m <input type="range" id="param" min="10" max="90" value="50" style="width:34%;vertical-align:middle"></label> <output id="mv"></output>
+<div id="plots"></div><div id="values" aria-live="polite"></div>
+<small>A は空間の二周期分，B は判別式，C は第一 Brillouin ゾーンに折り返した分散関係です．青緑の帯が許容帯，橙色の帯が有限ギャップです．B の縦の点線と C の横の点線は厳密な端点を表します．B は ±2 から外れた部分を圧縮して表示しています．</small>
+<details><summary>操作と数値計算について</summary>C の赤い点は解析的に求めた端点です．上側は表示範囲で打ち切っています．まず m を 0.50 にして次数を切り替えてください．次に次数2で m を大きくし，第二ギャップの広がりを確認します．横軸の x/T は周期で規格化しているので，実際の周期は数値欄で確認してください．式（6）の振幅を一周期につき256等分および512等分し，中点で一定としたポテンシャルの伝達行列を掛け合わせ，二つの分割数での結果から Richardson 外挿で主要な誤差を除いています．端点は解析式で求め，判別式の曲線は独立に数値計算しています．C では許容帯内の各 E から qT/π = ±arccos(Δ/2)/π を求めます．B の縦軸は絶対値2を超えた分を対数で圧縮します．小さいギャップは画面の解像度以下になることがあります．</details>
+<noscript>図を操作するには JavaScript を有効にしてください．初期値での許容帯は式（12）の下に記しました．</noscript></figure>
+<script>
+(function(){
+const el=id=>document.getElementById(id);
+function model(l,m,n=512){
+ const h=Math.PI/n,N=l*(l+1),r=2*Math.sqrt(1-m+m*m);
+ const edges=l===1?[m,1,1+m]:[2+2*m-r,1+m,1+4*m,4+m,2+2*m+r];
+ let T=0,steps=[];
+ for(let j=0;j<n;j++){
+  const z=m*Math.sin(h*(j+.5))**2,dx=h/Math.sqrt(1-z);
+  steps.push([dx,N*z,T]);T+=dx;
+ }
+ function delta(E){
+  let a=1,b=0,c=0,d=1;
+  for(const [dx,V] of steps){
+   const p=V-E,t=p*dx*dx;
+   const u=1+t*(.5+t*(1/24+t/720)),v=dx*(1+t*(1/6+t*(1/120+t/5040)));
+   const A=u*a+v*c,B=u*b+v*d;
+   c=p*v*a+u*c;d=p*v*b+u*d;a=A;b=B;
+  }
+  return a+d;
+ }
+ if(n===256)return {delta}; const coarse=model(l,m,256).delta; return {T,steps,edges,delta:E=>(4*delta(E)-coarse(E))/3};
+}
+function draw(){
+ const l=+el('degree').value,m=el('param').value/100;
+ const {T,steps,edges,delta}=model(l,m);
+ el('mv').textContent=m.toFixed(2);
+ const max=l===1?4:9, X=e=>48+540*e/max;
+ const start=(title,height)=>'<svg viewBox="0 0 610 '+height+'" style="width:100%;display:block;font:17px system-ui;fill:#183346" role="img" aria-label="'+title+'"><text x="12" y="23" font-weight="bold">'+title+'</text>';
+ const line=(x,y,a,b,d='')=>'<path stroke="#71909a" stroke-dasharray="'+d+'" d="M'+x+' '+y+'L'+a+' '+b+'"/>';
+ const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+ const curve=pts=>'<polyline stroke="#07556b" stroke-width="2.5" fill="none" points="'+pts.join(' ')+'"/>';
+ let s=start('A　V(x)　周期 T = '+T.toFixed(4),191),p=[];
+ for(let j=0;j<=2;j++){let x=48+270*j;s+=line(x,38,x,153,'4 4')+label(x,175,j)}
+ for(let j=0;j<=6;j+=2)s+=line(48,153-18*j,588,153-18*j)+label(25,159-18*j,j);
+ for(let i=0;i<2;i++)for(const [dx,V,x] of steps)p.push((48+270*(i+(x+dx/2)/T))+','+(153-18*V));
+ s+=curve(p)+label(533,176,'x/T')+'</svg>'+start('B　Δ(E)　判定の境界は +2 と −2',325);
+ const Y=v=>166-Math.sign(v)*(Math.abs(v)<=2?Math.abs(v)*35:70+10*Math.log1p(Math.abs(v)-2));
+ s+='<defs><clipPath id="cut"><rect x="48" y="36" width="540" height="260"/></clipPath></defs>';
+ for(let j=0;j<edges.length;j++){
+  let x=X(edges[j]),w=X(edges[j+1]||max)-x;
+  s+='<rect x="'+x+'" y="36" width="'+w+'" height="260" fill="'+(j%2?'#ffdfb5':'#d5efeb')+'"/>'+line(x,36,x,296,'3 4');
+ }
+ for(let j=-2;j<=2;j+=2)s+=line(48,Y(j),588,Y(j))+label(25,Y(j)+6,j);
+ for(let i=0;i<=max;i++)s+=label(X(i),316,i);
+ p=[];for(let i=0;i<=900;i++){let e=max*i/900;p.push(X(e)+','+Y(delta(e)))}
+ s+='<g clip-path="url(#cut)">'+curve(p)+'</g>'+label(550,316,'E')+'</svg>';
+ s+=start('C　エネルギーバンド　E(q)',440);
+ const by=e=>372-324*e/max,bx=q=>320+256*q;
+ for(let j=0;j<edges.length;j++){
+  let y=by(edges[j]),v=by(edges[j+1]||max);
+  s+='<rect x="64" y="'+v+'" width="512" height="'+(y-v)+'" fill="'+(j%2?'#ffdfb5':'#d5efeb')+'"/>'+line(64,y,576,y,'4 4');
+ }
+ for(let j=0;j<=max;j++)s+=label(38,by(j)+5,j);
+ for(let j=-1;j<=1;j++)s+=line(bx(j),48,bx(j),372,'4 3')+label(bx(j),396,j);
+ s+=line(64,372,576,372)+label(320,425,'結晶波数  qT / π')+label(38,29,'');
+ for(let j=0;j<edges.length;j+=2){
+  let low=edges[j],hi=edges[j+1]||max,pts=[],neg=[];
+  for(let i=0;i<=480;i++){
+   let E=low+(hi-low)*Math.sin(Math.PI*i/960)**2;
+   let q=Math.acos(Math.max(-1,Math.min(1,delta(E)/2)))/Math.PI;
+   if(i===0)q=(j/2)%2;
+   if(i===480&&edges[j+1])q=1-(j/2)%2;
+   pts.push(bx(q)+','+by(E));neg.push(bx(-q)+','+by(E));
+  }
+  s+=curve(pts)+curve(neg);
+ }
+ edges.forEach((e,j)=>{for(let q of (Math.ceil(j/2)%2?[-1,1]:[0]))s+='<circle cx="'+bx(q)+'" cy="'+by(e)+'" r="4" fill="#ad4823"/>'});
+ s+='</svg>';
+ el('plots').innerHTML=s;
+ el('values').textContent='許容帯　'+edges.map((e,i)=>i%2?'':'['+e.toFixed(4)+', '+(i===edges.length-1?'∞)':edges[i+1].toFixed(4)+']')).filter(Boolean).join(' ∪ ')+'　｜　種数　空間側 1，スペクトル側 '+l;
+}
+el('param').oninput=draw;el('degree').onchange=draw;draw();
+})();
+</script>
+
+<p>図1C の読み方を確かめておきましょう．横軸の中央は周期条件，左右の端は反周期条件です．左端と右端は同じ並進固有値を表します．$\ell=1$ で中央の最低点から右へたどると，$\mathrm{dn}$ から $\mathrm{cn}$ へ至り，その真上に $\mathrm{sn}$ があります．左右対称なのは，実ポテンシャルでは Bloch 波の複素共役が波数 $-q$ の同じエネルギーの解になるためです．</p>
+<p>一つのバンドが電子で満たされたとき，その上の空のバンドとの間に有限のギャップがあれば，電子を励起するには有限のエネルギーが要ります．たとえばスピン縮退だけを考えた独立電子模型で，単位胞あたり電子が二つなら第一バンドがちょうど埋まります<a class="cite" id="c3-3" href="#r3">[3]</a>．物質が金属的かどうかを考える際には，ギャップの位置と電子数の両方が必要です．</p>
+<h3>次数2では何が変わるか</h3>
+<p>$\ell=2$ では $N=6$ です．$x_i x_j$（$i\ne j$）に対応する三つの積 $\mathrm{cn}\,\mathrm{dn},\mathrm{sn}\,\mathrm{dn},\mathrm{sn}\,\mathrm{cn}$ の固有値は順に $1+m,1+4m,4+m$ です．残る二つを求めるため，$z=m\,\mathrm{sn}^2x$ とおくと $z''=2m-4(1+m)z+6z^2$ なので</p>
+\[H_2(1)=6z,\qquad H_2(z)=-2m+4(1+m)z.\]
+<p>$z^2$ が消え，二次元空間が閉じました．この空間での固有値方程式は $E^2-4(1+m)E+12m=0$ です．$r=\sqrt{1-m+m^2}$ と書くと，五つの端点を小さい順に並べた結果は<a class="cite" id="c8-1" href="#r8">[8]</a></p>
+\[(E_0,E_1,E_2,E_3,E_4)=(2+2m-2r,\,1+m,\,1+4m,\,4+m,\,2+2m+2r).\tag{12}\]
+<p>たとえば $m=1/2$ では，許容帯は $[3-\sqrt3,1.5]$，$[3,4.5]$，$[3+\sqrt3,\infty)$ です．第二ギャップは第一ギャップよりも狭いので，図の曲線が $+2$ をわずかに越えるところを探してみてください．</p>
+<p>一般にも，式（3）を正規化した変数 $z$ で，解を $\prod_{a=0,m,1}(z-a)^{\epsilon_a/2}P_j(z)$ とおきます．$\epsilon_a=0,1$，$2j+\sum_a\epsilon_a=\ell$ です．最高次の項の係数は $4(\ell/2)(\ell/2-1)+6(\ell/2)-N=0$ となり，各型で次数 $j$ 以下の多項式の問題に帰着します<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．これらの Lamé 多項式が与える $2\ell+1$ 個の値は，最低端と開いた $\ell$ 個のギャップの両端をちょうど尽くします<a class="cite" id="c8-2" href="#r8">[8]</a>．</p></section><section id="ch5"><h2><span>第5章</span>KdV 方程式に Lamé 作用素が現れる二つの理由</h2><h3>周期波の形を求める</h3>
+<p><a href="https://adharam.github.io/note/kdv-hierarchy.html">KdV 階層における双 Hamiltonian 構造と可積分構造</a>では $L=D^2+u$，$u_\tau=\tfrac14u_{xxx}+\tfrac32uu_x$ としました．$D=\partial_x$，$V(x,t)=-u(x,-4t)$ と変えると，$H=-L$ となり，</p>
+\[V_t=6VV_x-V_{xxx},\qquad H=-D^2+V,\qquad P=-4D^3+6VD+3V_x.\tag{13}\]
+<p>$V(x,t)=U(x-ct)$ を代入し，一度積分すると $U''=3U^2+cU+C$ です．さらに $2U'$ を掛けて積分すれば $(U')^2=2U^3+cU^2+2CU+C_0$ です．三次式が異なる三つの実根をもち，小さい方の二根の間を往復する解は楕円積分の逆関数になります．ここで第4章の $U=2z$ を試すと</p>
+\[U''=3U^2-4(1+m)U+4m,\qquad V(x,t)=2m\,\mathrm{sn}^2(x+4(1+m)t\mid m).\tag{14}\]
+<p>つまり，KdV の周期進行波を Schrödinger 作用素のポテンシャルに置くと，ちょうど $H_1$ が平行移動したものになります<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．</p>
+<h3>バンド構造を保存する</h3>
+<p>式（13）は $H_t=[P,H]$ と書けます<a class="cite" id="c9-1" href="#r9">[9]</a>．$H\psi=E\psi$ と $\psi_t=P\psi$ を同時に課すと，</p>
+\[\partial_t(H\psi-E\psi)=[P,H]\psi+(H-E)P\psi=P(H-E)\psi=0.\]
+<p>さらに $P$ の係数は $T$ 周期なので，$\psi(x+T)-\rho\psi(x)$ も同じ時間発展に従います．初めに零なら零のままです．したがって $E$ と Bloch 乗数 $\rho$ の関係が保たれます．波形が平行移動する場合に限らず，滑らかな周期 KdV 解で判別式が変化しない理由です．</p>
+<h3>高い次数では KdV 階層が必要になる</h3>
+<p>$U=Nz$ なら $U''=2Nm-4(1+m)U+(6/N)U^2$ です．進行波の条件は $6/N=3$ なので，正整数のうち該当するのは $\ell=1$ だけです．それでは $\ell=2$ 以上と KdV の関係はどこにあるのでしょうか．</p>
+<p>二つの解の積 $F=\psi_+\psi_-$ を三回微分し，$\psi''=(V-E)\psi$ を用いると</p>
+\[F'''-4(V-E)F'-2V'F=0.\tag{15}\]
+<p>ここで $F$ を $E$ のモニック多項式 $F=\sum_{j=0}^{g} f_j(x)E^{g-j}$，$f_0=1$ として探します．係数比較すると</p>
+\[f_{j+1}'=-\tfrac14 f_j'''+Vf_j'+\tfrac12V'f_j,\qquad f_{g+1}'=0.\tag{16}\]
+<p>最後の条件が定常 KdV 階層の方程式です<a class="cite" id="c10-1" href="#r10">[10]</a>．$f_1=V/2+c_1$ なので，$g=1$ なら $8f_2'=-V'''+6VV'+4c_1V'$．進行波の条件が戻ります．積分定数は低次の流れを混ぜる自由度です．</p>
+<p>なぜ Lamé の場合に漸化式が止まるのでしょうか．$V=Nz$ として式（15）を $z'$ で割り，$A=z(z-m)(z-1)$ と書けば</p>
+\[4A F_{zzz}+6A'F_{zz}+(2A''-4Nz+4E)F_z-2NF=0.\]
+<p>左辺に $z^j$ を入れると最高次 $z^j$ の係数は $2(2j+1)[j(j+1)-N]$ です．$j=\ell$ で零になり，それより低い次数では零になりません．そこで $z^\ell$ の係数を定数に選び，高次から順に残りを消せます．$4EF_z$ のため一段下がるたびに $E$ の次数が一つ上がり，最後に $E$ の次数 $\ell$ の解が得られます．これが整数次数と定常階層とを結ぶ計算です．</p></section><section id="ch6"><h2><span>第6章</span>楕円関数のポテンシャルから，なぜ超楕円曲線が現れるのか</h2><p>ここまでに，一つの問題で二種類の変数を動かしてきました．第2章では空間座標 $x$ を動かし，第3章ではポテンシャルを固定してエネルギー $E$ を動かしました．この違いは，それぞれの関数がどの曲線の上で一価になるかという違いに現れます．</p>
+<h3>空間変数の側</h3>
+<p>$z=m\,\mathrm{sn}^2x$，$v=dz/dx$ ですから，</p>
+\[\mathcal E_m:\quad v^2=4z(z-m)(z-1),\qquad dx=\frac{dz}{v}.\]
+<p>複素 $z$ 平面の二枚のシートをつなぐ分岐点は $0,m,1,\infty$ の四つです．$\ell$ を変えても $V=Nz$ の係数が変わるだけで，この楕円曲線の種数は1です．</p>
+<h3>エネルギーの側</h3>
+<p>式（15）の多項式解に対して，次の量を作ります．</p>
+\[R(E)=(E-V)F^2+\tfrac12 FF''-\tfrac14(F')^2.\tag{17}\]
+<p>$x$ で微分すると $R_x=F[F'''-4(V-E)F'-2V'F]/2=0$ です．したがって $R$ は $E$ だけのモニックな $2\ell+1$ 次多項式です．実際に $F\ne0$ の局所で</p>
+\[\psi_\pm(x)=\sqrt{F(E,x)}\exp\left(\pm i\sqrt{R(E)}\int^x\frac{ds}{F(E,s)}\right)\tag{18}\]
+<p>とすれば，対数微分をもう一度微分して式（7）を確かめられます．$F$ は周期的ですから，この二解は一般の $E$ で二つの Bloch 解を与えます<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．開いたギャップの端や最低端では周期または反周期の固有空間は一次元なので，二解は独立でいられず，$R=0$ です<a class="cite" id="c4-2" href="#r4">[4]</a><a class="cite" id="c8-3" href="#r8">[8]</a>．根の数から</p>
+\[\Gamma_\ell:\quad \nu^2=R(E)=\prod_{j=0}^{2\ell}(E-E_j).\tag{19}\]
+<p>$\ell=1$ なら $F=E-1-m+z$ です．$x=0$ で $z=z'=0,\ z''=2m$ を用いて式（17）を評価すると $R=(E-m)(E-1)(E-1-m)$．冒頭の三つの値が再び出ました．</p>
+<p>一般には無限遠点を加えて $2\ell+2$ 個の分岐点があり，種数は $\ell$ です<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．</p>
+<div class="scroll"><table><tr><th>何を記述するか</th><th>変数</th><th>$\ell=1$</th><th>$\ell=2$</th><th>$\ell=3$</th></tr><tr><td>ポテンシャルの周期性 $\mathcal E_m$</td><td>位置 $x$</td><td>種数1</td><td>種数1</td><td>種数1</td></tr><tr><td>Bloch 解の二つの枝 $\Gamma_\ell$</td><td>エネルギー $E$</td><td>種数1</td><td>種数2</td><td>種数3</td></tr></table></div>
+<p>実際に物性の教科書で描く分散曲線 $E(q)$ と，式（19）の代数曲線は区別が必要です．$\nu$ は結晶波数 $q$ ではありません．$q$ は乗数の対数から求まり，逆格子ベクトルの分だけ多価です．超楕円曲線は，この準運動量を Abel 積分として扱うための舞台です<a class="cite" id="c8-4" href="#r8">[8]</a><a class="cite" id="c10-2" href="#r10">[10]</a>．</p></section><section id="ch7"><h2><span>第7章</span>Hyperelliptic reduction —— 種数2から種数1への写像</h2><p>二つの曲線にはどのような関係があるのでしょうか．Lamé 方程式では，スペクトル曲線からポテンシャルの楕円曲線への特別な被覆写像があります．Maier は Hermite–Krichever の方法により，この写像と分散関係の還元を論じています<a class="cite" id="c8-5" href="#r8">[8]</a><sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．$\ell=2$ の場合を計算してみましょう．</p>
+<h3>五つの端点を二次式と三次式にまとめる</h3>
+<p>ここでは根を $0,m,1$ に規格化し，$b=(1+m)/3$，$a_i=-b,m-b,1-b$（順に $i=1,2,3$）とします．第2章と同じ定義で $g_2,g_3$ を作ります．$B=6b-E$，$W=i\nu$ とすると，式（12）の外側二つの端点は $B=\pm\sqrt{3g_2}$，内側三つは $B=-3a_i$ です．したがって</p>
+\[W^2=D(B)Q(B),\quad D=B^2-3g_2,\quad Q=\prod_i(B+3a_i)=B^3-\tfrac94g_2B+\tfrac{27}4g_3.\tag{20}\]
+<p>$E$ の向きを反転したため五次式の符号が変わり，$W=i\nu$ が必要になりました．次の有理式を考えます<a class="cite" id="c8-6" href="#r8">[8]</a>．</p>
+\[J=B^3-9g_2B-54g_3,\qquad X=\frac{B^3+27g_3}{9D},\qquad Y=\frac{2WJ}{27D^2}.\tag{21}\]
+<p>実際に分母を払えば，$P=B^3+27g_3$ に対して</p>
+\[4P^3-81g_2PD^2-729g_3D^3=4QJ^2.\]
+<p>よって $Y^2=4X^3-g_2X-g_3$ です．これは $\mathcal E_m$ の $z$ を $z-b$ に平行移動した曲線です．一般の $X$ に対して $B^3+27g_3=9X(B^2-3g_2)$ は三次方程式で，$Y$ を決めれば各 $B$ で $W$ も決まります．こうして種数2から種数1への3次被覆が得られます<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．</p>
+<h3>何が還元されるのでしょうか</h3>
+<p>式（21）を微分すると $dX/dB=BJ/(9D^2)$ ですから，</p>
+\[\boxed{\frac{dX}{Y}=\frac32\frac{B\,dB}{W}},\qquad
+\int_{p_0}^{p}\frac{B\,dB}{W}=\frac23\int_{\pi(p_0)}^{\pi(p)}\frac{dX}{Y}.\tag{22}\]
+<p>右辺の道は左辺の積分路を $\pi:(B,W)\mapsto(X,Y)$ で写したものです．種数2の曲線には独立な正則微分 $dB/W,\ B\,dB/W$ があります．式（22）がこの写像で還元したのは後者です．すべての超楕円積分がこの一つの楕円積分で書ける，という結論は出ません．</p>
+<aside><a href="https://adharam.github.io/note/c_neumann.html">C. Neumann 系</a>でも，二次元球面上の一般の運動を求める際に種数2の曲線が現れました．そこでは二つの Abel 積分から座標を復元する Jacobi の逆問題を考えました．今回は，バンド端が定める曲線から特定の積分を取り出し，より低い種数の曲線に移しました．種数が同じというだけで，二つの問題の曲線を同一視することはできません．</aside>
+<h3>再び球面へ</h3>
+<p>球面上では $\ell$ を一つ増やすと，独立な球面調和関数が二つ増えます．同じ $m$ で Lamé ポテンシャルの次数を一つ増やすと，開いたギャップが一つ増え，その両端に当たる二つの値が増えます．スペクトル曲線の種数も一つ増えます．その間，波形を表示する楕円関数の周期格子は変わりません．</p>
+<p>この数え方を結びつけたのが Lamé 方程式です．球面の滑らかさが選んだ解を，一周期の並進に対して調べるとバンド端が分かり，KdV の時間発展に対して調べると，そのバンド構造が保存されることが分かります．</p>
+</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">$p$ 軌道の場合，$x_1,x_2,x_3$ は方向余弦です．実際の軌道には動径関数と規格化定数が掛かります．$x_1$ と $x_2$ の複素線形結合 $x_1\pm i x_2$ が，第3成分の固有関数になります． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li><li id="note2">各八分球で符号を選びます．座標面を越える際には元の $x_i$ が滑らかになるように符号をつなぎます．同じ仕組みが後で楕円関数の符号反転に現れます． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li><li id="note3">この計算は $t'\ne0$ の区間で行い，折り返し点へは解を連続的に延長します．$e_2&lt;t&lt;e_3$ では $A&lt;0$ なので，二つ目の球面座標を同じ実軸上に置くことはできません．以下の実周期問題には第一の区間を使います． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li><li id="note4">三つの根は小さい順に並べています．Weierstrass 関数の文献では最大の根を $e_1$ とする流儀もあります．半周期では $\wp'=0$ であり，この選択では最小の根から中央の根へ向かいます． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li><li id="note5">$q$ と $q+2\pi/T$ は並進の固有値が同じなので，通常 $-\pi/T\le q\le\pi/T$ を第一 Brillouin ゾーンに選びます．長さの単位を $a$ とすれば，物理的な格子周期は $aT$，エネルギー単位は $\hbar^2/(2M a^2)$ です．$M$ は粒子の質量です． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li><li id="note6">有限の結晶や界面では，片側へ減衰する解にも意味があります．ここで扱うのは無限に続く実周期ポテンシャルの全直線上のスペクトルです．Bloch 波は一般に全直線上で二乗可積分ではありません． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li><li id="note7">最下端より下の半直線はギャップ数に含めません．ゾーンに折り返した分散曲線は高エネルギーまで無数に続きます．隣接するバンドが接していると，スペクトルの連結成分としては一つにまとまります． <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li><li id="note8">各平方根は定数倍を除いて $\mathrm{sn},\mathrm{cn},\mathrm{dn}$ のいずれかです．有限特異点の指数が $0,1/2$ なので，平方根をくくった後に単純極は残りません．$\ell=2p$ なら次元は $(p+1)+3p$，$\ell=2p+1$ なら $3(p+1)+p$ です． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li><li id="note9">$\mathrm{sn}^2=1-\mathrm{cn}^2$ ですから，定数を加えた cnoidal wave です．この符号規約と背景値では速度は負です．$m\to1$ で $T\to\infty$，$U\to2-2\,\mathrm{sech}^2x$ となり，第一バンドは $E=1$ に縮みます． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li><li id="note10">積分路上の零点では式（18）の見かけの特異性に注意し，局所解を解析接続します．乗数には平方根の符号も含めます．二解の Wronskian の二乗は $-4R$ です． <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li><li id="note11">Riemann–Hurwitz の公式を球面の二重被覆に使うと，単純分岐点が $b$ 個の場合 $2g-2=-4+b$ です．閉じたギャップでは $\Delta^2-4$ の二重零点が生じますが，平方根の二枚はそこで入れ替わりません． <a href="#note-ref11" aria-label="注11の本文に戻る">↩</a></li><li id="note12">この方法では，次数1の Lamé 方程式の解とその微分を，楕円関数の係数と指数因子を用いて組み合わせます．指数因子も Bloch 乗数に寄与するため，次数1の波数に変数を代入するだけでは一般に足りません． <a href="#note-ref12" aria-label="注12の本文に戻る">↩</a></li><li id="note13">分母の消える点では射影的に完備化した滑らかな曲線上で写像を延長します．曲線が同型なら種数は等しいはずです．ここでは一般の一点の上に三点があり，逆写像は一価ではありません． <a href="#note-ref13" aria-label="注13の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>参考文献</h2><ol><li id="r1">H. Volkmer, <i>Lamé Functions</i>, NIST Digital Library of Mathematical Functions, Ch. 29．<a href="https://dlmf.nist.gov/29.2">§29.2 Differential Equations</a>，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>． <a href="#c1-1">↩1</a> <a href="#c1-2">↩2</a></li><li id="r2">F. M. Arscott, <i>Periodic Differential Equations: An Introduction to Mathieu, Lamé, and Allied Functions</i>, Pergamon Press, 1964．第VII章 <i>Hill’s Equation</i>（141–152頁），第IX章 <i>Lamé’s Equation</i>（191–236頁）．<a href="https://www.sciencedirect.com/book/9780080099842/periodic-differential-equations">出版社の目次</a>． <a href="#c2-1">↩1</a> <a href="#c2-2">↩2</a></li><li id="r3">C. Kittel, <i>Introduction to Solid State Physics</i>, 8th ed., Wiley, Ch. 7, Energy Bands．<a href="https://www.wiley.com/en-br/shop/general-physics/kittel%27s-introduction-to-solid-state-physics-global-edition-8th-edition-p-9781119456209">Wiley（Global Edition）</a>． <a href="#c3-1">↩1</a> <a href="#c3-2">↩2</a> <a href="#c3-3">↩3</a></li><li id="r4">M. S. P. Eastham, <i>The Spectral Theory of Periodic Differential Equations</i>, Scottish Academic Press, 1973．<a href="https://books.google.com/books?id=LUHvAAAAMAAJ">書誌</a>．B. M. Brown, M. S. P. Eastham and K. M. Schmidt, <i>Periodic Differential Operators</i>, Birkhäuser, 2013．<a href="https://doi.org/10.1007/978-3-0348-0528-5">DOI</a>． <a href="#c4-1">↩1</a> <a href="#c4-2">↩2</a></li><li id="r5">E. L. Ince, <i>The Periodic Lamé Functions</i>, Proc. Roy. Soc. Edinburgh <b>60</b> (1940), 47–63．<a href="https://doi.org/10.1017/S0370164600020058">DOI</a>． <a href="#c5-1">↩</a></li><li id="r6">E. L. Ince, <i>Further Investigations into the Periodic Lamé Functions</i>, Proc. Roy. Soc. Edinburgh <b>60</b> (1940)．<a href="https://doi.org/10.1017/S0370164600020071">DOI</a>． <a href="#c6-1">↩</a></li><li id="r7">W. A. Haese-Hill, M. A. Hallnäs and A. P. Veselov, <i>On the Spectra of Real and Complex Lamé Operators</i>, SIGMA <b>13</b> (2017), 049, Theorem 2.1．<a href="https://doi.org/10.3842/SIGMA.2017.049">DOI</a>． <a href="#c7-1">↩</a></li><li id="r8">R. S. Maier, <i>Lamé polynomials, hyperelliptic reductions and Lamé band structure</i>, Phil. Trans. R. Soc. A <b>366</b> (2008), 1115–1153．<a href="https://doi.org/10.1098/rsta.2007.2063">DOI</a>　<a href="https://arxiv.org/abs/math-ph/0309005">arXiv</a>． <a href="#c8-1">↩1</a> <a href="#c8-2">↩2</a> <a href="#c8-3">↩3</a> <a href="#c8-4">↩4</a> <a href="#c8-5">↩5</a> <a href="#c8-6">↩6</a></li><li id="r9">P. D. Lax, <i>Integrals of nonlinear equations of evolution and solitary waves</i>, Comm. Pure Appl. Math. <b>21</b> (1968), 467–490．<a href="https://doi.org/10.1002/cpa.3160210503">DOI</a>． <a href="#c9-1">↩</a></li><li id="r10">F. Gesztesy and R. Weikard, <i>Elliptic Algebro-Geometric Solutions of the KdV and AKNS Hierarchies — An Analytic Approach</i>．<a href="https://arxiv.org/abs/solv-int/9809005">arXiv:solv-int/9809005</a>． <a href="#c10-1">↩1</a> <a href="#c10-2">↩2</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>初稿を作成しました．</dd></dl></section></main>
+<footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
