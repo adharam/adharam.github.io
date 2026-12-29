@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Clifford 代数を用いた高次 Hopf fibration の構成 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Clifford 代数を用いた高次 Hopf fibration の構成</h1><p class="subtitle">—— 四元数行列から $S^3\hookrightarrow S^7\to S^4$ へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2024-05-26">2024年5月26日</time><br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p><p>水素原子の問題を四次元の等方調和振動子に移すと，空間の次元が一つ増えます．増えた一つの自由度は，元の三次元空間の一点に，円周上のどの点を対応させるかという自由度です．では，五次元の Kepler 問題を八次元の振動子に移すとき，増えた三つの自由度はどのような空間を作るでしょうか．</p>
+<p>本稿では，四元数を成分とする二行二列の行列を使って，この空間が三次元球面 $S^3$ になることを確かめます．手掛かりは，Clifford 代数の16個の基底のうち，10個が回転を生み出し，5個が回転される空間の座標軸を与えることです．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　Hopf 写像</a><a href="#ch2">2　四元数</a><a href="#ch3">3　Clifford 代数</a><a href="#ch4">4　Sp(2)</a><a href="#ch5">5　七次元球面</a><a href="#ch6">6　四次元球面</a><a href="#ch7">7　束の構成</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">円から三次元球面へ</a></li><li><a href="#ch2">四元数と四元数行列</a></li><li><a href="#ch3">Clifford 代数を四元数行列で表す</a></li><li><a href="#ch4">コンパクトシンプレクティック群と10個の生成元</a></li><li><a href="#ch5">単位行ベクトルから七次元球面を得る</a></li><li><a href="#ch6">五次元空間とその単位球面への作用</a></li><li><a href="#ch7">高次 Hopf 写像とファイバーの構成</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>円から三次元球面へ</h2><p>$a^2+b^2+c^2+d^2=1$ とします．通常の Hopf 写像<a id="c1" href="#r1">[1]</a><a id="c2" href="#r2">[2]</a>は，座標の取り方を一つ選ぶと</p>
+
+\[ h(a,b,c,d)=\bigl(a^2+b^2-c^2-d^2,\ 2(ad+bc),\ 2(bd-ac)\bigr) \]
+<p>と書けます．$z=a+ib,\ w=c-id$ と置くと，後ろの二成分は $2z\bar w$ の虚部と，実部に負号を付けたもの，すなわち $(2\operatorname{Im}(z\bar w),-2\operatorname{Re}(z\bar w))$ です．従って，$z,w$ に同じ位相 $e^{i\alpha}$ を掛けても像は変わりません．この円周が一点の逆像，すなわちファイバー<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>です．</p>
+<p>この構造は Kustaanheimo–Stiefel（KS）変換<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup><a id="c3" href="#r3">[3]</a>にも，二準位系の純粋状態を表す Bloch 球面<a id="c4" href="#r4">[4]</a>にも現れます．後者では，規格化した二成分の状態ベクトルが全体位相を除いて一つの物理状態を定めます．</p>
+<p>実数，複素数，四元数，八元数から得られる古典的な Hopf 束を順に並べます．左からファイバー，全空間，底空間<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>です．</p>
+
+\[ \begin{aligned} S^0&amp;\hookrightarrow S^1\to S^1,\\ S^1&amp;\hookrightarrow S^3\to S^2,\\ S^3&amp;\hookrightarrow S^7\to S^4,\\ S^7&amp;\hookrightarrow S^{15}\to S^8. \end{aligned} \]
+<p>三行目が本稿の主題です．五次元 Kepler 系と八次元振動子を結ぶ Hurwitz 変換<a id="c5" href="#r5">[5]</a>や，二つの量子ビットのエンタングルメントを幾何学的に捉える研究<a id="c6" href="#r6">[6]</a>で使われます．なお，同じ $S^4$ を底空間，$S^3$ をファイバーとする束でも，全空間がエキゾチック球面<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>になる例を Milnor が発見しました<a id="c7" href="#r7">[7]</a>．</p>
+</section><section id="ch2"><h2><span>第2章</span>四元数と四元数行列</h2><p>四元数 $a=a_0+a_1i+a_2j+a_3k$ の係数は実数です．$1$ を単位元とし，</p>
+
+\[ i^2=j^2=k^2=-1,\qquad ij=k,\quad jk=i,\quad ki=j \]
+<p>と定めます．異なる虚数単位の順を交換すると符号が変わります．例えば $ji=-k$ です．四元数全体 $\mathbb H$ は実四次元の結合的な代数です．</p>
+<p>虚部を $\vec a=(a_1,a_2,a_3)$ と書き，$a$ を $(a_0,\vec a)$ と同一視します．積を展開して実部と虚部に分けると，</p>
+
+\[ ab=(a_0b_0-\vec a\cdot\vec b,\ a_0\vec b+b_0\vec a+\vec a\times\vec b). \]
+<p>積の順序を入れ替えたときに変わるのは外積の符号です．この違いが最後に Hopf 写像の成分を計算するときに効いてきます．</p>
+<p>共役を $a^*=(a_0,-\vec a)$ とすると，$(ab)^*=b^*a^*$ です．従って</p>
+
+\[ |a|^2=aa^*=a^*a=a_0^2+|\vec a|^2,\qquad |ab|^2=abb^*a^*=|a|^2|b|^2 . \]
+<p>$a\ne0$ なら $a^{-1}=a^*/|a|^2$ は左右どちらから掛けても積が1になる逆元です．</p>
+<h3>行列の随伴</h3><p>四元数を成分とする $n$ 次正方行列の代数を $\mathbb H(n)$ と書きます．実次元は $4n^2$ です．随伴行列を $(M^\dagger)_{ij}=(M_{ji})^*$ と定めると，$(AB)^\dagger=B^\dagger A^\dagger$ が成り立ちます．</p>
+<p>$M^\dagger=M$ のとき自己随伴，$M^\dagger=-M$ のとき反自己随伴<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>と呼びます．対角成分は前者では実数，後者では純虚四元数です．</p>
+</section><section id="ch3"><h2><span>第3章</span>Clifford 代数を四元数行列で表す</h2><p>$n=p+q$ として，$\mathbb R^{p,q}$ に双線形形式 $g=\operatorname{diag}(I_p,-I_q)$ を入れます．実 Clifford 代数 $\mathrm{Cl}_{p,q}$ は，単位元と $n$ 個の生成元に次の関係式<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>を課して得られる結合代数です<a id="c8" href="#r8">[8]</a>．</p>
+
+\[ e_i e_j+e_j e_i=-2g_{ij}1 . \]
+<p>異なる添字は交換でき，同じ添字が二つ並べば実数に置き換えられます．交換のたびに負号が付きます．基底は $1$ と $e_{i_1}\cdots e_{i_r}$（$1\le i_1<\cdots<i_r\le n$）で，因子の数 $r$ をグレードと呼びます．実次元は $\sum_{r=0}^n\binom nr=2^n$ です．例えば $\mathrm{Cl}_{2,0}$ の基底 $1,e_1,e_2,e_1e_2$ はそのまま $1,i,j,k$ に対応します．</p>
+<h3>四つの生成元から16個の基底を作る</h3><p>$(u_1,u_2,u_3)=(i,j,k)$ と置き，$e_0=I_2$ とします．</p>
+
+\[ e_r=\begin{pmatrix}0&amp;-u_r\\-u_r&amp;0\end{pmatrix}\quad(1\le r\le3),\qquad e_4=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}. \]
+<p>例えば $e_1e_2=\operatorname{diag}(k,k)=-e_2e_1$ です．また $e_4e_1=\operatorname{diag}(i,-i)=-e_1e_4$ です．どの生成元も二乗が $-I_2$ なので，確かに $\mathrm{Cl}_{4,0}$ の関係式を満たします．</p>
+<p>$(r,s,t)$ を $(1,2,3),(2,3,1),(3,1,2)$ の順に走らせると，残りの積もまとめて書けます．</p>
+
+\[ \begin{aligned}
+e_se_t&amp;=\begin{pmatrix}u_r&amp;0\\0&amp;u_r\end{pmatrix},&amp; e_4e_r&amp;=\begin{pmatrix}u_r&amp;0\\0&amp;-u_r\end{pmatrix},\\
+e_4e_se_t&amp;=\begin{pmatrix}0&amp;-u_r\\u_r&amp;0\end{pmatrix},&amp; e_1e_2e_3&amp;=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\\
+e_1e_2e_3e_4&amp;=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}.
+\end{aligned} \]
+<p>例えば $(e_2e_3+e_4e_1)/2$ は左上だけが $i$ で，他は零です．差をとれば右下だけに $i$ が残ります．同じように，対角成分には $I_2$ と四重積，非対角成分には一重積と三重積の和と差を使えば，各位置に $1,i,j,k$ を独立に置けます．従って16個の行列は実16次元の $\mathbb H(2)$ を張り，</p>
+
+\[ \boxed{\mathrm{Cl}_{4,0}\simeq\mathbb H(2)} \]
+<p>が実代数の同型として得られます．</p>
+</section><section id="ch4"><h2><span>第4章</span>コンパクトシンプレクティック群と10個の生成元</h2><p>四元数の列ベクトルの内積 $v^\dagger w$ を保つ行列全体を，コンパクトシンプレクティック群<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup><a id="c9" href="#r9">[9]</a>と呼びます．</p>
+
+\[ \mathrm{Sp}(n)=U(n,\mathbb H)=\{M\in\mathbb H(n)\mid M^\dagger M=I_n\}. \]
+<p>特に $\mathrm{Sp}(1)$ は単位四元数の群で，多様体として $S^3$，群として $SU(2)$ と同型です．</p>
+<p>$M(0)=I_n$ を満たす群内の曲線に沿って $M^\dagger M=I_n$ を微分すると，$A=M'(0)$ は $A^\dagger+A=0$ を満たします．逆に，この条件の下で $(e^{tA})^\dagger e^{tA}=e^{-tA}e^{tA}=I_n$ です．従って単位元での接空間，すなわち Lie 代数<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>は</p>
+
+\[ \mathfrak{sp}(n)=\{A\in\mathbb H(n)\mid A^\dagger=-A\}. \]
+<p>$n=2$ なら二つの対角成分に各3個，非対角成分に合わせて4個，計10個の実パラメータがあります．これに対応する Clifford 代数の基底はどれでしょうか．</p>
+<p>各 $e_i$ の随伴で負号が一つずつ付き，さらに因子の順序を戻すには $r(r-1)/2$ 回の交換が必要です．異なる添字の積 $E$ に対して</p>
+
+\[ E^\dagger=(-1)^{r(r+1)/2}E . \]
+<p>従ってグレード1の4個とグレード2の6個が $\mathfrak{sp}(2)$ の基底です．残る6個のうち，単位行列を除いた5個の役割を<a href="#ch6">第6章</a>で調べます．</p>
+</section><section id="ch5"><h2><span>第5章</span>単位行ベクトルから七次元球面を得る</h2><p>$g\in\mathrm{Sp}(2)$ の第2行を $(b^*,a^*)$ と書きます．$gg^\dagger=I_2$ から $|a|^2+|b|^2=1$ です．四元数二つは実数八つに相当するので，組 $(a,b)$ は $S^7$ 上にあります．</p>
+<p>逆に，任意の $(a,b)\in S^7$ を指定して第1行 $(x,y)$ を補うには，</p>
+
+\[ xb+ya=0,\qquad |x|^2+|y|^2=1 \]
+<p>を解けば十分です．$a\ne0$ なら $x=a$ と選べば $y=-aba^{-1}$ で，$|y|=|b|$ です．$a=0$ なら $(x,y)=(0,-b)$ が使えます．原稿の記法では</p>
+
+\[ u(a,b)=\begin{cases}aba^{-1}b^{-1}&amp;a\ne0,\ b\ne0,\\1&amp;a=0\ \text{または}\ b=0,\end{cases}\qquad
+g_0=\begin{pmatrix}a&amp;-u(a,b)b\\b^*&amp;a^*\end{pmatrix}. \]
+<h3>第1行の選び方を忘れる</h3><p>同じ第2行をもつ $g$ と $g_0$ について，$gg_0^\dagger$ の第2行は $(0,1)$ です．ユニタリ性から $gg_0^\dagger=\operatorname{diag}(h,1)$，$|h|=1$ となります．従って第1行の自由度は左から掛ける単位四元数一つです．</p>
+
+\[ H=\{\operatorname{diag}(h,1)\mid h\in\mathrm{Sp}(1)\},\qquad H\backslash\mathrm{Sp}(2)\simeq S^7 . \]
+<p>この同一視は微分同相<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>です．逆行列をとれば通常の表記 $\mathrm{Sp}(2)/H$ にも移れます．</p>
+<p>ここで忘れたのは行列の第1行です．このあと $S^7$ から $S^4$ に移るときには，残した第2行にも別の自由度が現れます．</p>
+</section><section id="ch6"><h2><span>第6章</span>五次元空間とその単位球面への作用</h2><p>自己随伴行列のうちトレースが零のものを集めます．</p>
+
+\[ Z=\{X\in\mathbb H(2)\mid X^\dagger=X,\ \operatorname{Tr}X=0\},\qquad
+X(q,t)=\begin{pmatrix}-t&amp;q\\q^*&amp;t\end{pmatrix}. \]
+<p>$t$ は実数，$q=x_4+x_1i+x_2j+x_3k$ は四元数なので，$Z$ は実五次元です．$t=x_5$ として $X=\sum_{\nu=1}^5 x_\nu f_\nu$ と書くと，<a href="#ch3">第3章の積</a>から</p>
+
+\[ \begin{aligned}
+f_1&amp;=-e_4e_2e_3,\quad f_2=-e_4e_3e_1,\quad f_3=-e_4e_1e_2,\\
+f_4&amp;=e_1e_2e_3,\qquad f_5=-e_1e_2e_3e_4 .
+\end{aligned} \]
+<p>例えば $e_4e_1e_2$ の右上は $-k$ ですから，$f_3$ の右上を $k$ にするには負号が必要です．行列を二乗すると右上の成分は $-tq+qt=0$ となり，</p>
+
+\[ X^2=(|q|^2+t^2)I_2=|X|^2 I_2 . \]
+<p>従って $S^4$ は $Z$ の中で $X^2=I_2$ を満たす行列全体です．</p>
+<h3>四元数行列のトレースに注意する</h3><p>$g\in\mathrm{Sp}(2)$ に対して $\phi_g(X)=g^\dagger Xg$ と置きます．これは自己随伴性を保ちます．四元数では $ij\ne ji$ なので，トレースの巡回性をそのまま使うことはできません．しかし<a href="#ch2">四元数の積の実部</a>は順序によらず，$\operatorname{Re}\operatorname{Tr}(AB)=\operatorname{Re}\operatorname{Tr}(BA)$ です．自己随伴行列のトレースは実数なので，</p>
+
+\[ \operatorname{Tr}(g^\dagger Xg)=\operatorname{Re}\operatorname{Tr}(Xgg^\dagger)=\operatorname{Tr}X . \]
+<p>さらに $(g^\dagger Xg)^2=g^\dagger X^2g=|X|^2I_2$ です．従って $\phi_g$ は $Z$ の直交変換であり，$\mathrm{Sp}(2)$ の連結性から行列式は $+1$ です．合成の順序は $\phi_g(\phi_h(X))=\phi_{hg}(X)$ なので右作用<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>になります．</p>
+</section><section id="ch7"><h2><span>第7章</span>高次 Hopf 写像とファイバーの構成</h2><p>単位行列の第2列を $v=(0,1)^T$ と書けば，$f_5=2vv^\dagger-I_2$ です．従って $g^\dagger v=(b,a)^T$ を代入するだけで，</p>
+
+\[ \begin{aligned}
+\phi_g(f_5)&amp;=2(g^\dagger v)(g^\dagger v)^\dagger-I_2\\
+&amp;=\begin{pmatrix}|b|^2-|a|^2&amp;2ba^*\\2ab^*&amp;|a|^2-|b|^2\end{pmatrix}.
+\end{aligned} \]
+<p>第1行が消えました．こうして $S^7$ の点 $(a,b)$ だけから $S^4$ の点 $(q,t)$ が決まります．</p>
+
+\[ \boxed{\Psi(a,b)=(2ba^*,\,|a|^2-|b|^2)} \]
+<p>実際，$4|b|^2|a|^2+(|a|^2-|b|^2)^2=(|a|^2+|b|^2)^2=1$ です．球面の外ではこの恒等式が，八次元での半径の二乗が五次元での半径になることを示しています．</p>
+<h3>球面座標で全射性を見る</h3><p>積 $ba^*$ を展開すると，</p>
+
+\[ \begin{aligned}
+(x_1,x_2,x_3)&amp;=2(\vec a\times\vec b+a_0\vec b-b_0\vec a),\\
+x_4&amp;=2(a_0b_0+\vec a\cdot\vec b),\quad x_5=|a|^2-|b|^2 .
+\end{aligned} \]
+<p>実は $a_0=b_0=0$ に限っても球面全体を覆えます．$|\vec a|=\cos(\theta_0/2)$，$|\vec b|=\sin(\theta_0/2)$ とし，二つのベクトルのなす角を $\theta_1$，外積の方向を $\boldsymbol n$ とすると，</p>
+
+\[ \begin{aligned}
+\boldsymbol n&amp;=(\sin\theta_2\sin\theta_3,\sin\theta_2\cos\theta_3,\cos\theta_2),\\
+(x_1,x_2,x_3)&amp;=\sin\theta_0\sin\theta_1\,\boldsymbol n,\\
+x_4&amp;=\sin\theta_0\cos\theta_1,\qquad x_5=\cos\theta_0 .
+\end{aligned} \]
+<p>ここで $0\le\theta_0,\theta_1,\theta_2\le\pi$，$0\le\theta_3<2\pi$ です．逆に，任意の $\boldsymbol n$ に垂直な単位ベクトル $\boldsymbol u$ を選び，$\boldsymbol w=\boldsymbol n\times\boldsymbol u$ と置きます．</p>
+
+\[ \vec a=\cos(\theta_0/2)\boldsymbol u,\qquad
+\vec b=\sin(\theta_0/2)(\cos\theta_1\,\boldsymbol u+\sin\theta_1\,\boldsymbol w) . \]
+<p>$\boldsymbol u\times\boldsymbol w=\boldsymbol n$ なので，指定した点が得られます．外積が零なら $\boldsymbol n$ は任意です．これで $\Psi$ の全射性と $\mathrm{Sp}(2)$ の作用の推移性がわかりました．</p>
+<h3>同じ点に移る組をすべて求める</h3><p>単位四元数 $h$ を右から同時に掛けても $(bh)(ah)^*=bhh^*a^*=ba^*$ です．逆に像が等しければ</p>
+
+\[ |a|^2=|a'|^2=(1+t)/2,\quad |b|^2=|b'|^2=(1-t)/2,\quad ba^*=b'a'^* . \]
+<p>$a\ne0$ なら $h=a^{-1}a'$ は単位四元数で，$b'=ba^*a'/|a|^2=bh$ です．$a=0$ なら $a'=0$，$|b|=|b'|=1$ なので $h=b^{-1}b'$ とすれば十分です．いずれも $h$ は一意です．従って</p>
+
+\[ \Psi^{-1}(\Psi(a,b))=\{(ah,bh)\mid h\in\mathrm{Sp}(1)\}\simeq S^3 . \]
+<h3>二つの局所切断で束を確かめる</h3><p>各点の逆像を求めたところで，近くの点のファイバーを滑らかに並べられるかを確かめます．北極を含む $U_N=\{t>-1\}$ では $a$ を正の実数に，南極を含む $U_S=\{t<1\}$ では $b$ を正の実数に選びます．$A=\sqrt{(1+t)/2}$，$B=\sqrt{(1-t)/2}$ と置くと，局所切断<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>は</p>
+
+\[ s_N(q,t)=\left(A,\frac{q}{2A}\right),\qquad
+s_S(q,t)=\left(\frac{q^*}{2B},B\right). \]
+<p>$|q|^2=1-t^2=4A^2B^2$ より，どちらも長さ1で，$\Psi$ に代入すると $(q,t)$ に戻ります．各領域で $(x,h)\mapsto s_{N,S}(x)h$ は $U_{N,S}\times S^3$ から $\Psi^{-1}(U_{N,S})$ への微分同相です．逆写像の第2成分は北側で $a/A$，南側で $b/B$ と滑らかに書けます．</p>
+<p>重なりでは $s_S(q,t)=s_N(q,t)\,q^*/|q|$ です．ここで右辺は切断の値に単位四元数を右から掛ける意味です．これで局所的に直積となることまで確かめられました．</p>
+
+\[ \boxed{S^3\hookrightarrow S^7\xrightarrow{\ \Psi\ }S^4} \]
+<p>複素数の場合に忘れた共通の位相は，四元数の場合には共通の右因子 $h$ になりました．この右因子を同一視した空間は四元数射影直線 $\mathbb H P^1$ です．上の二つの切断は，$\mathbb H P^1\simeq S^4$ という同一視を具体的な座標で与えています．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="note1">$z\ne0$ なら像から $|z|$ と $z\bar w$ が決まるので，$z$ の位相を選ぶと $w$ も決まります．$z=0$ なら $|w|=1$ で，$w$ の位相だけが自由です． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2">二次写像を球面の外まで延ばすと，像の原点からの距離は $a^2+b^2+c^2+d^2$ です．原点では円が一点につぶれます．量子力学で三次元の波動関数を引き戻すと，円周方向に一定という条件が付きます． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
+<li id="note3">実次元 $m$ のノルム付き実除法代数で，二つの元の組に規格化条件を一つ課すと $S^{2m-1}$ になります．$S^0$ は二点です．八元数の積には結合律がないので，最後の行では単位八元数を群として扱えません． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
+<li id="note4">標準的な球面と同相でありながら微分同相ではない滑らかな多様体です．局所的に同じ直積に見えても，その貼り合わせ方によって全空間の微分構造が変わり得ます． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li>
+<li id="note5">原稿での「自己双対」「反自己双対」に相当します．複素行列のエルミート行列と反エルミート行列，実行列の対称行列と反対称行列に対応します． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li>
+<li id="note6">符号の規約は文献によって異なります．本稿では正の長さの単位ベクトルの二乗が $-1$ です．反対の規約を使う文献とは $p,q$ を交換して読み比べてください． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li>
+<li id="note7">$\mathbb H^n$ を複素 $2n$ 次元空間とみると，この群は $U(2n)$ の中で $J=\left(\begin{smallmatrix}0&I_n\\-I_n&0\end{smallmatrix}\right)$ に対して $M^TJM=J$ を満たす群として表せます．これが名称の由来です．実シンプレクティック群 $\mathrm{Sp}(2n,\mathbb R)$ とは Lie 代数の複素化が同じです． <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li>
+<li id="note8">反自己随伴な $A,B$ について $[A,B]^\dagger=B^\dagger A^\dagger-A^\dagger B^\dagger=-[A,B]$ なので交換子で閉じています．さらに $\mathrm{Sp}(n)$ はコンパクト連結なので，各元はある Lie 代数の元の指数で表されます． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li>
+<li id="note9">上の $g_0$ は全域で滑らかに選んだ代表元とは限りません．$a\ne0$ では第1行に $(a,-aba^{-1})$，$b\ne0$ では $(bab^{-1},-b)$ を使えば，それぞれ滑らかです．各領域で商への逆写像が滑らかに書けます． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li>
+<li id="note10">$X\cdot g=\phi_g(X)$ と書けば $(X\cdot h)\cdot g=X\cdot(hg)$ です．ある一点を動かして球面全体が得られるとき，作用は推移的であるといいます． <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li>
+<li id="note11">射影 $\Psi$ に対して $\Psi(s(x))=x$ を満たす写像を切断といいます．底空間の一部だけで定義したものが局所切断です．ここではファイバーごとに基準点を一つ選ぶ操作です． <a href="#note-ref11" aria-label="注11の本文に戻る">↩</a></li>
+</ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1"><a href="https://en.wikipedia.org/wiki/Hopf_fibration">“Hopf fibration”, Wikipedia.</a> <a href="#c1" aria-label="文献1の引用箇所に戻る">↩</a></li>
+<li id="r2"><a href="https://arxiv.org/abs/2212.01642">D. W. Lyons, “An Elementary Introduction to the Hopf Fibration”, Mathematics Magazine, <b>76</b> (2003), 87–98.</a> <a href="#c2" aria-label="文献2の引用箇所に戻る">↩</a></li>
+<li id="r3"><a href="https://doi.org/10.1515/crll.1965.218.204">P. Kustaanheimo and E. Stiefel, “Perturbation theory of Kepler motion based on spinor regularization,” J. Reine Angew. Math. 218 (1965), 204–219.</a> <a href="#c3" aria-label="文献3の引用箇所に戻る">↩</a></li>
+<li id="r4"><a href="https://en.wikipedia.org/wiki/Bloch_sphere">“Bloch sphere”, Wikipedia</a> <a href="#c4" aria-label="文献4の引用箇所に戻る">↩</a></li>
+<li id="r5"><a href="https://arxiv.org/abs/1109.4672v4">I. Marquette, “Generalized five-dimensional Kepler system, Yang-Coulomb monopole, and Hurwitz transformation.”, J. Math. Phys., <b>53</b> (2012), 022103.</a> <a href="#c5" aria-label="文献5の引用箇所に戻る">↩</a></li>
+<li id="r6"><a href="https://arxiv.org/abs/quant-ph/0108137v1">R. Mosseri, and R. Dandoloff, “Geometry of entangled states, Bloch spheres and Hopf fibrations.” J. Phys. A: Math. Gen., <b>34</b> (2001), 10243.</a> <a href="#c6" aria-label="文献6の引用箇所に戻る">↩</a></li>
+<li id="r7"><a href="https://doi.org/10.2307/1969983">J. Milnor, “On Manifolds Homeomorphic to the 7-Sphere,” Annals of Mathematics 64 (1956), 399–405.</a> <a href="#c7" aria-label="文献7の引用箇所に戻る">↩</a></li>
+<li id="r8"><a href="https://yhomma.w.waseda.jp/homma2/download/spin1.pdf">本間 泰史，『スピン幾何入門その1 クリフォード代数とスピン群』</a> <a href="#c8" aria-label="文献8の引用箇所に戻る">↩</a></li>
+<li id="r9"><a href="https://en.wikipedia.org/wiki/Symplectic_group">“Symplectic group”, Wikipedia.</a> <a href="#c9" aria-label="文献9の引用箇所に戻る">↩</a></li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>HTML版を公開しました．四元数行列の代表元と基底の符号，トレース保存の条件，球面座標の添字を修正し，局所切断による証明を加えました．</dd><dt><time datetime="2024-05-26">2024年5月26日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
