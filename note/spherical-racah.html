@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>球面調和関数の基底を変える —— Clebsch–Gordan 係数から Racah 多項式へ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.experiment{font:14px/1.75 system-ui;padding:1rem;border:1px solid #bad1d0;border-radius:8px;margin:2rem 0}.experiment h3{margin:0 0 .6em}.experiment summary{cursor:pointer;color:#006a70;font-weight:bold}.controls,.pair{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;align-items:center}.pair{text-align:center;justify-content:space-evenly}.pair>div{flex:1 1 220px;min-width:0}.experiment canvas{width:min(100%,224px);height:auto}.controls label{white-space:nowrap}.controls select,.controls input{font:inherit;padding:4px;accent-color:#006a70;vertical-align:middle}.bars>div{display:grid;grid-template-columns:3em 1fr 5em;align-items:center;text-align:right;gap:5px;font:12px/1.45 monospace}.bars i{height:11px;background:linear-gradient(90deg,#eff4f4 49.7%,#778 50%,#eff4f4 50.3%);position:relative}.bars b{position:absolute;inset-block:0}.experiment [aria-live]{background:var(--sand);padding:8px;font-variant-numeric:tabular-nums}#matrix{width:max-content;margin:auto;padding:5px}#matrix button{cursor:pointer;border:none;width:5.8em;padding:10px 0;margin:2px;font:13px monospace}#matrix button:focus-visible{box-shadow:inset 0 0 0 3px gold}#refs li{overflow-wrap:anywhere}#toc ol{list-style:none;padding:0}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+
+<h1>球面調和関数の基底を変える</h1><p class="subtitle">—— Clebsch–Gordan 係数から Racah 多項式へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月30日<br>公開日　2026年12月30日　｜　最終更新日　2026年12月30日</div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が主題と構成方針を指定し，生成AIを用いて本文の執筆，数式の整理，数値計算・作図プログラムの作成と HTML の整形を行いました．</p><p>同じ球面調和関数を別の軸から見たとき，展開係数はどう決まるのでしょうか．五つの $d$ 軌道のうち二つを使って，回転行列と直交多項式の両方からこの問いを考えます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">第1章　同じ角運動量に，いくつの基底があるか</a><a href="#ch2">第2章　量子化軸の回転と Wigner 行列</a><a href="#ch3">第3章　二つの角運動量と Hahn 多項式</a><a href="#ch4">第4章　三つの角運動量と再結合</a><a href="#ch5">第5章　Racah 多項式と二次格子</a><a href="#ch6">第6章　球面上で Racah 多項式を見つける</a><a href="#ch7">第7章　保存量の代数と Leonard 対</a><a href="#ch8">第8章　Rosochatius 系と三つの su(1,1)</a><a href="#ch9">第9章　極軸の間に現れる Lamé 関数</a><a href="#ch10">第10章　水素原子の球座標と放物線座標</a><a href="#ch11">付録A　Askey scheme の中での位置</a><a href="#ch12">付録B　数値計算と位相の規約</a><a href="#notes">脚注</a><a href="#refs">参考文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">第1章　同じ角運動量に，いくつの基底があるか</a></li><li><a href="#ch2">第2章　量子化軸の回転と Wigner 行列</a></li><li><a href="#ch3">第3章　二つの角運動量と Hahn 多項式</a></li><li><a href="#ch4">第4章　三つの角運動量と再結合</a></li><li><a href="#ch5">第5章　Racah 多項式と二次格子</a></li><li><a href="#ch6">第6章　球面上で Racah 多項式を見つける</a></li><li><a href="#ch7">第7章　保存量の代数と Leonard 対</a></li><li><a href="#ch8">第8章　Rosochatius 系と三つの su(1,1)</a></li><li><a href="#ch9">第9章　極軸の間に現れる Lamé 関数</a></li><li><a href="#ch10">第10章　水素原子の球座標と放物線座標</a></li><li><a href="#ch11">付録A　Askey scheme の中での位置</a></li><li><a href="#ch12">付録B　数値計算と位相の規約</a></li><li><a href="#notes">脚注</a></li><li><a href="#refs">参考文献</a></li><li><a href="#history">更新履歴</a></li></ol></nav><section id="ch1"><h2><span>第1章</span>同じ角運動量に，いくつの基底があるか</h2><p>水素原子の五つの実 $d$ 軌道から，どの座標の符号を反転しても変わらない二つを選びます．単位球面 $r^2=x^2+y^2+z^2=1$ 上で共通因子 $\sqrt{5/(16\pi)}$ を省くと，正規直交基底は<sup><a role="doc-noteref" id="nr1" href="#note1">注1</a></sup></p>
+$$Z_0=3z^2-r^2,\qquad Z_2=\sqrt3(x^2-y^2)$$
+<p>です．極軸を $x$ に取り直した $X_0=3x^2-r^2$，$X_2=\sqrt3(y^2-z^2)$ を同じ二つの関数で書くと，</p>
+$$\binom{X_0}{X_2}=\begin{pmatrix}-1/2&\sqrt3/2\\-\sqrt3/2&-1/2\end{pmatrix}\binom{Z_0}{Z_2}.\tag{1}$$
+<p>第一行を展開すれば $2x^2-y^2-z^2$ です．従って $Z_0$ の状態で $L_x^2$ を測ると，$0$ が確率 $1/4$，$4$ が確率 $3/4$ で得られます<sup><a role="doc-noteref" id="nr2" href="#note2">注2</a></sup>．残る三つ $xy,yz,zx$ は反射の偶奇が異なるため混ざりません．</p>
+<p><a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>に戻り，$\hbar=1$ とし，エネルギーの共通因子を除きます．</p>
+$$H=-\Delta_{S^2}=\boldsymbol L^2,\quad \mathcal H_\ell=\ker(H-\ell(\ell+1)),\quad \dim\mathcal H_\ell=2\ell+1.$$
+<p>$H$ だけでは基底が決まりません．通常は $L_z$ を同時に対角化します．式（1）では $L_z^2$ と座標反射を選びました<sup><a role="doc-noteref" id="nr3" href="#note3">注3</a></sup>．</p></section>
+<section id="ch2"><h2><span>第2章</span>量子化軸の回転と Wigner 行列</h2><p>$y$ 軸まわりに状態を回転します<sup><a role="doc-noteref" id="nr4" href="#note4">注4</a></sup>．$U_y=e^{-i\beta L_y}$ とおくと，</p>
+$$U_yY_\ell^m=\sum_{p=-\ell}^{\ell}Y_\ell^p\,d^\ell_{pm}(\beta),\qquad d^\ell_{pm}=\langle\ell p|U_y|\ell m\rangle.$$
+<p>前後に $z$ 軸まわりの回転を加えると $D^\ell_{pm}=e^{-ip\alpha}d^\ell_{pm}(\beta)e^{-im\gamma}$ です．$p\ge |m|$ の範囲では <a class="cite" id="cite1-2" href="#ref1">[1]</a></p>
+$$d^\ell_{pm}=(-1)^{p-m}\sqrt{\frac{(\ell+p)!(\ell-p)!}{(\ell+m)!(\ell-m)!}}(\sin\tfrac\beta2)^{p-m}(\cos\tfrac\beta2)^{p+m}P_{\ell-p}^{(p-m,p+m)}(\cos\beta).$$
+<p>$P_n^{(a,b)}$ は Jacobi 多項式です<sup><a role="doc-noteref" id="nr5" href="#note5">注5</a></sup>．例えば $d^2_{00}(\pi/2)=P_2(0)=-1/2$ で，式（1）の左上が再現されます．ただし複素基底では残る確率が $p=\pm2$ に分かれます．</p>
+<div class="experiment" id="lab1"><h3>数値実験1　量子化軸を回す</h3><details open><summary>図の操作説明と意味</summary>角度を 0° から 90° に動かします．球面は回転後の確率密度（濃いほど大），棒は元の複素基底での実係数です．棒の長さを二乗したものが確率です．ℓ=2，m=0 で p=±2 に注目してください．</details><div class="controls"><label>ℓ <select id="l1"></select></label><label>m <select id="mag"></select></label><label>β <input type="range" id="ang" min="0" max="180" value="90"></label></div><div id="out1" aria-live="polite"></div><div class="pair"><div><canvas id="rot" width="224" height="224" aria-label="回転後の |Y|²"></canvas><br>回転後の |Y|²</div><div>p　／　Wigner d<div class="bars" id="bar1"></div></div></div></div></section>
+<section id="ch3"><h2><span>第3章</span>二つの角運動量と Hahn 多項式</h2><p>$\boldsymbol J=\boldsymbol J_1+\boldsymbol J_2$ とし，$M=m_1+m_2$ を固定します．積基底と合成基底を結ぶ係数<sup><a role="doc-noteref" id="nr6" href="#note6">注6</a></sup>が Clebsch–Gordan 係数です <a class="cite" id="cite1-3" href="#ref1">[1]</a>．</p>
+$$|JM\rangle=\sum_{m_1+m_2=M} C^{JM}_{j_1m_1,j_2m_2}|j_1m_1\rangle|j_2m_2\rangle.$$
+<p>多項式が現れる理由を $j_1=j_2=j$，$M=0$ で計算します．$N=2j$，$x=j+m_1$，展開係数を $c_x$ とおきます．</p>
+$$J^2=J_1^2+J_2^2+2J_{1z}J_{2z}+J_{1+}J_{2-}+J_{1-}J_{2+}.$$
+<p>最後の二項は $x$ を一つずつ動かします<sup><a role="doc-noteref" id="nr7" href="#note7">注7</a></sup>．$b_x=(N-x)(x+1)$ と書けば対角項も $b_x+b_{x-1}$ です．$c_x=(-1)^x f_x$ を代入すると</p>
+$$b_x(f_{x+1}-f_x)+b_{x-1}(f_{x-1}-f_x)=-J(J+1)f_x.\tag{2}$$
+<p>両端で外向きの係数が消えます．これは Hahn 多項式の差分方程式<sup><a role="doc-noteref" id="nr8" href="#note8">注8</a></sup>で，$f_0=1$ に取り直した解は <a class="cite" id="cite2-3" href="#ref2">[2]</a></p>
+$$Q_J(x;0,0,N)={}_3F_2\left(\begin{matrix}-J,J+1,-x\\1,-N\end{matrix};1\right).$$
+<p>$J=0$ は定数，$J=1$ は $1-2x/N$ です．$N=1$ なら交代符号を戻して規格化すると，一重項と三重項の $M=0$ 成分になります．</p></section>
+<section id="ch4"><h2><span>第4章</span>三つの角運動量と再結合</h2><p>三つの角運動量では，最初にどの二つを合成するかを選べます．全体の $J,M$ は固定して，</p>
+$$|a\rangle=|((j_1j_2)a,j_3)JM\rangle,\quad |b\rangle=|(j_1,(j_2j_3)b)JM\rangle$$
+<p>と書きます．$a,b$ はそれぞれ $J_{12}^2,J_{23}^2$ の固有値を指定します<sup><a role="doc-noteref" id="nr9" href="#note9">注9</a></sup>．積基底の完全性を挿入すると，実の標準位相で</p>
+$$\langle a|b\rangle=\sum_{m_1,m_2,m_3}C^{a\mu}_{j_1m_1,j_2m_2}C^{JM}_{a\mu,j_3m_3}C^{b\nu}_{j_2m_2,j_3m_3}C^{JM}_{j_1m_1,b\nu},$$
+<p>ただし $\mu=m_1+m_2,\ \nu=m_2+m_3$ です．これを Wigner の $6j$ 記号で表すと <a class="cite" id="cite1-4" href="#ref1">[1]</a><a class="cite" id="cite3-4" href="#ref3">[3]</a></p>
+$$\langle a|b\rangle=(-1)^{j_1+j_2+j_3+J}\sqrt{(2a+1)(2b+1)}\begin{Bmatrix}j_1&j_2&a\\j_3&J&b\end{Bmatrix}.$$
+<p>全体の回転はどちらの合成順序でも同じなので，係数は $M$ に依存しません<sup><a role="doc-noteref" id="nr10" href="#note10">注10</a></sup>．$6j$ 記号の階乗和を整理すると終端する $\ {}_4F_3$ が得られます．以下では球面上の別の再結合問題でそのパラメータを具体的に決めます．</p></section>
+<section id="ch5"><h2><span>第5章</span>Racah 多項式と二次格子</h2><p>$\lambda(s)=s(s+\gamma+\delta+1)$ とおきます．Racah 多項式の規約を <a class="cite" id="cite4-5" href="#ref4">[4]</a> に合わせます．</p>
+$$R_n(\lambda(s))={}_4F_3\left(\begin{matrix}-n,n+\alpha+\beta+1,-s,s+\gamma+\delta+1\\\alpha+1,\beta+\delta+1,\gamma+1\end{matrix};1\right).\tag{3}$$
+<p>以下では $\gamma=-N-1$，$0\le n,s\le N$ です<sup><a role="doc-noteref" id="nr11" href="#note11">注11</a></sup>．$q=\gamma+\delta+1$ とすれば</p>
+$$(-s)_k(s+q)_k=(-1)^k\prod_{j=0}^{k-1}[\lambda(s)-j(j+q)].$$
+<p>従って第 $n$ 行は $\lambda$ の $n$ 次多項式です．$(n,\alpha+\beta+1)$ と $(s,q)$ を同時に交換しても分子は不変です．これが次数と変数の双対性です<sup><a role="doc-noteref" id="nr12" href="#note12">注12</a></sup>．</p>
+<h3>第4章の例を一つ計算する</h3>
+<p>$j_1=j_2=j_3=J=j$，$N=2j$ の場合，$6j$ 記号の有限和 <a class="cite" id="cite3-5" href="#ref3">[3]</a> を式（3）の形で書くと</p>
+<p>$\begin{Bmatrix}j&j&a\\j&j&b\end{Bmatrix}=\frac{(-1)^{N+a+b}}{N+1}R_a(b(b+1);0,0,-N-1,N+1).$</p>
+<p>$j=1/2$ なら $R_1(2)=1-4/3=-1/3$ です．第4章の平方根を掛けると対角成分は $-1/2,1/2$，非対角成分は $\sqrt3/2$ です．式（1）と絶対値が一致しますが，次章では球面の任意の次数に対して別途計算します．</p>
+<p>正の重み $w_s$ と二乗ノルム $h_n$ を用いると，</p>
+$$\sum_s w_s R_n(\lambda(s))R_k(\lambda(s))=h_n\delta_{nk},\qquad U_{ns}=\sqrt{w_s/h_n}\,R_n(\lambda(s)).$$
+<p>行の直交性は $UU^{\mathsf T}=I$，列の直交性は $U^{\mathsf T}U=I$ です．$R_0=1$ なので，$\sum_s w_s=1$ とすれば第一行を二乗するだけで重みが求まります<sup><a role="doc-noteref" id="nr13" href="#note13">注13</a></sup>．</p></section>
+<section id="ch6"><h2><span>第6章</span>球面上で Racah 多項式を見つける</h2><p>$x,y,z$ について偶なら $\epsilon_i=0$，奇なら $1$ とします．調和斉次多項式<sup><a role="doc-noteref" id="nr14" href="#note14">注14</a></sup>は $x^{\epsilon_x}y^{\epsilon_y}z^{\epsilon_z}$ と $x^2,y^2,z^2$ の多項式の積なので，</p>
+$$N=(\ell-\epsilon_x-\epsilon_y-\epsilon_z)/2\in\mathbb Z_{\ge0}.$$
+<p>$u=\epsilon_x+\epsilon_y,\ v=\epsilon_y+\epsilon_z$ とします．$A=L_z^2$ の基底 $Z_n$ では $m=u+2n$，$B=L_x^2$ の基底 $X_s$ では $p=v+2s$ です．どちらも添字は $0$ から $N$ まで動きます<sup><a role="doc-noteref" id="nr15" href="#note15">注15</a></sup>．</p>
+<h3>一つ飛ばしの昇降を使う</h3>
+<p>$D=\ell(\ell+1)$ とおくと</p>
+$$B=\tfrac12(D-A)+\tfrac14(L_+^2+L_-^2).$$
+<p>従って $Z_n$ を通常の規格化した実部・虚部の位相で並べると，隣への成分は</p>
+$$b_n=\tfrac14\sqrt{(D-m(m+1))(D-(m+1)(m+2))}\times\begin{cases}\sqrt2&m=0,\\1&m>0.\end{cases}$$
+<p>対角成分 $d_n$ は $(D-m^2)/2$ です．ただし $m=1$ に限り，余弦型では $D/4$ を引き，正弦型では $D/4$ を加えます<sup><a role="doc-noteref" id="nr16" href="#note16">注16</a></sup>．</p>
+<h3>三項漸化式を照合する</h3>
+<p>$V_{ns}=\langle Z_n,X_s\rangle$ とすると，$BX_s=p^2 X_s$ の第 $n$ 成分は</p>
+$$b_{n-1}V_{n-1,s}+d_n V_{ns}+b_n V_{n+1,s}=(v+2s)^2V_{ns}.\tag{4}$$
+<p>端の外は零とします．$X_s$ の符号を $V_{0s}>0$ に選び，各行を $V_{n0}$ で割る操作を考えます．具体的には $F_{ns}=V_{ns}V_{00}/(V_{n0}V_{0s})$ です．$s=0$ の式を使い対角項を消すと<sup><a role="doc-noteref" id="nr17" href="#note17">注17</a></sup>，</p>
+$$\lambda(s)F_{ns}=a_n(F_{n+1,s}-F_{ns})+c_n(F_{n-1,s}-F_{ns}),\quad \lambda(s)=s(s+v).$$
+<p>ここで $a_n=b_n V_{n+1,0}/(4V_{n0})$，$c_n=b_{n-1}V_{n-1,0}/(4V_{n0})$ です．これを Racah の漸化式 <a class="cite" id="cite4-6" href="#ref4">[4]</a> と比較すると</p>
+$$\boxed{\alpha=\epsilon_y-\tfrac12,\quad\beta=\epsilon_x-\tfrac12,\quad\gamma=-N-1,\quad\delta=N+v.}\tag{5}$$
+<p>比較を確かめるには $T=N+\sum_i\epsilon_i+1/2$ とし，式（3）の係数比から得られる</p>
+$$a_n=\frac{(n+\alpha+1)(n+T)(n-N)(n+u)}{(2n+u)(2n+u+1)},\quad c_n=\frac{n(n+\beta)(n+u-T)(n+u+N)}{(2n+u-1)(2n+u)}$$
+<p>を使います．$c_0=0$，$a_0$ では $(n+u)/(2n+u)$ を $n=0$ で先に $1$ とします．代入すると $16a_nc_{n+1}=b_n^2$，$v^2-4(a_n+c_n)=d_n$ です．これで三重対角行列の全成分が一致し，$F_{0s}=1$ から $F_{ns}=R_n(\lambda(s))$ が従います．</p>
+<p>$U_{ns}=(-1)^nV_{ns}$ とすると第一列も正になります．式（1）の転置に行・列の符号を調整した $\ell=2$ の例では $R_1(1)=-1/3$，$w=(1/4,3/4)$ です．</p>
+<div class="experiment" id="lab2"><h3>数値実験2　Racah 変換を行列で読む</h3><details open><summary>図の操作説明と意味</summary>偶奇は x，y，z の順です．行列のマスを押すと左に行の状態，右に列の状態が現れます．上から n，左から s が 0 から増えます．棒は同じ行を式（3）から再計算した値です．左端の数字は二次格子 λ(s) です．ℓ=2，全偶なら式（1）と確率を比べられます．</details><div class="controls"><label>ℓ <select id="l2"></select></label><label>反射 <select id="e2"></select></label><label>行 n <select id="n2"></select></label><label>列 s <select id="col"></select></label></div><div id="out2" aria-live="polite"></div><div class="pair"><div><canvas id="zpic" width="224" height="224" aria-label="Z 基底（行）"></canvas><br>Z 基底（行）</div><div><canvas id="xpic" width="224" height="224" aria-label="X 基底（列）"></canvas><br>X 基底（列）</div></div><div class="scroll"><div id="matrix"></div></div><div>λ(s)　／　規格化 Racah 多項式<div class="bars" id="bar2"></div></div>青緑　正　／　朱　負　／　白　零付近</div></section>
+<section id="ch7"><h2><span>第7章</span>保存量の代数と Leonard 対</h2><p>$[H,A]=[H,B]=0$ ですが，$C=[A,B]$ の $(n,n+1)$ 成分は $-4(m+1)b_n$ です．従って二次元以上のブロックでは $A,B$ は同時対角化できません．さらにもう一度交換子を取ると</p>
+$$[A,C]=8\{A,B\}+8(A-I)(A-DI)-16B,\qquad [B,C]=-8\{A,B\}-8(B-I)(B-DI)+16A.$$
+<p>ここで $\{A,B\}=AB+BA$ です．第一式の隣接成分は $16(m+1)^2 b_n$，対角成分は $8(m^2-1)(2d_n+m^2-D)=0$ です．$m=1$ での特別な補正も消えます．第二式は軸の交換で得られます．このように二重交換子が二次式で閉じる<sup><a role="doc-noteref" id="nr18" href="#note18">注18</a></sup>のが，この実現での Racah 代数です．</p>
+<p>$A$ の固有基底で $B$ が三重対角になり，軸を交換すれば逆も成り立ちます．このような対を Leonard 対といいます<sup><a role="doc-noteref" id="nr19" href="#note19">注19</a></sup>．この二方向の漸化式が，直交性に加えて双対性まで説明します <a class="cite" id="cite5-7" href="#ref5">[5]</a>．</p></section>
+<section id="ch8"><h2><span>第8章</span>Rosochatius 系と三つの su(1,1)</h2><p><a href="https://adharam.github.io/note/rosochatius.html">Rosochatius 系</a>の量子版で $x_1=x,x_2=y,x_3=z$ とし，球面の正の八分域を考えます．</p>
+$$H_g=\boldsymbol L^2+\sum_i g_i/x_i^2,\qquad g_i=\rho_i(\rho_i-1).$$
+<p>境界では $x_i^{\rho_i}$ の枝を使います<sup><a role="doc-noteref" id="nr20" href="#note20">注20</a></sup>．各軸に $K_0^{(i)}=(-\partial_i^2+x_i^2+g_i/x_i^2)/4$，$K_\pm^{(i)}=((x_i\mp\partial_i)^2-g_i/x_i^2)/4$ を置きます <a class="cite" id="cite5-8" href="#ref5">[5]</a><a class="cite" id="cite6-8" href="#ref6">[6]</a>．</p>
+$$[K_0,K_\pm]=\pm K_\pm,\quad [K_-,K_+]=2K_0,\quad Q=K_0(K_0-1)-K_+K_-.$$
+<p>$K_- x^\rho e^{-x^2/2}=0$ で最低重みは<sup><a role="doc-noteref" id="nr21" href="#note21">注21</a></sup> $\nu=(2\rho+1)/4$ です．生成元を足してから Casimir 演算子 $Q$ を作ると<sup><a role="doc-noteref" id="nr22" href="#note22">注22</a></sup>，</p>
+$$4Q_{12}=L_z^2+(x^2+y^2)(g_1/x^2+g_2/y^2)-1,\qquad 4Q_{123}=H_g-3/4.$$
+<p>$Q_{23}$ は添字を巡回して得られます．$g_i=0$ で第6章の $A,B$ が戻ります．二つの最低重みを結合すると $\nu_{12}=\nu_1+\nu_2+n$，全体では $\nu_{123}=\sum\nu_i+N$ です．従って</p>
+$$4Q_{12}+1=(2n+\rho_1+\rho_2)^2,\quad H_g=(2N+\sum\rho_i)(2N+\sum\rho_i+1).$$
+<p>最初に $12$ を組にするか $23$ を組にするかで，式（5）の $\epsilon_i$ を $\rho_i$ に置き換えた Racah 変換が生じます．第4章のコンパクトな角運動量の再結合と，ここでの正離散系列の再結合は，同じ多項式族に至る二つの実現です．</p>
+<h3>四つの表現を結合すると，なぜ二変数になるのか</h3>
+<p>三つの表現を結合したとき，全体の最低重みを固定すると，途中の結合を指定する整数は $n$ 一つでした．四つなら，例えば $((12)3)4$ の順で，$12$ と $123$ の二つの中間 Casimir が残ります．Post は $S^3\subset\mathbb R^4$ 上の逆二乗項をもつ超可積分系で，異なる分離座標に対応する二組の基底の重なりを二変数 Racah 多項式で表しました<a class="cite" id="cite9-8" href="#ref9">[9]</a>．二つの変数は独立に同じ区間を動くわけではありません<sup><a role="doc-noteref" id="nr23" href="#note23">注23</a></sup>．</p>
+<p>もう一つの拡張は，結合する表現の数を増やすとともに，代数を $q$ 変形することです<sup><a role="doc-noteref" id="nr24" href="#note24">注24</a></sup>．Genest，Iliev，Vinet は $\mathfrak{su}_q(1,1)$ の正離散系列の結合を調べ，多変数 $q$-Hahn 多項式を逐次的な Clebsch–Gordan 係数として構成しました．異なる結合順序に対応する二組の多変数 $q$-Hahn 多項式を結ぶ展開係数に，多変数 $q$-Racah 多項式が現れます<a class="cite" id="cite10-8" href="#ref10">[10]</a>．第3章の「合成」と第4章の「再結合」の区別が，ここにも残っています．</p></section>
+<section id="ch9"><h2><span>第9章</span>極軸の間に現れる Lamé 関数</h2><p><a href="https://adharam.github.io/note/spheroconical-harmonics.html">Spheroconical harmonics</a> を定める演算子は</p>
+$$aL_x^2+bL_y^2+cL_z^2=(a-b)B+(c-b)A+bDI$$
+<p>です．そこで $K(t)=(1-t)A+tB$ を対角化してみます．$0,1/2,1$ ではそれぞれ $A,(DI-L_y^2)/2,B$ です．特に中央では固有値の小さい順が $|m_y|$ の大きい順になることに注意してください．</p>
+<p>それ以外では三つの係数 $a_i=(t,0,1-t)$ が異なります．$\sum_i x_i^2/(u-a_i)=0$ の二根を球面上の座標とし<sup><a role="doc-noteref" id="nr25" href="#note25">注25</a></sup>，$P(u)=\prod_i(u-a_i)$ とおくと，分離方程式は <a class="cite" id="cite7-9" href="#ref7">[7]</a></p>
+$$4P(u)f''+2P'(u)f'+(\kappa-Du)f=0.$$
+<p>例えば $\ell=1$ で $f=\sqrt{u-a_i}$ を代入すると $\kappa=\sum_{j\ne i}a_j$ となり，$K(t)x_i=\kappa x_i$ と一致します．一般には二根での解の積が球面関数になります．端点間の変換を与える Racah 多項式と，途中の固有関数を与える Lamé 関数は，ここで同じ行列を通して結び付きます．</p>
+<div class="experiment" id="lab3"><h3>数値実験3　球面調和関数から Lamé 関数へ</h3><details open><summary>図の操作説明と意味</summary>固有値の小さい順に 0 番から数えます．番号を固定して t を動かすと，球面の節線と z 軸基底での係数が一緒に変わります．t=0.50 では y 軸の周りの模様を確かめてください．固有関数全体の符号は任意です．</details><div class="controls"><label>ℓ <select id="l3"></select></label><label>反射 <select id="e3"></select></label><label>番号 <select id="n3"></select></label><label>t <input type="range" id="time" min="0" max="100" value="30"></label></div><div id="out3" aria-live="polite"></div><div class="pair"><div><canvas id="mix" width="224" height="224" aria-label="K(t) の固有関数"></canvas><br>K(t) の固有関数</div><div>|m_z|　／　展開係数<div class="bars" id="bar3"></div></div></div>青緑　正　／　朱　負　／　白　零付近</div></section>
+<section id="ch10"><h2><span>第10章</span>水素原子の球座標と放物線座標</h2><p>最後に水素原子の束縛状態で何を合成しているのかを見ます．ここだけ $n$ は主量子数です．原子単位系<sup><a role="doc-noteref" id="nr26" href="#note26">注26</a></sup>で Runge–Lenz ベクトル $\boldsymbol M$ を $\boldsymbol K=\boldsymbol M/\sqrt{-2E_n}$ と規格化します <a class="cite" id="cite8-10" href="#ref8">[8]</a>．</p>
+$$\boldsymbol J_\pm=(\boldsymbol L\pm\boldsymbol K)/2,\qquad j_+=j_-=(n-1)/2.$$
+<p>二組は互いに可換な角運動量です<sup><a role="doc-noteref" id="nr27" href="#note27">注27</a></sup>．球座標では $L^2,L_z$ を，<a href="https://adharam.github.io/note/hydrogen-parabolic.html">放物線座標</a>では $L_z,K_z$ を対角化します．後者は $J_{+z},J_{-z}$ を別々に測ることと同じです．</p>
+$$m_++m_-=m,\quad m_+-m_-=k,\qquad \langle j m_+,j m_-|n\ell m\rangle=C^{\ell m}_{jm_+,jm_-}.$$
+<p>ここで $k$ は放物線量子数の差で，どちらから引くかは軸と $\boldsymbol M$ の符号によります．$n=2,m=0$ では第3章の $N=1$ の例そのもので，二つの放物線状態は位相を除き $(2s\pm2p_0)/\sqrt2$ です．</p>
+<p>この変換では $\ell$ 自体が変わります．一方，第6章では $\ell$ を固定したまま，二乗角運動量の測り方を変えました．「何を固定し，どの演算子を対角化したか」を書き出すと，Hahn と Racah の使い分けが見えてきます．</p></section>
+<section id="ch11"><h2><span>付録A</span>Askey scheme の中での位置</h2><p>Askey scheme は直交多項式を超幾何表示と極限関係で整理した図式です <a class="cite" id="cite2-11" href="#ref2">[2]</a><a class="cite" id="cite4-11" href="#ref4">[4]</a>．ここでは有限格子に注目します．</p>
+<div class="scroll"><table><tr><th>族</th><th>変数の格子</th><th>次数側の固有値</th></tr><tr><td>Hahn</td><td>一次</td><td>二次</td></tr><tr><td>双対 Hahn</td><td>二次</td><td>一次</td></tr><tr><td>Racah</td><td>二次</td><td>二次</td></tr></table></div>
+<p>式（3）で $\gamma=-N-1$ を保ち $\delta\to\infty$ とすると，各項の $(s+\gamma+\delta+1)_k/(\beta+\delta+1)_k$ は $1$ に近づきます．有限和なのでそのまま極限が取れ，$Q_n(s;\alpha,\beta,N)$ が残ります．変数と次数を交換した見方が双対 Hahn です．</p></section>
+<section id="ch12"><h2><span>付録B</span>数値計算と位相の規約</h2><p>図1では $d$ の階乗和を使います．$k$ は分母の階乗がすべて定義される整数を走り，$c=\cos(\beta/2),s=\sin(\beta/2)$ とします．</p>
+$$d^\ell_{pm}=\sqrt{(\ell+p)!(\ell-p)!(\ell+m)!(\ell-m)!}\sum_k\frac{(-1)^{p-m+k}c^{2\ell+m-p-2k}s^{p-m+2k}}{(\ell+m-k)!k!(p-m+k)!(\ell-p-k)!}.$$
+<p>図2，3では式（4）の実対称行列を Jacobi 回転で対角化します<sup><a role="doc-noteref" id="nr28" href="#note28">注28</a></sup>．固有値の昇順に並べ，図2では第一行と第一列を正にします．図の $Z$ 側にはこの行の符号を反映します．式（3）は独立に有限和で計算し，第一行から得た重みで規格化して比較します．</p>
+<p>球面の図は手前の半球を正射影し，視線を少し傾けています．振幅の大小は各球で最大絶対値に合わせます．白は零付近，青緑は正，朱は負です．全体の符号は確率に影響しません．</p></section>
+<section id="notes"><h2>脚注</h2><ol><li id="note1"><strong>注1　二つの軌道の規格化</strong><p>球面平均を $\langle f\rangle=(4\pi)^{-1}\int f\,d\Omega$ とします．$z=\cos\theta$ から $\langle z^{2k}\rangle=1/(2k+1)$，また $(x^2+y^2+z^2)^2=1$ から $\langle x^2y^2\rangle=1/15$ です．従って $\langle(3z^2-1)^2\rangle=3\langle(x^2-y^2)^2\rangle=4/5$．交差項は $x,y$ の交換で符号が反転して消えます． <a class="cite" id="nc13" href="#ref1">[1]</a></p><a href="#nr1">↩ 本文へ戻る</a></li><li id="note2"><strong>注2　重なりと測定確率</strong><p>固有値 $4$ の固有空間への直交射影を $P_4$ とすると，確率は $\|P_4 Z_0\|^2$ です．全空間では縮退がありますが，全偶の部分では $X_2$ の方向しか残りません．従って式（1）の第一列の下の成分を二乗すれば十分です． <a class="cite" id="nc14" href="#ref1">[1]</a></p><a href="#nr2">↩ 本文へ戻る</a></li><li id="note3"><strong>注3　座標反射</strong><p>$P_x f(x,y,z)=f(-x,y,z)$ などは互いに可換です．$P_x$ は $L_z$ の符号を変えますが，$L_z^2$ は変えません．従って $m$ と $-m$ の二重性を実関数の偶奇で区別できます．</p><a href="#nr3">↩ 本文へ戻る</a></li><li id="note4"><strong>注4　能動回転と引数の逆回転</strong><p>回転 $R$ が点 $\boldsymbol r$ を $R\boldsymbol r$ に移すとき，回転後の値は $(U(R)f)(\boldsymbol r)=f(R^{-1}\boldsymbol r)$ です．例えば $z$ 軸回転では $e^{im\phi}$ が $e^{im(\phi-\alpha)}$ に変わります．これが行列要素の位相に負号が付く理由です． <a class="cite" id="nc15" href="#ref1">[1]</a></p><a href="#nr4">↩ 本文へ戻る</a></li><li id="note5"><strong>注5　Jacobi 多項式</strong><p>区間 $(-1,1)$ で重み $(1-x)^a(1+x)^b$ に関して直交し，$P_n^{(a,b)}(1)=\binom{n+a}{n}$ とします．$a=b=0$ なら Legendre 多項式です．</p><a href="#nr5">↩ 本文へ戻る</a></li><li id="note6"><strong>注6　直積表現と全角運動量</strong><p>積空間上では $J_z=J_{1z}\otimes I+I\otimes J_{2z}$ なので，積状態の固有値は和 $M$ です．同じ $M$ をもつ積状態は複数あります．この部分空間内で $J^2$ を対角化すると，合成基底が得られます． <a class="cite" id="nc16" href="#ref1">[1]</a></p><a href="#nr6">↩ 本文へ戻る</a></li><li id="note7"><strong>注7　昇降演算子</strong><p>$J_\pm|jm\rangle=\sqrt{(j\mp m)(j\pm m+1)}|j,m\pm1\rangle$ です．ここでは二つの平方根が等しく，積が $(N-x)(x+1)$ または $x(N-x+1)$ になります．</p><a href="#nr7">↩ 本文へ戻る</a></li><li id="note8"><strong>注8　有限格子での部分積分</strong><p>式（2）の左辺を $Lf$ とおきます．和の添字を一つずらすと $\sum_{x=0}^N g_x(Lf)_x=-\sum_{x=0}^{N-1} b_x(g_{x+1}-g_x)(f_{x+1}-f_x)$ です．右辺は実関数 $f,g$ の交換で不変です．異なる固有値に属する解が等しい重みで直交する理由が分かります． <a class="cite" id="nc17" href="#ref2">[2]</a></p><a href="#nr8">↩ 本文へ戻る</a></li><li id="note9"><strong>注9　中間角運動量</strong><p>$|j_1-j_2|\le a\le j_1+j_2$ と $|J-j_3|\le a\le J+j_3$ を同時に満たし，それぞれの三角形で三辺の和が整数になる値を取ります．</p><a href="#nr9">↩ 本文へ戻る</a></li><li id="note10"><strong>注10　なぜ磁気量子数が消えるか</strong><p>二つの基底で全昇降演算子を作用させると，同じ係数 $\sqrt{(J-M)(J+M+1)}$ が現れます．$M<J$ でこれを両辺から除けば，$M+1$ と $M$ の重なりは等しくなります．各多重項で昇降演算子の位相をそろえることが前提です． <a class="cite" id="nc18" href="#ref1">[1]</a></p><a href="#nr10">↩ 本文へ戻る</a></li><li id="note11"><strong>注11　有限超幾何級数</strong><p>第 $k$ 項は上段の各 $u$ の $(u)_k$ の積を下段の各 $v$ の $(v)_k$ の積と $k!$ で割ったものです．$(u)_k=u(u+1)\cdots(u+k-1)$，$(u)_0=1$．$\min(n,s)$ までで打ち切ります．</p><a href="#nr11">↩ 本文へ戻る</a></li><li id="note12"><strong>注12　双対性と対称性</strong><p>式（3）で $(\alpha,\beta)$ と $(\gamma,\delta)$ を入れ替え，同時に $n,s$ を交換すると，上段は順序が変わるだけで，下段も同じです．一般にはパラメータも変わります．同じ行列で常に $U_{ns}=U_{sn}$ となるという主張ではありません． <a class="cite" id="nc19" href="#ref4">[4]</a></p><a href="#nr12">↩ 本文へ戻る</a></li><li id="note13"><strong>注13　規格化を除いて多項式を取り出す</strong><p>第一行と第一列を正に選ぶと $U_{0s}=\sqrt{w_s}$，$U_{n0}=\sqrt{w_0/h_n}$ です．従って $U_{ns}U_{00}/(U_{n0}U_{0s})=R_n(\lambda(s))$．この比では行や列を丸ごと符号反転しても結果が変わりません．第6章でこの性質を使います． <a class="cite" id="nc20" href="#ref4">[4]</a></p><a href="#nr13">↩ 本文へ戻る</a></li><li id="note14"><strong>注14　球面上の固有関数と調和性</strong><p>$F=r^\ell f(\theta,\phi)$ と書くと $\Delta_{\mathbb R^3}F=r^{\ell-2}[\ell(\ell+1)f+\Delta_{S^2}f]$ です．従って $\Delta F=0$ を満たす $\ell$ 次斉次多項式を球面に制限すると，第1章の固有値方程式が得られます． <a class="cite" id="nc21" href="#ref7">[7]</a></p><a href="#nr14">↩ 本文へ戻る</a></li><li id="note15"><strong>注15　添字の数え方</strong><p>$z$ 軸表示では $y$ の偶奇で $\cos m\phi$ と $\sin m\phi$ が決まり，$x$ の偶奇で $m$ の偶奇が決まります．両方奇なら最小値は $2$ です．$z$ の偶奇は $\ell-m$ の偶奇です．</p><a href="#nr15">↩ 本文へ戻る</a></li><li id="note16"><strong>注16　原点での折り返し</strong><p>$m=0$ から出る二経路は規格化した余弦成分で強め合います．$m=1$ から $-1$ へ移る項は同じ実基底に戻ります．Condon–Shortley 規約 $Y_\ell^{-1}=-\overline{Y_\ell^1}$ が補正の符号を決めます．</p><a href="#nr16">↩ 本文へ戻る</a></li><li id="note17"><strong>注17　差分の形に直す計算</strong><p>式（4）に $V_{ns}=V_{n0}V_{0s}F_{ns}/V_{00}$ を入れます．$s=0$ では $F_{n0}=1$ なので $d_n+4a_n+4c_n=v^2$．これを使うと右辺の固有値は $[(v+2s)^2-v^2]/4=s(s+v)$ になります． <a class="cite" id="nc22" href="#ref4">[4]</a></p><a href="#nr17">↩ 本文へ戻る</a></li><li id="note18"><strong>注18　交換子と反交換子</strong><p>$[A,B]=AB-BA$，$\{A,B\}=AB+BA$ です．$A$ の固有値を $\theta_n$ とすれば $[A,[A,B]]_{nj}=(\theta_n-\theta_j)^2 B_{nj}$ です．このため，二重交換子の関係は対角成分と隣接成分の照合だけで確認できます． <a class="cite" id="nc23" href="#ref5">[5]</a></p><a href="#nr18">↩ 本文へ戻る</a></li><li id="note19"><strong>注19　Leonard 対</strong><p>有限次元で，一方が対角，他方が既約三重対角となる基底が両方の順序で存在する対です．既約とは上下の隣接成分がすべて非零という意味です．ここでは反射ごとに分ける操作が重要です．</p><a href="#nr19">↩ 本文へ戻る</a></li><li id="note20"><strong>注20　境界条件</strong><p>ここでは $\rho_i\ge0$ で，指定したべきに偶べき級数を掛けた解を選びます．重根では対数項を除きます．二つの枝が二乗可積分な場合は境界条件の選択が必要です．自由な場合の $0,1$ は偶延長と奇延長に対応します．</p><a href="#nr20">↩ 本文へ戻る</a></li><li id="note21"><strong>注21　正離散系列と最低重み</strong><p>$[K_0,K_\pm]=\pm K_\pm$ から，$K_+$ を一度作用させるごとに固有値は $1$ 増えます．$K_-$ で消えるベクトルから始めると，$K_0$ の固有値は $\nu,\nu+1,\ldots$ となります．ここでの「正」は $\nu>0$ を指します． <a class="cite" id="nc24" href="#ref6">[6]</a></p><a href="#nr21">↩ 本文へ戻る</a></li><li id="note22"><strong>注22　Casimir 演算子</strong><p>全生成元と可換な演算子です．最低重み $\nu$ の既約表現では $Q=\nu(\nu-1)$ です．二つだけ足して作る中間 Casimir は全体の生成元と可換ですが，別の組の中間 Casimir とは一般に可換ではありません．</p><a href="#nr22">↩ 本文へ戻る</a></li><li id="note23"><strong>注23　三角形の格子と縮退度</strong><p>三段の結合で最低重みに加わる非負整数を $k_1,k_2,k_3$ とします．和を $N$ に固定すると，中間の累積量は $s_1=k_1,\ s_2=k_1+k_2$ です．従って $0\le s_1\le s_2\le N$ となり，格子点数は $\sum_{s_2=0}^N(s_2+1)=(N+1)(N+2)/2$ です．例えば $N=2$ なら六点です． <a class="cite" id="nc25" href="#ref9">[9]</a></p><a href="#nr23">↩ 本文へ戻る</a></li><li id="note24"><strong>注24　整数から $q$ 数へ</strong><p>一例として $[r]_q=(1-q^r)/(1-q)=1+q+\cdots+q^{r-1}$ とおくと，$q\to1$ で $r$ に戻ります．同様に $(q^a;q)_k=\prod_{j=0}^{k-1}(1-q^{a+j})$ を $(1-q)^k$ で割ると $(a)_k$ に近づきます．この積が基本超幾何級数で通常の上昇階乗に対応します． <a class="cite" id="nc26" href="#ref10">[10]</a></p><a href="#nr24">↩ 本文へ戻る</a></li><li id="note25"><strong>注25　二根が入る区間</strong><p>三係数を小さい順に並べます．どの $x_i$ も零でなければ，有理関数の導関数は $-\sum_i x_i^2/(u-a_i)^2<0$ です．隣り合う極の間ごとに正の無限大から負の無限大まで下がるため，各区間に根が一つあります．係数が一致すると一方の区間がつぶれます． <a class="cite" id="nc27" href="#ref7">[7]</a></p><a href="#nr25">↩ 本文へ戻る</a></li><li id="note26"><strong>注26　規格化した Runge–Lenz ベクトル</strong><p>換算質量，$\hbar$，Coulomb 結合を $1$ とする単位で $H=\boldsymbol p^2/2-1/r$ です．$\boldsymbol M=(\boldsymbol p\times\boldsymbol L-\boldsymbol L\times\boldsymbol p)/2-\boldsymbol r/r$ と選ぶと，$E_n=-1/(2n^2)$ なので束縛部分空間で $\boldsymbol K=n\boldsymbol M$ です． <a class="cite" id="nc28" href="#ref8">[8]</a></p><a href="#nr26">↩ 本文へ戻る</a></li><li id="note27"><strong>注27　束縛状態に限る理由</strong><p>$[M_i,M_j]=-2iH\epsilon_{ijk}L_k$ なので，負のエネルギーでこの規格化が使えます．$\boldsymbol L\cdot\boldsymbol K=0$ と $L^2+K^2=n^2-1$ から $J_\pm^2=(n^2-1)/4$ が従います．</p><a href="#nr27">↩ 本文へ戻る</a></li><li id="note28"><strong>注28　Jacobi 回転</strong><p>最大の非対角成分を選び，対応する二軸の平面回転で零にします．回転の積が固有ベクトルを与えます．第2章の Jacobi 多項式とは別の手法です．</p><a href="#nr28">↩ 本文へ戻る</a></li></ol></section>
+<section id="refs"><h2>参考文献</h2><ol><li id="ref1"><a href="https://doi.org/10.1142/0270">D. A. Varshalovich, A. N. Moskalev and V. K. Khersonskii, Quantum Theory of Angular Momentum (1988).</a> <a href="#cite1-2">↩ 第2章</a> <a href="#cite1-3">↩ 第3章</a> <a href="#cite1-4">↩ 第4章</a> <a href="#nc13">↩ 注1</a> <a href="#nc14">↩ 注2</a> <a href="#nc15">↩ 注4</a> <a href="#nc16">↩ 注6</a> <a href="#nc18">↩ 注10</a></li><li id="ref2"><a href="https://dlmf.nist.gov/18.20">NIST DLMF §18.20, Hahn Class — Explicit Representations.</a> <a href="#cite2-3">↩ 第3章</a> <a href="#cite2-11">↩ 付録A</a> <a href="#nc17">↩ 注8</a></li><li id="ref3"><a href="https://dlmf.nist.gov/34.4">NIST DLMF §§34.4–5, Definition and Basic Properties of the 6j Symbol.</a> <a href="#cite3-4">↩ 第4章</a> <a href="#cite3-5">↩ 第5章</a></li><li id="ref4"><a href="https://dlmf.nist.gov/18.26">NIST DLMF §18.26, Wilson Class — Racah Polynomials.</a> <a href="#cite4-5">↩ 第5章</a> <a href="#cite4-6">↩ 第6章</a> <a href="#cite4-11">↩ 付録A</a> <a href="#nc19">↩ 注12</a> <a href="#nc20">↩ 注13</a> <a href="#nc22">↩ 注17</a></li><li id="ref5"><a href="https://arxiv.org/abs/1307.5539">V. X. Genest, L. Vinet and A. Zhedanov, Superintegrability in two dimensions and the Racah-Wilson algebra (2013).</a> <a href="#cite5-7">↩ 第7章</a> <a href="#cite5-8">↩ 第8章</a> <a href="#nc23">↩ 注18</a></li><li id="ref6"><a href="https://arxiv.org/abs/1312.3874">V. X. Genest, L. Vinet and A. Zhedanov, The Racah algebra and superintegrable models (2014).</a> <a href="#cite6-8">↩ 第8章</a> <a href="#nc24">↩ 注21</a></li><li id="ref7"><a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1">G. Dassios, Ellipsoidal Harmonics: Theory and Applications, Cambridge University Press (2012).</a> <a href="#cite7-9">↩ 第9章</a> <a href="#nc21">↩ 注14</a> <a href="#nc27">↩ 注25</a></li><li id="ref8"><a href="https://doi.org/10.1137/0130058">E. G. Kalnins, W. Miller, Jr. and P. Winternitz, The Group O(4), Separation of Variables and the Hydrogen Atom, SIAM J. Appl. Math. 30 (1976), 630–664.</a> <a href="#cite8-10">↩ 第10章</a> <a href="#nc28">↩ 注26</a></li><li id="ref9"><a href="https://doi.org/10.3842/SIGMA.2015.057">S. Post, “Racah Polynomials and Recoupling Schemes of $\mathfrak{su}(1,1)$”, SIGMA 11 (2015), 057, 17 pp.</a> <a href="https://arxiv.org/abs/1504.03705">arXiv</a> <a href="#cite9-8">↩ 第8章</a> <a href="#nc25">↩ 注23</a></li><li id="ref10"><a href="https://doi.org/10.1016/j.nuclphysb.2017.12.009">V. X. Genest, P. Iliev and L. Vinet, “Coupling coefficients of $su_q(1,1)$ and multivariate $q$-Racah polynomials”, Nuclear Physics B 927 (2018), 97–123.</a> <a href="https://arxiv.org/abs/1702.04626">arXiv</a> <a href="#cite10-8">↩ 第8章</a> <a href="#nc26">↩ 注24</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>第8章に二変数 Racah 多項式と多変数 $q$-Racah 多項式を追記し，脚注を拡充しました．</dd><dt>2026年12月30日</dt><dd>初稿．三つの数値実験を含む HTML 版を作成．</dd></dl></section></main><script>(()=>{
+const $=id=>document.getElementById(id),val=id=>+$(id).value,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((x,y)=>x+y,0),dot=(a,b)=>sum(a.map((x,i)=>x*b[i])),{sqrt,abs,sin,cos,PI,max,min}=Math,fac=n=>n<2?1:n*fac(n-1),fmt=x=>(abs(x)<1e-10?0:x).toFixed(4),err=x=>x.toExponential(1)
+function wig(l,m,p,t){
+let y=0
+for(let k=max(0,m-p);k<=min(l+m,l-p);k++)y+=(-1)**(p-m+k)*cos(t/2)**(2*l+m-p-2*k)*sin(t/2)**(p-m+2*k)/(fac(l+m-k)*fac(k)*fac(p-m+k)*fac(l-p-k))
+return y*sqrt(fac(l+p)*fac(l-p)*fac(l+m)*fac(l-m))}
+function model(l,e){
+let [x,y,z]=e,u=x+y,v=y+z,N=(l-u-z)/2,D=l*(l+1),M=arr(N+1,i=>u+2*i)
+let B=M.map((m,i)=>M.map((p,j)=>{let k=min(m,p)
+return i==j?(D-m*m)/2+(m==1?(2*y-1)*D/4:0):abs(i-j)==1?sqrt((D-k*(k+1))*(D-(k+1)*(k+2))*(k?1:2))/4:0}))
+function eig(t){
+let a=B.map((r,i)=>r.map((b,j)=>t*b+(i==j?(1-t)*M[i]**2:0))),V=M.map((_,i)=>M.map((_,j)=>+(i==j)))
+function rot(r,i,j,c,s){let p=r[i],q=r[j];r[i]=c*p-s*q;r[j]=s*p+c*q}
+for(let k=0;k<500;k++){
+let i,j,b=0
+for(let h=0;h<=N;h++)for(let g=0;g<h;g++)if(abs(a[g][h])>b){i=g;j=h;b=abs(a[g][h])}
+if(b<1e-14)break
+let h=.5*Math.atan2(2*a[i][j],a[j][j]-a[i][i]),c=cos(h),s=sin(h)
+a.forEach(r=>rot(r,i,j,c,s));V.forEach(r=>rot(r,i,j,c,s))
+for(let g=0;g<=N;g++){let r=[a[i][g],a[j][g]];rot(r,0,1,c,s);a[i][g]=r[0];a[j][g]=r[1]}
+a[i][j]=a[j][i]=0}
+return M.map((_,i)=>({d:a[i][i],w:V.map(r=>r[i]*(V[0][i]<0?-1:1))})).sort((a,b)=>a.d-b.d)}
+function R(n,s){let r=1,h=1;for(let k=0;k<min(n,s);k++){h*=(k-n)*(k+n+u)*(k-s)*(k+s+v)/((k+y+.5)*(k+N+u+z+.5)*(k-N)*(k+1));r+=h}return r}
+let X=eig(1),U=M.map((_,i)=>X.map(o=>o.w[i]*(-1)**i)),P=M.map((_,n)=>{let r=U[0].map((w,s)=>w*R(n,s));return r.map(x=>x/sqrt(dot(r,r)))})
+let orth=0,diff=0
+U.forEach((r,i)=>r.forEach((a,j)=>{orth=max(orth,abs(dot(r,U[j])-(i==j)));diff=max(diff,abs(a-P[i][j]))}))
+return {M,X,U,P,orth,diff,eig,v,R}}
+function sphere(id,l,M,w,y,t=0,complex=false){
+let ctx=$(id).getContext('2d'),S=224,I=ctx.createImageData(S,S),a=I.data,peak=0,scale=M.map(m=>sqrt((m&&!complex?2:1)*fac(l-m)/fac(l+m)))
+for(let i=0;i<S*S;i++){
+let h=(i%S-112)/108,b=(112-Math.floor(i/S))/108,q=1-h*h-b*b;if(q<0)continue
+let d=sqrt(q),z=.94*b+sqrt(1-.94**2)*d,r=.94*d-sqrt(1-.94**2)*b,x=.8*r-.6*h,Y=.6*r+.8*h,Z=z*cos(t)+x*sin(t),f=Math.atan2(Y,x*cos(t)-z*sin(t)),g=sqrt(max(0,1-Z*Z)),v=0
+M.forEach((m,j)=>{let p=1,o=0;for(let k=1;k<=m;k++)p*=-(2*k-1)*g
+for(let k=m+1;k<=l;k++){let n=((2*k-1)*Z*p-(k+m-1)*o)/(k-m);o=p;p=n}
+v+=p*scale[j]*w[j]*(complex?1:y?sin(m*f):cos(m*f))})
+if(complex)v*=v
+peak=max(peak,abs(v));let k=4*i;a[k]=v>=0?0:1;a[k+1]=Math.round(255*d);a[k+2]=min(255,Math.round(235*abs(v)));a[k+3]=255}
+for(let k=0;k<a.length;k+=4)if(a[k+3]){let c=a[k]?[190,62,25]:[0,103,112],d=.78+.22*a[k+1]/255,v=Math.sqrt(min(1,a[k+2]/(235*peak||1)));c.forEach((b,j)=>a[k+j]=d*(250+(b-250)*v))}
+ctx.putImageData(I,0,0)}
+function opts(id,a,def){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value=def}
+function bars(id,r,labels){
+$(id).innerHTML=r.map((x,i)=>'<div><span>'+labels[i]+'</span><i><b style="left:'+(50+min(0,x)*49)+'%;width:'+abs(x)*49+'%;background:'+(x<0?'#bd481f':'#006a70')+'"></b></i>'+fmt(x)+'</div>').join('')}
+function draw(k,change=''){
+let l=val('l'+k)
+if(k==1){
+let a=arr(2*l+1,i=>i-l);if(!change||change=='l1')opts('mag',a,l)
+let m=val('mag')-l,t=val('ang')*PI/180,r=a.map(p=>wig(l,m,p,t))
+sphere('rot',l,[abs(m)],[1],0,t,true);bars('bar1',r,a);$('out1').textContent=val('ang')+'°　Σ d² = '+dot(r,r).toFixed(9);return}
+let E=arr(8,i=>[i>>2,i>>1&1,i&1]).filter(e=>l>=sum(e)&&(l-sum(e))%2==0)
+if(!change||change=='l'+k)opts('e'+k,E.map(e=>e.map(a=>a?'奇':'偶').join('・')),0)
+let e=E[val('e'+k)],{M,U,P,X,orth,diff,eig,v,R}=model(l,e)
+if(!change||change=='l'+k||change=='e'+k){opts('n'+k,M.map((m,i)=>k==2?i+'  (|m_z|='+m+')':i),min(1,M.length-1));if(k==2)opts('col',M.map((m,i)=>i+'  (|m_x|='+(v+2*i)+')'),0)}
+let n=val('n'+k)
+if(k==2){
+let s=val('col')
+sphere('zpic',l,M,M.map((m,i)=>i==n?(-1)**n:0),e[1]);sphere('xpic',l,M,X[s].w,e[1])
+$('matrix').innerHTML=U.map((r,i)=>'<div>'+r.map((a,j)=>'<button data-i="'+i+'" data-j="'+j+'" aria-label="n='+i+' s='+j+' '+fmt(a)+'" style="background:rgba('+(a<0?'192,65,24':'0,107,113')+','+abs(a)+');color:'+(abs(a)>.65?'white':'#152636')+';outline:'+(i==n&&j==s?'3px solid #dc9b16':i==n?'1px solid #253d51':'none')+'">'+fmt(a)+'</button>').join('')+'</div>').join('')
+bars('bar2',P[n],M.map((_,j)=>j*(j+v)));$('out2').textContent='U = '+fmt(U[n][s])+'　確率 '+fmt(U[n][s]**2)+'　R = '+fmt(R(n,s))+'　重み '+fmt(U[0][s]**2)+'　／　直交誤差 '+err(orth)+'　公式との差 '+err(diff)
+}else{
+let t=val('time')/100,o=eig(t)[n]
+sphere('mix',l,M,o.w,e[1]);bars('bar3',o.w,M)
+$('out3').textContent='t = '+t.toFixed(2)+'　κ = '+fmt(o.d)+'　'+(t==0?'z 軸':t==1?'x 軸':t==.5?'y 軸　|m_y| = '+Math.round(sqrt(max(0,l*(l+1)-2*o.d))):'Lamé 型')
+}}
+$('matrix').onclick=e=>{let d=e.target.dataset;if(d.i!=null){$('n2').value=d.i;$('col').value=d.j;draw(2,'matrix')}}
+for(let k=1;k<=3;k++){opts('l'+k,arr(13,i=>i),[0,2,8,6][k]);$('lab'+k).oninput=e=>draw(k,e.target.id);draw(k)}
+})();</script><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
+
+
