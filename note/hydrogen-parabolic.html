@@ -42,7 +42,12 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
-sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.guideBox{margin:1.4em 0;border-left:3px solid var(--accent);scroll-margin-top:7rem}
+.guideBox summary{cursor:pointer;background:var(--sand);color:var(--accent);padding:.75em 1em;font:600 1rem/1.6 system-ui,sans-serif}
+.guideBox summary:hover{background:#e4efed}.guideBox summary:focus-visible{outline:2px solid var(--accent)}
+.guideBox>div{padding:0 1em}.guideBox li{margin:.8em 0}
+#lab,#labGeo{scroll-margin-top:7rem}
+</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>水素様原子の放物線座標による変数分離解法</h1><p class="subtitle">—— 二つのラゲール陪多項式と節面の形</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-09-11">2026年9月11日</time><br>HTML版作成日　2026年12月30日</div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys の原稿をもとに，生成AIを用いて数式の検算，解説の加筆，HTML の整形，図の作成と数値計算プログラムの実装を行いました．</p><p>水素原子の $2s$ 軌道には球形の節面があり，$2p_z$ 軌道には平面の節があります．ところが，同じエネルギーを持つ二つの波動関数を足したり引いたりすると，節面を放物面にすることができます．なぜ放物面が現れるのでしょうか．</p>
 <p>放物線座標を使うと，二つの変数について同じ形の微分方程式が現れます．解を表す多項式の次数を一方から他方へ移すと，エネルギーを保ったまま節面の向きが変わります．<a href="#lab">第7章の図</a>で確かめてみましょう．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　座標</a><a href="#ch3">3　計量</a><a href="#ch4">4　変数分離</a><a href="#ch5">5　ラゲール方程式</a><a href="#ch6">6　束縛状態</a><a href="#ch7">7　図と数値計算</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">クーロンポテンシャルと束縛状態</a></li><li><a href="#ch2">焦点を共有する二組の放物面</a></li><li><a href="#ch3">線素からラプラシアンを求める</a></li><li><a href="#ch4">クーロン項を二つの方程式に分ける</a></li><li><a href="#ch5">端点での振る舞いとラゲール陪多項式</a></li><li><a href="#ch6">エネルギー，波動関数と縮重度</a></li><li><a href="#ch7">多項式の零点から節面を読む</a>　<a href="#guide">グラフの使い方</a>　<a href="#stark">シュタルク効果</a>　<a href="#scattering">クーロン散乱</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><style>#lab label{display:inline-block;margin:4px 14px 4px 0}#lab input{vertical-align:middle;accent-color:#136764}#lab button,#lab select{font:inherit;background:white;color:#155254;border:1px solid #90adaa;border-radius:4px;padding:2px 9px}#lab svg{display:block;background:white;width:100%;margin:.5em 0}#lab output{font-variant-numeric:tabular-nums}</style><section id="ch1"><h2><span>第1章</span>クーロンポテンシャルと束縛状態</h2>
 <p>原子番号 $Z$ の原子核と電子一個からなる系を考えます．重心運動を分離し，核から見た電子の位置を $\boldsymbol r=(x,y,z)$，その長さを $r$ とします．換算質量<sup><a role="doc-noteref" href="#fn1" id="back1">注1</a></sup>を $M$ と書くと，スピンを考えない非相対論的な束縛状態の方程式は</p>
@@ -64,8 +69,8 @@ x=\sqrt{\lambda_1\lambda_2}\cos\phi,\quad y=\sqrt{\lambda_1\lambda_2}\sin\phi,\q
 z=\frac c2-\frac{\rho^2}{2c},\qquad z=-\frac d2+\frac{\rho^2}{2d}.\tag{4}
 \]
 <p>前者は下向き，後者は上向きに開きます．どちらも焦点は原点です<sup><a role="doc-noteref" href="#fn3" id="back3">注3</a></sup>．$y=0$ の断面で交点の接線の傾きを掛けると $(-x/c)(x/d)=-1$ です．</p>
-<p><strong>図1の操作</strong>　まず $\lambda_2$ を固定し，$\lambda_1$ を増やしてください．黒点は赤褐色の放物線に沿って右上へ移動します．逆に $\lambda_1$ を固定して $\lambda_2$ を増やすと，青緑の放物線に沿って右下へ移動します．二つの値を等しくすると，式 (3) のとおり黒点は $x$ 軸上に来ます．図の下には黒点の座標と原点からの距離 $r$ を表示します．</p>
-<div id="labGeo"><label>λ₁ = <output id="cv"></output> <input id="c" type="range" min=".5" max="5" step=".1" value="3"></label>　<label>λ₂ = <output id="dv"></output> <input id="d" type="range" min=".5" max="5" step=".1" value="1"></label>
+<details class="guideBox" id="geoGuide"><summary>図1の使い方　交点を動かす</summary><div><p>まず $\lambda_2$ を固定し，$\lambda_1$ を増やしてください．黒点は赤褐色の放物線に沿って右上へ移動します．逆に $\lambda_1$ を固定して $\lambda_2$ を増やすと，青緑の放物線に沿って右下へ移動します．二つの値を等しくすると，式 (3) のとおり黒点は $x$ 軸上に来ます．図の下には黒点の座標と原点からの距離 $r$ を表示します．</p>
+</div></details><div id="labGeo"><label>λ₁ = <output id="cv"></output> <input id="c" type="range" min=".5" max="5" step=".1" value="3"></label>　<label>λ₂ = <output id="dv"></output> <input id="d" type="range" min=".5" max="5" step=".1" value="1"></label>
 <figure><svg style="width:100%;display:block" id="geo" viewBox="0 0 560 330" role="img" aria-label="下向きと上向きの放物線と交点"></svg><figcaption>図1　放物面の断面．青緑が λ₁ 一定，赤褐色が λ₂ 一定です．スライダーで右側の交点を動かせます．長さの単位は任意です．<br><output id="point"></output></figcaption></figure></div></section><section id="ch3"><h2><span>第3章</span>線素からラプラシアンを求める</h2>
 <p>$ds^2=d\rho^2+dz^2+\rho^2d\phi^2$ に，</p>
 \[
@@ -164,7 +169,7 @@ e^{-r/(2a)}\left(1-\frac{r+z}{2a}\right),\qquad
 e^{-r/(2a)}\left(1-\frac{r-z}{2a}\right)
 \]
 <p>に比例します．和は $(2-r/a)e^{-r/(2a)}$，差は $-(z/a)e^{-r/(2a)}$ に比例し，冒頭の $2s$ と $2p_z$ が得られます．一方，最初の解の節は $r+z=2a$，すなわち $z=a-\rho^2/(4a)$ です．</p>
-<h3 id="guide">グラフの使い方</h3>
+<details class="guideBox" id="guide"><summary>グラフの使い方　量子数を変えて図2と図3を見比べる</summary><div>
 <p>図2と図3は連動しています．図2の横軸で読み取った零点が，図3のどこに現れるかを追ってみましょう．</p>
 <ol>
 <li><strong>「初期状態」で零点と頂点を対応させます．</strong>　$N=2,m=0,N_1=1,N_2=0$ では，図2の青緑の曲線が $t=1$ で横軸を横切ります．したがって $\lambda_1=Na\,t=2a$ です．式 (4) より，図3の下向きの放物線は原点の上方 $z=a$ に頂点を持ちます．</li>
@@ -173,13 +178,13 @@ e^{-r/(2a)}\left(1-\frac{r-z}{2a}\right)
 <li><strong>磁気量子数を $m=1$ にします．</strong>　$N=3$ では放物面の枚数が一枚に減り，今度は $z$ 軸全体で波動関数が消えます．図2の原点での零は $t^{|m|/2}$ によるもので，多項式の正の零点には数えません．</li>
 </ol>
 <p>操作欄の $\nu a$ は分離定数を無次元化した値で，$[N_2+(|m|+1)/2]/N$ に等しくなります．$N$ と $m$ を固定して $N_1$ を変えると，同じエネルギーの状態を分離定数で区別できることがわかります．</p>
-<div id="lab"><aside><label>主量子数 N <select id="n"></select></label><label>磁気量子数 m <select id="m"></select></label><label>N₁ <select id="k"></select></label><button id="swap">次数を交換</button> <button id="reset">初期状態</button><br><output id="state" aria-live="polite"></output></aside>
+</div></details><div id="lab"><aside><label>主量子数 N <select id="n"></select></label><label>磁気量子数 m <select id="m"></select></label><label>N₁ <select id="k"></select></label><button id="swap">次数を交換</button> <button id="reset">初期状態</button><br><output id="state" aria-live="polite"></output></aside>
 <figure><svg id="plot" viewBox="0 0 650 270" role="img" aria-label="ラゲール関数と正の零点"></svg><figcaption>図2　横軸は無次元変数 t，縦軸は式 (13) の因子 U です．青緑の実線が第1因子，赤褐色の破線が第2因子です．次数が同じときは重なります．丸印は正の零点です．</figcaption></figure>
 <p>図2の零点 $t_j$ は $\lambda_i=Na\,t_j$ に対応します．図3では同じ色の線で節面の断面を示します．$m\ne0$ では $\rho^{|m|}$ によってさらに $z$ 軸上で波動関数が消えます．</p>
-<h3>図3の表示を切り替える</h3>
+<details class="guideBox" id="mapGuide"><summary>図3の使い方　表示と拡大範囲を変える</summary><div>
 <p>「波動関数の実部」では節面を横切るときの符号の変化を，「確率密度」では $|\Psi|^2$ が零になる位置を見比べてください．「節を表示」を外すと補助線だけが消え，濃淡から節の位置を探せます．中央の黒点は原子核の位置を示す目印です．</p>
 <p>「表示半幅」は原点から図の端までの距離です．例えば $10a$ なら，横も縦も $-10a$ から $10a$ までを表示します．値を小さくすると核の近くを拡大でき，大きくすると外側の節面まで見渡せます．表示範囲を変えても量子状態は変わりません．</p>
-<label>表示 <select id="mode"><option value="0">波動関数の実部</option><option value="1">確率密度</option></select></label><label><input type="checkbox" id="nodes" checked>節を表示</label>
+</div></details><label>表示 <select id="mode"><option value="0">波動関数の実部</option><option value="1">確率密度</option></select></label><label><input type="checkbox" id="nodes" checked>節を表示</label>
 <label>表示半幅 <input type="range" id="zoom" min="1" max="5" step=".25" value="2.5"><output id="width"></output></label>
 <figure><canvas id="map" width="600" height="600" style="width:100%;max-width:600px;display:block;margin:auto" aria-label="波動関数の xz 断面"></canvas><figcaption>図3　原子核を中心とする $y=0$ 断面．右が $+x$，上が $+z$ です．<span id="key"></span> 淡い部分も見えるように表示範囲内の最大絶対値で割り，平方根を取って濃淡を付けています．異なる図の濃さは直接比較できません．</figcaption></figure></div>
 <p>$x&lt;0$ では $\phi=\pi$ なので，実部には $(-1)^m$ が掛かります．$m$ の符号を変えると波動関数は複素共役になりますが，この断面の実部と確率密度は変わりません．別の座標での分離解は<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">回転楕円体座標の記事</a>でも比較できます．</p>
@@ -266,5 +271,19 @@ window.addEventListener('resize',schedule);
 window.addEventListener('load',schedule);
 if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
 update();
+})();
+</script><script>
+(()=>{
+const guides=Array.from(document.querySelectorAll('details.guideBox'));
+function reveal(hash){
+ const item=guides.find(g=>'#'+g.id===hash);
+ if(item)item.open=true;
+}
+document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>reveal(a.hash)));
+window.addEventListener('hashchange',()=>reveal(location.hash));
+reveal(location.hash);
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=guides.filter(g=>!g.open);closed.forEach(g=>g.open=true)});
+window.addEventListener('afterprint',()=>closed.forEach(g=>g.open=false));
 })();
 </script></body></html>
