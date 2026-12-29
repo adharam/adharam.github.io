@@ -157,28 +157,28 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>この方程式は $u(x,t;s)=u(x+s,t;0)$ と解けます．つまり $H_1$ が生成するのは，先ほど見た空間並進です．一方，$H_2$ は同じ括弧で KdV の時間並進を生成します．では $H_3$ はどうでしょうか．第1章で計算した $R_3$ を微分すると，</p>
 \[ \begin{aligned}u_s=2DR_3&=\frac1{16}\left(u_{xxxxx}+10u u_{xxx}\right.\\
 &\qquad\left.+20u_xu_{xx}+30u^2u_x\right).\end{aligned} \]
-<p>今度は波形の五階までの微分が，波形をどう変えるかを決めます．この変形を施しても KdV 方程式が保たれる理由は，$\{H_2,H_3\}_1=0$ と Jacobi 恒等式から，二つの時間発展の交換子が零になることです．こうした微分を含む無限小変換を一般化対称性と呼びます<a class="cite" id="co" href="#r8">[8]</a>．<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup></p>
-<p>この議論には，保存量をどう数えるかという問題もあります．一つの保存量 $H_1$ があれば，$H_1^2,H_1^3,\ldots$ も保存されますが，例えば $H_1^2$ が生成する変化は $2H_1u_x$ で，既にある並進の速さを変えるだけです．そこで，保存量が互いに独立かどうかも調べる必要があります．<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup></p>
+<p>今度は波形の五階までの微分が，波形をどう変えるかを決めます．この変形を施しても KdV 方程式が保たれる理由は，$\{H_2,H_3\}_1=0$ と Jacobi 恒等式から，二つの時間発展の交換子が零になることです．この五階の流れは，KdV 方程式の<strong>高次対称性</strong>（higher symmetry）の一例です<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup><a class="cite" id="co" href="#r8">[8]</a>．<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup></p>
+<p>この議論には，保存量をどう数えるかという問題もあります．一つの保存量 $H_1$ があれば，$H_1^2,H_1^3,\ldots$ も保存されますが，例えば $H_1^2$ が生成する変化は $2H_1u_x$ で，既にある並進の速さを変えるだけです．そこで，保存量が互いに独立かどうかも調べる必要があります．<sup><a id="note-ref18" href="#note18" role="doc-noteref">注18</a></sup></p>
 <h3>保存則を調べるための数学</h3>
-<p>ここまでの計算で，三つの数学的な操作がそれぞれ異なる役割を果たしました．まず，<strong>擬微分作用素の代数</strong>で $L$ の半整数べきの留数を取ると，次の保存密度を系統的に作れます．次に，<strong>変分法</strong>で密度を積分した汎関数の微分を求めると，見かけの違う密度を同じように扱えます．例えば $uu_{xx}$ と $-u_x^2$ の差は $D(uu_x)$ なので，同じ周期積分を与えます．<sup><a id="note-ref18" href="#note18" role="doc-noteref">注18</a></sup>最後に，<strong>Poisson 幾何</strong>はこの微分を波形の変化に変換し，包合関係から対称性を導きます．</p>
+<p>ここまでの計算で，三つの数学的な操作がそれぞれ異なる役割を果たしました．まず，<strong>擬微分作用素の代数</strong>で $L$ の半整数べきの留数を取ると，次の保存密度を系統的に作れます．次に，<strong>変分法</strong>で密度を積分した汎関数の微分を求めると，見かけの違う密度を同じように扱えます．例えば $uu_{xx}$ と $-u_x^2$ の差は $D(uu_x)$ なので，同じ周期積分を与えます．<sup><a id="note-ref19" href="#note19" role="doc-noteref">注19</a></sup>最後に，<strong>Poisson 幾何</strong>はこの微分を波形の変化に変換し，包合関係から対称性を導きます．</p>
 <p>保存量は解の大きさを調べるときにも役立ちます．実際，$\|u(t)\|_{L^2}^2=4H_1$ なので，初期波形だけから後の時刻の二乗積分がわかります．一方，$H_2$ から傾きの大きさを知ろうとすると，</p>
 \[ \int_0^{2\pi}u_x^2\,dx=2\int_0^{2\pi}u^3\,dx-16H_2 \]
-<p>の右辺には，単独では保存されない三次の積分が残ります．そこで必要になるのが，関数とその導関数の大きさを結びつける <strong>Sobolev 空間の不等式</strong>です．<sup><a id="note-ref19" href="#note19" role="doc-noteref">注19</a></sup>この評価は滑らかな解が存在する間，波形と傾きの二乗積分がともに有界であることを保証します．</p>
+<p>の右辺には，単独では保存されない三次の積分が残ります．そこで必要になるのが，関数とその導関数の大きさを結びつける <strong>Sobolev 空間の不等式</strong>です．<sup><a id="note-ref20" href="#note20" role="doc-noteref">注20</a></sup>この評価は滑らかな解が存在する間，波形と傾きの二乗積分がともに有界であることを保証します．</p>
 <h3>Liouville 可積分性との比較</h3>
 <p>$2N$ 次元のシンプレクティック多様体では，正準座標を選ぶと</p>
 \[\{A,B\}=\sum_{j=1}^N\left(\frac{\partial A}{\partial q_j}\frac{\partial B}{\partial p_j}-\frac{\partial A}{\partial p_j}\frac{\partial B}{\partial q_j}\right)\]
-<p>です．$H$ を含む $N$ 個の関数が一般点で独立で，互いに包合的なら，この Hamilton 系は Liouville 可積分です．<sup><a id="note-ref20" href="#note20" role="doc-noteref">注20</a></sup></p>
+<p>です．$H$ を含む $N$ 個の関数が一般点で独立で，互いに包合的なら，この Hamilton 系は Liouville 可積分です．<sup><a id="note-ref21" href="#note21" role="doc-noteref">注21</a></sup></p>
 <p>KdV 階層でも，保存量の列が同じ量の繰り返しでないことを確かめられます．$R_1=u/2$ から出発すると，漸化式の線形部分には $D^3/4$ だけが寄与するため，</p>
 \[R_n=\frac{D^{2n-2}u}{2\cdot4^{n-1}}+O(u^2)\qquad(n\ge1)\]
 <p>です．ここで次数は $u$ とその導関数を一斉に定数倍したときの次数です．従って異なる $R_n$ は微分多項式として定数係数の線形関係を持ちません．</p>
 <p>さらに $u=\varepsilon\sum_{k=1}^N\cos kx$ で $R_0,\ldots,R_N$ を定数と最初の $N$ 個の余弦に射影します．$R_0=1$ の列を除いた小行列の行列式は，最低次で $\varepsilon^N\det[(-k^2)^{n-1}]_{k,n=1}^N$ の非零定数倍です．異なる $-k^2$ に対する Vandermonde 行列式なので，小さな非零の $\varepsilon$ でこれらの変分は独立です．</p>
 <p>このように任意の有限個数の独立な保存量を取り出せて，それらが生成する流れは可換です．ここまでが双 Hamiltonian 構造から見た KdV 階層の可積分性です．無限次元での大域的な作用角変数の構成や，解の長時間存在には別の解析が必要です．</p></section><section id="ch5"><h2><span>第5章</span>佐藤理論から見た KdV 階層の無限次元対称性</h2>
-<p>第4章では，無限個の保存量から互いに可換な変形を作りました．一方，三輪哲二・神保道夫・伊達悦朗『ソリトンの数理』<a class="cite" id="c9" href="#r9">[9]</a>の第7章に登場する KdV 方程式の変換群は，非可換な構造を持ちます．どちらも同じ方程式の対称性なのに，なぜ違いが生じるのでしょうか．</p>
+<p>第4章では，無限個の保存量から互いに可換な変形を作りました．一方，三輪哲二・神保道夫・伊達悦朗『ソリトンの数理』<a class="cite" id="c9" href="#r9">[9]</a>の第7章に登場する KdV 方程式の変換群は，非可換な構造を持ちます．Miller・Post・Winternitz がソリトン系を「超可積分」と見る議論にも，可換な流れを含む非可換な対称性代数が登場します<sup><a id="note-ref22" href="#note22" role="doc-noteref">注22</a></sup>．どちらも同じ方程式の対称性なのに，なぜ違いが生じるのでしょうか．</p>
 <h3>第1章の平方根を KP 階層の側から見る</h3>
 <p>佐藤幹夫とその共同研究者たちが展開した理論では，まず一次の擬微分作用素</p>
 \[ \mathcal L=D+w_1D^{-1}+w_2D^{-2}+\cdots,\qquad
 \frac{\partial\mathcal L}{\partial T_j}=[(\mathcal L^j)_+,\mathcal L]\quad(j\ge1) \]
-<p>を考えます．これが KP 階層の Lax 表示です．$T_1=x$ とし，$(\mathcal L^2)_-=0$ という条件を課すと，$\mathcal L^2=D^2+2w_1$ です．従って $u=2w_1$ と置けば，$\mathcal L$ は第1章で係数を一つずつ決めた平方根 $S$ に一致します．この制限を KP 階層の <strong>2還元</strong>と呼びます．<sup><a id="note-ref21" href="#note21" role="doc-noteref">注21</a></sup></p>
+<p>を考えます．これが KP 階層の Lax 表示です．$T_1=x$ とし，$(\mathcal L^2)_-=0$ という条件を課すと，$\mathcal L^2=D^2+2w_1$ です．従って $u=2w_1$ と置けば，$\mathcal L$ は第1章で係数を一つずつ決めた平方根 $S$ に一致します．この制限を KP 階層の <strong>2還元</strong>と呼びます．<sup><a id="note-ref23" href="#note23" role="doc-noteref">注23</a></sup></p>
 <p>偶数乗は $\mathcal L^{2m}=L^m$ なので，正の部分を取っても変わらず，$\mathcal L$ と可換です．従って偶数時間の流れは消えます．奇数時間については</p>
 \[ \frac{\partial L}{\partial T_{2n-1}}=[(L^{(2n-1)/2})_+,L],\qquad
 \boxed{t_n=T_{2n-1}} . \]
@@ -192,16 +192,30 @@ u=2\partial_x^2\log\tau . \]
 \[ \partial_{T_j}W=-(\mathcal L^j)_-W,\qquad
 \frac{W e^{\xi(T,z)}}{e^{\xi(T,z)}}=\frac{\tau(T-[z^{-1}])}{\tau(T)},\qquad
 \xi(T,z)=\sum_{j\ge1}T_j z^j . \]
-<p>第一式の $D^{-1}$ の係数は $\partial_{T_j}a_1=-\mathrm{Res}\,\mathcal L^j$ です．一方，第二式で $z^{-1}$ の係数を比較すると $a_1=-\partial_x\log\tau$ です．<sup><a id="note-ref22" href="#note22" role="doc-noteref">注22</a></sup>二つを合わせれば上の等式が得られます．例えば $R_2$ の式を使うと，</p>
+<p>第一式の $D^{-1}$ の係数は $\partial_{T_j}a_1=-\mathrm{Res}\,\mathcal L^j$ です．一方，第二式で $z^{-1}$ の係数を比較すると $a_1=-\partial_x\log\tau$ です．<sup><a id="note-ref24" href="#note24" role="doc-noteref">注24</a></sup>二つを合わせれば上の等式が得られます．例えば $R_2$ の式を使うと，</p>
 \[ 2D R_2=2\partial_x^2\partial_{T_3}\log\tau=\partial_{T_3}u . \]
 <aside><strong>全微分なら保存量は零になるのでしょうか．</strong><br>周期的な $u$ に対しても，$\partial_{T_{2n-1}}\log\tau$ が周期的とは限りません．例えば $u=c$ なら $\partial_x\log\tau=cx/2+\text{定数}$ で，周期を一周したときの増分は $\pi c$ です．これは $\int_0^{2\pi}R_1\,dx$ と一致します．第1章で積分が消えたのは，周期的な微分多項式の全微分だったためです．</aside>
 <h3>可換な時間発展と非可換な解の変換</h3>
 <p>『ソリトンの数理』の第4章から第7章では，自由フェルミオンを用いて τ 関数を表します．その基本形を，電荷零の真空 $|0\rangle$ と，解を指定する群要素 $g$ を用いて書くと，</p>
 \[ \tau_g(T)=\langle0|\exp\!\left(\sum_{j\ge1}T_jJ_j\right)g|0\rangle,\qquad
 [J_m,J_n]=m\,\delta_{m+n,0}\,\mathbf1 . \]
-<p>$J_j$ は Heisenberg 代数の生成子です．正の添字どうしなら和は零にならないので，交換子は消えます．従って $T_j$ を $s$ だけ進める操作は，$g$ の左から $e^{sJ_j}$ を掛ける操作と同じです．2還元では，このうち奇数の正のモードが第4章の時間発展に対応します．<sup><a id="note-ref23" href="#note23" role="doc-noteref">注23</a></sup></p>
-<p>一方，$g$ に作用できる変換はこれだけではありません．伊達・神保・柏原・三輪の研究<a class="cite" id="c11" href="#r11">[11]</a>では，2還元を保つ変換の中にアフィン Lie 代数 $A_1^{(1)}$ の基本表現が現れます．その主 Heisenberg 部分代数の正の部分が，いま見た奇数時間の方向です．<sup><a id="note-ref24" href="#note24" role="doc-noteref">注24</a></sup></p>
-<p>同じ関係を Grassmann 多様体の言葉で見ると，2還元は部分空間 $U$ が $z^2U\subseteq U$ を満たすことに対応します<a class="cite" id="c10b" href="#r10">[10]</a>．Laurent 級数を $f_0(z^2)+zf_1(z^2)$ と分けると，$z^2$ は両成分に同じように掛かります．そこで二成分を混ぜる行列ループでも，$z^2$ の作用と可換なら還元条件を保てます．<sup><a id="note-ref25" href="#note25" role="doc-noteref">注25</a></sup></p>
+<p>$J_j$ は Heisenberg 代数の生成子です．正の添字どうしなら和は零にならないので，交換子は消えます．従って $T_j$ を $s$ だけ進める操作は，$g$ の左から $e^{sJ_j}$ を掛ける操作と同じです．2還元では，このうち奇数の正のモードが第4章の時間発展に対応します．<sup><a id="note-ref25" href="#note25" role="doc-noteref">注25</a></sup></p>
+<p>一方，$g$ に作用できる変換はこれだけではありません．伊達・神保・柏原・三輪の研究<a class="cite" id="c11" href="#r11">[11]</a>では，2還元を保つ変換の中にアフィン Lie 代数 $A_1^{(1)}$ の基本表現が現れます．その主 Heisenberg 部分代数の正の部分が，いま見た奇数時間の方向です．<sup><a id="note-ref26" href="#note26" role="doc-noteref">注26</a></sup></p>
+<p>同じ関係を Grassmann 多様体の言葉で見ると，2還元は部分空間 $U$ が $z^2U\subseteq U$ を満たすことに対応します<a class="cite" id="c10b" href="#r10">[10]</a>．Laurent 級数を $f_0(z^2)+zf_1(z^2)$ と分けると，$z^2$ は両成分に同じように掛かります．そこで二成分を混ぜる行列ループでも，$z^2$ の作用と可換なら還元条件を保てます．<sup><a id="note-ref27" href="#note27" role="doc-noteref">注27</a></sup></p>
+<h3 id="additional">可換な流れをどう拡張するか ―― Orlov–Shulman の付加対称性</h3>
+<p><a href="#note22">注22</a>の総説が挙げるのは，Orlov–Shulman の付加対称性です<a class="cite" id="c15" href="#r15">[15]</a>．第1章で使った $L$ のべきは，どれも互いに可換でした．そこで KP 階層に戻り，$D$ と可換でない最も身近な作用素，すなわち $x$ を掛ける作用素に注目します．$[D,x]=1$ です．$T_1=x$ を使って</p>
+\[ \Gamma=x+\sum_{j\ge2}jT_jD^{j-1},\qquad
+M=W\Gamma W^{-1} \]
+<p>と置けば，$j\ge2$ の項は $D$ と可換です．従って $\mathcal L=WDW^{-1}$ に対し</p>
+\[ [\mathcal L,M]=W[D,\Gamma]W^{-1}=1 . \]
+<p>通常の KP の流れ $\partial_{T_j}W=-(\mathcal L^j)_-W$ を手本に，$M$ も使って変形を作ります．</p>
+\[ \delta_{a,b}W=-(M^a\mathcal L^b)_-W,\qquad a,b\ge0 . \]
+<p>$a=0,\ b\ge1$ なら通常の時間発展の式が戻ります．$a\ge1$ の付加的な変形は通常の KP の各時間発展と両立しますが，付加変形どうしは一般には可換ではありません．ここで $\Gamma$ が時刻に陽に依存することが重要です<sup><a id="note-ref28" href="#note28" role="doc-noteref">注28</a></sup>．</p>
+<p>以上は KP での構成です．KdV ではさらに $\delta(\mathcal L^2)_-=0$ を満たす変形を選びます．例えば $\delta_{1,2k+1}$（$k\ge0$）について，$A=M\mathcal L^{2k+1}$ と置くと，</p>
+\[ \delta_{1,2k+1}L=[-A_-,L]=[A_+,L]+2L^{k+1} . \]
+<p>最後の等号には $[M,\mathcal L^2]=-2\mathcal L$ を使いました．右辺は微分作用素なので，2還元は保たれます．さらに $V_k=\delta_{1,2k+1}$ と書くと，時刻を固定した変形の交換子は</p>
+\[ [V_k,V_\ell]=2(\ell-k)V_{k+\ell} . \]
+<p>実際，$A_k=M\mathcal L^{2k+1}$ とすれば $[A_k,A_\ell]=2(k-\ell)A_{k+\ell}$ です．$V_k A_\ell=[-(A_k)_-,A_\ell]$ を使って $[V_k,V_\ell]W$ を展開すると $([A_k,A_\ell])_-W$ となり，定義の負号から上式が従います．例えば $[V_0,V_1]=2V_1$ です．この計算は，前節のアフィン代数 $A_1^{(1)}$ の作用とは異なる仕方で対称性を構成しています．両者が同一の Lie 代数だと仮定する必要はありません．</p>
 <h3>真空から一つのソリトンを作る</h3>
 <p>違いが最もよく見えるのは $u=0$ です．この解はどの $t_n$ を進めても零のままです．ところが，真空 $\tau=1$ に，スペクトル変数 $k,-k$ を組にした頂点作用素による変換を施すと，定数因子を吸収して次の一ソリトンの τ 関数が得られます<a class="cite" id="c9b" href="#r9">[9]</a>．ここでは実直線上で $k>0$ とします．</p>
 \[ \tau=1+e^\eta,\qquad
@@ -210,7 +224,7 @@ u=2\partial_x^2\log\tau . \]
 <p>偶数時間が差を取るだけで消えます．$t_3$ 以降を零にして，$t_1=x,\ t_2=t$ と置けば，</p>
 \[ u=2\partial_x^2\log(1+e^\eta)
 =2k^2\,\mathrm{sech}^2(kx+k^3t+\eta_0/2) . \]
-<p>この波は本稿の符号では左へ進みます．<sup><a id="note-ref26" href="#note26" role="doc-noteref">注26</a></sup>しかも $\int_{\mathbb R}u\,dx=4k$ です．零解からこの波を作ると，保存量の値まで変わります．</p>
+<p>この波は本稿の符号では左へ進みます．<sup><a id="note-ref29" href="#note29" role="doc-noteref">注29</a></sup>しかも $\int_{\mathbb R}u\,dx=4k$ です．零解からこの波を作ると，保存量の値まで変わります．</p>
 <p>第4章で作った可換な流れは，すべての $H_n$ の値を保ちながら解を動かします．佐藤理論の変換群には，その流れだけでは到達できない解を作る操作も含まれます．<strong>無限個の Hamiltonian が生成する可換な流れは，より大きな無限次元対称性の一部です．</strong>ここで対応させたのは生成される流れであり，保存汎関数 $H_n$ とフェルミオン空間の作用素 $J_{2n-1}$ 自体を同一視しているわけではありません．</p>
 </section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">実際，$A_t\psi+A\psi_t=BA\psi=\lambda B\psi$ です．作用素を解析的に扱うには，境界条件や定義域の保存も問題になります．以下では微分式の形式的な恒等式を扱います． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
 <li id="note2">ここでの移動方向と速さは，冒頭の式で非線形項を右辺に置き，係数を $3/2$ としたことに依存します．周期は保たれますが，平均値は $c$ だけ変わります．平均値を固定した解の集合や実直線上の急減少解だけを考える場合には注意が必要です． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
@@ -227,17 +241,22 @@ u=2\partial_x^2\log\tau . \]
 <li id="note13">$\delta_{a,0}$ は $a=0$ なら1，それ以外なら零です．三階微分は $(-in)^3=in^3$ を与えます．Fourier 変換の指数の符号と規格化により表示は変わります． <a href="#note-ref13" aria-label="注13の本文に戻る">↩</a></li>
 <li id="note14">巡回和は $(a,b,c),(b,c,a),(c,a,b)$ の三通りを足します．モードでの証明はまず有限個のモードの多項式に適用できます．滑らかな場の局所微分多項式の積分には，Fourier 係数の急減少により，微分で生じる多項式因子を含めても各和が絶対収束することを使います． <a href="#note-ref14" aria-label="注14の本文に戻る">↩</a></li>
 <li id="note15">$P_1(\delta H_0/\delta u)=2D(1)=0$ なので，$H_0$ は第一の括弧で任意の汎関数と可換です．このような汎関数を Casimir と呼びます．第二の括弧では同じ $H_0$ が平行移動を生成します．実際，$P_2(1)=u_x$ です．同じ汎関数でも，どの括弧を使うかによって生成する運動が変わります． <a href="#note-ref15" aria-label="注15の本文に戻る">↩</a></li>
-<li id="note16">$K[u]=u_{xxx}/4+3uu_x/2$ とし，$u_s=Q[u]$ とします．$u_t=K[u]$ を $s$ で微分すると $Q_t=Q_{xxx}/4+3(uQ)_x/2$ です．これが元の方程式に沿って成り立つのが無限小対称性の条件です．例えば $Q=u_x$ なら，元の式を $x$ で微分した式に一致します． <a href="#note-ref16" aria-label="注16の本文に戻る">↩</a></li>
-<li id="note17">保存量 $F$ について $\{F,H_2\}_1=0$ なら，その Hamilton ベクトル場は KdV の流れと可換です．ただし $F=H_0$ のようにベクトル場が零になることもあります．逆に，あらゆる対称性がこの括弧の Hamiltonian を持つとは限りません． <a href="#note-ref17" aria-label="注17の本文に戻る">↩</a></li>
-<li id="note18">両方の積分の汎関数微分は $2u_{xx}$ です．一般に全微分を加えても，境界項が消える条件のもとで変分は変わりません．保存則 $R_t=DJ$ は局所的な等式で，区間 $[a,b]$ で積分すれば変化率は $J(b)-J(a)$ です． <a href="#note-ref18" aria-label="注18の本文に戻る">↩</a></li>
-<li id="note19">$M=\|u\|_2$，$Y=\|u_x\|_2$ とします．円周上には $|u(x_0)|^2\le M^2/(2\pi)$ となる点があります．そこから $(u^2)_x=2uu_x$ を積分し，Cauchy–Schwarz の不等式を使うと $\|u\|_\infty^2\le M^2/(2\pi)+2MY$ です．従って $Y^2\le 2M^2\sqrt{M^2/(2\pi)+2MY}+16|H_2|$ となります．右辺は $Y$ が大きくても高々平方根の速さで増えるので，$Y$ は初期値で決まる定数で抑えられます． <a href="#note-ref19" aria-label="注19の本文に戻る">↩</a></li>
-<li id="note20">独立性は微分が一次独立であることを指します．正則な共通レベル集合の連結成分がコンパクトなら，Liouville–Arnold の定理により，その成分はトーラスで，適切な角変数で運動は等速になります． <a href="#note-ref20" aria-label="注20の本文に戻る">↩</a></li>
-<li id="note21">還元条件は時間発展で保たれます．実際，$\partial_{T_j}\mathcal L^2=[(\mathcal L^j)_+,\mathcal L^2]$ であり，$\mathcal L^2$ が微分作用素なら右辺も微分作用素です． <a href="#note-ref21" aria-label="注21の本文に戻る">↩</a></li>
-<li id="note22">$[z^{-1}]=(z^{-1},z^{-2}/2,z^{-3}/3,\ldots)$ です．$De^\xi=ze^\xi$ なので左辺は $1+a_1z^{-1}+\cdots$，右辺は $1-z^{-1}\partial_{T_1}\log\tau+\cdots$ です．ここでは佐藤方程式と波動関数の公式を出発点とし，その存在定理には立ち入りません． <a href="#note-ref22" aria-label="注22の本文に戻る">↩</a></li>
-<li id="note23">フェルミオンの生成・消滅作用素は反交換関係を満たします．生成作用素と消滅作用素を一つずつ掛けた双線形の作用素を，真空の寄与を差し引いて足し合わせると電流 $J_j$ が得られます．この正規順序に由来する中心項は，正負のモードを一緒に扱うと現れます． <a href="#note-ref23" aria-label="注23の本文に戻る">↩</a></li>
-<li id="note24">中心を除いたループ代数で見ると，$\lambda=z^2$ として $\Lambda=\left(\begin{smallmatrix}0&\lambda\\1&0\end{smallmatrix}\right)$ は $\Lambda^2=\lambda I$ を満たします．従って $\Lambda^{2k+1}=\lambda^k\Lambda$ は互いに可換です．一方，$h=\mathrm{diag}(1,-1)$ は $\Lambda$ と可換ではありません．これが可換な方向を含む，より大きな非可換代数の具体例です． <a href="#note-ref24" aria-label="注24の本文に戻る">↩</a></li>
-<li id="note25">$Gz^2=z^2G$ なら $z^2GU=Gz^2U\subseteq GU$ です．ここでは対応する Grassmann 多様体に作用できるループを考えます．部分空間から τ 関数へ移るとき，行列式線上の作用に中心拡大が現れます． <a href="#note-ref25" aria-label="注25の本文に戻る">↩</a></li>
-<li id="note26">$\mathrm{sech}\,y=1/\cosh y$ です．$u_{xx}=4k^2u-3u^2$ を微分すると $u_{xxx}/4+3uu_x/2=k^2u_x=u_t$ となり，符号と係数を直接確認できます． <a href="#note-ref26" aria-label="注26の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">高﨑金久『可積分系の数理』朝倉書店，2018年，第1章． <a href="https://www.asakura.co.jp/detail.php?book_code=11727">出版社</a> <a href="#c1" aria-label="引用箇所に戻る">↩</a>      </li>
+<li id="note16"><strong>高次対称性と一般化対称性．</strong>微分方程式論では，無限小変形 $u_s=Q$ の右辺に $u$ の導関数への依存を許す対称性を，一般化対称性（generalized symmetry）と呼びます．Lie–Bäcklund 対称性という呼び方もありますが，用語の範囲は文献によって異なります．点変換に由来する対称性もこの枠組みで書けます．例えば空間並進は $Q=u_x$ ですから，式に導関数があるだけでは点対称性と区別できません．本稿では，時間微分を KdV 方程式で消去した後も $u_{xxxxx}$ を含む上の流れを，五階の高次対称性と呼びます．一方，量子場理論の「一般化対称性」には，線や面に沿って定義された演算子に作用する高次形式対称性や，逆変換を持たない非可逆対称性があります<a class="cite" id="c12" href="#r12">[12]</a>．こちらの「高次形式」の次数は微分の階数とは別です． <a href="#note-ref16" aria-label="注16の本文に戻る">↩</a></li>
+<li id="note17">$K[u]=u_{xxx}/4+3uu_x/2$ とし，$u_s=Q[u]$ とします．$u_t=K[u]$ を $s$ で微分すると $Q_t=Q_{xxx}/4+3(uQ)_x/2$ です．これが元の方程式に沿って成り立つのが無限小対称性の条件です．例えば $Q=u_x$ なら，元の式を $x$ で微分した式に一致します． <a href="#note-ref17" aria-label="注17の本文に戻る">↩</a></li>
+<li id="note18">保存量 $F$ について $\{F,H_2\}_1=0$ なら，その Hamilton ベクトル場は KdV の流れと可換です．ただし $F=H_0$ のようにベクトル場が零になることもあります．逆に，あらゆる対称性がこの括弧の Hamiltonian を持つとは限りません． <a href="#note-ref18" aria-label="注18の本文に戻る">↩</a></li>
+<li id="note19">両方の積分の汎関数微分は $2u_{xx}$ です．一般に全微分を加えても，境界項が消える条件のもとで変分は変わりません．保存則 $R_t=DJ$ は局所的な等式で，区間 $[a,b]$ で積分すれば変化率は $J(b)-J(a)$ です． <a href="#note-ref19" aria-label="注19の本文に戻る">↩</a></li>
+<li id="note20">$M=\|u\|_2$，$Y=\|u_x\|_2$ とします．円周上には $|u(x_0)|^2\le M^2/(2\pi)$ となる点があります．そこから $(u^2)_x=2uu_x$ を積分し，Cauchy–Schwarz の不等式を使うと $\|u\|_\infty^2\le M^2/(2\pi)+2MY$ です．従って $Y^2\le 2M^2\sqrt{M^2/(2\pi)+2MY}+16|H_2|$ となります．右辺は $Y$ が大きくても高々平方根の速さで増えるので，$Y$ は初期値で決まる定数で抑えられます． <a href="#note-ref20" aria-label="注20の本文に戻る">↩</a></li>
+<li id="note21">独立性は微分が一次独立であることを指します．正則な共通レベル集合の連結成分がコンパクトなら，Liouville–Arnold の定理により，その成分はトーラスで，適切な角変数で運動は等速になります． <a href="#note-ref21" aria-label="注21の本文に戻る">↩</a></li>
+<li id="note22"><strong>非可換可積分性（non-Abelian integrability）と超可積分性．</strong>第4章の Liouville 可積分性では，$N$ 自由度に対して互いに可換な独立な第一積分を $N$ 個選びました．さらに独立な第一積分があれば，それらすべてを同時に可換にはできません．例えば三次元の古典 Kepler 問題では，$H,\boldsymbol L^2,L_z$ は互いに可換ですが，保存量である角運動量の成分どうしは $\{L_x,L_y\}=L_z$ を満たします．Runge–Lenz ベクトルも含めれば，独立な第一積分は一般点で5個です．
+<p>有限次元でいう非可換可積分性（noncommutative integrability）には，第一積分が十分にそろうという条件があります<a class="cite" id="c13" href="#r13">[13]</a>．例えば Poisson 括弧で閉じた第一積分の族から独立な $F_1,\ldots,F_m$ を局所的に選び，行列 $(\{F_i,F_j\})$ の核の次元を $r$ とすると，正則な点での完全性の条件は $m+r=2N$ です．可換なら $r=m=N$，Kepler 問題の上の5個では $m=5,\ r=1$ です．単に二つの対称変換が可換でないというだけでは，この条件は従いません．</p>
+<p>Miller・Post・Winternitz は総説の序論<a class="cite" id="c14" href="#r14">[14]</a>で，超可積分性を非可換可積分性と呼ぶ立場から，KdV，非線形 Schrödinger，KP などのソリトン系も超可積分と見なせると述べています．着目しているのは，<strong>一般化対称性の無限次元非可換 Lie 代数が，互いに可換な流れの無限次元部分代数を含む</strong>という構造です．有限次元での個数条件を無限次元にそのまま適用した結論ではありません．<a href="#additional">付加対称性の構成</a>も参照してください．</p> <a href="#note-ref22" aria-label="注22の本文に戻る">↩</a></li>
+<li id="note23">還元条件は時間発展で保たれます．実際，$\partial_{T_j}\mathcal L^2=[(\mathcal L^j)_+,\mathcal L^2]$ であり，$\mathcal L^2$ が微分作用素なら右辺も微分作用素です． <a href="#note-ref23" aria-label="注23の本文に戻る">↩</a></li>
+<li id="note24">$[z^{-1}]=(z^{-1},z^{-2}/2,z^{-3}/3,\ldots)$ です．$De^\xi=ze^\xi$ なので左辺は $1+a_1z^{-1}+\cdots$，右辺は $1-z^{-1}\partial_{T_1}\log\tau+\cdots$ です．ここでは佐藤方程式と波動関数の公式を出発点とし，その存在定理には立ち入りません． <a href="#note-ref24" aria-label="注24の本文に戻る">↩</a></li>
+<li id="note25">フェルミオンの生成・消滅作用素は反交換関係を満たします．生成作用素と消滅作用素を一つずつ掛けた双線形の作用素を，真空の寄与を差し引いて足し合わせると電流 $J_j$ が得られます．この正規順序に由来する中心項は，正負のモードを一緒に扱うと現れます． <a href="#note-ref25" aria-label="注25の本文に戻る">↩</a></li>
+<li id="note26">中心を除いたループ代数で見ると，$\lambda=z^2$ として $\Lambda=\left(\begin{smallmatrix}0&\lambda\\1&0\end{smallmatrix}\right)$ は $\Lambda^2=\lambda I$ を満たします．従って $\Lambda^{2k+1}=\lambda^k\Lambda$ は互いに可換です．一方，$h=\mathrm{diag}(1,-1)$ は $\Lambda$ と可換ではありません．これが可換な方向を含む，より大きな非可換代数の具体例です． <a href="#note-ref26" aria-label="注26の本文に戻る">↩</a></li>
+<li id="note27">$Gz^2=z^2G$ なら $z^2GU=Gz^2U\subseteq GU$ です．ここでは対応する Grassmann 多様体に作用できるループを考えます．部分空間から τ 関数へ移るとき，行列式線上の作用に中心拡大が現れます． <a href="#note-ref27" aria-label="注27の本文に戻る">↩</a></li>
+<li id="note28">例えば $\delta_{1,0}W=-M_-W$ です．$\delta_{0,j}$ を時刻を固定して $W$ だけを変える操作とすると，$\partial_{T_j}$ との違いは $\Gamma$ の陽な時間依存に現れます．実際，$\partial_{T_j}\Gamma=jD^{j-1}$ であり，これが $[D^j,\Gamma]$ に一致するため，$\partial_{T_j}M=[(\mathcal L^j)_+,M]$ となります．従って，付加変形と通常の時間発展の両立性と，作用素の恒等式 $[\mathcal L,M]=1$ は矛盾しません． <a href="#note-ref28">↩</a></li>
+<li id="note29">$\mathrm{sech}\,y=1/\cosh y$ です．$u_{xx}=4k^2u-3u^2$ を微分すると $u_{xxx}/4+3uu_x/2=k^2u_x=u_t$ となり，符号と係数を直接確認できます． <a href="#note-ref29" aria-label="注29の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">高﨑金久『可積分系の数理』朝倉書店，2018年，第1章． <a href="https://www.asakura.co.jp/detail.php?book_code=11727">出版社</a> <a href="#c1" aria-label="引用箇所に戻る">↩</a>      </li>
 <li id="r2">Yu. I. Manin, “Algebraic aspects of nonlinear differential equations,” Journal of Soviet Mathematics 11 (1979), 1–122, Ch. II. <a href="https://doi.org/10.1007/BF01084246">DOI 10.1007/BF01084246</a>  <a href="#c2" aria-label="引用箇所に戻る">↩</a>   <a href="#c5" aria-label="引用箇所に戻る">↩</a>  </li>
 <li id="r3">P. D. Lax, “Integrals of nonlinear equations of evolution and solitary waves,” Communications on Pure and Applied Mathematics 21 (1968), 467–490. <a href="https://doi.org/10.1002/cpa.3160210503">DOI 10.1002/cpa.3160210503</a>   <a href="#c3" aria-label="引用箇所に戻る">↩</a>    </li>
 <li id="r4">J. Praught and R. G. Smirnov, “Andrew Lenard: A Mystery Unraveled,” SIGMA 1 (2005), 005. <a href="https://doi.org/10.3842/SIGMA.2005.005">DOI 10.3842/SIGMA.2005.005</a>    <a href="#c4" aria-label="引用箇所に戻る">↩</a>   </li>
@@ -245,7 +264,9 @@ u=2\partial_x^2\log\tau . \]
 <li id="r6">C. S. Gardner, “Korteweg‐de Vries Equation and Generalizations. IV. The Korteweg‐de Vries Equation as a Hamiltonian System,” Journal of Mathematical Physics 12 (1971), 1548–1551. <a href="https://doi.org/10.1063/1.1665772">DOI 10.1063/1.1665772</a>       <a href="#c7" aria-label="引用箇所に戻る">↩</a></li><li id="r7">J. Xu and D. Yang, “Galilean symmetry of the KdV hierarchy,” <a href="https://arxiv.org/abs/2403.04631">arXiv:2403.04631</a> (2024). <a href="#cx" aria-label="引用箇所に戻る">↩</a></li>
 <li id="r8">P. J. Olver, “Evolution equations possessing infinitely many symmetries,” Journal of Mathematical Physics 18 (1977), 1212–1215. <a href="https://doi.org/10.1063/1.523393">DOI 10.1063/1.523393</a> <a href="#co" aria-label="引用箇所に戻る">↩</a></li><li id="r9">三輪哲二・神保道夫・伊達悦朗『<a href="https://www.iwanami.co.jp/book/b480150.html">ソリトンの数理</a>』岩波講座 応用数学，岩波書店，1998年．特に第3–7章，第9章． <a href="#c9">↩1</a> <a href="#c9b">↩2</a></li>
 <li id="r10">G. Segal and G. Wilson, “Loop groups and equations of KdV type,” Publications Mathématiques de l’IHÉS 61 (1985), 5–65. <a href="https://doi.org/10.1007/BF02698802">DOI 10.1007/BF02698802</a> <a href="#c10">↩1</a> <a href="#c10b">↩2</a></li>
-<li id="r11">E. Date, M. Jimbo, M. Kashiwara and T. Miwa, “Transformation Groups for Soliton Equations — Euclidean Lie Algebras and Reduction of the KP Hierarchy,” Publications of the RIMS 18 (1982), 1077–1110. <a href="https://ems.press/content/serial-article-files/42115?nt=1">論文 PDF</a> <a href="#c11">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>HTML 版を公開しました．Fourier 係数の規格化を統一し，二つの Poisson 構造の両立性と保存量の独立性の説明を補いました．KdV 方程式の対称性，保存量を使った解の評価について追記し，脚注を拡充しました．第5章に佐藤理論と KdV 階層の無限次元対称性の関係を加えました．</dd><dt><time datetime="2023-02-18">2023年2月18日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="r11">E. Date, M. Jimbo, M. Kashiwara and T. Miwa, “Transformation Groups for Soliton Equations — Euclidean Lie Algebras and Reduction of the KP Hierarchy,” Publications of the RIMS 18 (1982), 1077–1110. <a href="https://ems.press/content/serial-article-files/42115?nt=1">論文 PDF</a> <a href="#c11">↩</a></li><li id="r12">L. Bhardwaj et al., “Lectures on Generalized Symmetries,” <a href="https://arxiv.org/abs/2307.07547">arXiv:2307.07547</a> (2023). <a href="#c12" aria-label="引用箇所に戻る">↩</a></li><li id="r13">A. V. Bolsinov and B. Jovanović, “Non-commutative Integrability, Moment Map and Geodesic Flows,” <a href="https://arxiv.org/abs/math-ph/0109031">arXiv:math-ph/0109031</a>. <a href="#c13">↩</a></li>
+<li id="r14">W. Miller, Jr., S. Post and P. Winternitz, “Classical and Quantum Superintegrability with Applications,” Journal of Physics A: Mathematical and Theoretical 46 (2013), 423001. <a href="https://doi.org/10.1088/1751-8113/46/42/423001">DOI 10.1088/1751-8113/46/42/423001</a>．<a href="https://arxiv.org/pdf/1309.2694#page=7">著者版 p. 7，文献［142–144］を引用する段落</a>． <a href="#c14">↩</a></li>
+<li id="r15">A. Yu. Orlov and E. I. Schulman, “Additional symmetries for integrable equations and conformal algebra representation,” Letters in Mathematical Physics 12 (1986), 171–179. <a href="https://doi.org/10.1007/BF00416506">DOI 10.1007/BF00416506</a> <a href="#c15">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>HTML 版を公開しました．Fourier 係数の規格化を統一し，二つの Poisson 構造の両立性と保存量の独立性の説明を補いました．KdV 方程式の対称性，保存量を使った解の評価について追記し，脚注を拡充しました．第5章に佐藤理論と KdV 階層の無限次元対称性の関係を加えました．高次対称性と一般化対称性の用語を整理し，非可換可積分性と Orlov–Shulman の付加対称性について補いました．</dd><dt><time datetime="2023-02-18">2023年2月18日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
