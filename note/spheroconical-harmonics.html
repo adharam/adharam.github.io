@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>球面調和関数の sphero-conal 座標表示 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role=doc-noteref]{font:.75rem system-ui;margin-inline:.18em}.eq:target,aside:target{background:#fff0bf}.eq{overflow:auto}aside p{font:inherit}details{margin:1rem 0}summary{cursor:pointer;color:var(--accent)}#lab{background:#fff;color:#19384a;border:1px solid #c7d5dd;padding:14px;font:15px/2 system-ui;border-radius:8px}.pair{display:grid;grid-template-columns:55% 45%;align-items:center}.pair>*{min-width:0}#lab canvas{display:block;width:100%;height:auto}#ball{touch-action:none;cursor:grab;background:radial-gradient(ellipse closest-side,#c7d5df,transparent)}.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#lab button,#lab select{font:inherit;padding:3px 10px;color:#164566;background:#f4f8fb;border:1px solid #afc2cf;border-radius:5px;cursor:pointer}#mid{width:48%;vertical-align:middle}#info{font-variant-numeric:tabular-nums;margin:.8em 0} @media(max-width:720px){.pair{display:block}} </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>球面調和関数の sphero-conal 座標表示</h1><p class="subtitle">—— Lamé 関数の零点から球面上の節線を描く</p>
+<div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
+<p class="meta" style="border-left:3px solid var(--accent);padding-left:1em">執筆と生成AIの利用について<br>本文の執筆，数式の導出，数値解析プログラムと図の作成に生成AIを用いました．</p>
+<p>球面調和関数といえば，経線と緯線に沿って符号の変わる実関数を思い浮かべるかもしれません．同じ固有値のまま，節線を楕円錐と球面の交線に変えることもできます．こうして得られる <i>spheroconical harmonics</i> を，二つの区間に分けて計算します．</p><p><a href="#ch5">球面を回してみる ↓</a></p></header>
+<nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　動径と角度の分離</a><a href="#ch2">2　二つの錐面と球面の計量</a><a href="#ch3">3　Lamé 微分方程式の導出</a><a href="#ch4">4　零点から分離定数を求める</a><a href="#ch5">5　数値実験 ―― 球面と二つの区間</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">動径と角度の分離</a></li><li><a href="#ch2">二つの錐面と球面の計量</a></li><li><a href="#ch3">Lamé 微分方程式の導出</a></li><li><a href="#ch4">零点から分離定数を求める</a></li><li><a href="#ch5">数値実験 ―― 球面と二つの区間</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
+<section id="ch1"><h2><span>第1章</span>動径と角度の分離</h2><p>三次元の Laplace 方程式から始めます．$x=ru$，$u\in S^2$ として，$G(x)=R(r)F(u)$ を代入すると，
+\[0=\Delta G=\frac{F}{r^2}(r^2R')'+\frac{R}{r^2}\Delta_{S^2}F.\]
+$r^2/(RF)$ を掛けると，動径側と角度側は別々の変数だけに依存します．
+\[\frac{(r^2R')'}R=-\frac{\Delta_{S^2}F}F=\lambda .\]
+次数 $l$ の斉次調和多項式では $R=r^l$ ですから，
+\[\boxed{-\Delta_{S^2}F=l(l+1)F},\qquad l=0,1,\ldots \tag{1}\]
+を得ます．水素原子の中心力問題でも，ポテンシャルは動径側にしか現れず，角度側には同じ式が残ります．通常の磁気量子数 $m$ に代わる目印を，ここでは座標面に関する偶奇と零点の数から作ります．<sup id="a1"><a href="#n1">*1</a></sup></p>
+</section><section id="ch2"><h2><span>第2章</span>二つの錐面と球面の計量</h2><p>前稿<a id="c1" href="#r1">[1]</a>の $n=2$ とします．$e_1>e_2>e_3$ を選び，$A(t)=\prod_{a=1}^3(t-e_a)$ と置きます．
+\[ B(t)=\sum_{a=1}^3\frac{u_a^2}{t-e_a}
+=\frac{(t-\rho_1)(t-\rho_2)}{A(t)} .\tag{2}\]
+各 $u_a\ne0$ なら，$B$ は隣り合う極の間で $+\infty$ から $-\infty$ まで単調に減少します．そこで
+\[e_1>\rho_1>e_2>\rho_2>e_3\]
+と名付けます．$B(\rho_i)=0$ は $u$ の二次式で，$\rho_i$ を固定すれば錐面を表します．式（2）の両辺に $t-e_a$ を掛けて $t\to e_a$ とすれば，
+\[u_a^2=\frac{(e_a-\rho_1)(e_a-\rho_2)}{A'(e_a)},\qquad
+\partial_i u_a=\frac{u_a}{2(\rho_i-e_a)} .\tag{3}\]
+後半は符号を固定して微分しました．</p>
+<p>$g_{ij}=\sum_a\partial_i u_a\,\partial_j u_a$ に代入します．非対角成分は $4g_{12}=[B(\rho_2)-B(\rho_1)]/(\rho_1-\rho_2)=0$ です．一方，
+\[4g_{ii}=-B'(\rho_i)=-\frac{\rho_i-\rho_j}{A(\rho_i)}\quad(j\ne i).\]
+$d=\rho_1-\rho_2$，$A_i=A(\rho_i)$ と略記すると $A_1<0<A_2$ なので，$\sqrt{\det g}=d/(4\sqrt{-A_1A_2})$ です．</p>
+</section><section id="ch3"><h2><span>第3章</span>Lamé 微分方程式の導出</h2><p>直交座標の公式に前章の結果を入れます．$\sqrt{\det g}\,g^{11}=\sqrt{-A_1/A_2}$ なので，微分すると平方根から $A'_1/2$ の項が生じます．第2項も同様に計算すると，
+\[\begin{aligned}
+\Delta_{S^2}&=\frac1{\sqrt{\det g}}\sum_i\partial_i(\sqrt{\det g}\,g^{ii}\partial_i)\\
+&=-\frac{D_{\rho_1}-D_{\rho_2}}{\rho_1-\rho_2},\qquad
+D_t=4A(t)\partial_t^2+2A'(t)\partial_t .
+\end{aligned}\]
+式（1）に $F=X(\rho_1)Y(\rho_2)$ を代入し，分母を払います．
+\[\frac{D_{\rho_1}X}{X}-\lambda\rho_1
+=\frac{D_{\rho_2}Y}{Y}-\lambda\rho_2=\beta_1 .\]
+これで二つの区間に共通の Lamé 方程式を得ました．<sup id="a2"><a href="#n2">*2</a></sup>
+\[\boxed{4AE''+2A'E'-(l(l+1)t+\beta_1)E=0.}\tag{4}\]
+<a id="c2" href="#r2">回転楕円体座標の例 [2]</a> と同様に，二つの区間で同じ分離定数を使うことが肝心です．</p>
+<h3>平方根の符号を球面上で復元する</h3>
+<p>$t=e_a$ の近くで $E\sim |t-e_a|^\nu$ と置くと最低次の係数は $2\nu(2\nu-1)A'(e_a)$ です．二つの指数 $0,1/2$ を $p_a/2$ と書き，
+\[ E(t)=\prod_a|t-e_a|^{p_a/2}P(t),\quad
+P(t)=\prod_{j=1}^N(t-s_j),\quad p_a\in\{0,1\}\]
+を試します．無限遠での次数 $q=N+\sum_a p_a/2$ は式（4）の最高次から $2q(2q+1)=l(l+1)$ を満たし，$2N+\sum p_a=l$ です．式（3）より，二つの平方根の積は定数倍を除いて $|u_a|$ です．隣の八分球へ奇関数として滑らかに延長すると，
+\[\boxed{F(u)=\prod_a u_a^{p_a}\,P(\rho_1)P(\rho_2)} .\tag{5}\]
+実際，$(s-\rho_1)(s-\rho_2)=\sum_a u_a^2\prod_{b\ne a}(s-e_b)$ です．したがって式（5）は座標が退化する場所でも多項式として評価できます．</p>
+</section><section id="ch4"><h2><span>第4章</span>零点から分離定数を求める</h2><p>式（4）に単純零点 $s_j$ を代入します．$E=(t-s_j)H_j$ と書けば $E''(s_j)/E'(s_j)=2H_j'(s_j)/H_j(s_j)$ です．積の対数微分を取ると，
+\[ f_j=\sum_{k\ne j}\frac{2}{s_j-s_k}+
+\sum_a\frac{p_a+1/2}{s_j-e_a}=0 .\tag{6}\]
+区間 $(e_2,e_1)$ に $k$ 個，$(e_3,e_2)$ に $N-k$ 個の根を置きます．順序を保ったまま各根を左右の隣点（端では固定極）の間で動かすと，$f_j$ は単調減少します．そこで一根ずつ二分法で更新し，全根の最大移動量が $10^{-14}$ 未満になるまで反復します．<sup id="a3"><a href="#n3">*3</a></sup></p>
+<p>なぜ零点だけで十分でしょうか．$D_tE/E$ は有理関数で，$e_a$ での極は指数条件で，$s_j$ での極は式（6）で消えます．無限遠で $E=t^{l/2}(1-M/t+\cdots)$ と展開すると，残る一次式の定数項は
+\[\beta_1=(4l-2)M-l^2\sum_a e_a,\quad
+M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
+例えば $l=2$，$p=(0,0,0)$ では $A'(s)=0$ です．$(e_1,e_2,e_3)=(1,0,-1)$ なら $s=\pm1/\sqrt3$，$\beta_1=\pm2\sqrt3$ となります．この二解と $u_1u_2,u_2u_3,u_3u_1$ で五状態です．</p>
+<p>一般にも各偶奇で $k=0,\ldots,N$ の $N+1$ 解があります．同じ偶奇で $\beta_1$ が一致すれば端点で同じ指数を選ぶ局所解は定数倍なので，根の異なる解は異なる固有値を持ちます．従って同じ偶奇の解は一変数作用素 $D_t-\lambda t$ の固有関数として独立です（積では片方の変数を全解が非零の点に固定します）．偶奇の異なる解も反射で区別できます．$l=2h$ なら $(h+1)+3h$，$l=2h+1$ なら $3(h+1)+h$ となり，どちらも $2l+1$ です．</p>
+</section><section id="ch5"><h2><span>第5章</span>数値実験 ―― 球面と二つの区間</h2><p>まず「二次の例」を選び，球を上下左右にドラッグしてください．下のグラフで丸印を付けた零点が，球面上では二本の閉曲線になります．次に $k$ を変えると，零点が属する区間と，閉曲線が囲む軸が変わります．「座標線」を重ねると，節線がどちらの曲線族に沿うかを確認できます．</p>
+<div id="lab">
+<div class="ctrl"><label>次数 l <select id="deg"></select></label><label>偶奇 p <select id="par"></select></label><label>根の数 k <select id="idx"></select></label><button id="two">二次の例</button></div>
+<label>中央の極 e₂　<output id="ev"></output> <input type="range" id="mid" min="-80" max="80" value="0"></label>
+<div class="pair"><canvas id="ball" width="600" height="600" aria-label="回転できる球面調和関数"></canvas><div>
+<div class="ctrl"><button id="spin">自動回転</button><button id="home">視点を戻す</button><label><input type="checkbox" id="grid">座標線</label></div>
+<div style="background:linear-gradient(90deg,#135489,#fffaf2,#c34229);height:10px;margin-top:1em"></div><div style="display:flex;justify-content:space-between"><span>−1</span><span>0</span><span>＋1</span></div>
+<div id="info"></div><canvas id="plot" width="680" height="390" aria-label="二つの区間のLamé関数"></canvas>
+</div></div></div>
+<p class="meta">図1　青は負，朱は正，白は零付近です．球面の色には立体感のため陰影を付けました．軸名は正の向きを示し，背面では薄くなります．折れ線図は左から $\rho_2,\rho_1$ の順です．各区間で別々に最大絶対値を1に換算し，球面も標本点での最大絶対値で割っています．<sup id="a4"><a href="#n4">*4</a></sup></p>
+<h3>座標を変えても残る節線</h3>
+<p>$e_1=1,e_3=-1$ を固定しています．$l=3$，$p=111$ では $N=0$ なので，中央の極を動かしても $F=u_1u_2u_3$ のままです．一方，$p=100$ では $u_1=0$ の大円を残して錐面の節線が動きます．$l$ が同じでも，座標を変えたときの応答はこのように異なります．</p>
+</section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成しました．</p></section><script>function solve(l,p,k,b){
+ const e=[1,b,-1],n=(l-p[0]-p[1]-p[2])/2,s=[]
+ for(let i=0;i<n;i++)s.push(i<n-k?-1+(1+b)*(i+1)/(n-k+1):b+(1-b)*(i-n+k+1)/(k+1))
+ for(let it=0;it<300;it++){
+ let err=0
+ for(let j=0;j<n;j++){
+ let a=j===n-k?b:j?s[j-1]:-1,c=j===n-k-1?b:j===n-1?1:s[j+1]
+ for(let r=0;r<54;r++){
+ let x=(a+c)/2,f=0
+ if(x===a||x===c)break
+ for(let h=0;h<3;h++)f+=(p[h]+.5)/(x-e[h])
+ for(let h=0;h<n;h++)if(h!==j)f+=2/(x-s[h])
+ if(f>0)a=x;else c=x
+ }
+ let x=(a+c)/2;err=Math.max(err,Math.abs(x-s[j]));s[j]=x
+ }
+ if(err<1e-14)break
+ }
+ let beta=(4*l-2)*(s.reduce((a,c)=>a+c,0)+(p[0]+b*p[1]-p[2])/2)-l*l*b
+ return {s,beta,p,b}
+}
+function modes(l){return Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0')).filter(t=>{let n=l-t.split('1').length+1;return n>=0&&n%2===0})}
+;(()=>{
+const $=id=>document.getElementById(id),[deg,par,idx,mid,ball,plot,grid,spin]=['deg','par','idx','mid','ball','plot','grid','spin'].map($)
+const fill=(el,list)=>el.replaceChildren(...list.map(x=>new Option(x,x))),range=n=>Array.from({length:n},(_,i)=>i)
+let A=.64,B=-.38,m,max,run=false,drag=null
+function field(x,y,z){
+ let {p,b,C}=m,v=(p[0]?x:1)*(p[1]?y:1)*(p[2]?z:1)
+ for(let i=0;i<C.length;i++){let c=C[i];v*=c[0]*x*x+c[1]*y*y+c[2]*z*z}
+ return v
+}
+function update(){
+ let l=+deg.value,p=Array.from(par.value,Number),b=mid.value/100
+ m=solve(l,p,+idx.value,b)
+ m.C=m.s.map(t=>[(t-b)*(t+1),t*t-1,(t-1)*(t-b)])
+ max=0
+ for(let i=0;i<12000;i++){let z=1-i/6000,r=Math.sqrt(1-z*z);max=Math.max(max,Math.abs(field(r*Math.cos(i*2.399963),r*Math.sin(i*2.399963),z)))}
+ $('ev').textContent=b.toFixed(2)
+ $('info').innerHTML='λ = '+l*(l+1)+'　 β₁ = '+m.beta.toFixed(7)+'<br>内部零点　'+(m.s.map(t=>t.toFixed(5)).join('，')||'なし')
+ const g=plot.getContext('2d')
+ g.clearRect(0,0,680,390);g.font='25px system-ui';g.textAlign='center'
+ for(let h=0;h<2;h++){
+ let a=h?b:-1,c=h?1:b,X=i=>42+h*306+i*296,t=i=>a+(c-a)*i
+ let V=range(501).map(j=>{let u=t(j/500);return m.s.reduce((v,s)=>v*(u-s),[1,b,-1].reduce((v,e,i)=>v*(p[i]?Math.sqrt(Math.abs(u-e)):1),1))})
+ let M=Math.max(...V.map(Math.abs))
+ g.fillStyle='#eff3f5';g.fillRect(X(0),60,296,252);g.fillStyle='#708596';g.fillRect(X(0),186,296,2)
+ g.fillStyle='#244661';g.fillText(h?'E(ρ₁)':'E(ρ₂)',X(.5),40);g.fillText(a,X(0),352);if(h)g.fillText(1,X(1),352)
+ g.beginPath();V.forEach((v,i)=>g.lineTo(X(i/500),186-118*v/M));g.strokeStyle=h?'#ad4427':'#155887';g.lineWidth=4;g.stroke()
+ for(let s of m.s)if(s>a&&s<c){g.beginPath();g.arc(X((s-a)/(c-a)),186,8,0,7);g.fill()}
+ }
+ draw()
+}
+function draw(){
+ let N=drag||run?300:600
+ if(ball.width!==N)ball.width=ball.height=N
+ let g=ball.getContext('2d'),im=g.createImageData(N,N),d=im.data,R=N*.433,a=Math.cos(A),b=Math.sin(A),c=Math.cos(B),e=Math.sin(B)
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+ let u=(i-N/2)/R,v=(N/2-j)/R,w=1-u*u-v*v;if(w<0)continue
+ w=Math.sqrt(w)
+ let y=c*v+e*w,t=c*w-e*v,x=a*u+b*t,z=a*t-b*u,f=field(x,y,z)/max,q=Math.min(1,Math.abs(f)**.68),light=.74+.26*w+.09*(v-u)
+ if(grid.checked){for(let h=1;h<10;h++){let r=h<5?-1+(1+m.b)*h/5:m.b+(1-m.b)*(h-5)/5;if(h===5)continue
+ let L=x/(r-1),M=y/(r-m.b),H=z/(r+1)
+ if((L*x+M*y+H*z)**2<.000055*(L*L+M*M+H*H))light*=.57}}
+ let o=4*(j*N+i);d[o]=(255-q*(f<0?236:60))*light;d[o+1]=(250-q*(f<0?166:184))*light;d[o+2]=(242-q*(f<0?105:201))*light;d[o+3]=255
+ }
+ g.putImageData(im,0,0);g.textAlign='center';g.textBaseline='middle';g.font='bold '+N*.041+'px serif'
+ ;[[a,-e*b,c*b],[0,c,e],[-b,-e*a,c*a]].forEach(([x,y,z],i)=>{let X=N/2+R*x*1.065,Y=N/2-R*y*1.065;g.globalAlpha=z<0?.4:1;g.strokeStyle='white';g.lineWidth=4;g.strokeText('u₁₂₃'[0]+'₁₂₃'[i],X,Y);g.fillStyle='#172d40';g.fillText('u'+'₁₂₃'[i],X,Y)});g.globalAlpha=1
+}
+function parity(){fill(idx,range(1+(+deg.value-par.value.split('1').length+1)/2));update()}
+function degree(){fill(par,modes(+deg.value));parity()}
+fill(deg,range(11));deg.value=4;degree();idx.value=1;update()
+deg.onchange=degree;par.onchange=parity;idx.onchange=mid.oninput=update;grid.onchange=draw
+function stop(){run=false;spin.textContent='自動回転'}
+$('home').onclick=()=>{stop();A=.64;B=-.38;draw()}
+$('two').onclick=()=>{deg.value=2;mid.value=0;degree();$('home').click()}
+ball.onpointerdown=o=>{stop();ball.setPointerCapture(o.pointerId);drag=o}
+ball.onpointermove=o=>{if(drag){A-=(o.clientX-drag.clientX)*4/ball.clientWidth;B+=(o.clientY-drag.clientY)*4/ball.clientWidth;drag=o;draw()}}
+ball.onlostpointercapture=()=>{drag=null;draw()}
+spin.onclick=()=>{if(run){stop();draw();return}run=true;spin.textContent='停止';function tick(){if(run){A+=.012;draw();requestAnimationFrame(tick)}}tick()}
+})()
+</script></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
