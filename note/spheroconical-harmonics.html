@@ -54,13 +54,13 @@ $r^2/(RF)$ を掛けると，動径側と角度側は別々の変数だけに依
 \[\frac{(r^2R')'}R=-\frac{\Delta_{S^2}F}F=\lambda .\]
 次数 $l$ の斉次調和多項式では $R=r^l$ ですから，
 \[\boxed{-\Delta_{S^2}F=l(l+1)F},\qquad l=0,1,\ldots \tag{1}\]
-を得ます．水素原子の中心力問題でも，ポテンシャルは動径側にしか現れず，角度側には同じ式が残ります．通常の磁気量子数 $m$ に代わる目印を，ここでは座標面に関する偶奇と零点の数から作ります．<sup id="a1"><a href="#n1">*1</a></sup></p>
+を得ます．斉次調和多項式と球面調和関数の対応については野村 <a id="c3" href="#r3">[3]</a> の第6–7章を参照してください．水素原子の中心力問題でも，ポテンシャルは動径側にしか現れず，角度側には同じ式が残ります．通常の磁気量子数 $m$ に代わる目印を，ここでは座標面に関する偶奇と零点の数から作ります．<sup id="a1"><a href="#n1">*1</a></sup></p>
 </section><section id="ch2"><h2><span>第2章</span>二つの錐面と球面の計量</h2><p>前稿<a id="c1" href="#r1">[1]</a>の $n=2$ とします．$e_1>e_2>e_3$ を選び，$A(t)=\prod_{a=1}^3(t-e_a)$ と置きます．
 \[ B(t)=\sum_{a=1}^3\frac{u_a^2}{t-e_a}
 =\frac{(t-\rho_1)(t-\rho_2)}{A(t)} .\tag{2}\]
 各 $u_a\ne0$ なら，$B$ は隣り合う極の間で $+\infty$ から $-\infty$ まで単調に減少します．そこで
 \[e_1>\rho_1>e_2>\rho_2>e_3\]
-と名付けます．$B(\rho_i)=0$ は $u$ の二次式で，$\rho_i$ を固定すれば錐面を表します．式（2）の両辺に $t-e_a$ を掛けて $t\to e_a$ とすれば，
+と名付けます．$B(\rho_i)=0$ は $u$ の二次式で，$\rho_i$ を固定すれば錐面を表します．この錐面の幾何は Dassios <a id="c4" href="#r4">[4]</a> の第1.5節で扱われています．式（2）の両辺に $t-e_a$ を掛けて $t\to e_a$ とすれば，
 \[u_a^2=\frac{(e_a-\rho_1)(e_a-\rho_2)}{A'(e_a)},\qquad
 \partial_i u_a=\frac{u_a}{2(\rho_i-e_a)} .\tag{3}\]
 後半は符号を固定して微分しました．</p>
@@ -83,13 +83,13 @@ D_t=4A(t)\partial_t^2+2A'(t)\partial_t .
 <p>$t=e_a$ の近くで $E\sim |t-e_a|^\nu$ と置くと最低次の係数は $2\nu(2\nu-1)A'(e_a)$ です．二つの指数 $0,1/2$ を $p_a/2$ と書き，
 \[ E(t)=\prod_a|t-e_a|^{p_a/2}P(t),\quad
 P(t)=\prod_{j=1}^N(t-s_j),\quad p_a\in\{0,1\}\]
-を試します．無限遠での次数 $q=N+\sum_a p_a/2$ は式（4）の最高次から $2q(2q+1)=l(l+1)$ を満たし，$2N+\sum p_a=l$ です．式（3）より，二つの平方根の積は定数倍を除いて $|u_a|$ です．隣の八分球へ奇関数として滑らかに延長すると，
+を試します．平方根因子による Lamé 関数の分類については Dassios <a id="class4" href="#r4">[4]</a> の第3章も参照してください．無限遠での次数 $q=N+\sum_a p_a/2$ は式（4）の最高次から $2q(2q+1)=l(l+1)$ を満たし，$2N+\sum p_a=l$ です．これは Volkmer <a id="c5" href="#r5">[5]</a> の Stieltjes 準多項式で，Dunkl パラメータをすべて零とした場合です．式（3）より，二つの平方根の積は定数倍を除いて $|u_a|$ です．隣の八分球へ奇関数として滑らかに延長すると，
 \[\boxed{F(u)=\prod_a u_a^{p_a}\,P(\rho_1)P(\rho_2)} .\tag{5}\]
 実際，$(s-\rho_1)(s-\rho_2)=\sum_a u_a^2\prod_{b\ne a}(s-e_b)$ です．したがって式（5）は座標が退化する場所でも多項式として評価できます．</p>
 </section><section id="ch4"><h2><span>第4章</span>零点から分離定数を求める</h2><p>式（4）に単純零点 $s_j$ を代入します．$E=(t-s_j)H_j$ と書けば $E''(s_j)/E'(s_j)=2H_j'(s_j)/H_j(s_j)$ です．積の対数微分を取ると，
 \[ f_j=\sum_{k\ne j}\frac{2}{s_j-s_k}+
 \sum_a\frac{p_a+1/2}{s_j-e_a}=0 .\tag{6}\]
-区間 $(e_2,e_1)$ に $k$ 個，$(e_3,e_2)$ に $N-k$ 個の根を置きます．順序を保ったまま各根を左右の隣点（端では固定極）の間で動かすと，$f_j$ は単調減少します．そこで一根ずつ二分法で更新し，全根の最大移動量が $10^{-14}$ 未満になるまで反復します．<sup id="a3"><a href="#n3">*3</a></sup></p>
+式（6）は Stieltjes 多項式の零点の平衡条件 <a id="c7" href="#r7">[7]</a> です．DLMF の式（31.15.2）で $\gamma_a=p_a+1/2$ とし，両辺を2倍すると一致します．区間 $(e_2,e_1)$ に $k$ 個，$(e_3,e_2)$ に $N-k$ 個の根を置きます．順序を保ったまま各根を左右の隣点（端では固定極）の間で動かすと，$f_j$ は単調減少します．そこで一根ずつ二分法で更新し，全根の最大移動量が $10^{-14}$ 未満になるまで反復します．<sup id="a3"><a href="#n3">*3</a></sup></p>
 <p>なぜ零点だけで十分でしょうか．$D_tE/E$ は有理関数で，$e_a$ での極は指数条件で，$s_j$ での極は式（6）で消えます．無限遠で $E=t^{l/2}(1-M/t+\cdots)$ と展開すると，残る一次式の定数項は
 \[\beta_1=(4l-2)M-l^2\sum_a e_a,\quad
 M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
@@ -107,7 +107,7 @@ M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 <p class="meta">図1　青は負，朱は正，白は零付近です．球面の色には立体感のため陰影を付けました．軸名は正の向きを示し，背面では薄くなります．折れ線図は左から $\rho_2,\rho_1$ の順です．各区間で別々に最大絶対値を1に換算し，球面も標本点での最大絶対値で割っています．<sup id="a4"><a href="#n4">*4</a></sup></p>
 <h3>座標を変えても残る節線</h3>
 <p>$e_1=1,e_3=-1$ を固定しています．$l=3$，$p=111$ では $N=0$ なので，中央の極を動かしても $F=u_1u_2u_3$ のままです．一方，$p=100$ では $u_1=0$ の大円を残して錐面の節線が動きます．$l$ が同じでも，座標を変えたときの応答はこのように異なります．</p>
-</section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成しました．</p></section><script>function solve(l,p,k,b){
+</section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．局所指数は Frobenius 法 <a id="c6" href="#r6">[6]</a> で求めます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li><li id="r3">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　 <a href="#c3">↩ 本文</a></li><li id="r4">G. Dassios, <a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1"><i>Ellipsoidal Harmonics: Theory and Applications</i></a>, Cambridge University Press, 2012. <a href="https://doi.org/10.1017/CBO9781139017749">doi:10.1017/CBO9781139017749</a>　 <a href="#c4">↩ 本文</a><a href="#class4">　↩ 分類</a></li><li id="r5">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　 <a href="#c5">↩ 本文</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　 <a href="#c6">↩ 本文</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.15#E2">§31.15 Stieltjes Polynomials, Eq. (31.15.2)</a>. <a href="#c7">↩ 本文</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成しました．</p></section><script>function solve(l,p,k,b){
  const e=[1,b,-1],n=(l-p[0]-p[1]-p[2])/2,s=[]
  for(let i=0;i<n;i++)s.push(i<n-k?-1+(1+b)*(i+1)/(n-k+1):b+(1-b)*(i-n+k+1)/(k+1))
  for(let it=0;it<300;it++){
