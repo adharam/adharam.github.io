@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>KdV 階層における双 Hamiltonian 構造と可積分構造 —— Lax 形式から無限個の保存量へ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>KdV 階層における双 Hamiltonian 構造と可積分構造</h1><p class="subtitle">—— Lax 形式から無限個の保存量へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2023-02-18">2023年2月18日</time><br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
+<p>KdV 方程式を解かずに，解のどんな性質がわかるでしょうか．例えば，周期的な波形 $u$ が</p>
+\[u_t=\frac14 u_{xxx}+\frac32 uu_x\]
+<p>に従って変化するとき，波形の積分も，二乗の積分も一定です．実際，右辺は $\partial_x(u_{xx}+3u^2)/4$ で，さらに両辺を $2u$ 倍しても右辺は全微分になります．三つ目，四つ目の保存量はどう探せばよいでしょうか．</p>
+<p>本稿では，Schrödinger 作用素の平方根を手掛かりに，無限個の保存量を順に作ります．その過程で現れる一つの漸化式が，同じ時間発展を二通りの Hamilton 方程式で書ける理由も教えてくれます．構成は高崎の解説<a class="cite" id="c1" href="#r1">[1]</a>に沿い，作用素の計算には Manin<a class="cite" id="c2" href="#r2">[2]</a>を参照します．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　Lax 形式</a><a href="#ch2">2　Poisson 多様体</a><a href="#ch3">3　場の括弧</a><a href="#ch4">4　双 Hamiltonian 構造</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">KdV 階層の Lax 形式</a></li><li><a href="#ch2">Poisson 多様体と双 Hamiltonian 構造</a></li><li><a href="#ch3">場の配位空間上の Poisson 構造</a></li><li><a href="#ch4">KdV 階層の双 Hamiltonian 構造と可積分性</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>KdV 階層の Lax 形式</h2>
+<h3>Lax 方程式</h3>
+<p>空間変数を $x$，時間を $t$ とし，$D=\partial_x$ と書きます．以下では主に周期 $2\pi$ の滑らかな実数値関数 $u(x,t)$ を考えます．微分作用素 $A,B$ の係数が $u$ やその導関数に依存するとき，</p>
+\[A_t=[B,A]=BA-AB\]
+<p>を Lax 方程式<a class="cite" id="c3" href="#r3">[3]</a>と呼びます．$A\psi=\lambda\psi$ と $\psi_t=B\psi$ が両立するなら，固有値方程式を時間微分して $\lambda_t\psi=0$ が得られます．<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup></p>
+<p>ここで $A=L=D^2+u$ とします．通常の Schrödinger 作用素 $-D^2+V$ との関係は $V=-u$ として全体の符号を変えたものです．$B=D$ なら $[D,L]=u_x$ となり，波形は平行移動します．三階の $B$ で同様に交換子が掛け算だけになるものはあるでしょうか．</p>
+<h3>擬微分作用素</h3>
+<p>整数 $m$ に対し，負のべきまで許した形式和</p>
+\[P=\sum_{j\le m}f_j(x)D^j,\qquad D^n f=\sum_{k\ge0}\binom nk f^{(k)}D^{n-k}\]
+<p>を使います．右の式は作用素の積の規則です．<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>例えば $Df=fD+f_x$ であり，$D^{-1}f=fD^{-1}-f_xD^{-2}+f_{xx}D^{-3}-\cdots$ です．後者に左から $D$ を掛けると，隣り合う項が打ち消し合って $f$ が残ります．<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup></p>
+<p>非負のべきの部分を $P_+$，負のべきの部分を $P_-$ とし，$D^{-1}$ の係数 $f_{-1}$ を留数 $\mathrm{Res}\,P$ と呼びます．</p>
+<h3>Schrödinger 作用素の平方根</h3>
+<p>最高次の項が $D$ となる平方根 $S=L^{1/2}$ を求めます．$S^2$ の一次の項が消えるので $S$ の定数項は零です．</p>
+\[\begin{aligned}S&amp;=D+aD^{-1}+bD^{-2}+cD^{-3}+\cdots,\\ S^2&amp;=D^2+2a+(a_x+2b)D^{-1}\\ &amp;\quad +(b_x+2c+a^2)D^{-2}+\cdots .\end{aligned}\]
+<p>$L$ と係数を比較すると $a=u/2$，$b=-u_x/4$，$c=(u_{xx}-u^2)/8$ です．新たな係数は必ずその二倍の形で初めて現れるので，以下も一意に定まります．</p>
+<p>$S$ は $L=S^2$ と可換です．ところが $S^3$ の非負の部分だけを取ると，</p>
+\[B_2=(SL)_+=D^3+\frac32uD+\frac34u_x,\qquad [B_2,L]=\frac14u_{xxx}+\frac32uu_x .\]
+<p>このようにして冒頭の方程式が得られます．<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup></p>
+<h3>Gelfand–Dickey 多項式</h3>
+<p>一般に $n\ge0$ に対して $A_n=S^{2n-1}$，$R_n=\mathrm{Res}\,A_n$ と置きます．$S^{-1}$ の先頭は $D^{-1}$ なので $R_0=1$ です．負の部分を</p>
+\[(A_n)_-=R_nD^{-1}+pD^{-2}+qD^{-3}+\cdots\]
+<p>と書きます．$[A_n,L]=0$ の $D^{-1},D^{-2}$ の係数を読むと，</p>
+\[2p_x=-R_{n,xx},\qquad 2q_x=-p_{xx}-u_xR_n .\]
+<p>一方，$A_{n+1}=A_nL$ の留数は $R_{n+1}=q+uR_n$ です．これを微分して $p,q$ を消去すると，Lenard の漸化式<a class="cite" id="c4" href="#r4">[4]</a>が得られます．</p>
+\[\boxed{DR_{n+1}=\left(\frac14D^3+uD+\frac12u_x\right)R_n}\]
+<p>積分定数は $n\ge1$ で $R_n[0]=0$ となるように選びます．<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>最初の三つは</p>
+\[\begin{aligned}R_1&amp;=\tfrac12u,\\R_2&amp;=\tfrac38u^2+\tfrac18u_{xx},\\R_3&amp;=\tfrac5{16}u^3+\tfrac5{16}uu_{xx}+\tfrac5{32}u_x^2+\tfrac1{32}u_{xxxx}.\end{aligned}\]
+<h3>KdV 階層の時間発展</h3>
+<p>$n\ge1$ に対して $B_n=(A_n)_+$ とします．$[B_n,L]= -[(A_n)_-,L]$ の左辺は微分作用素で，右辺の最高次数は高々零です．零次の項は $-[R_nD^{-1},D^2]$ から出る $2DR_n$ だけです．したがって</p>
+\[L_{t_n}=[B_n,L]\quad\Longleftrightarrow\quad u_{t_n}=2DR_n .\]
+<p>この一連の方程式が KdV 階層です．$t_1$ は平行移動，$t_2$ は冒頭の KdV 方程式，$t_3$ は五階の方程式を与えます．</p>
+<h3>無限個の保存則</h3>
+<p>$S^2=L$ を微分すると $C=S_{t_n}-[B_n,S]$ は $CS+SC=0$ を満たします．$C$ が零でなければ左辺の最高次係数は $C$ の最高次係数の二倍なので矛盾します．よって $C=0$ で，積の微分から</p>
+\[\partial_{t_n}R_m=\mathrm{Res}\,[B_n,A_m]=D J_{m,n}\]
+<p>となります．最後の等号には，交換子の留数は全微分になるという性質を使いました．<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup></p>
+<p>周期境界条件のもとでは全微分の積分は消えます．従って $F_m=\int_0^{2\pi}R_m\,dx$ はどの時間についても一定です．実直線でも $u$ と各導関数が急減少する場合は $m\ge1$ について同じ議論ができます．</p>
+<h3>汎関数微分で表される漸化式</h3>
+<p>$\mathrm{Tr}\,P=\int_0^{2\pi}\mathrm{Res}\,P\,dx$ と定義すれば，直前の結果から $\mathrm{Tr}(PQ)=\mathrm{Tr}(QP)$ です．$u$ を微小に変化させ，この巡回性を使うと<a class="cite" id="c5" href="#r2">[2]</a>，</p>
+\[\begin{aligned}\delta F_{n+1}&amp;=(2n+1)\mathrm{Tr}(S^{2n}\delta S),\\ \mathrm{Tr}(S^{2n-1}\delta L)&amp;=\mathrm{Tr}\bigl(S^{2n-1}(S\delta S+\delta S\,S)\bigr)\\&amp;=2\mathrm{Tr}(S^{2n}\delta S).\end{aligned}\]
+<p>$\delta L=\delta u$ を巡回させて左端に移すと，二式から</p>
+\[\delta F_{n+1}=\frac{2n+1}{2}\int_0^{2\pi}R_n\,\delta u\,dx,\qquad \boxed{\frac{\delta H_n}{\delta u}=R_n,\quad H_n=\frac{2F_{n+1}}{2n+1}}\]
+<p>を得ます．<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>ここで得た $H_n$ が，後に Hamiltonian の役割を果たします．</p>
+</section><section id="ch2"><h2><span>第2章</span>Poisson 多様体と双 Hamiltonian 構造</h2>
+<h3>Poisson 多様体</h3>
+<p>一度，有限次元の力学に戻りましょう．多様体 $M$ 上の滑らかな関数に対して，反対称な双線形演算 $\{f,g\}$ が</p>
+\[\begin{aligned}\{f,gh\}&amp;=\{f,g\}h+g\{f,h\},\\0&amp;=\{f,\{g,h\}\}+\{g,\{h,f\}\}+\{h,\{f,g\}\}\end{aligned}\]
+<p>を満たすとき，これを Poisson 括弧と呼びます．第一式が Leibniz 則，第二式が Jacobi 恒等式です．こうした括弧を備えた $M$ が Poisson 多様体です．</p>
+<h3>Poisson 双ベクトル場</h3>
+<p>局所座標 $x^i$ で $P^{ij}=\{x^i,x^j\}$ と書きます．各引数について Leibniz 則が成り立つので，</p>
+\[\{f,g\}_P=\sum_{i,j}P^{ij}\partial_i f\,\partial_jg,\qquad P=\frac12\sum_{i,j}P^{ij}\partial_i\wedge\partial_j .\]
+<p>この $P$ を Poisson 双ベクトル場といいます．<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>Jacobi 恒等式を座標関数に適用すると</p>
+\[\sum_\ell\left(P^{i\ell}\partial_\ell P^{jk}+P^{j\ell}\partial_\ell P^{ki}+P^{k\ell}\partial_\ell P^{ij}\right)=0 .\]
+<p>逆に，左辺が零なら一般の関数でも恒等式が成立します．展開したときの二階微分の項は，偏微分の対称性と $P$ の反対称性により相殺するからです．</p>
+<h3>Hamilton ベクトル場</h3>
+<p>時間発展の符号を $X_H^P(f)=\{f,H\}_P$ と決めます．このとき $\dot x^i=\sum_jP^{ij}\partial_jH$ です．時間に陽に依存しない $f$ が保存される条件は $\{f,H\}_P=0$ です．これを $f$ と $H$ が包合的であるといいます．</p>
+<p>Jacobi 恒等式を並べ替えると $[X_F^P,X_G^P]f=\{f,\{G,F\}_P\}_P$ となります．したがって包合的な二つの関数が生成する流れは可換です．<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup></p>
+<h3>二つの括弧を使って添字を移す</h3>
+<p>二つの Poisson 構造 $P_1,P_2$ の任意の定数係数の線形結合が再び Poisson 構造なら，両者は両立するといいます．同じ運動をこれら二つの括弧で表すのが双 Hamiltonian 構造です<a class="cite" id="c6" href="#r5">[5]</a>．特に</p>
+\[X_n=X^{P_1}_{H_n}=X^{P_2}_{H_{n-1}}\qquad(n\ge1)\]
+<p>という無限列を考えます．$j\ge1$ なら，反対称性も使って</p>
+\[\{H_i,H_j\}_1=\{H_i,H_{j-1}\}_2=\{H_{i+1},H_{j-1}\}_1 .\]
+<p>$i&lt;j$ として添字を近づけると，差が偶数なら同じ添字になり，奇数なら最後に $\{H_k,H_{k+1}\}_1=\{H_k,H_k\}_2$ となります．いずれも零です．第二の括弧も $\{H_i,H_j\}_2=\{H_i,H_{j+1}\}_1=0$ です．この仕組みを第1章の漸化式に適用します．</p>
+</section><section id="ch3"><h2><span>第3章</span>場の配位空間上の Poisson 構造</h2>
+<h3>円周上の場を座標で表す</h3>
+<p>円周 $X=S^1$ 上では，波形一つが配位空間の一点です．Gardner の Hamilton 形式<a class="cite" id="c7" href="#r6">[6]</a>を念頭に，Fourier 係数を座標に選びます．</p>
+\[u(x)=\sum_{k\in\mathbb Z}u_k e^{ikx},\qquad u_k=\frac1{2\pi}\int_0^{2\pi}u(x)e^{-ikx}\,dx .\]
+<p>実数値の波形では $u_{-k}=\overline{u_k}$ です．計算には括弧を複素双線形に拡張して用います．<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup></p>
+<p>局所汎関数 $A=\int a(u,u_x,\ldots,u^{(r)})\,dx$ の変分で，$v$ に掛かる微分を部分積分で移すと</p>
+\[\delta A=\int\sum_{j=0}^r\frac{\partial a}{\partial u^{(j)}}D^jv\,dx,\qquad \frac{\delta A}{\delta u}=\sum_{j=0}^r(-D)^j\frac{\partial a}{\partial u^{(j)}} .\]
+<p>例えば $a=u_x^2/2$ なら $\delta A/\delta u=-u_{xx}$ です．一方，座標関数の微分は $\delta u_k/\delta u=e^{-ikx}/(2\pi)$ です．</p>
+<h3>場の Hamilton 方程式</h3>
+<p>微分作用素 $P$ に対して</p>
+\[\{A,B\}_P=\int_0^{2\pi}\frac{\delta A}{\delta u}\,P\!\left(\frac{\delta B}{\delta u}\right)dx\]
+<p>と置きます．$P$ が部分積分に関して反対称で，この括弧が Jacobi 恒等式を満たすとします．任意の試験関数 $\phi$ に対し $A=\int\phi u\,dx$ を取ると，</p>
+\[\int\phi u_t\,dx=\{A,H\}_P=\int\phi\,P\!\left(\frac{\delta H}{\delta u}\right)dx .\]
+<p>従って $u_t=P(\delta H/\delta u)$ が場の Hamilton 方程式です．<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup></p>
+</section><section id="ch4"><h2><span>第4章</span>KdV 階層の双 Hamiltonian 構造と可積分性</h2>
+<h3>二つの Poisson 作用素</h3>
+<p>第1章の漸化式に現れた二つの作用素を</p>
+\[P_1=2D,\qquad P_2=\frac12D^3+2uD+u_x\]
+<p>と置きます．$D^*=-D$，$(uD)^*=-uD-u_x$ なので両者とも反対称です．$P_1$ の係数は定数なので Jacobi 恒等式は直ちに従います．$P_2$ については Fourier 座標で確かめましょう．</p>
+\[\begin{aligned}\{u_m,u_n\}_1&amp;=\frac{i}{2\pi}(-2n)\delta_{m+n,0},\\ \{u_m,u_n\}_2&amp;=\frac{i}{2\pi}\left[(m-n)u_{m+n}+\frac{n^3}{2}\delta_{m+n,0}\right].\end{aligned}\]
+<p>実際，$2uD$ から $-2inu_{m+n}$，$u_x$ から $i(m+n)u_{m+n}$ が共通因子 $1/(2\pi)$ を除いて現れます．<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup></p>
+<p>$\{u_a,\{u_b,u_c\}_2\}_2$ とその巡回置換の和を計算します．$s=a+b+c$ とすると，$u_s$ の係数は共通因子を除いて</p>
+\[\sum_{\rm cyc}(b-c)(a-b-c)=0\]
+<p>です．定数項は $\delta_{s,0}$ を含むので $s=0$ の場合だけ調べれば十分です．このとき $b+c=-a$ であり，</p>
+\[\sum_{\rm cyc}(b-c)a^3=-(a-b)(b-c)(c-a)(a+b+c)=0 .\]
+<p>よって Jacobi 恒等式が成立します．<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup></p>
+<p>さらに $P_2[u]+\lambda P_1=P_2[u+\lambda]$ です．定数平行移動は変分を変えないので，右辺も Poisson 作用素です．全体の定数倍と $P_1$ 単独の場合を合わせれば，二つの構造の両立性もわかります．</p>
+<h3>同じ KdV 方程式を二通りに書く</h3>
+<p>$H_n$ の定義に戻り，全微分を積分から落とすと</p>
+\[H_0=\int u\,dx,\quad H_1=\int\frac{u^2}{4}\,dx,\quad H_2=\int\left(\frac{u^3}{8}-\frac{u_x^2}{16}\right)dx .\]
+<p>$H_2$ の計算では $\int uu_{xx}\,dx=-\int u_x^2\,dx$ を使いました．これで冒頭の問いに対する三つ目の保存量が得られました．実際にそれぞれの変分を代入すると，</p>
+\[\begin{aligned}P_1\frac{\delta H_2}{\delta u}&amp;=2D\left(\frac38u^2+\frac18u_{xx}\right)\\&amp;=\frac32uu_x+\frac14u_{xxx}\\&amp;=\left(\frac12D^3+2uD+u_x\right)\frac u2=P_2\frac{\delta H_1}{\delta u}.\end{aligned}\]
+<p>一般の $n\ge1$ でも，Lenard の関係式は</p>
+\[\boxed{u_{t_n}=P_1\frac{\delta H_n}{\delta u}=P_2\frac{\delta H_{n-1}}{\delta u}}\]
+<p>そのものです．第2章で示した通り，すべての $H_i,H_j$ は両方の括弧について包合的で，各時間発展は互いに可換です．<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup></p>
+<h3>Liouville 可積分性との比較</h3>
+<p>$2N$ 次元のシンプレクティック多様体では，正準座標を選ぶと</p>
+\[\{A,B\}=\sum_{j=1}^N\left(\frac{\partial A}{\partial q_j}\frac{\partial B}{\partial p_j}-\frac{\partial A}{\partial p_j}\frac{\partial B}{\partial q_j}\right)\]
+<p>です．$H$ を含む $N$ 個の関数が一般点で独立で，互いに包合的なら，この Hamilton 系は Liouville 可積分です．<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup></p>
+<p>KdV 階層でも，保存量の列が同じ量の繰り返しでないことを確かめられます．$R_1=u/2$ から出発すると，漸化式の線形部分には $D^3/4$ だけが寄与するため，</p>
+\[R_n=\frac{D^{2n-2}u}{2\cdot4^{n-1}}+O(u^2)\qquad(n\ge1)\]
+<p>です．ここで次数は $u$ とその導関数を一斉に定数倍したときの次数です．従って異なる $R_n$ は微分多項式として定数係数の線形関係を持ちません．</p>
+<p>さらに $u=\varepsilon\sum_{k=1}^N\cos kx$ で $R_0,\ldots,R_N$ を定数と最初の $N$ 個の余弦に射影します．$R_0=1$ の列を除いた小行列の行列式は，最低次で $\varepsilon^N\det[(-k^2)^{n-1}]_{k,n=1}^N$ の非零定数倍です．異なる $-k^2$ に対する Vandermonde 行列式なので，小さな非零の $\varepsilon$ でこれらの変分は独立です．</p>
+<p>このように任意の有限個数の独立な保存量を取り出せて，それらが生成する流れは可換です．ここまでが双 Hamiltonian 構造から見た KdV 階層の可積分性です．無限次元での大域的な作用角変数の構成や，解の長時間存在には別の解析が必要です．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">実際，$A_t\psi+A\psi_t=BA\psi=\lambda B\psi$ です．作用素を解析的に扱うには，境界条件や定義域の保存も問題になります．以下では微分式の形式的な恒等式を扱います． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2">$\binom nk=n(n-1)\cdots(n-k+1)/k!$，$\binom n0=1$ とします．負の整数 $n$ では無限和になりますが，二つの作用素の積で特定の次数に寄与する組は有限個です． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
+<li id="note3">周期関数の微分は定数を零に送るので，関数空間全体では逆作用素を持ちません．ここでの $D^{-1}$ は形式的な記号です． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
+<li id="note4">$[D^3,u]=3u_xD^2+3u_{xx}D+u_{xxx}$ と $[f,D^2]=-2f_xD-f_{xx}$ を使うと，二次と一次の項がそれぞれ消えます．時間を $\tau=t/4$ とすれば $u_\tau=u_{xxx}+6uu_x$ です． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li>
+<li id="note5">$u$ とその導関数をすべて零にすると $S=D$ です．したがって正の奇数乗に留数はありません．また $D$ に重み1，$u$ に重み2を与えると，$R_n$ の各項の重みは $2n$ です． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li>
+<li id="note6">単項式 $fD^a,gD^b$ で $k=a+b+1$ とすると，$k&lt;0$ なら留数は零です．$k\ge0$ なら $\binom bk=(-1)^k\binom ak$ より，交換子の留数は $\binom ak(fg^{(k)}-(-1)^kgf^{(k)})$ です．積の微分を繰り返せば全微分になります． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li>
+<li id="note7">汎関数は波形全体に一つの数を対応させます．任意の変分 $v$ に対し $\left.\frac{d}{ds}H[u+sv]\right|_{s=0}=\int(\delta H/\delta u)v\,dx$ を満たす係数が汎関数微分です． <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li>
+<li id="note8">$\partial_i\wedge\partial_j$ は二つの微分 $df,dg$ に対して $\partial_i f\,\partial_jg-\partial_j f\,\partial_i g$ を返します．係数の $1/2$ は添字の両順序を数えた分を補います． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li>
+<li id="note9">流れが局所的に存在すれば，二つの時間をどちらの順に進めても結果が一致します．形式的な方程式では，まず時間微分の交換子が消えることを意味します． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li>
+<li id="note10">実部と虚部を別々に扱う代わりに，正負のモードを組にして計算しています．積分で二つの指数関数を掛けると，添字の和が零のときだけ積分値が $2\pi$ になります． <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li>
+<li id="note11">$\phi$ を各 Fourier モードに取ると両辺のすべての Fourier 係数が一致します．この意味で有限次元の座標に対する運動方程式と同じ役割を果たします． <a href="#note-ref11" aria-label="注11の本文に戻る">↩</a></li>
+<li id="note12">$\delta_{a,0}$ は $a=0$ なら1，それ以外なら零です．三階微分は $(-in)^3=in^3$ を与えます．Fourier 変換の指数の符号と規格化により表示は変わります． <a href="#note-ref12" aria-label="注12の本文に戻る">↩</a></li>
+<li id="note13">巡回和は $(a,b,c),(b,c,a),(c,a,b)$ の三通りを足します．モードでの証明はまず有限個のモードの多項式に適用できます．滑らかな場の局所微分多項式の積分には，Fourier 係数の急減少により，微分で生じる多項式因子を含めても各和が絶対収束することを使います． <a href="#note-ref13" aria-label="注13の本文に戻る">↩</a></li>
+<li id="note14">$P_1(\delta H_0/\delta u)=2D(1)=0$ なので，$H_0$ は第一の括弧で任意の汎関数と可換です．このような汎関数を Casimir と呼びます．第二の括弧では同じ $H_0$ が平行移動を生成します． <a href="#note-ref14" aria-label="注14の本文に戻る">↩</a></li>
+<li id="note15">独立性は微分が一次独立であることを指します．正則な共通レベル集合の連結成分がコンパクトなら，Liouville–Arnold の定理により，その成分はトーラスで，適切な角変数で運動は等速になります． <a href="#note-ref15" aria-label="注15の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">高﨑金久『可積分系の数理』朝倉書店，2018年，第1章． <a href="https://www.asakura.co.jp/detail.php?book_code=11727">出版社</a> <a href="#c1" aria-label="引用箇所に戻る">↩</a>      </li>
+<li id="r2">Yu. I. Manin, “Algebraic aspects of nonlinear differential equations,” Journal of Soviet Mathematics 11 (1979), 1–122, Ch. II. <a href="https://doi.org/10.1007/BF01084246">DOI 10.1007/BF01084246</a>  <a href="#c2" aria-label="引用箇所に戻る">↩</a>   <a href="#c5" aria-label="引用箇所に戻る">↩</a>  </li>
+<li id="r3">P. D. Lax, “Integrals of nonlinear equations of evolution and solitary waves,” Communications on Pure and Applied Mathematics 21 (1968), 467–490. <a href="https://doi.org/10.1002/cpa.3160210503">DOI 10.1002/cpa.3160210503</a>   <a href="#c3" aria-label="引用箇所に戻る">↩</a>    </li>
+<li id="r4">J. Praught and R. G. Smirnov, “Andrew Lenard: A Mystery Unraveled,” SIGMA 1 (2005), 005. <a href="https://doi.org/10.3842/SIGMA.2005.005">DOI 10.3842/SIGMA.2005.005</a>    <a href="#c4" aria-label="引用箇所に戻る">↩</a>   </li>
+<li id="r5">F. Magri, “A simple model of the integrable Hamiltonian equation,” Journal of Mathematical Physics 19 (1978), 1156–1162. <a href="https://doi.org/10.1063/1.523777">DOI 10.1063/1.523777</a>      <a href="#c6" aria-label="引用箇所に戻る">↩</a> </li>
+<li id="r6">C. S. Gardner, “Korteweg‐de Vries Equation and Generalizations. IV. The Korteweg‐de Vries Equation as a Hamiltonian System,” Journal of Mathematical Physics 12 (1971), 1548–1551. <a href="https://doi.org/10.1063/1.1665772">DOI 10.1063/1.1665772</a>       <a href="#c7" aria-label="引用箇所に戻る">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>HTML 版を公開しました．Fourier 係数の規格化を統一し，二つの Poisson 構造の両立性と保存量の独立性の説明を補いました．</dd><dt><time datetime="2023-02-18">2023年2月18日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
