@@ -22,8 +22,28 @@ h2{margin:0 0 24px;padding-bottom:10px;border-bottom:2px solid #326681;font-size
 <p>です．球座標では $\ell=0,\ldots,n-1$，$m=-\ell,\ldots,\ell$ ですから，固有空間 $\mathcal H_n$ の次元は $\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$ です．$n=2$ の四状態のうち，$m=0$ の二状態だけを取り出してみましょう．規格化定数 $C=1/(4\sqrt{2\pi})$ を用いると，</p>
 \[\psi_s=C(2-r)e^{-r/2},\qquad \psi_p=Cz e^{-r/2}.\]
 <p><a href="https://adharam.github.io/note/hydrogen-parabolic.html">水素様原子の放物線座標による変数分離解法</a>の第2章，式 (2) に従い，$\lambda_1=r+z,\ \lambda_2=r-z$ と置きます．</p>
-\[\frac{\psi_s\pm\psi_p}{\sqrt2}=\sqrt2 C\begin{cases}1-\lambda_2/2 &(+)\\1-\lambda_1/2 &(-)\end{cases}e^{-(\lambda_1+\lambda_2)/4}.\tag{2}\]
-<p>式 (2) では，共通の指数関数を除くと，和には $\lambda_2$ だけが，差には $\lambda_1$ だけが残ります．節面も $r=2$ という球面と $z=0$ という平面から，$\lambda_i=2$ という二つの放物面に変わります．図1で混合角を変え，節面が $xz$ 平面と交わる線を追ってみましょう．</p>
+<p>まず，共通因子 $Ce^{-r/2}$ をくくり，括弧の中だけを計算します．和を取ると，</p>
+\[(2-r)+z=2-(r-z)=2-\lambda_2 .\]
+<p>差を取ると，</p>
+\[(2-r)-z=2-(r+z)=2-\lambda_1 .\]
+<p>和を取ったのに $r-z$ が現れるのは，$2s$ の波動関数に $-r$ が含まれているためです．また，$\lambda_1+\lambda_2=2r$ なので，指数因子はどちらも $e^{-r/2}=e^{-(\lambda_1+\lambda_2)/4}$ です．</p>
+<p>$\psi_s$ と $\psi_p$ は互いに直交し，それぞれ規格化されています．和と差のノルムはともに $\sqrt{2}$ ですから，$\sqrt{2}$ で割って規格化すると，次の二つの状態が得られます．</p>
+<p><strong>和を取った状態（図1の「和」）</strong></p>
+\[\begin{aligned}
+\frac{\psi_s+\psi_p}{\sqrt{2}}
+&=\frac{C}{\sqrt{2}}(2-\lambda_2)e^{-r/2}\\
+&=\sqrt{2}\,C\left(1-\frac{\lambda_2}{2}\right)
+ e^{-(\lambda_1+\lambda_2)/4}.
+\end{aligned}\tag{2a}\]
+<p><strong>差を取った状態（図1の「差」）</strong></p>
+\[\begin{aligned}
+\frac{\psi_s-\psi_p}{\sqrt{2}}
+&=\frac{C}{\sqrt{2}}(2-\lambda_1)e^{-r/2}\\
+&=\sqrt{2}\,C\left(1-\frac{\lambda_1}{2}\right)
+ e^{-(\lambda_1+\lambda_2)/4}.
+\end{aligned}\tag{2b}\]
+<p>節面を探すには，波動関数がどこで零になるかを調べます．指数因子は有限の位置では常に正ですから，括弧の中が零になる条件だけを見れば十分です．式 (2a) の和では $\lambda_2=r-z=2$，式 (2b) の差では $\lambda_1=r+z=2$ が節面です．</p>
+<p>図1で「和」と「差」を切り替え，二つの放物面が $xz$ 平面と交わる放物線の向きを比べてみましょう．</p>
 <details class="guideBox" id="orbGuide"><summary>図1の使い方　混合角を変えて節面を見分ける</summary><div><p>色が朱から青へ切り替わる境目を追ってください．波動関数の符号が変わる境目が，節面と $xz$ 平面との交線です．図の外縁にも白い部分がありますが，核から遠く離れて振幅が小さくなっただけの場所もあります．</p>
 <ol><li><strong>「2s」と「2pᶻ」を比べます．</strong>　「2s」では核を囲む円，「2pᶻ」では核を通る水平な直線が見えます．三次元ではそれぞれ球面 $r=2$ と平面 $z=0$ です．</li>
 <li><strong>「和」と「差」を切り替えます．</strong>　「和」は $\theta=45^\circ$ で，節は $\lambda_2=r-z=2$ です．$y=0$ とすると $z=x^2/4-1$ となり，上に開く放物線が現れます．「差」は $\theta=-45^\circ$ で，節は $\lambda_1=r+z=2$，すなわち下に開く $z=1-x^2/4$ です．</li>

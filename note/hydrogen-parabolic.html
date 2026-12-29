@@ -49,13 +49,13 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 #lab,#labGeo{scroll-margin-top:7rem}
 </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>水素様原子の放物線座標による変数分離解法</h1><p class="subtitle">—— 二つのラゲール陪多項式と節面の形</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-09-11">2026年9月11日</time><br>HTML版作成日　2026年12月30日</div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys の原稿をもとに，生成AIを用いて数式の検算，解説の加筆，HTML の整形，図の作成と数値計算プログラムの実装を行いました．</p><p>水素原子の $2s$ 軌道には球形の節面があり，$2p_z$ 軌道には平面の節があります．ところが，同じエネルギーを持つ二つの波動関数を足したり引いたりすると，節面を放物面にすることができます．なぜ放物面が現れるのでしょうか．</p>
-<p>放物線座標を使うと，二つの変数について同じ形の微分方程式が現れます．解を表す多項式の次数を一方から他方へ移すと，エネルギーを保ったまま節面の向きが変わります．<a href="#lab">第7章の図</a>で確かめてみましょう．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　座標</a><a href="#ch3">3　計量</a><a href="#ch4">4　変数分離</a><a href="#ch5">5　ラゲール方程式</a><a href="#ch6">6　束縛状態</a><a href="#ch7">7　図と数値計算</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">クーロンポテンシャルと束縛状態</a></li><li><a href="#ch2">焦点を共有する二組の放物面</a></li><li><a href="#ch3">線素からラプラシアンを求める</a></li><li><a href="#ch4">クーロン項を二つの方程式に分ける</a></li><li><a href="#ch5">端点での振る舞いとラゲール陪多項式</a></li><li><a href="#ch6">エネルギー，波動関数と縮重度</a></li><li><a href="#ch7">多項式の零点から節面を読む</a>　<a href="#guide">グラフの使い方</a>　<a href="#stark">シュタルク効果</a>　<a href="#scattering">クーロン散乱</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><style>#lab label{display:inline-block;margin:4px 14px 4px 0}#lab input{vertical-align:middle;accent-color:#136764}#lab button,#lab select{font:inherit;background:white;color:#155254;border:1px solid #90adaa;border-radius:4px;padding:2px 9px}#lab svg{display:block;background:white;width:100%;margin:.5em 0}#lab output{font-variant-numeric:tabular-nums}</style><section id="ch1"><h2><span>第1章</span>クーロンポテンシャルと束縛状態</h2>
+<p>放物線座標を使うと，二つの変数について同じ形の微分方程式が現れます．解を表す多項式の次数を一方から他方へ移すと，エネルギーを保ったまま節面の向きが変わります．<a href="#lab">第7章の図</a>で確かめてみましょう．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　座標</a><a href="#ch3">3　計量</a><a href="#ch4">4　変数分離</a><a href="#ch5">5　ラゲール方程式</a><a href="#ch6">6　束縛状態</a><a href="#ch7">7　図と数値計算</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">クーロンポテンシャルと束縛状態</a></li><li><a href="#ch2">焦点を共有する二組の放物面</a></li><li><a href="#ch3">線素からラプラシアンを求める</a></li><li><a href="#ch4">クーロン項を二つの方程式に分ける</a></li><li><a href="#ch5">端点での振る舞いとラゲール陪多項式</a></li><li><a href="#ch6">エネルギー，波動関数と縮重度</a>　<a href="#lrl">保存量と分離定数</a></li><li><a href="#ch7">多項式の零点から節面を読む</a>　<a href="#guide">グラフの使い方</a>　<a href="#stark">シュタルク効果</a>　<a href="#scattering">クーロン散乱</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><style>#lab label{display:inline-block;margin:4px 14px 4px 0}#lab input{vertical-align:middle;accent-color:#136764}#lab button,#lab select{font:inherit;background:white;color:#155254;border:1px solid #90adaa;border-radius:4px;padding:2px 9px}#lab svg{display:block;background:white;width:100%;margin:.5em 0}#lab output{font-variant-numeric:tabular-nums}</style><section id="ch1"><h2><span>第1章</span>クーロンポテンシャルと束縛状態</h2>
 <p>原子番号 $Z$ の原子核と電子一個からなる系を考えます．重心運動を分離し，核から見た電子の位置を $\boldsymbol r=(x,y,z)$，その長さを $r$ とします．換算質量<sup><a role="doc-noteref" href="#fn1" id="back1">注1</a></sup>を $M$ と書くと，スピンを考えない非相対論的な束縛状態の方程式は</p>
 \[
 \left(-\frac{\hbar^2}{2M}\nabla^2-\frac{\kappa}{r}\right)\Psi=E\Psi,\quad
 \kappa=\frac{Ze^2}{4\pi\epsilon_0},\quad E&lt;0 \tag{1}
 \]
-<p>です．球座標では角運動量の大きさの二乗と $z$ 成分を指定します．放物線座標では $z$ 成分を残し，もう一つの量を別の保存量に取り替えます<sup><a role="doc-noteref" href="#fn2" id="back2">注2</a></sup>．以下では原稿と同じく Schiff の教科書<a class="cite" href="#ref1" id="cite1">[1]</a>を参考に，微分方程式から解を構成します．</p></section><section id="ch2"><h2><span>第2章</span>焦点を共有する二組の放物面</h2>
+<p>です．球座標では角運動量の大きさの二乗と $z$ 成分を指定します．放物線座標では $z$ 成分を残し，角運動量の二乗 $L^2$ の代わりに，<a href="#lrl">Laplace–Runge–Lenz ベクトルの $z$ 成分 $M_z$</a> を指定します<sup><a role="doc-noteref" href="#fn2" id="back2">注2</a></sup>．以下では原稿と同じく Schiff の教科書<a class="cite" href="#ref1" id="cite1">[1]</a>を参考に，微分方程式から解を構成します．</p></section><section id="ch2"><h2><span>第2章</span>焦点を共有する二組の放物面</h2>
 <p>円柱座標の動径を $\rho=\sqrt{x^2+y^2}$ として，</p>
 \[
 \lambda_1=r+z,\qquad\lambda_2=r-z,\qquad 0\leq\phi&lt;2\pi \tag{2}
@@ -147,6 +147,37 @@ N=N_1+N_2+|m|+1,\qquad \alpha_N=\frac1{Na},\qquad
 E_N=-\frac{M\kappa^2}{2\hbar^2N^2}.\tag{12}
 \]
 <p>一方，差を取ると $(1/a-2\nu)/\alpha_N=N_1-N_2$ です．エネルギーが等しくても，二つの次数の差で状態を区別できます．</p>
+<h3 id="lrl">分離定数はどの保存量を表すか</h3>
+<p>球座標の分離解は $H,L^2,L_z$ の同時固有関数です．これに対して，<strong>放物線座標の分離解は $H,L_z,M_z$ の同時固有関数</strong>です．ここで $M_z$ は Laplace–Runge–Lenz（LRL）ベクトルの $z$ 成分です．換算質量 $M$ と区別し，ベクトルを太字の $\mathbf M$ で表します．符号と規格化を次のように定めます．</p>
+\[
+\mathbf M=\frac{\mathbf p\times\mathbf L-\mathbf L\times\mathbf p}{2M}
+-\kappa\frac{\mathbf r}{r},\qquad
+\mathbf p=-i\hbar\nabla,\quad \mathbf L=\mathbf r\times\mathbf p .
+\]
+<p>運動量と角運動量の成分は一般には可換でないため，外積の順序を入れ替えた二項を用いて演算子を対称化しています．クーロン場では $\mathbf M$ は保存量です．また，$z$ 軸まわりの回転で $M_z$ は変わらないので，$[H,M_z]=[L_z,M_z]=0$ です．</p>
+<p>式 (8) の分離定数と $M_z$ の対応を確かめましょう．座標表示で外積を展開すると，</p>
+\[
+M_z=\frac{\hbar^2}{M}\left[(\mathbf r\cdot\nabla+1)\partial_z-z\nabla^2\right]-\kappa\frac zr .
+\]
+<p>ここで $T_i=\lambda_i\partial_i$ とおきます．式 (2) を微分すると $\partial_z\lambda_1=\lambda_1/r$，$\partial_z\lambda_2=-\lambda_2/r$ です．また，位置ベクトルを一様に拡大すると $\lambda_1,\lambda_2$ も同じ比率で増えるので，</p>
+\[
+\partial_z=\frac1r(T_1-T_2),\qquad \mathbf r\cdot\nabla=T_1+T_2 .
+\]
+<p>$(\mathbf r\cdot\nabla)(1/r)=-1/r$ より，最初の項は $(T_1^2-T_2^2)/r$ になります．一方，式 (8) にそれぞれ $\lambda_i$ を掛けると，分離解 $\Psi$ に対して</p>
+\[
+T_i^2\Psi=\left(\frac{m^2}{4}+\frac{\alpha_N^2\lambda_i^2}{4}-b_i\lambda_i\right)\Psi .
+\]
+<p>二式の差を取り，$\lambda_1^2-\lambda_2^2=4rz$ と式 (1) の $\nabla^2\Psi=(\alpha_N^2-2/(ar))\Psi$ を使うと，$\alpha_N^2$ を含む項が消えます．さらに $1/a=b_1+b_2$ なので，</p>
+\[
+M_z\Psi=\frac{\hbar^2}{Mr}\left(-b_1\lambda_1+b_2\lambda_2+\frac za\right)\Psi
+=\frac{\hbar^2}{M}(b_2-b_1)\Psi .
+\]
+<p>したがって，$b_2=\nu$ と式 (12) の直前で求めた次数の差から，</p>
+\[
+\boxed{M_z\Psi=\frac{\hbar^2}{M}\left(2\nu-\frac1a\right)\Psi
+=\frac{\kappa}{N}(N_2-N_1)\Psi .}
+\]
+<p>例えば $N=2,m=0$ の二状態は，$(N_1,N_2)=(1,0)$ なら固有値が $-\kappa/2$，$(0,1)$ なら $+\kappa/2$ です．<a href="#lab">第7章の「次数を交換」</a>で節面が上下に反転するとき，エネルギーと $L_z$ の固有値は変わらず，$M_z$ の固有値の符号が反転します．</p>
 <h3>規格化した解</h3>
 <p>$\mu_i=\alpha_N\lambda_i$ を用い，各因子を次のように規格化します<sup><a role="doc-noteref" href="#fn8" id="back8">注8</a></sup>．</p>
 \[
@@ -177,7 +208,7 @@ e^{-r/(2a)}\left(1-\frac{r-z}{2a}\right)
 <li><strong>主量子数を $N=3$ にし，$m=0$ のまま $N_1$ を $0,1,2$ と変えます．</strong>　$N_2=N-|m|-1-N_1$ は自動的に決まります．節面は全部で二枚あり，下向きの枚数が一枚ずつ増えます．$N_1=N_2=1$ では図2の曲線は重なりますが，同じ零点が $\lambda_1$ と $\lambda_2$ に一つずつあるため，図3には向きの異なる二枚の節面が現れます．</li>
 <li><strong>磁気量子数を $m=1$ にします．</strong>　$N=3$ では放物面の枚数が一枚に減り，今度は $z$ 軸全体で波動関数が消えます．図2の原点での零は $t^{|m|/2}$ によるもので，多項式の正の零点には数えません．</li>
 </ol>
-<p>操作欄の $\nu a$ は分離定数を無次元化した値で，$[N_2+(|m|+1)/2]/N$ に等しくなります．$N$ と $m$ を固定して $N_1$ を変えると，同じエネルギーの状態を分離定数で区別できることがわかります．</p>
+<p>操作欄の $\nu a$ は分離定数を無次元化した値で，$[N_2+(|m|+1)/2]/N$ に等しくなります．$N$ と $m$ を固定して $N_1$ を変えると，同じエネルギーの状態を分離定数で区別できることがわかります．隣の表示は，<a href="#lrl">第6章で求めた</a> $M_z$ の固有値を $\kappa$ で割った値 $2\nu a-1$ です．</p>
 </div></details><div id="lab"><aside><label>主量子数 N <select id="n"></select></label><label>磁気量子数 m <select id="m"></select></label><label>N₁ <select id="k"></select></label><button id="swap">次数を交換</button> <button id="reset">初期状態</button><br><output id="state" aria-live="polite"></output></aside>
 <figure><svg id="plot" viewBox="0 0 650 270" role="img" aria-label="ラゲール関数と正の零点"></svg><figcaption>図2　横軸は無次元変数 t，縦軸は式 (13) の因子 U です．青緑の実線が第1因子，赤褐色の破線が第2因子です．次数が同じときは重なります．丸印は正の零点です．</figcaption></figure>
 <p>図2の零点 $t_j$ は $\lambda_i=Na\,t_j$ に対応します．図3では同じ色の線で節面の断面を示します．$m\ne0$ では $\rho^{|m|}$ によってさらに $z$ 軸上で波動関数が消えます．</p>
@@ -203,7 +234,7 @@ function U(k,q){let s=1;for(let i=1;i<=q;i++)s/=Math.sqrt(k+i);return t=>s*Math.
 const opts=(id,a,b,v)=>{el(id).innerHTML=Array.from({length:b-a+1},(_,i)=>'<option>'+(a+i)+'</option>').join('');el(id).value=Math.max(a,Math.min(b,v))};
 function draw(){
 let n=+el('n').value,m=+el('m').value,q=Math.abs(m),k=+el('k').value,h=n-q-1-k,T=4*n,F=U(k,q),G=U(h,q),R=[roots(k,q,T),roots(h,q,T)],W=n*(+el('zoom').value),density=+el('mode').value;
-el('state').value='N₁ = '+k+'　N₂ = '+h+'　E / |E₁| = −1/'+n*n+'　νa = '+((h+(q+1)/2)/n).toFixed(4);
+el('state').value='N₁ = '+k+'　N₂ = '+h+'　E / |E₁| = −1/'+n*n+'　νa = '+((h+(q+1)/2)/n).toFixed(4)+'　M_z / κ = '+((h-k)/n).toFixed(4);
 let s=line('M45 12V245M45 126H630','#bacaca')+label(15,24,'1')+label(8,242,'−1')+label(634,132,'t');
 for(let i=0;i<=4;i++)s+=label(40+145*i,265,i*n)+line('M'+(45+145*i)+' 122v8','#879999');
 [F,G].forEach((f,i)=>{let color=i?B:A;s+=line(curve(800,t=>[45+580*t,126-110*f(T*t)]),color,i?'7 5':'none');for(let t of R[i])s+='<circle cx="'+(45+580*t/T)+'" cy="126" r="'+(i?3:5)+'" stroke="'+color+'" fill="white"/>'});el('plot').innerHTML=s;
@@ -237,7 +268,7 @@ el('reset').onclick=reset;el('n').onchange=el('m').onchange=sync;for(let id of [
 kr-kz=k(r-z)=k\lambda_2=2kr\sin^2\frac{\theta}{2}
 \]
 <p>です．つまり，<a href="#labGeo">図1</a>の赤褐色の放物線を $z$ 軸のまわりに回転して得られる面は，二つの自由波の位相差が一定の面です．</p>
-<p>この関係から，平面波の因子を取り出して，残りを $\lambda_2$ だけの関数とする形を試すのが自然です<a class="cite" id="cite9" href="#ref9">[9]</a>．実際，</p>
+<p>この関係から，平面波の因子を取り出して，残りを $\lambda_2$ だけの関数とする形を試すのが自然です<a class="cite" id="cite9" href="#ref9">[9]</a>．クーロン場における弾性散乱については，ダビドフの教科書の第111節も参照してください<a class="cite" id="cite10" href="#ref10">[10]</a>．実際，</p>
 \[
 \Psi=e^{ikz}F(\lambda_2)
 =e^{ik\lambda_1/2}\left[e^{-ik\lambda_2/2}F(\lambda_2)\right]
@@ -246,7 +277,7 @@ kr-kz=k(r-z)=k\lambda_2=2kr\sin^2\frac{\theta}{2}
 <p>ただし，クーロン力は遠方まで及ぶため，入射波にも散乱波にも対数的な位相の補正が生じます．上で取り出した $e^{ikz}$ は，計算の基準となる自由波の因子です．実際の入射波には $F$ に由来する位相の補正も含まれます．</p>
 </section><section id="notes"><h2>脚注</h2><ol><li id="fn1">電子質量を $m_e$，核質量を $M_c$ とすると，$M=m_eM_c/(m_e+M_c)$ です．固定核近似では $M=m_e$ とします．このとき長さの尺度 $a$ は Bohr 半径を $Z$ で割ったものです． <a href="#back1">↩ 戻る</a></li><li id="fn2">クーロン系では角運動量に加えて Runge–Lenz ベクトルが保存されます．放物線座標ではその $z$ 成分と $L_z$ を同時に対角化できます．回転対称性だけでは異なる軌道角運動量の間の縮退を説明できません．複数の座標での分離と高度な縮退には，この追加の対称性が関わっています<a id="cite3" href="#ref3">[3]</a>． <a href="#back2">↩ 戻る</a></li><li id="fn3">放物線は焦点と準線からの距離が等しい点の集合です．$r+z=c$ は $r=c-z$ を意味し，原点からの距離が平面 $z=c$ までの距離に等しくなります．もう一方の準平面は $z=-d$ です．軸上では方位角は定まりません． <a href="#back3">↩ 戻る</a></li><li id="fn4">$u=(\lambda_1,\lambda_2,\phi)$ に対して $\nabla^2 F=J^{-1}\sum_j\partial_{u_j}[(J/h_j^2)\partial_{u_j}F]$ です．勾配の成分は $h_j^{-1}\partial_{u_j}F$，その方向に垂直な面の面積係数は $J/h_j$ です．両者の積が括弧内に現れます． <a href="#back4">↩ 戻る</a></li><li id="fn5">解で割る計算は零点を避けた区間で行います．分母を払った微分方程式は連続性により内部の零点でも成り立ちます．$\nu$ は長さの逆数の次元を持ちます． <a href="#back5">↩ 戻る</a></li><li id="fn6">$q=0$ では指数が重なり，第二解は対数的に発散します．通常のクーロン問題では軸上で有限な解を選びます．$q&gt;0$ では二つのべき因子と方位角因子を合わせると，定数倍を除いて $(x\pm iy)^q$ となります． <a href="#back6">↩ 戻る</a></li><li id="fn7">正則解は合流型超幾何関数 ${}_1F_1(-k;q+1;\mu)$ に比例します．増大項は $\Gamma(q+1)e^\mu\mu^{-k-q-1}/\Gamma(-k)$ です．ガンマ関数の逆数は非正整数で零になるため，この項が消える条件と級数の停止条件は一致します<a id="cite4" href="#ref4">[4]</a>． <a href="#back7">↩ 戻る</a></li><li id="fn8">ラゲール陪多項式の直交関係から $\int_0^\infty U_k^2\,dt=1$ です．三項漸化式で $tL_k^{(q)}$ を展開すると同次数の係数は $2k+q+1$ なので，$\int_0^\infty tU_k^2\,dt=2k+q+1$ です<a id="cite5" href="#ref5">[5]</a>．式 (5) の体積要素は $(\mu_1+\mu_2)d\mu_1d\mu_2d\phi/(4\alpha_N^3)$ です．二つの一次モーメントの和が $2N$ となり，式 (13) の係数を得ます． <a href="#back8">↩ 戻る</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="ref1">L. I. Schiff, <i>Quantum Mechanics</i>, McGraw-Hill. <a href="#cite1">↩ 戻る</a></li><li id="ref2">NIST DLMF, <a href="https://dlmf.nist.gov/18.8">§18.8 Differential Equations</a>. <a href="#cite2">↩ 戻る</a></li><li id="ref3">E. G. Kalnins, W. Miller, Jr. and P. Winternitz, <a href="https://doi.org/10.1137/0130058">The Group O(4), Separation of Variables and the Hydrogen Atom</a>, <i>SIAM J. Appl. Math.</i> 30 (1976), 630–664. <a href="#cite3">↩ 戻る</a></li><li id="ref4">NIST DLMF, <a href="https://dlmf.nist.gov/13.7">§13.7 Asymptotic Expansions for Large Argument</a>. <a href="#cite4">↩ 戻る</a></li><li id="ref5">NIST DLMF, <a href="https://dlmf.nist.gov/18.3">§18.3 Definitions</a>, <a href="https://dlmf.nist.gov/18.9">§18.9 Recurrence Relations and Derivatives</a>. <a href="#cite5">↩ 戻る</a></li><li id="ref6">E. Schrödinger, <a href="https://doi.org/10.1002/andp.19263851302">Quantisierung als Eigenwertproblem (Dritte Mitteilung)</a>, <i>Annalen der Physik</i>, 4. Folge <b>80</b>（通巻 385）, 437–490 (1926). <a href="#cite6">↩ 戻る</a></li>
 <li id="ref7">P. S. Epstein, <a href="https://doi.org/10.1103/PhysRev.28.695">The Stark Effect from the Point of View of Schroedinger's Quantum Theory</a>, <i>Physical Review</i> <b>28</b>, 695–710 (1926). <a href="#cite7">↩ 戻る</a></li>
-<li id="ref8">I. Waller, <a href="https://doi.org/10.1007/BF01397605"><i>Zeitschrift für Physik</i> <b>38</b>, 635–646 (1926)</a>（水素の二次シュタルク効果）．<a href="#cite8">↩ 戻る</a></li><li id="ref9">H. Murayama, <a href="https://hitoshi.berkeley.edu/221b/scattering4.pdf"><i>221B Lecture Notes: Scattering Theory IV</i></a>, §1 “Coulomb scattering”, University of California, Berkeley. <a href="#cite9">↩ 戻る</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>原稿をHTML化し，境界条件の解説，規格化の計算，操作できる図とその読み方，シュタルク効果とクーロン散乱に関する解説と文献を加えました．</dd><dt>2026年9月11日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="ref8">I. Waller, <a href="https://doi.org/10.1007/BF01397605"><i>Zeitschrift für Physik</i> <b>38</b>, 635–646 (1926)</a>（水素の二次シュタルク効果）．<a href="#cite8">↩ 戻る</a></li><li id="ref9">H. Murayama, <a href="https://hitoshi.berkeley.edu/221b/scattering4.pdf"><i>221B Lecture Notes: Scattering Theory IV</i></a>, §1 “Coulomb scattering”, University of California, Berkeley. <a href="#cite9">↩ 戻る</a></li><li id="ref10">A. S. Davydov（ダビドフ），<a href="https://shop.elsevier.com/books/quantum-mechanics/davydov/978-0-08-020438-3"><i>Quantum Mechanics</i></a>, 2nd ed., ed. D. ter Haar, Pergamon Press, Chap. XIV, §111 “Elastic Scattering in a Coulomb Field”. <a href="#cite10">↩ 戻る</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>原稿をHTML化し，境界条件の解説，規格化の計算，操作できる図とその読み方，分離定数と LRL ベクトルの関係，シュタルク効果とクーロン散乱に関する解説と文献を加えました．</dd><dt>2026年9月11日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
