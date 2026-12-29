@@ -43,12 +43,12 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role=doc-noteref]{font:.75rem system-ui;margin-inline:.18em}.eq:target,aside:target{background:#fff0bf}.eq{overflow:auto}aside p{font:inherit}details{margin:1rem 0}summary{cursor:pointer;color:var(--accent)}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>Sphero-conal座標と一般化 Lamé 方程式</h1><p class="subtitle">—— 高次元球面上の幾何，変数分離，分割差分</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2024-12-08">2024年12月8日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-28">2026年12月28日</time>　｜　<a href="#history">更新履歴</a>　｜　<a href="https://adharam.github.io/pdf/Sphero-conal座標と一般化%20Lamé%20方程式.pdf">原稿（PDF）</a></div>
+<h1>Sphero-conal座標と一般化 Lamé 方程式</h1><p class="subtitle">—— 高次元球面上の幾何，変数分離，分割差分</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2024-12-08">2024年12月8日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time>　｜　<a href="#history">更新履歴</a>　｜　<a href="https://adharam.github.io/pdf/Sphero-conal座標と一般化%20Lamé%20方程式.pdf">原稿（PDF）</a></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．本文の構成，記法の整理，HTML の整形には，生成AIを補助的に用いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>$\mathbb R^{n+1}$ の単位球面 $S^n$ に sphero-conal 座標<sup><a role="doc-noteref" id="note-ref1" href="#note1">*1</a></sup>を導入し，
 球面 Laplace–Beltrami 固有値方程式を変数分離します．座標変換を表す有理関数恒等式から
 計量と Laplace–Beltrami 作用素を導出し，積型解に対する分離条件を得ます．
 その分離条件は「最高次分割差分が定数」という関数方程式であり，Lagrange 補間によって
-全ての一変数因子が同一の次数 $n-1$ 以下の分離多項式を含む Fuchs 型方程式に従うことが分かります．
+全ての一変数因子が同一の次数 $n-1$ 以下の分離多項式を含む Fuchs 型方程式<sup><a role="doc-noteref" id="note-ref2" href="#note2">*2</a></sup>に従うことが分かります．
 さらに，有限特異点の局所指数，アクセサリパラメータ，多項式解と Lamé 準多項式の違い，
 $n=1,2$ の低次元例を整理します．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　導入</a><a href="#ch2">2　球面調和関数</a><a href="#ch3">3　座標</a><a href="#ch4">4　計量</a><a href="#ch5">5　変数分離</a><a href="#ch6">6　分割差分</a><a href="#ch7">7　一般化Lamé方程式</a><a href="#ch8">8　低次元例</a><a href="#ch9">9　結論</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">導入</a></li><li><a href="#ch2">球面調和関数</a></li><li><a href="#ch3">Sphero-conal 座標の定義と幾何</a></li><li><a href="#ch4">計量と Laplace–Beltrami 作用素</a></li><li><a href="#ch5">積型変数分離</a></li><li><a href="#ch6">分割差分による分離定数の決定</a></li><li><a href="#ch7">一般化 Lamé 方程式</a></li><li><a href="#ch8">低次元での確認</a></li><li><a href="#ch9">結論</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
 <section id="ch1"><h2><span>第1章</span>導入</h2>
@@ -61,7 +61,7 @@ $S^n\subset\mathbb R^{n+1}$ に拡張し，次の三点を明確にします．<
  <li>多項式解だけでなく，平方根因子をもつ Lamé 準多項式がなぜ必要か．</li>
 </ol>
 <p>文献 <a class="cite" id="c1-1" href="#r1">[1]</a> は任意次元の sphero-conal 座標を扱い，さらに Laplace 方程式を
-Dunkl 方程式へ拡張しています．本稿はそのうち通常の Laplace 方程式に対応する部分を，前提となる公式から順に導きます．
+Dunkl 方程式<sup><a role="doc-noteref" id="note-ref3" href="#note3">*3</a></sup>へ拡張しています．本稿はそのうち通常の Laplace 方程式に対応する部分を，前提となる公式から順に導きます．
 したがって，本稿でいう「一般化 Lamé 方程式」は主として高次元化された分離方程式を指し，
 文献 <a class="cite" id="c1-2" href="#r1">[1]</a> の “generalized” が指す Dunkl パラメータによる一般化とは区別します．</p>
 </section>
@@ -90,11 +90,11 @@ R''+\frac{n}{r}R'-\frac{\lambda}{r^2}R=0\tag{3}
 \lambda_l=l(l+n-1),\qquad l\in\mathbb{N}_0\tag{4}
 \]</div>
 <p>であり，対応する固有関数を次数 $l$ の球面調和関数といいます．
-次数 $l$ の斉次調和多項式 $H_l$ は
+次数 $l$ の斉次調和多項式 $H_l$<sup><a role="doc-noteref" id="note-ref4" href="#note4">*4</a></sup> は
 $H_l(ru)=r^lH_l(u)$ と書け，その球面への制限が <a href="#eq:eigenvalue-v2">式（4）</a> の固有値 $\lambda_l$ に対応する $-\Delta_{S^n}$ の固有関数になります <a class="cite" id="c2-1" href="#r2">[2]</a>（第6–7章）．逆に球面調和関数は斉次調和多項式へ延長できます．</p>
 <aside><strong>注意 2.1</strong>
 <p>$l\in\mathbb{N}_0$ という条件は単なる「一価性」からではなく，コンパクト多様体 $S^n$ 上の
-楕円型自己共役作用素 $-\Delta_{S^n}$ のスペクトルから生じます．<sup><a role="doc-noteref" id="note-ref2" href="#note2">*2</a></sup></p>
+楕円型自己共役作用素 $-\Delta_{S^n}$ のスペクトルから生じます．<sup><a role="doc-noteref" id="note-ref5" href="#note5">*5</a></sup></p>
 </aside>
 </section>
 <section id="ch3"><h2><span>第3章</span>Sphero-conal 座標の定義と幾何</h2>
@@ -106,7 +106,7 @@ e_1&gt;e_2&gt;\cdots&gt;e_{n+1}\tag{5}
 <div class="eq" id="eq:rhorange-v2">\[
 e_i&gt;\rho_i&gt;e_{i+1},\qquad i=1,\dots,n\tag{6}
 \]</div>
-<p>とします．符号 $\varepsilon_a\in\left\{-1,1\right\}$ を固定した開象限内で</p>
+<p>とします．符号 $\varepsilon_a\in\left\{-1,1\right\}$ を固定した開象限<sup><a role="doc-noteref" id="note-ref6" href="#note6">*6</a></sup>内で</p>
 <div class="eq" id="eq:coordinate-map-v2">\[
 u_a
  =\varepsilon_a
@@ -128,7 +128,7 @@ u_a
 <p>が成り立ちます．</p>
 </aside>
 <p><strong>証明．</strong>　
-右辺を部分分数分解します．$t=e_a$ における留数は
+右辺を部分分数分解します．$t=e_a$ における留数<sup><a role="doc-noteref" id="note-ref7" href="#note7">*7</a></sup>は
 \[
  \frac{\prod_i(e_a-\rho_i)}{\prod_{b\neq a}(e_a-e_b)}
  =\frac{\prod_i(\rho_i-e_a)}{\prod_{b\neq a}(e_b-e_a)}
@@ -188,7 +188,7 @@ $R(t):=\sum_a u_a^2/(t-e_a)$ と置きます．$i\neq j$ のとき，<a href="#e
 \]
 です．
 　□</p>
-<p>直交座標の公式
+<p>直交座標の公式<sup><a role="doc-noteref" id="note-ref8" href="#note8">*8</a></sup>
 \[
  \Delta_{S^n}f
  =\frac{1}{\sqrt{\det g}}
@@ -261,7 +261,7 @@ M_i(t)
  :=\sum_{i\in I}\frac{M_i(\rho_i)}
  {\displaystyle\prod_{j\in I\setminus\left\{i\right\}}(\rho_i-\rho_j)}\tag{20}
 \]</div>
-<p>と定義します．</p>
+<p>と定義します．<sup><a role="doc-noteref" id="note-ref9" href="#note9">*9</a></sup></p>
 <aside id="thm:interpolation-v2"><strong>定理 6.1　最高次分割差分が定数となる関数族</strong>
 <p>互いに交わらない開区間 $J_i$ 上の関数 $M_i:J_i\to\mathbb R$ が</p>
 <div class="eq" id="eq:topdd-v2">\[
@@ -294,7 +294,7 @@ $Q_x-Q$ は $n-1$ 個の共通節点で零になり，しかも最高次係数�
 ゆえに $Q_x=Q$ であり，$M_i(x)=Q(x)$ です．$i,x$ の任意性から $P:=Q$ が得られ，一意性も明らかです．
 　□</p>
 <aside><strong>定義 6.2</strong>
-<p>完全斉次対称多項式を</p>
+<p>完全斉次対称多項式<sup><a role="doc-noteref" id="note-ref10" href="#note10">*10</a></sup>を</p>
 <div class="eq" id="eq:h-def-v2">\[
 h_m(x_1,\dots,x_N)
  :=\sum_{1\leq i_1\leq\cdots\leq i_m\leq N}
@@ -369,7 +369,7 @@ $r&gt;n-N$ では添字が負になり，その項は消えます．
 \]
 という積を割らない形に戻せば，等式は連続性により $X_i$ の零点にも延長されます．</p>
 <h3>Fuchs 型とアクセサリパラメータ</h3>
-<p>有限点 $e_a$ では一階微分係数が単純極，零階係数も高々単純極をもち，従って確定特異点です．
+<p>有限点 $e_a$ では一階微分係数が単純極，零階係数も高々単純極をもち，従って確定特異点です．<sup><a role="doc-noteref" id="note-ref11" href="#note11">*11</a></sup>
 無限遠では
 \[
  \frac12\sum_a\frac1{t-e_a}=O(t^{-1}),\qquad
@@ -379,12 +379,12 @@ $r&gt;n-N$ では添字が負になり，その項は消えます．
 \[
  e_1,\dots,e_{n+1},\infty
 \]
-を確定特異点の候補とする Fuchs 型方程式です．<sup><a role="doc-noteref" id="note-ref3" href="#note3">*3</a></sup>
-$\beta_0$ は $l$ により固定され，$\beta_1,\dots,\beta_{n-1}$ がアクセサリパラメータとなります．
+を確定特異点の候補とする Fuchs 型方程式です．<sup><a role="doc-noteref" id="note-ref12" href="#note12">*12</a></sup>
+$\beta_0$ は $l$ により固定され，$\beta_1,\dots,\beta_{n-1}$ がアクセサリパラメータとなります．<sup><a role="doc-noteref" id="note-ref13" href="#note13">*13</a></sup>
 ただし，球面上で大域的に正則な固有関数を求めるとき，これらは任意ではなく，
 各区間端での正則性を同時に満たす多重パラメータ固有値問題によって離散的に選ばれます．</p>
 <h3>局所指数</h3>
-<p>$t=e_a$ で $X\sim(t-e_a)^s$ と置くと指数方程式は</p>
+<p>$t=e_a$ で $X\sim(t-e_a)^s$ と置くと指数方程式<sup><a role="doc-noteref" id="note-ref14" href="#note14">*14</a></sup>は</p>
 <div class="eq" id="eq:finite-exponents-v2">\[
 s(s-1)+\frac12s=s\left(s-\frac12\right)=0\tag{30}
 \]</div>
@@ -404,7 +404,7 @@ s(s-1)+\frac12s=s\left(s-\frac12\right)=0\tag{30}
 X(t)=\prod_{a=1}^{n+1}\left|t-e_a\right|^{p_a/2}E(t),
  \qquad p_a\in\left\{0,1\right\}\tag{32}
 \]</div>
-<p>の形をとります．$E$ が多項式であるとき，$X$ を Lamé 準多項式と呼びます．
+<p>の形をとります．$E$ が多項式であるとき，$X$ を Lamé 準多項式と呼びます．<sup><a role="doc-noteref" id="note-ref15" href="#note15">*15</a></sup>
 全ての $p_a=0$ なら $X=E$ は通常の Heine–Stieltjes 多項式であるが，
 一般の parity（各 Cartesian 座標 $u_a$ に関する偶奇性）を表すには $p_a=1$ の平方根因子が必要です．</p>
 <p>実際，<a href="#eq:coordinate-map-v2">式（7）</a> から
@@ -444,7 +444,7 @@ X''+\frac12\left(\frac1{t-e_1}+\frac1{t-e_2}\right)X'
 X''+\frac12\sum_{a=1}^{3}\frac1{t-e_a}X'
  -\frac{l(l+1)t+\beta_1}{4(t-e_1)(t-e_2)(t-e_3)}X=0\tag{35}
 \]</div>
-<p>を得ます．これは代数形の Lamé 方程式であり，四つの確定特異点をもつ Heun 型方程式の特殊例です．
+<p>を得ます．これは代数形の Lamé 方程式であり，四つの確定特異点をもつ Heun 型方程式<sup><a role="doc-noteref" id="note-ref16" href="#note16">*16</a></sup>の特殊例です．
 $\beta_1$ が一つのアクセサリパラメータとなります．</p>
 <div class="scroll"><table><tr><th>次元 $n$ </th><th> 確定特異点数（一般の場合） </th><th> 型 </th><th> アクセサリパラメータ数</th></tr><tr><td>$1$ </td><td> $3$ </td><td> Gauss 超幾何型 </td><td> $0$</td></tr><tr><td>$2$ </td><td> $4$ </td><td> Lamé / 特殊 Heun 型 </td><td> $1$</td></tr><tr><td>一般 $n$ </td><td> $n+2$ </td><td> Heine–Stieltjes 型 </td><td> $n-1$</td></tr></table></div>
 </section>
@@ -458,11 +458,25 @@ Lagrange 補間を用いると，全ての一変数項が共通多項式 $P$ に
 大域的な球面調和関数を構成するには，アクセサリパラメータの固有値条件と，
 指数 $1/2$ を許す Lamé 準多項式を併せて考える必要があります．</p>
 </section><section id="notes"><h2>脚注</h2>
-<ol><li id="note1">本稿では Volkmer <a id="c1-4" class="cite" href="#r1">[1]</a> に従い，<i>sphero-conal</i> と表記します．Ley-Koo <a class="cite" id="c3-1" href="#r3">[3]</a> は半径を含む三次元の座標系に <i>spheroconal</i> <a href="https://www.scielo.org.mx/pdf/rmf/v64n4/0035-001X-rmf-64-04-326.pdf#page=27">（付録，式（A4））</a>，Alonso Izquierdo ら <a class="cite" id="c4-1" href="#r4">[4]</a>は球面 $S^N$ 上の座標系に <i>sphero-conical</i> <a href="https://www.mathnet.ru/links/b3c78a5dd1788585b3915ebcfa5175ad/sigma474.pdf#page=6">（式（4.2））</a> という名称を用いています．<i>sphero-elliptic</i> という呼び方には注意が必要です．例えば Grosche ら <a class="cite" id="c5-1" href="#r5">[5]</a>の表1，II では，$S^3$ 上で極角を一つ取り，残りの $S^2$ に楕円座標を用いる座標系を指します．これは第3章で $n=3$ とした座標系とは異なります． <a href="#note-ref1">↩</a></li>
-<li id="note2">$R=r^l$ を動径方程式に代入すると，$[l(l-1)+nl-\lambda]r^{l-2}=0$ です．これで斉次調和多項式に対応する固有値が分かります．ほかに固有値がないことには，球面調和関数の完全性を用います． <a href="#note-ref2">↩</a></li>
-<li id="note3">$z=1/t$，$Y(z)=X(1/z)$ とすると，$Y'$ の係数は $(3-n)/(2z)+O(1)$，$Y$ の係数は $-P(1/z)/(4z^4 A(1/z))$ です．したがって $n=3$ で $\beta_0=\beta_1=0$ の場合には両係数が正則となり，無限遠点は通常点です． <a href="#note-ref3">↩</a></li></ol></section>
-<section id="refs"><h2>引用文献</h2><ol><li id="r1">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　<a href="#c1-1">↩1</a>　<a href="#c1-2">↩2</a>　<a href="#c1-3">↩3</a>　<a href="#c1-4">↩4</a></li><li id="r2">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　<a href="#c2-1">↩</a></li><li id="r3">E. Ley-Koo, <a href="https://rmf.smf.mx/ojs/index.php/rmf/article/view/Vol.%2064%2C%20Issue%204%2C%20pp.%20326-363">Recent progress in confined atoms and molecules: Superintegrability and symmetry breakings</a>, <i>Revista Mexicana de Física</i> <b>64</b> (2018), 326–363.　<a href="#c3-1">↩</a></li><li id="r4">A. Alonso Izquierdo, M. Á. González León and M. de la Torre Mayado, <a href="https://doi.org/10.3842/SIGMA.2010.017">Solitary Waves in Massive Nonlinear <i>S</i><sup>N</sup>-Sigma Models</a>, <i>SIGMA</i> <b>6</b> (2010), 017, 22 pp.　<a href="#c4-1">↩</a></li><li id="r5">C. Grosche, Kh. H. Karayan, G. S. Pogosyan and A. N. Sissakian, <a href="https://doi.org/10.1088/0305-4470/30/5/025">Quantum motion on the three-dimensional sphere: the ellipso-cylindrical bases</a>, <i>J. Phys. A: Math. Gen.</i> <b>30</b> (1997), 1629–1657.　<a href="#c5-1">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2>
-<dl><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>HTML版を公開しました．計量から Laplace–Beltrami 作用素を導く計算，Lagrange 補間と分割差分の証明，無限遠での指数方程式の導出，円周上の方程式を超幾何型に移す計算を補いました．</dd>
+<ol><li id="note1">本稿では Volkmer <a id="c1-4" class="cite" href="#r1">[1]</a> に従い，<i>sphero-conal</i> と表記します．Ley-Koo <a class="cite" id="c3-1" href="#r3">[3]</a> は半径を含む三次元の座標系に <i>spheroconal</i> <a href="https://www.scielo.org.mx/pdf/rmf/v64n4/0035-001X-rmf-64-04-326.pdf#page=27">（付録，式（A4））</a>，Alonso Izquierdo ら <a class="cite" id="c4-1" href="#r4">[4]</a>は球面 $S^N$ 上の座標系に <i>sphero-conical</i> <a href="https://www.mathnet.ru/links/b3c78a5dd1788585b3915ebcfa5175ad/sigma474.pdf#page=6">（式（4.2））</a> という名称を用いています．<i>sphero-elliptic</i> という呼び方には注意が必要です．例えば Grosche ら <a class="cite" id="c5-1" href="#r5">[5]</a>の表1，II では，$S^3$ 上で極角を一つ取り，残りの $S^2$ に楕円座標を用いる座標系を指します．これは第3章で $n=3$ とした座標系とは異なります． <a href="#note-ref1">↩ 本文</a></li>
+<li id="note2">複素変数の線形微分方程式で，無限遠点も含めて，すべての特異点が確定特異点であるものを Fuchs 型といいます．確定特異点では，解の振る舞いをべき級数にべき因子を掛けた形で調べられ，場合によっては対数項も現れます．<a href="#ch7">第7章</a>では係数の極の位数から判定します． <a href="#note-ref2">↩ 本文</a></li>
+<li id="note3">文献 <a class="cite" id="c1-5" href="#r1">[1]</a> で用いる Dunkl 作用素は，偏微分に座標反射の項を加えたものです．例えば $x_a$ の符号だけを変える反射を $s_a$ とすると，$D_af=\partial_a f+\alpha_a(f(x)-f(s_ax))/x_a$ です．全ての $\alpha_a$ を零にすると $\sum_a D_a^2$ は通常の Laplace 作用素に戻ります． <a href="#note-ref3">↩ 本文</a></li>
+<li id="note4">「斉次」とは各単項式の総次数が同じこと，「調和」とは $\Delta H_l=0$ を満たすことです．例えば $x_1^2-x_2^2$ は次数 $2$ で，二階微分の和は $2-2=0$ です．単位円上では $\cos^2\theta-\sin^2\theta=\cos 2\theta$ になります． <a href="#note-ref4">↩ 本文</a></li>
+<li id="note5">$R=r^l$ を動径方程式に代入すると，$[l(l-1)+nl-\lambda]r^{l-2}=0$ です．これで斉次調和多項式に対応する固有値が分かります．ほかに固有値がないことには，球面調和関数の完全性を用います． <a href="#note-ref5">↩ 本文</a></li>
+<li id="note6">ここでは各 $u_a$ が零でなく，その符号を指定した球面上の領域を指します．<a href="#eq:coordinate-map-v2">式（7）</a>の平方根の中では，分子と分母の負の因子がともに $a-1$ 個なので，比は正です．平方根だけでは区別できない $2^{n+1}$ 通りの符号を $\varepsilon_a$ で指定します． <a href="#note-ref6">↩ 本文</a></li>
+<li id="note7">単純極 $t=e_a$ における留数は部分分数の $1/(t-e_a)$ の係数です．<a href="#eq:rational-identity-v2">式（8）</a>の右辺に $t-e_a$ を掛けてから $t=e_a$ と置けば，分母からこの因子だけが消え，<a href="#eq:coordinate-map-v2">式（7）</a>の $u_a^2$ が残ります． <a href="#note-ref7">↩ 本文</a></li>
+<li id="note8">$g^{ij}$ は計量行列の逆行列の成分です．直交座標では $g^{ii}=1/g_{ii}$，球面の体積要素は $\sqrt{\det g}\,d\rho_1\cdots d\rho_n$ です．勾配の第 $i$ 成分 $g^{ii}\partial_i f$ の発散をこの体積要素で計算すると，以下の公式が得られます． <a href="#note-ref8">↩ 本文</a></li>
+<li id="note9">$I=\{1,2\}$ なら<a href="#eq:DI-v2">式（20）</a>は $[M_1(\rho_1)-M_2(\rho_2)]/(\rho_1-\rho_2)$ です．これが常に $\beta_0$ なら，$M_1(\rho_1)-\beta_0\rho_1=M_2(\rho_2)-\beta_0\rho_2$ です．両変数を独立に動かせるので，両辺は共通の定数です．これが定理 6.1 の $n=2$ の場合です． <a href="#note-ref9">↩ 本文</a></li>
+<li id="note10">変数の重複を許し，総次数が $m$ の単項式を一度ずつ足します．例えば $h_2(x,y)=x^2+xy+y^2$ です．$(1-xz)^{-1}(1-yz)^{-1}$ の $z^2$ の係数を取ると，この三項が現れます．補題 6.3 でも同じ数え方を使います． <a href="#note-ref10">↩ 本文</a></li>
+<li id="note11">$X''+pX'+qX=0$ で $p,q$ がともに $a$ で正則なら通常点です．特異点でも $(t-a)p$ と $(t-a)^2q$ が正則なら確定特異点です．<a href="#eq:GL-v2">式（29）</a>では $A$ の零点がすべて単純なので，各零点を中心に取ると，この二つの極限はそれぞれ $1/2$ と $0$ です．この値を指数方程式に使います <a class="cite" id="c6-1" href="#r6">[6]</a>． <a href="#note-ref11">↩ 本文</a></li>
+<li id="note12">無限遠点では $z=1/t$ により $z=0$ を調べます．$Y(z)=X(1/z)$ とすると $X'=-z^2Y'$，$X''=z^4Y''+2z^3Y'$ です．<a href="#eq:GL-v2">式（29）</a>に代入し $z^4$ で割ると，$Y'$ の係数は $(3-n)/(2z)+O(1)$，$Y$ の係数は $-P(1/z)/(4z^4 A(1/z))$ です．したがって $n=3$ で $\beta_0=\beta_1=0$ の場合には両係数が正則となり，無限遠点は通常点です． <a href="#note-ref12">↩ 本文</a></li>
+<li id="note13">特異点の位置と各点の局所指数を指定しても決まらない係数を指します．例えば<a href="#eq:n2-v2">式（35）</a>で $\beta_1$ を変えても，有限点では二重極の係数は零のままで，無限遠でも $t^{-2}$ の係数は変わりません．一方，一つの端点で選んだ解がもう一方の端点でどう振る舞うかは変わります <a class="cite" id="c7-1" href="#r7">[7]</a>． <a href="#note-ref13">↩ 本文</a></li>
+<li id="note14">$x=t-e_a$ とし，$X=x^s(c_0+c_1x+\cdots)$，$c_0\ne0$ と置くのが Frobenius 法です．<a href="#eq:GL-v2">式（29）</a>の $x^{s-2}$ の係数は $c_0[s(s-1)+s/2]$ です．$X$ の係数は高々単純極なので，この次数には寄与しません．二根の差が整数でないため，ここでは対数項を伴わない二つの独立な局所解が得られます <a class="cite" id="c6-2" href="#r6">[6]</a>． <a href="#note-ref14">↩ 本文</a></li>
+<li id="note15"><a href="#eq:quasi-v2">式（32）</a>の絶対値は実区間ごとに平方根を実数に取るためのものです．複素平面で局所解を考えるときは $(t-e_a)^{1/2}$ の枝を選びます．球面上では各変数の平方根因子の積が $|u_a|$ に比例します．符号を補うと $u_a$ になり，座標の境界でも滑らかな奇関数になります． <a href="#note-ref15">↩ 本文</a></li>
+<li id="note16">$z=(t-e_3)/(e_1-e_3)$ と置くと，<a href="#eq:n2-v2">式（35）</a>の特異点は $0,1,a,\infty$ に移ります．ここで $a=(e_2-e_3)/(e_1-e_3)$ です．標準形 <a class="cite" id="c7-2" href="#r7">[7]</a> で一階微分の係数の三つの留数がいずれも $1/2$ となり，アクセサリパラメータは $q=[l(l+1)e_3+\beta_1]/[4(e_1-e_3)]$ です． <a href="#note-ref16">↩ 本文</a></li></ol></section>
+<section id="refs"><h2>引用文献</h2><ol><li id="r1">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　<a href="#c1-1">↩1</a>　<a href="#c1-2">↩2</a>　<a href="#c1-3">↩3</a>　<a href="#c1-4">↩4</a>　<a href="#c1-5">↩5</a></li><li id="r2">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　<a href="#c2-1">↩</a></li><li id="r3">E. Ley-Koo, <a href="https://rmf.smf.mx/ojs/index.php/rmf/article/view/Vol.%2064%2C%20Issue%204%2C%20pp.%20326-363">Recent progress in confined atoms and molecules: Superintegrability and symmetry breakings</a>, <i>Revista Mexicana de Física</i> <b>64</b> (2018), 326–363.　<a href="#c3-1">↩</a></li><li id="r4">A. Alonso Izquierdo, M. Á. González León and M. de la Torre Mayado, <a href="https://doi.org/10.3842/SIGMA.2010.017">Solitary Waves in Massive Nonlinear <i>S</i><sup>N</sup>-Sigma Models</a>, <i>SIGMA</i> <b>6</b> (2010), 017, 22 pp.　<a href="#c4-1">↩</a></li><li id="r5">C. Grosche, Kh. H. Karayan, G. S. Pogosyan and A. N. Sissakian, <a href="https://doi.org/10.1088/0305-4470/30/5/025">Quantum motion on the three-dimensional sphere: the ellipso-cylindrical bases</a>, <i>J. Phys. A: Math. Gen.</i> <b>30</b> (1997), 1629–1657.　<a href="#c5-1">↩</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　<a href="#c6-1">↩1</a>　<a href="#c6-2">↩2</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.2">§31.2 Heun’s Equation</a>.　<a href="#c7-1">↩1</a>　<a href="#c7-2">↩2</a></li></ol></section><section id="history"><h2>更新履歴</h2>
+<dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>座標と計量，分割差分，Fuchs 型方程式の特異点と局所指数，Heun 方程式との対応を脚注で補いました．</dd>
+<dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>HTML版を公開しました．計量から Laplace–Beltrami 作用素を導く計算，Lagrange 補間と分割差分の証明，無限遠での指数方程式の導出，円周上の方程式を超幾何型に移す計算を補いました．</dd>
 <dt><time datetime="2026-06-30">2026年6月30日</time></dt><dd>定理の内容と証明の流れを追いやすくするため，定理の記述と証明を一新しました．</dd>
 <dt><time datetime="2024-12-08">2024年12月8日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
