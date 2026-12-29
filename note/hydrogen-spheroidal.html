@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>水素原子の回転楕円体座標変数分離解 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>水素原子の回転楕円体座標変数分離解</h1><p class="subtitle">—— 二つの区間に現れる合流型 Heun 方程式</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2018-05-20">2018年5月20日</time><br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　2026年12月29日</div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p><p>水素原子には原子核が一つしかありません．それでも，楕円の二つの焦点を使って Schrödinger 方程式を解くことができます．一方の焦点に原子核を置くと，空いているもう一方の焦点を動かすことで，波動関数はどう変わるでしょうか．</p>
+<p>本稿の要点は，擬動径と擬角度の方程式が，分離定数まで含めて同じ形になることです．定義域は $[1,\infty)$ と $[-1,1]$ に分かれます．以下では，二つの変数に同じ多項式を代入して波動関数を作ります．多項式の次数からエネルギーが，係数の選び方から同じエネルギーを持つ状態の数がわかります．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　座標</a><a href="#ch3">3　計量</a><a href="#ch4">4　変数分離</a><a href="#ch5">5　Heun方程式</a><a href="#ch6">6　永年方程式</a><a href="#ch7">7　縮重度</a><a href="#ch8">8　数値解析</a><a href="#ch9">付録　逆変換</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">一つの原子核と二つの焦点</a></li><li><a href="#ch2">距離の和と差から座標を作る</a></li><li><a href="#ch3">直交性とラプラシアン</a></li><li><a href="#ch4">二つの変数に共通する微分方程式</a>　<a href="#mathieu">Mathieu 方程式との比較</a></li><li><a href="#ch5">合流型 Heun 方程式と多項式解</a></li><li><a href="#ch6">分離定数は何通りあるか</a></li><li><a href="#ch7">波動関数とエネルギーの縮重度</a></li><li><a href="#ch8">数値解析 ―― 焦点を動かして二つの解を読む</a>　<a href="#guide">グラフの使い方</a></li><li><a href="#ch9">合流型 Heun 方程式から分離方程式に戻る</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>一つの原子核と二つの焦点</h2>
+<p>原子核を原点に固定し，電子の質量を $m_e$，電荷を $-e$，核電荷を $Ze$ とします．スピンを除いた束縛状態<sup><a role="doc-noteref" href="#fn1" id="back1">注1</a></sup>を求めます．</p>
+\[ \left(-\frac{\hbar^2}{2m_e}\nabla^2-\frac{\kappa}{r}\right)\Psi=E\Psi,\quad \kappa=\frac{Ze^2}{4\pi\epsilon_0},\quad E&lt;0 .\tag{1}\]
+<p>第二の焦点を $(0,0,R)$ に置きます．$R&gt;0$ は自由に選べる長さです．この点には電荷を置かないので，式 (1) に $R$ は現れません．Ogilvie の連作『The Hydrogen Atom According to Wave Mechanics』の第III部<a class="cite" id="cite1-1" href="#r1">[1]</a>でいう <i>ellipsoidal coordinates</i> が，本稿の回転楕円体座標です．同論文の焦点間距離 $d$ をここでは $R$ と書きます．</p><p>回転楕円体座標での Coulomb 問題については Kereselidze らの論文<a class="cite" id="cite2-1" href="#r2">[2]</a>を参考にしました<sup><a role="doc-noteref" href="#fn2" id="back2">注2</a></sup>．</p>
+</section><section id="ch2"><h2><span>第2章</span>距離の和と差から座標を作る</h2>
+<p>点 $P=(x,y,z)$ から原点と第二の焦点までの距離を，この順に $r_1=r$，$r_2$ とします．$z$ 軸まわりの方位角を $\phi$ とし，</p>
+\[ \xi=\frac{r_1+r_2}{R},\qquad\eta=\frac{r_1-r_2}{R},\qquad 0\le\phi&lt;2\pi \]
+<p>と置きます．三角不等式から $\xi\ge1$，$-1\le\eta\le1$ です．距離の和を固定すると楕円が，差の絶対値を固定すると一般に双曲線が得られます<sup><a role="doc-noteref" href="#fn3" id="back3">注3</a></sup>．</p>
+<figure style="margin:1em auto;max-width:420px"><svg viewBox="0 0 360 310" role="img" aria-label="長半径125，焦点間距離150の楕円と，点Pから両焦点までの距離"><g stroke="currentColor" fill="none"><ellipse cx="141" cy="152" rx="100" ry="125" stroke-width="2"/><path d="M141 295V7l-4 8m4-8 4 8M141 227H331l-8-4m8 4-8 4"/><path d="M141 77L221 77 141 227" stroke-dasharray="4 3"/><path stroke="#bf502e" stroke-width="3" d="M141 77V227"/></g><g fill="currentColor" font-family="serif" font-size="17"><circle cx="141" cy="77" r="3"/><circle cx="141" cy="227" r="3"/><circle cx="221" cy="77" r="3"/><text x="150" y="17">z</text><text x="336" y="233">ρ</text><text x="112" y="82">F₂</text><text x="110" y="233">O</text><text x="119" y="160" fill="#bf502e">R</text><text x="173" y="69">r₂</text><text x="188" y="157">r₁</text><text x="232" y="74">P</text></g></svg><figcaption>図1　回転楕円体を軸に沿って切った断面です．図では $r_1=170$，$r_2=80$，$R=150$ なので，$\xi=5/3$，$\eta=3/5$ です．</figcaption></figure>
+<p>二式を足し引きすると $r_1=R(\xi+\eta)/2$，$r_2=R(\xi-\eta)/2$ です．$\rho^2=x^2+y^2$ と書けば，$r_1^2-r_2^2=z^2-(z-R)^2$ から</p>
+\[ \begin{aligned} z&=\frac{r_1^2-r_2^2+R^2}{2R}=\frac R2(1+\xi\eta),\\ \rho^2&=r_1^2-z^2=\frac{R^2}{4}(\xi^2-1)(1-\eta^2),\\ x&=\rho\cos\phi,\qquad y=\rho\sin\phi .\end{aligned}\tag{2}\]
+<h3>第二の焦点を近づけるとき，遠ざけるとき</h3>
+<p>$P$ を固定します．$R\to0$ では $r_2=r-R\cos\theta+O(R^2)$ なので $R\xi/2\to r$，$\eta\to\cos\theta$ です．逆に $R\to\infty$ では $r_2=R-z+O(R^{-1})$ ですから，</p>
+\[ R(\xi-1)\to r-z,\qquad R(1+\eta)\to r+z .\]
+<p>このように長さの尺度を取り直すと，球座標と放物線座標が両端に現れます．</p><p>この極限で波動関数の形もどう変わるかを見たいときは，Ogilvie 第III部<a class="cite" id="cite1-2" href="#r1">[1]</a>の図を，球座標を扱う第I部<a class="cite" id="cite3-1" href="#r3">[3]</a>，放物線座標を扱う第II部<a class="cite" id="cite4-1" href="#r4">[4]</a>の図と見比べてください．上で計算したのは座標の極限です．個々の波動関数の極限を求めるには，同じエネルギーを持つ状態のうち，どの分離定数の枝を追うかも指定します．</p>
+</section><section id="ch3"><h2><span>第3章</span>直交性とラプラシアン</h2>
+<p>$a=R/2$，$D=\xi^2-1$，$F=1-\eta^2$ と略記します．式 (2) から</p>
+\[ d\rho=a\frac{\xi F\,d\xi-\eta D\,d\eta}{\sqrt{DF}},\qquad dz=a(\eta\,d\xi+\xi\,d\eta). \]
+<p>$d\rho^2$ と $dz^2$ の交差項は符号が逆です．したがって</p>
+\[ ds^2=d\rho^2+dz^2+\rho^2d\phi^2=a^2\left[(\xi^2-\eta^2)\left(\frac{d\xi^2}{D}+\frac{d\eta^2}{F}\right)+DF\,d\phi^2\right].\]
+<p>これで直交性がわかります．計量の行列式を $g$ とすると $\sqrt g=a^3(\xi^2-\eta^2)$ です．直交座標での公式<sup><a role="doc-noteref" href="#fn4" id="back4">注4</a></sup> $\nabla^2=\frac1{\sqrt g}\sum_u\partial_u(\sqrt g\,g^{uu}\partial_u)$ に代入すると，</p>
+\[ \nabla^2=\frac{\partial_\xi(D\partial_\xi)+\partial_\eta(F\partial_\eta)+(D^{-1}+F^{-1})\partial_\phi^2}{a^2(\xi^2-\eta^2)} .\tag{3}\]
+<p>最後の項には $D+F=\xi^2-\eta^2$ を使いました．</p>
+</section><section id="ch4"><h2><span>第4章</span>二つの変数に共通する微分方程式</h2>
+<p>$\Psi=X(\xi)Y(\eta)e^{im\phi}$ と置きます．方位角を一周したときの一価性から $m\in\mathbb Z$ です．以下では</p>
+\[ A=\frac{\sqrt{-2m_eE}}{\hbar},\qquad B=\frac{m_e\kappa}{\hbar^2 A},\qquad c=RA,\qquad l=|m| \]
+<p>とします<sup><a role="doc-noteref" href="#fn5" id="back5">注5</a></sup>．式 (1) は $(\nabla^2-A^2+2AB/r)\Psi=0$ となります．式 (3) の分母を払うと，Coulomb 項が</p>
+\[ a^2(\xi^2-\eta^2)\frac{2AB}{r}=cB(\xi-\eta) \]
+<p>と二つに分かれます．そこで一変数の作用素</p>
+\[ \mathcal L_w=\frac d{dw}\left((1-w^2)\frac d{dw}\right)-\frac{m^2}{1-w^2}-cBw-\frac{c^2}{4}(1-w^2) \]
+<p>を使うと，残る式は $-Y\mathcal L_\xi X+X\mathcal L_\eta Y=0$ です．$XY$ で割れば，左辺と右辺が別々の変数だけに依存する等式になるので，共通の値を $\lambda$ と書けます．</p>
+\[ \boxed{\begin{aligned}\mathcal L_\xi X&=\lambda X &&(1&lt;\xi&lt;\infty),\\ \mathcal L_\eta Y&=\lambda Y &&(-1&lt;\eta&lt;1).\end{aligned}}\tag{4}\]
+<p>擬動径と擬角度の方程式は同じ形です．ただし，$Y$ は両端で正則な枝を選び，$X$ は $\xi=1$ で正則な枝を選んで無限遠で減衰させます．$R\to0$ で角度方程式は陪 Legendre 方程式となり，この符号規約では $\lambda\to-\ell(\ell+1)$ です．</p>
+<aside><strong>なぜ二つの式が一致したのでしょうか．</strong><br>第二の焦点にも強さ $\kappa_2$ の引力を置くと，$r_2=a(\xi-\eta)$ なので，追加項は $cB_2(\xi+\eta)$，ただし $B_2=m_e\kappa_2/(\hbar^2 A)$ です．変数分離はできますが，式 (4) の $B$ は擬動径側で $B+B_2$，擬角度側で $B-B_2$ になります．一中心の場合に両者が一致する理由がここにあります．</aside>
+<h3 id="mathieu">Mathieu 方程式でも二つの式は同じになるか</h3>
+<p>ここで平面の Helmholtz 方程式 $(\partial_x^2+\partial_y^2+k^2)\psi=0$ を考えます．二焦点の中点を原点に移し，焦点を $x$ 軸上の $\pm a$ に置きます．楕円座標<a class="cite" id="cite5-1" href="#r5">[5]</a>を</p>
+\[ x=a\cosh u\cos v,\qquad y=a\sinh u\sin v,\qquad u\ge0,\quad 0\le v&lt;2\pi \]
+<p>で定めると，$ds^2=\frac{a^2}2(\cosh 2u-\cos 2v)(du^2+dv^2)$ です．$\psi=M(u)T(v)$，$q_M=(ka)^2/4$ とすると，</p>
+\[ \frac{M''}{M}+2q_M\cosh 2u=-\frac{T''}{T}+2q_M\cos 2v=b .\]
+<p>したがって角度側は Mathieu 方程式，動径側は変形 Mathieu 方程式です．</p>
+\[ \begin{aligned}T''(v)+(b-2q_M\cos 2v)T(v)&=0,\\ M''(u)-(b-2q_M\cosh 2u)M(u)&=0.\end{aligned}\]
+<p>一見すると符号も関数も違います．ところが $v=iu$ とすれば $\cos(2iu)=\cosh 2u$ となり，二階微分にも負号が付きます．さらに，実変数のままでも角度側に $w=\cos v$，動径側に $w=\cosh u$ を用いれば，両方とも</p>
+\[ \boxed{(1-w^2)F''-wF'+[b+2q_M-4q_Mw^2]F=0} \tag{M}\]
+<p>です<sup><a role="doc-noteref" href="#fn6" id="back6">注6</a></sup>．例えば $d^2/dv^2=(1-w^2)d^2/dw^2-w\,d/dw$ であり，$d^2/du^2$ はその符号を反転したものです．</p>
+<div class="scroll"><table><thead><tr><th>共通変数で比べる項</th><th>平面の楕円座標 (M)</th><th>水素原子 (4)</th></tr></thead><tbody><tr><th>二階微分の係数</th><td>$1-w^2$</td><td>$1-w^2$</td></tr><tr><th>一階微分の係数</th><td>$-w$</td><td>$-2w$</td></tr><tr><th>零階項の奇関数部分</th><td>$0$</td><td>$-cBw$</td></tr><tr><th>方位角に由来する項</th><td>なし</td><td>$-m^2/(1-w^2)$</td></tr></tbody></table></div>
+<p>どちらも $[-1,1]$ と $[1,\infty)$ に同じ方程式が現れます．一方，式 (M) は $w\mapsto-w$ で不変です．水素原子では片方の焦点にだけ核があるため，項 $-cBw$ がこの対称性を破ります．$m=0$ としても一階微分の係数とこの一次項が残るため，式 (4) はそのまま Mathieu 方程式にはなりません．</p>
+</section><section id="ch5"><h2><span>第5章</span>合流型 Heun 方程式と多項式解</h2>
+<h3>端点と無限遠の振る舞いを取り出す</h3>
+<p>式 (4) のどちらの解も $U(w)$ と書きます．$w=\pm1$ 付近で $U\sim |w\mp1|^\nu$ を代入して最低次の項を比べると $4\nu^2=m^2$ です．無限遠では主要な項が $U''-c^2U/4\simeq0$ なので，減衰する指数因子を選びます．</p>
+\[ U(w)=|w^2-1|^{l/2}e^{-cw/2}P(w).\tag{5}\]
+<p>前の因子の対数微分は $lw/(w^2-1)-c/2$ です．式 (4) に代入して全体の符号を反転すると，</p>
+\[ \begin{aligned}0={}&(w^2-1)P''+[2(l+1)w-c(w^2-1)]P'\\ &+[\lambda+l(l+1)+c(B-l-1)w]P .\end{aligned}\tag{6}\]
+<strong>二つの区間は $w=1$ を共有します．</strong>ここで正則な $P$ は定数倍を除き一意です<sup><a role="doc-noteref" href="#fn7" id="back7">注7</a></sup>．したがって，両側で同じ $P$ を使えます．絶対値を含む因子を取り除いた後での解析接続である点に注意してください．
+<h3>Heun 方程式の合流</h3>
+<p>一般の Heun 方程式<a class="cite" id="cite6-1" href="#r6">[6]</a>は，$0,1,t,\infty$ に正則特異点を持つ次の方程式です．</p>
+\[ Z''+\left(\frac{\gamma}{z}+\frac{\delta}{z-1}+\frac{\epsilon}{z-t}\right)Z'+\frac{\alpha\beta z-q}{z(z-1)(z-t)}Z=0,\quad \gamma+\delta+\epsilon=\alpha+\beta+1 .\]
+<p>$\epsilon=-4pt$，$q=-t\sigma$ とし，$\beta$ を上の関係で決めて $t\to\infty$ とすると，合流型 Heun 方程式<a class="cite" id="cite7-1" href="#r7">[7]</a>を得ます<sup><a role="doc-noteref" href="#fn8" id="back8">注8</a></sup>．</p>
+\[ Z''+\left(4p+\frac{\gamma}{z}+\frac{\delta}{z-1}\right)Z'+\frac{4p\alpha z-\sigma}{z(z-1)}Z=0 .\tag{7}\]
+<p>式 (6) で $z=(w+1)/2$，$P(w)=Z(z)$ とすれば，</p>
+\[ \begin{aligned}p&=-c/2,\qquad\gamma=\delta=l+1,\qquad\alpha=l+1-B,\\ \sigma&=-\lambda-l(l+1)-c\alpha .\end{aligned}\]
+<p>Ogilvie 第III部（43頁）<a class="cite" id="cite1-3" href="#r1">[1]</a>では，波動関数に二つの合流型 Heun 関数が積の形で現れます．式 (6) からは，その二つが同じ微分方程式に由来することが読み取れます．これで同じ合流型 Heun 方程式を $0\le z\le1$ と $1\le z&lt;\infty$ で解くことになります．</p>
+<h3>多項式が存在するエネルギー</h3>
+<p>$P$ を最高次係数 $b_n\ne0$ の $n$ 次多項式とします．式 (6) の $w^{n+1}$ の係数は $c(B-l-1-n)b_n$ です．したがって</p>
+\[ \boxed{B=n+l+1=N,\qquad E_N=-\frac{m_e\kappa^2}{2\hbar^2 N^2}} .\tag{8}\]
+<p>これは最高次の項が消える条件です．残りの係数をすべて消せるかどうかは，次に調べます<sup><a role="doc-noteref" href="#fn9" id="back9">注9</a></sup>．</p>
+</section><section id="ch6"><h2><span>第6章</span>分離定数は何通りあるか</h2>
+<p>式 (7) で $Z=\sum_{k=0}^n a_kz^k$，$\alpha=-n$ と置き，$z(z-1)$ を掛けて係数を比較すると，</p>
+\[ \begin{aligned}0={}&-(k+1)(k+\gamma)a_{k+1}\\ &+[k(k-1+\gamma+\delta-4p)-\sigma]a_k\\ &+4p(k-1-n)a_{k-1}\qquad(0\le k\le n).\end{aligned}\tag{9}\]
+<p>ここで $a_{-1}=a_{n+1}=0$ です．初行は $\gamma a_1=-\sigma a_0$，最終行は $[\lambda+N(N-1)+cn]a_n+2ca_{n-1}=0$ です．</p>
+<h3>展開の中心を共有端点に移す</h3>
+<p>式 (9) は上下の非対角成分の符号が逆です．そこで $u=1-z=(1-w)/2$ とし，$P=\sum_{k=0}^n d_ku^k$ と展開し直します．式 (6) は</p>
+\[ u(u-1)P_{uu}+[(l+1)(2u-1)+2cu(u-1)]P_u+[\lambda+l(l+1)+cn(1-2u)]P=0 .\]
+<p>$\mu=-\lambda$ と書けば，$u^k$ の係数比較から</p>
+\[ -2c(n-k+1)d_{k-1}+D_kd_k-(k+1)(k+l+1)d_{k+1}=\mu d_k,\quad D_k=(k+l)(k+l+1)+c(n-2k).\tag{10}\]
+<p>両端の外の係数は零とします．$d_k=s_kv_k$，$s_0=1$ とし，</p>
+\[ \frac{s_{k+1}}{s_k}=\sqrt{\frac{2c(n-k)}{(k+1)(k+l+1)}}\qquad(0\le k&lt;n) \]
+<p>と選べば，上下の成分が一致します．こうして $Jv=\mu v$ を得ます．</p>
+\[ \boxed{J_{kk}=D_k,\qquad J_{k,k+1}=J_{k+1,k}=-\sqrt{2c(n-k)(k+1)(k+l+1)}} .\tag{11}\]
+<strong>永年方程式 $\det(J-\mu I)=0$ は相異なる $n+1$ 個の実根を持ちます．</strong>実対称性から固有値は実数です．隣接成分は零にならないので，第0行から順に $v_1,\ldots,v_n$ が $v_0$ だけで決まります．固有空間は一次元で，実対称行列は対角化できるため重根もありません．逆順にたどれば $v_n\ne0$ もわかります．
+<p>$n=0$ なら $\lambda=-l(l+1)$ です．$n=1$，$m=0$ なら</p>
+\[ J=\begin{pmatrix}c&-\sqrt{2c}\\-\sqrt{2c}&2-c\end{pmatrix},\qquad\mu_\pm=1\pm\sqrt{1+c^2} .\tag{12}\]
+<p>分離定数のパラメータ依存性は Grozdanov と Solov’ev <a class="cite" id="cite8-1" href="#r8">[8]</a>も研究しています．ここでの単純性の証明には実数 $c&gt;0$ が必要です．</p>
+</section><section id="ch7"><h2><span>第7章</span>波動関数とエネルギーの縮重度</h2>
+<p>式 (5) を二度使うと，規格化定数を $C$ として</p>
+\[ \boxed{\Psi=C\,e^{im\phi}[(\xi^2-1)(1-\eta^2)]^{l/2}e^{-c(\xi+\eta)/2}P(\xi)P(\eta)} .\tag{13}\]
+<p>指数因子は $e^{-Ar}$ に等しく，角度を含む前因子は定数倍を除き $(x\pm iy)^l$ です．さらに $P(\xi)P(\eta)$ は対称式なので，$\xi+\eta=2r/R$ と $\xi\eta=2z/R-1$ の多項式です．第二の焦点に余分な特異性は生じません．$N=1$ では $m=n=0$ であり，どこに第二の焦点を置いても $1s$ 波動関数が得られます．</p>
+<p>固定した $N,m$ に対して $n=N-|m|-1$ です．分離定数が異なる解は角度方程式の直交性<sup><a role="doc-noteref" href="#fn10" id="back10">注10</a></sup>から独立です．異なる $m$ は方位角依存性で区別できるので，</p>
+\[ \sum_{m=-(N-1)}^{N-1}(N-|m|)=N+2\sum_{j=1}^{N-1}(N-j)=N^2 .\]
+<p>球座標で得られる束縛準位の次元 $\sum_{\ell=0}^{N-1}(2\ell+1)=N^2$ と一致し，各準位の基底がそろいました．</p>
+</section><section id="ch8"><h2><span>第8章</span>数値解析 ―― 焦点を動かして二つの解を読む</h2>
+<h3>Ogilvie の図と分離解を見比べる</h3>
+<p>Ogilvie 第III部<a class="cite" id="cite1-4" href="#r1">[1]</a>では，Kereselidze らが2011年に導いた水素原子の解<a class="cite" id="cite9-1" href="#r9">[9]</a>を使い，焦点間距離を変えて波動関数の形を描いています．図3では，式 (13) の積を作る前の二つの因子を描きます．同じ多項式のどちらの区間に零点があるかによって，空間での節面の形が変わります．例えば $\xi&gt;1$ の零点は回転楕円体を，$0&lt;|\eta|&lt;1$ の零点は回転双曲面の片側を与えます．</p>
+<p>長さの単位を Bohr 半径 $a_0=4\pi\epsilon_0\hbar^2/(m_e e^2)$ にすると，式 (8) から $A=Z/(Na_0)$ です．したがって，Ogilvie の図の $d/a_0$ と下のスライダーの値は $c=Zd/(Na_0)$ で対応します．水素原子の $N=2$ では，$d=2a_0$ が初期値 $c=1$ に当たります．</p>
+<h3>数値計算の手順</h3>
+<p>式 (11) の実対称行列を Jacobi 回転法<sup><a role="doc-noteref" href="#fn11" id="back11">注11</a></sup>で対角化し，$\mu=-\lambda$ の小さい順に枝を $j=0,\ldots,n$ とします．固有ベクトルを式 (10) の係数に戻し，Horner 法で同じ $P$ を左右の区間で評価します．</p>
+<h3 id="guide">グラフの使い方 ―― 一つの零点を追ってみる</h3>
+<p>最初に，図3の横軸を見てください．破線 $w=1$ の左では $w=\eta$，右では $w=\xi$ です．横軸は空間の中の一本の直線を表しているわけではありません．同じ式をどの区間で使うかによって，角度と動径のどちらの解になるかが決まります．</p>
+<ol>
+<li><strong>「例1」を押します．</strong>図2の緑の曲線は選択中の枝，橙色の点は現在の $c$ での値です．図3では，右側の橙色の線が $w\simeq2.414$ で横軸を横切ります．ここで $X(\xi)=0$ です．</li>
+<li><strong>「例2」に切り替えます．</strong>変わるのは枝 $j$ だけです．今度は左側の緑の線が $w\simeq-0.414$ で横軸を横切り，$Y(\eta)=0$ になります．上の表示で，分離定数が変わっても $E/|E_1|=-1/4$ のままであることを確認してください．</li>
+<li><strong>「例1」に戻り，図2の上を左右にドラッグします．</strong>同じ枝をたどりながら，図3の白丸がどちらへ動くかを見てください．$c$ を小さくして白丸が右端から消えたら，「右端」を大きくすると，さらに遠くまで追えます．</li>
+</ol>
+<details><summary style="cursor:pointer;color:var(--accent)"><strong>操作項目と記号の意味を開く</strong></summary>
+<dl>
+<dt><strong>主量子数 $N$ と磁気量子数の絶対値 $|m|$</strong></dt><dd>$N=1,\ldots,7$，$|m|=0,\ldots,N-1$ から選びます．$m$ の符号は $e^{im\phi}$ にだけ影響するので，図では区別しません．$N$ を変えて同じ焦点間距離を比べる場合は，$Nc=ZR/a_0$ が一定になるように調整します．</dd>
+<dt><strong>枝 $j$ と次数 $n$</strong></dt><dd>$n=N-|m|-1$ は多項式の次数です．図2には $n+1$ 本の曲線があり，下から順に $j=0,1,\ldots,n$ です．縦軸は $\mu=-\lambda$ なので，最下段が最大の $\lambda$ に対応します．$|m|=N-1$ なら枝は一本です．</dd>
+<dt><strong>焦点間距離の指標 $c=RA$</strong></dt><dd>スライダー，または図2上のクリックや横方向のドラッグで $0.1$ から $8$ まで変更できます．図2の左端 $c=0$ は球座標極限を示します．枝を変えるには上の選択欄を使います．</dd>
+<dt><strong>図3の縦軸と右端</strong></dt><dd>$P(w)$ は共通の多項式，$U(w)$ は式 (5) の前因子を掛けたものです．「右端」は表示範囲だけを変えます．縦軸は表示中の左右の標本値を共通の最大絶対値で割るので，表示範囲を変えると高さも変わり得ます．異なる設定を比べるときは，零点の位置に注目してください．</dd>
+</dl></details>
+<aside id="lab" style="padding:1em">
+<style>#lab label{display:inline-block;margin:4px 14px 4px 0}#lab input{vertical-align:middle;accent-color:#136764}#lab button,#lab select{font:inherit;background:white;color:#155254;border:1px solid #90adaa;border-radius:4px;padding:2px 9px}#lab svg{display:block;background:white;width:100%;margin:.5em 0}#lab output{font-variant-numeric:tabular-nums}</style>
+<div style="margin-bottom:.6em"><button id="ex1">例1　動径側の零点</button> <button id="ex2">例2　角度側の零点</button> <button id="ex3">例3　端点の零点</button></div>
+<label>N <select id="num"></select></label><label>|m| <select id="mag"></select></label><label>枝 j <select id="branch"></select></label><button id="reset">初期値に戻す</button><br>
+<label style="width:95%">c = RA　<input id="dist" style="width:65%" type="range" min=".1" max="8" value="1" step=".01"> <output id="cv"></output></label>
+<div id="readout"></div>
+<strong>図2　分離定数 −λ と焦点間距離</strong>　横にドラッグして c を変更
+<svg id="spec" viewBox="0 0 650 260" style="touch-action:pan-y;cursor:crosshair" aria-label="c に対する固有値の枝"></svg>
+<strong>図3　共通の変数 w で見る分離解</strong>　<label><select id="mode" aria-label="縦軸"><option>U(w)</option><option>P(w)</option></select></label><label>右端 <input id="endw" type="range" min="2" max="40" value="5"><output id="ew"></output></label>
+<svg id="wave" viewBox="0 0 650 270" aria-label="擬角度と擬動径の解"></svg>
+<span style="color:#126562">━ 擬角度 −1 ≦ η ≦ 1</span>　<span style="color:#ad471e">━ 擬動径 ξ ≧ 1</span>　破線は共有端点
+<div id="zeros" style="font-variant-numeric:tabular-nums"></div>
+<p id="hint" style="margin-bottom:0"></p>
+<noscript>操作には JavaScript を有効にしてください．</noscript>
+</aside>
+<script>
+(()=>{
+function solve(N,l,c){
+ const n=N-l-1,arr=f=>Array.from({length:n+1},(_,i)=>f(i)),a=arr(i=>arr(j=>i===j?(i+l)*(i+l+1)+c*(n-2*i):0)),V=arr(i=>arr(j=>+(i===j)))
+ for(let i=0;i<n;i++)a[i][i+1]=a[i+1][i]=-Math.sqrt(2*c*(n-i)*(i+1)*(i+l+1))
+ const J=a.map(r=>r.slice())
+ for(let step=0;step<2000;step++){
+ let p,q,b=1e-14
+ for(let i=0;i<n;i++)for(let j=i+1;j<=n;j++)if(Math.abs(a[i][j])>b){p=i;q=j;b=Math.abs(a[i][j])}
+ if(p===undefined)break
+ let t=.5*Math.atan2(2*a[p][q],a[q][q]-a[p][p]),x=Math.cos(t),y=Math.sin(t)
+ function rot(r){let u=r[p],v=r[q];r[p]=x*u-y*v;r[q]=y*u+x*v}
+ a.forEach(rot);V.forEach(rot)
+ for(let k=0;k<=n;k++){let u=a[p][k],v=a[q][k];a[p][k]=x*u-y*v;a[q][k]=y*u+x*v}
+ a[p][q]=a[q][p]=0
+ }
+ return arr(i=>{
+ const mu=a[i][i],v=arr(k=>V[k][i]),err=Math.hypot(...arr(k=>J[k].reduce((s,z,j)=>s+z*v[j],0)-mu*v[k]))
+ let s=Math.sign(v[0]),d=arr(k=>{if(k)s*=Math.sqrt(2*c*(n-k+1)/(k*(k+l)));return s*v[k]})
+ return {mu,err,P:w=>d.reduceRight((z,b)=>z*((1-w)/2)+b,0)}
+ }).sort((a,b)=>a.mu-b.mu)
+}
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),val=id=>+$ (id).value
+function opts(id,n,start=0){let old=val(id);$(id).innerHTML=range(n).map(i=>'<option>'+(start+i)+'</option>').join('');$(id).value=Math.max(start,Math.min(old,n-1+start))}
+const line=(x,y,X,Y,col='#b4c3c4',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>',label=(x,y,z)=>'<text x="'+x+'" y="'+y+'" font-size="16" text-anchor="middle" fill="#213b49">'+z+'</text>',curve=(pts,col,width)=>'<polyline fill="none" stroke="'+col+'" stroke-width="'+width+'" points="'+pts.join(' ')+'"/>'
+let data
+function setup(){
+ opts('mag',val('num'));opts('branch',val('num')-val('mag'))
+ data=range(101).map(i=>solve(val('num'),val('mag'),i*.08).map(o=>o.mu));draw()
+}
+function draw(){
+ let N=val('num'),l=val('mag'),j=val('branch'),c=val('dist'),end=val('endw'),{mu,P,err}=solve(N,l,c)[j]
+ $('cv').value=c.toFixed(2);$('ew').value=end;$('readout').textContent='n = '+(N-l-1)+'　　 −λ = '+mu.toFixed(9)+'　　 残差 '+err.toExponential(2)+'　　 E / |E₁| = −1/'+N*N
+ let low=Math.floor(Math.min(0,...data.flat())),hi=Math.ceil(Math.max(1,...data.flat())),x=t=>62+70*t,y=z=>221-190*(z-low)/(hi-low),g=label(31,19,'−λ')
+ for(let i=0;i<=4;i++){let z=low+(hi-low)*i/4;g+=line(62,y(z),622,y(z))+label(30,y(z)+5,+z.toFixed(2))+label(x(2*i),246,2*i)}
+ g+=label(640,246,'c')+line(x(c),24,x(c),221,'#af4a26','5 4')
+ data[0].forEach((_,k)=>g+=curve(data.map((r,i)=>[x(i*.08),y(r[k])]),j===k?'#126562':'#91a6af',j===k?3:1.7))
+ $('spec').innerHTML=g+'<circle cx="'+x(c)+'" cy="'+y(mu)+'" r="5" fill="#b14a25"/>'
+ let f=w=>P(w)*($('mode').selectedIndex?1:Math.pow(Math.abs(w*w-1),l/2)*Math.exp(-c*w/2)),u=w=>54+562*(w+1)/(end+1),samples=[[-1,1],[1,end]].map(([a,b])=>range(751).map(i=>{let w=a+(b-a)*i/750;return [u(w),f(w)]})),scale=Math.max(...samples.flat().map(p=>Math.abs(p[1])))
+ g=line(54,130,616,130)+line(u(1),15,u(1),237,'#61717c','4 4')+label(637,254,'w')
+ for(let i of [-1,0,1])g+=label(25,136-i*100,i)
+ for(let w of [-1,1,end])g+=label(u(w),255,w)
+ samples.forEach((a,i)=>g+=curve(a.map(([t,z])=>[t,130-100*z/scale]),i?'#b44f22':'#126562',2.6))
+ const roots=[]
+ for(const [lo,hi] of [[-1,1],[1,end]]){
+   let a=lo,fa=P(a)
+   for(let i=1;i<=1500;i++){
+     let b=lo+(hi-lo)*i/1500,fb=P(b)
+     if(fa*fb<0||fb===0){
+       let L=a,H=b
+       for(let step=0;step<48;step++){let mid=(L+H)/2;if(P(mid)*fa>0)L=mid;else H=mid}
+       let z=(L+H)/2
+       roots.push((z<1?'η':'ξ')+' ≈ '+z.toFixed(4))
+       g+='<circle cx="'+u(z)+'" cy="130" r="4.6" fill="white" stroke="#263d54" stroke-width="2"/>'
+     }
+     a=b;fa=fb
+   }
+ }
+ $('zeros').textContent='○ 表示区間で検出した P の零点　'+(roots.join('　')||'なし')
+ $('hint').textContent=N-l===1?(l?'P は定数です．U と P を切り替えて，w = ±1 の零点が消えることを確認できます．':'基底状態では P は定数です．U の減衰は指数因子によるものです．'):roots.length<N-l-1?'検出数が次数より少ないので，右端を広げてみてください．':'白丸の位置で分離解の符号が変わります．U と P を切り替えても白丸の位置は同じです．'
+ $('wave').innerHTML=g
+}
+$('spec').onpointerdown=e=>{$('spec').setPointerCapture(e.pointerId);drag(e)}
+function drag(e){$('dist').value=((e.clientX-$('spec').getBoundingClientRect().left)*650/$('spec').getBoundingClientRect().width-62)/70;draw()}
+$('spec').onpointermove=e=>{if($('spec').hasPointerCapture(e.pointerId))drag(e)}
+for(let id of ['num','mag'])$(id).onchange=setup
+for(let id of ['branch','dist','endw','mode'])$(id).oninput=draw
+opts('num',7,1)
+function example(l,j){
+ $('num').value=2;opts('mag',2);$('mag').value=l;opts('branch',2-l);$('branch').value=j
+ $('dist').value=1;$('mode').selectedIndex=0;$('endw').value=5;setup()
+}
+$('reset').onclick=$('ex1').onclick=()=>example(0,0)
+$('ex2').onclick=()=>example(0,1)
+$('ex3').onclick=()=>example(1,0)
+example(0,0)
+})();
+</script>
+
+<h3>例3　零点はどの因子から生じるか</h3>
+<p>「例3」では $N=2,\ |m|=1$ なので，$n=0$ です．図3の $U(w)$ は $w=\pm1$ で零になります．ところが縦軸を $P(w)$ に替えると，水平な直線が一本だけ残ります．式 (5) に戻ると，この二つの零点は $\sqrt{|w^2-1|}$ から来ています．白丸は多項式の零点だけに付けているため，この例には現れません．</p>
+<p>空間での意味も違います．例1の節面は回転楕円体，例2の節面は回転双曲面の片側です．例3では $\rho=0$，すなわち回転軸上で波動関数が消えます．式 (2) で $\xi=1$ または $\eta=\pm1$ と置いて確かめてください．</p>
+<h3>数値を式と照合する</h3>
+<p>まず $N=2,m=0,c=1$ で，式 (12) の二根 $-0.41421356\ldots$ と $2.41421356\ldots$ を確かめてください．枝を切り替えると，多項式の零点が別の区間に移ります．実際，$P(1)=1$ とすれば $P(w)=1+(1-\mu)(1-w)/2$ なので，零点はそれぞれ $1+\sqrt2$ と $1-\sqrt2$ です．</p>
+<p>図3が示すのは波動関数を作る実数の因子です．確率密度を求めるには，式 (13) のように両側から一つずつ値を取り，規格化して積の絶対値を二乗します．白丸は各区間を1500等分して $P$ の符号変化を探し，二分法で位置を絞ったものです．近接した零点が同じ小区間に入ると見落とすことがあります．</p>
+<p>表示する残差は $\|Jv-\mu v\|_2$（$\|v\|_2=1$）です．これは行列の固有対の検査であり，多項式評価の桁落ちまでは測れません．小さな $c$ では特に，遠方の擬動径解が表示範囲を超えることがあります．</p>
+<p>同じ $N$ で全ての $m$ の点を並べると，二つの量子数を同時に眺められます．この視点を量子モノドロミーに結びつけたのが Dullin と Waalkens <a class="cite" id="cite10-1" href="#r10">[10]</a>です．ここでの曲線は一つの $|m|$ に限ったもので，モノドロミーそのものを判定する図ではありません．</p>
+</section><section id="ch9"><h2><span>付録</span>合流型 Heun 方程式から分離方程式に戻る</h2>
+<p>式 (7) に $z=(w+1)/2$ を代入し，$P(w)=Z(z)$ と書くと，</p>
+\[ (w^2-1)P''+[2p(w^2-1)+(\gamma+\delta)w+\delta-\gamma]P'+[2p\alpha(w+1)-\sigma]P=0 .\]
+<p>$\gamma=\delta=l+1$ とし，$f=|w^2-1|^{l/2}e^{pw}$，$U=fP$ と置きます．$h=f'/f=lw/(w^2-1)+p$ とすれば，</p>
+\[ fP'=U'-hU,\qquad fP''=U''-2hU'+(h^2-h')U .\]
+<p>したがって $U'$ の係数は $2w$ に簡約され，$q_*=\alpha-l-1$，$\tau=2p\alpha-\sigma-l(l+1)$ と書いて全体に $-1$ を掛ければ，</p>
+\[ \frac d{dw}\left((1-w^2)U'\right)-\left[\frac{m^2}{1-w^2}+p^2(1-w^2)+2pq_*w+\tau\right]U=0 .\]
+<p>$p=-c/2$，$q_*=-B$，$\tau=\lambda$ で式 (4) に戻ります．二つの区間で絶対値の中の符号は変わっても，対数微分 $h$ の式は変わりません．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="fn1">固定核近似では原子核の運動を無視します．二体問題で重心運動を分離した場合には，以下の $m_e$ を電子と原子核の換算質量に替えます． <a href="#back1">↩ 本文</a></li><li id="fn2">文献<a class="cite" id="cite2-2" href="#r2">[2]</a>の主題である Coulomb Sturmian ではエネルギーを固定し，Coulomb 項の強さを固有値として扱います．本稿は $\kappa$ を固定して $E$ を求めます． <a href="#back2">↩ 本文</a></li><li id="fn3">軸を含む平面で考えています．$\eta$ の符号で双曲線の枝を選びます．$\eta=0$ は二焦点の垂直二等分面，$\xi=1$ は焦点を結ぶ線分です．軸上では方位角は定まりません． <a href="#back3">↩ 本文</a></li><li id="fn4">各 $du^2$ の係数を $g_{uu}$ とすると，$g^{uu}=1/g_{uu}$ です．例えば $\sqrt g\,g^{\xi\xi}=aD$ となり，微分の内側から $\eta$ が消えます．体積要素は $\sqrt g\,d\xi\,d\eta\,d\phi$ です． <a href="#back4">↩ 本文</a></li><li id="fn5">ここでの $l$ は磁気量子数の絶対値です．球座標の軌道角運動量量子数には $\ell$ を使います．$A$ は長さの逆数で，$B,c$ は無次元です． <a href="#back5">↩ 本文</a></li><li id="fn6">角度を $w=\cos v$ で表すと上下の半平面の区別が消えます．まず $0&lt;v&lt;\pi$ で変換し，反射について偶か奇かに応じて延長します．奇解では $\sin v$ に由来する平方根の枝に注意します． <a href="#back6">↩ 本文</a></li><li id="fn7">式 (6) の $w=1$ での指数は $0,-l$ です．$l=0$ では第二解が対数を含みます．正則解の Taylor 係数は第6章の漸化式で初項から順に決まります．負のべきや対数を含まない枝を選ぶのは，軸上で波動関数を正則にするためです． <a href="#back7">↩ 本文</a></li><li id="fn8">この節の $z$ は複素変数です．合流後は $0,1$ が正則特異点，$p\ne0$ のとき無限遠が不確定特異点です．文献によりパラメータの流儀が違うので，微分方程式の係数で照合します． <a href="#back8">↩ 本文</a></li><li id="fn9">ここでは多項式解を構成します．無限遠で減衰するという条件だけから，任意の級数が打ち切られるとはいえません．全束縛状態を尽くすことは第7章で既知の球座標解と比較します． <a href="#back9">↩ 本文</a></li><li id="fn10">式 (4) の二つの角度解を互いに掛けて差を取り，積分します．境界項 $(1-\eta^2)(Y_iY_j'-Y_i'Y_j)$ は両端で零ですから，$\lambda_i\ne\lambda_j$ なら $\int_{-1}^1Y_iY_j\,d\eta=0$ です．ここでは線形独立性を示すために使います． <a href="#back10">↩ 本文</a></li><li id="fn11">最大の非対角成分を選び，該当する二軸の平面回転で零にします．回転を単位行列に順次掛けておくと，最後にその列が固有ベクトルになります．非対角成分の最大絶対値が $10^{-14}$ 未満になったところで止めます． <a href="#back11">↩ 本文</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">J. F. Ogilvie, “The Hydrogen Atom According to Wave Mechanics – III. Ellipsoidal Coordinates,” <i>Ciencia y Tecnología</i> <b>32</b> (2), 40–53 (2016). <a href="https://archivo.revistas.ucr.ac.cr/index.php/cienciaytecnologia/article/download/29660/29674/84182">原文（PDF）</a> <a href="#cite1-1">↩ 本文1</a> <a href="#cite1-2">↩ 本文2</a> <a href="#cite1-3">↩ 本文3</a> <a href="#cite1-4">↩ 本文4</a></li><li id="r2">T. Kereselidze, G. Chkadua, P. Defrance & J. F. Ogilvie, “Derivation, properties and application of Coulomb Sturmians defined in spheroidal coordinates,” <i>Molecular Physics</i> <b>114</b>, 148–161 (2016). <a href="https://doi.org/10.1080/00268976.2015.1087600">原文</a> <a href="#cite2-1">↩ 本文1</a> <a href="#cite2-2">↩ 本文2</a></li><li id="r3">J. F. Ogilvie, “The Hydrogen Atom According to Wave Mechanics – I. Spherical Polar Coordinates,” <i>Ciencia y Tecnología</i> <b>32</b> (2), 1–24 (2016). <a href="https://arxiv.org/abs/1612.05098">第I〜V部合冊版</a> <a href="#cite3-1">↩ 本文1</a></li><li id="r4">J. F. Ogilvie, “The Hydrogen Atom According to Wave Mechanics – II. Paraboloidal Coordinates,” <i>Ciencia y Tecnología</i> <b>32</b> (2), 25–39 (2016). <a href="https://revistas.ucr.ac.cr/index.php/cienciaytecnologia/article/download/29659/29672/84179">原文（PDF）</a> <a href="#cite4-1">↩ 本文1</a></li><li id="r5">NIST Digital Library of Mathematical Functions, §28.32, Mathematical Applications, Elliptic Coordinates. <a href="https://dlmf.nist.gov/28.32">原文</a> <a href="#cite5-1">↩ 本文1</a></li><li id="r6">竹村剛一「Heun’s differential equation and quantum mechanics」数理解析研究所講究録 1902，102–114（2014）． <a href="https://hdl.handle.net/2433/223033">原文</a> <a href="#cite6-1">↩ 本文1</a></li><li id="r7">NIST Digital Library of Mathematical Functions, §31.12, Confluent Forms of Heun’s Equation. <a href="https://dlmf.nist.gov/31.12">原文</a> <a href="#cite7-1">↩ 本文1</a></li><li id="r8">T. P. Grozdanov & E. A. Solov’ev, “Hidden crossings and the separation constant of a hydrogenlike atom in spheroidal coordinates,” <i>Phys. Rev. A</i> <b>51</b>, 2630–2633 (1995). <a href="https://doi.org/10.1103/PhysRevA.51.2630">原文</a> <a href="#cite8-1">↩ 本文1</a></li><li id="r9">T. Kereselidze, Z. S. Machavariani &amp; G. Chkadua, “Explicit spheroidal wave functions of the hydrogen atom,” <i>European Physical Journal D</i> <b>63</b>, 81–87 (2011). <a href="https://doi.org/10.1140/epjd/e2011-10690-6">原文</a> <a href="#cite9-1">↩ 本文1</a></li><li id="r10">H. Dullin & H. Waalkens, “Defect in the Joint Spectrum of Hydrogen due to Monodromy,” arXiv:1612.00823 (2016). <a href="https://arxiv.org/abs/1612.00823">原文</a> <a href="#cite10-1">↩ 本文1</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>HTML版を公開しました．第8章に操作例と零点表示を加えました．Ogilvie の連作第I〜III部と Kereselidze らの波動関数の図との関係を補いました．二つの分離方程式が一致する理由，Mathieu 方程式との比較，永年方程式の実根と単純性の証明，数値計算と操作できる図を加えました．</dd><dt>2018年5月20日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
