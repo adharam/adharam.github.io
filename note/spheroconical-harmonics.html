@@ -42,7 +42,7 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
-sup a[role=doc-noteref]{font:.75rem system-ui;margin-inline:.18em}.eq:target,aside:target{background:#fff0bf}.eq{overflow:auto}aside p{font:inherit}details{margin:1rem 0}summary{cursor:pointer;color:var(--accent)}#lab{background:#fff;color:#19384a;border:1px solid #c7d5dd;padding:14px;font:15px/2 system-ui;border-radius:8px}.pair{display:grid;grid-template-columns:55% 45%;align-items:center}.pair>*{min-width:0}#lab canvas{display:block;width:100%;height:auto}#ball{touch-action:none;cursor:grab;background:radial-gradient(ellipse closest-side,#c7d5df,transparent)}.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#lab button,#lab select{font:inherit;padding:3px 10px;color:#164566;background:#f4f8fb;border:1px solid #afc2cf;border-radius:5px;cursor:pointer}#mid{width:48%;vertical-align:middle}#info{font-variant-numeric:tabular-nums;margin:.8em 0} @media(max-width:720px){.pair{display:block}} </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+sup a[role=doc-noteref]{font:.75rem system-ui;margin-inline:.18em}.eq:target,aside:target{background:#fff0bf}.eq{overflow:auto}aside p{font:inherit}details{margin:1rem 0}summary{cursor:pointer;color:var(--accent)}#lab{background:#fff;color:#19384a;border:1px solid #c7d5dd;padding:14px;font:15px/2 system-ui;border-radius:8px}.pair{display:grid;grid-template-columns:55% 45%;align-items:center}.pair>*{min-width:0}#lab canvas{display:block;width:100%;height:auto}#ball{touch-action:none;cursor:grab;background:radial-gradient(ellipse closest-side,#c7d5df,transparent)}.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#lab button,#lab select{font:inherit;padding:3px 10px;color:#164566;background:#f4f8fb;border:1px solid #afc2cf;border-radius:5px;cursor:pointer}#mid{width:48%;vertical-align:middle}#info{font-variant-numeric:tabular-nums;margin:.8em 0} @media(max-width:720px){.pair{display:block}} #polarLab{background:#fff;color:#19384a;border:1px solid #c7d5dd;padding:14px;font:15px/2 system-ui;border-radius:8px}.pair{display:grid;grid-template-columns:55% 45%;align-items:center}.pair>*{min-width:0}#polarLab canvas{display:block;width:100%;height:auto}#pball{touch-action:none;cursor:grab;background:radial-gradient(ellipse closest-side,#c7d5df,transparent)}.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#polarLab button,#polarLab select{font:inherit;padding:3px 10px;color:#164566;background:#f4f8fb;border:1px solid #afc2cf;border-radius:5px;cursor:pointer}#mid{width:48%;vertical-align:middle}#info{font-variant-numeric:tabular-nums;margin:.8em 0} @media(max-width:720px){.pair{display:block}} </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>球面調和関数の sphero-conal 座標表示</h1><p class="subtitle">—— Lamé 関数の零点から球面上の節線を描く</p>
 <div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
 <p class="meta" style="border-left:3px solid var(--accent);padding-left:1em">執筆と生成AIの利用について<br>本文の執筆，数式の導出，数値解析プログラムと図の作成に生成AIを用いました．</p>
@@ -96,7 +96,7 @@ M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 例えば $l=2$，$p=(0,0,0)$ では $A'(s)=0$ です．$(e_1,e_2,e_3)=(1,0,-1)$ なら $s=\pm1/\sqrt3$，$\beta_1=\pm2\sqrt3$ となります．この二解と $u_1u_2,u_2u_3,u_3u_1$ で五状態です．</p>
 <p>一般にも各偶奇で $k=0,\ldots,N$ の $N+1$ 解があります．同じ偶奇で $\beta_1$ が一致すれば端点で同じ指数を選ぶ局所解は定数倍なので，根の異なる解は異なる固有値を持ちます．従って同じ偶奇の解は一変数作用素 $D_t-\lambda t$ の固有関数として独立です（積では片方の変数を全解が非零の点に固定します）．偶奇の異なる解も反射で区別できます．$l=2h$ なら $(h+1)+3h$，$l=2h+1$ なら $3(h+1)+h$ となり，どちらも $2l+1$ です．</p>
 </section><section id="ch5"><h2><span>第5章</span>数値実験 ―― 球面と二つの区間</h2><p>まず「二次の例」を選び，球を上下左右にドラッグしてください．下のグラフで丸印を付けた零点が，球面上では二本の閉曲線になります．次に $k$ を変えると，零点が属する区間と，閉曲線が囲む軸が変わります．「座標線」を重ねると，節線がどちらの曲線族に沿うかを確認できます．</p>
-<div id="lab">
+<p><a href="#polar">球極座標の実球面調和関数と比較する ↓</a></p><div id="lab">
 <div style="background:#edf4f8;padding:6px 12px;margin-bottom:10px;border-left:3px solid #245a78"><strong id="count" aria-live="polite"></strong></div>
 <div class="ctrl"><label>次数 l <select id="deg"></select></label><label>偶奇 p <select id="par"></select></label><label>根の数 k <select id="idx"></select></label><button id="two">二次の例</button></div>
 <label>中央の極 e₂　<output id="ev"></output> <input type="range" id="mid" min="-80" max="80" value="0"></label>
@@ -108,6 +108,25 @@ M=\sum_j s_j+\tfrac12\sum_a p_a e_a .\tag{7}\]
 <p class="meta">図1　解の番号は偶奇 p の選択欄の順に，各 p の中では k の小さい順に付けています．青は負，朱は正，白は零付近です．球面の色には立体感のため陰影を付けました．軸名は正の向きを示し，背面では薄くなります．折れ線図は左から $\rho_2,\rho_1$ の順です．各区間で別々に最大絶対値を1に換算し，球面も標本点での最大絶対値で割っています．<sup id="a4"><a href="#n4">*4</a></sup></p>
 <h3>座標を変えても残る節線</h3>
 <p>$e_1=1,e_3=-1$ を固定しています．$l=3$，$p=111$ では $N=0$ なので，中央の極を動かしても $F=u_1u_2u_3$ のままです．一方，$p=100$ では $u_1=0$ の大円を残して錐面の節線が動きます．$l$ が同じでも，座標を変えたときの応答はこのように異なります．</p>
+<h3 id="polar">球極座標で分離した実球面調和関数</h3>
+<p>今度は $u_3$ 軸を極軸に取り，$u_1+i u_2=\sin\theta\,e^{i\phi}$，$u_3=\cos\theta$ とします．式（1）の角度部分は
+\[\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta F)
++\frac1{\sin^2\theta}\partial_\phi^2F+l(l+1)F=0.\]
+方位角の因子を $\cos(m\phi)$ または $\sin(m\phi)$ と選ぶと，残る方程式は $z=\cos\theta$ に関する陪 Legendre 方程式です．両極で正則な解を用い，規格化定数を省けば
+\[F_{lm}^{c,s}=P_l^m(\cos\theta)
+\begin{cases}\cos(m\phi)&(0\le m\le l),\\
+\sin(m\phi)&(1\le m\le l).\end{cases}\]
+ここでは $m$ は磁気量子数の絶対値です．$m=0$ では正弦が恒等的に零なので，独立な解は $1+2l$ 個です．$m>0$ の実関数は磁気量子数 $\pm m$ の複素球面調和関数を組み合わせたものです．</p>
+<div id="polarLab">
+<div style="background:#edf4f8;padding:6px 12px;margin-bottom:10px;border-left:3px solid #245a78"><strong id="pcount" aria-live="polite"></strong></div>
+<div class="ctrl"><label>次数 l <select id="pd"></select></label><label>|m| <select id="pm"></select></label><label>方位角 <select id="pf"><option>余弦</option><option>正弦</option></select></label></div>
+<div class="pair"><canvas id="pball" width="600" height="600" aria-label="ドラッグで回せる実球面調和関数"></canvas><div>
+<div class="ctrl"><button id="pspin">自動回転</button><button id="phome">視点を戻す</button><button id="align">図1と同じ向きにする</button></div>
+<div style="background:linear-gradient(90deg,#135489,#fffaf2,#c34229);height:10px;margin-top:1em"></div><div style="display:flex;justify-content:space-between"><span>−1</span><span>0</span><span>＋1</span></div>
+<strong id="pname"></strong><div id="nodes"></div><a href="#lab">↑ 図1と見比べる</a>
+</div></div></div>
+<p class="meta">図2　球極座標の実球面調和関数．次数は図1と連動します．視点は別々に回せます．両図の番号はそれぞれの基底内での順番で，同じ番号が同じ関数を表すとは限りません．図1と同様，半径を一定にして符号と大きさを色で示しています．</p>
+<p>$l=2$，$m=2$ で余弦から正弦に切り替えてみてください．$P_2^2(\cos\theta)=3\sin^2\theta$ なので，余弦型は $3(u_1^2-u_2^2)$，正弦型は $6u_1u_2$ です．二つの節面は極軸のまわりに45度回転します．後者は図1の $p=110$ と定数倍を除いて一致します．一方，図1で $p=000$ を選ぶと，中央の極の位置に応じて節線の形そのものが変わります．</p>
 </section><section id="notes"><h2>脚注</h2><aside id="n1"><p><a href="#a1">*1 ↩</a>　通常の実球面調和関数では方位角の因子を cos mφ，sin mφ と取ります．同じ次数の基底を線形結合すると，固有値を変えずに節線を変えられます．</p></aside><aside id="n2"><p><a href="#a2">*2 ↩</a>　有限の三点と無限遠が正則特異点です．標準形で一階微分の係数が高々一位，零階が高々二位の極を持つ点を正則特異点といいます．局所指数は Frobenius 法 <a id="c6" href="#r6">[6]</a> で求めます．無限遠では変数を逆数にします．β₁ は局所指数を変えず，両端の解の接続を左右します．</p></aside><aside id="n3"><p><a href="#a3">*3 ↩</a>　式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み pₐ＋1/2 で足した関数の勾配です．順序を固定した領域でこの関数は狭義凹で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です．</p></aside><aside id="n4"><p><a href="#a4">*4 ↩</a>　色は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります．</p></aside></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li><li id="r3">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　 <a href="#c3">↩ 本文</a></li><li id="r4">G. Dassios, <a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1"><i>Ellipsoidal Harmonics: Theory and Applications</i></a>, Cambridge University Press, 2012. <a href="https://doi.org/10.1017/CBO9781139017749">doi:10.1017/CBO9781139017749</a>　 <a href="#c4">↩ 本文</a><a href="#class4">　↩ 分類</a></li><li id="r5">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　 <a href="#c5">↩ 本文</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　 <a href="#c6">↩ 本文</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.15#E2">§31.15 Stieltjes Polynomials, Eq. (31.15.2)</a>. <a href="#c7">↩ 本文</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月29日　初稿を作成しました．</p></section><script>function solve(l,p,k,b){
  const e=[1,b,-1],n=(l-p[0]-p[1]-p[2])/2,s=[]
  for(let i=0;i<n;i++)s.push(i<n-k?-1+(1+b)*(i+1)/(n-k+1):b+(1-b)*(i-n+k+1)/(k+1))
@@ -182,7 +201,7 @@ function draw(){
  ;[[a,-e*b,c*b],[0,c,e],[-b,-e*a,c*a]].forEach(([x,y,z],i)=>{let X=N/2+R*x*1.065,Y=N/2-R*y*1.065;g.globalAlpha=z<0?.4:1;g.strokeStyle='white';g.lineWidth=4;g.strokeText('u₁₂₃'[0]+'₁₂₃'[i],X,Y);g.fillStyle='#172d40';g.fillText('u'+'₁₂₃'[i],X,Y)});g.globalAlpha=1
 }
 function parity(){fill(idx,range(1+(+deg.value-par.value.split('1').length+1)/2));update()}
-function degree(){fill(par,modes(+deg.value));parity()}
+let syncPolar=()=>{};function degree(){fill(par,modes(+deg.value));parity();syncPolar()}
 fill(deg,range(11));deg.value=4;degree();idx.value=1;update()
 deg.onchange=degree;par.onchange=parity;idx.onchange=mid.oninput=update;grid.onchange=draw
 function stop(){run=false;spin.textContent='自動回転'}
@@ -192,6 +211,63 @@ ball.onpointerdown=o=>{stop();ball.setPointerCapture(o.pointerId);drag=o}
 ball.onpointermove=o=>{if(drag){A-=(o.clientX-drag.clientX)*4/ball.clientWidth;B+=(o.clientY-drag.clientY)*4/ball.clientWidth;drag=o;draw()}}
 ball.onlostpointercapture=()=>{drag=null;draw()}
 spin.onclick=()=>{if(run){stop();draw();return}run=true;spin.textContent='停止';function tick(){if(run){A+=.012;draw();requestAnimationFrame(tick)}}tick()}
+
+const view1=()=>[A,B]
+const polarUpdate=(()=>{
+ const ball=$('pball'),spin=$('pspin'),pd=$('pd'),pm=$('pm'),pf=$('pf')
+ let A=.64,B=-.38,drag=null,run=false,max,l,m=2,sine
+ // Use Re/Im (x+iy)^m in place of sin(theta)^m times the azimuthal factor.
+ function field(x,y,z){
+ let re=1,im=0
+ for(let j=1;j<=m;j++){const h=1-2*j,r=re;re=h*(r*x-im*y);im=h*(r*y+im*x)}
+ let a=sine?im:re
+ if(l===m)return a
+ let b=(2*m+1)*z*a
+ for(let j=m+2;j<=l;j++){const c=((2*j-1)*z*b-(j+m-1)*a)/(j-m);a=b;b=c}
+ return b
+ }
+ function refresh(){
+ let d=+deg.value
+ if(l!==d){l=d;pd.value=l;fill(pm,range(l+1));pm.value=Math.min(m,l)}
+ m=+pm.value
+ if(!m)pf.selectedIndex=0
+ pf.disabled=!m;sine=pf.selectedIndex===1
+ $('pcount').textContent='l = '+l+'　｜　全 '+(2*l+1)+' 個（2l＋1）のうち '+(m?2*m+Number(sine):1)+' 番目'
+ $('pname').textContent='P'+String(l).split("").map(i=>"₀₁₂₃₄₅₆₇₈₉"[i]).join("")+String(m).split("").map(i=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[i]).join("")+' × '+(m?(sine?'sin':'cos')+'('+(m===1?'':m)+'φ)':'1')
+ $('nodes').textContent='節線　緯線 '+(l-m)+' 本，極を通る大円 '+m+' 本'
+ max=0
+ const phi=sine?Math.PI/(2*m):0
+ for(let j=0;j<=2048;j++){const t=j*Math.PI/2048,r=Math.sin(t);max=Math.max(max,Math.abs(field(r*Math.cos(phi),r*Math.sin(phi),Math.cos(t))))}
+ draw()
+ }
+ function draw(){
+ let N=drag||run?300:600
+ if(ball.width!==N)ball.width=ball.height=N
+ let g=ball.getContext('2d'),im=g.createImageData(N,N),d=im.data,R=N*.433,a=Math.cos(A),b=Math.sin(A),c=Math.cos(B),e=Math.sin(B)
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+ let u=(i-N/2)/R,v=(N/2-j)/R,w=1-u*u-v*v;if(w<0)continue
+ w=Math.sqrt(w)
+ let y=c*v+e*w,t=c*w-e*v,x=a*u+b*t,z=a*t-b*u,f=field(x,y,z)/max,q=Math.min(1,Math.abs(f)**.68),light=.74+.26*w+.09*(v-u)
+ let o=4*(j*N+i);d[o]=(255-q*(f<0?236:60))*light;d[o+1]=(250-q*(f<0?166:184))*light;d[o+2]=(242-q*(f<0?105:201))*light;d[o+3]=255
+ }
+ g.putImageData(im,0,0);g.textAlign='center';g.textBaseline='middle';g.font='bold '+N*.041+'px serif'
+ ;[[a,-e*b,c*b],[0,c,e],[-b,-e*a,c*a]].forEach(([x,y,z],i)=>{let X=N/2+R*x*1.065,Y=N/2-R*y*1.065;g.globalAlpha=z<0?.4:1;g.strokeStyle='white';g.lineWidth=4;g.strokeText('u₁₂₃'[0]+'₁₂₃'[i],X,Y);g.fillStyle='#172d40';g.fillText('u'+'₁₂₃'[i],X,Y)});g.globalAlpha=1
+}
+
+ function stop(){run=false;spin.textContent='自動回転'}
+$('phome').onclick=()=>{stop();A=.64;B=-.38;draw()}
+
+ball.onpointerdown=o=>{stop();ball.setPointerCapture(o.pointerId);drag=o}
+ball.onpointermove=o=>{if(drag){A-=(o.clientX-drag.clientX)*4/ball.clientWidth;B+=(o.clientY-drag.clientY)*4/ball.clientWidth;drag=o;draw()}}
+ball.onlostpointercapture=()=>{drag=null;draw()}
+spin.onclick=()=>{if(run){stop();draw();return}run=true;spin.textContent='停止';function tick(){if(run){A+=.012;draw();requestAnimationFrame(tick)}}tick()}
+ $('align').onclick=()=>{stop();[A,B]=view1();draw()}
+ fill(pd,range(11));pd.onchange=()=>{deg.value=pd.value;degree()}
+ pm.onchange=pf.onchange=refresh
+ return refresh
+})()
+polarUpdate()
+syncPolar=polarUpdate
 })()
 </script></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
