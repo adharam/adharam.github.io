@@ -43,7 +43,7 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.scroll{overflow:auto}.scroll table{min-width:490px}#toc ol li:last-child{list-style:none}[id^="cite-"],#refs [id]{scroll-margin-top:7rem} [id^="cite-"]:target{background:#ffedaf;color:#182d41} .citeback{white-space:nowrap;font:1rem system-ui,sans-serif}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>球面上の自由粒子の量子力学</h1><p class="subtitle">—— 変数分離に現れる特殊関数を，表現論と調和解析から読み解く</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　2026年12月29日　｜　<a href="#history">更新履歴</a></div>
+<h1>球面上の自由粒子の量子力学</h1><p class="subtitle">—— 変数分離に現れる特殊関数を，表現論と調和解析から読み解く</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2026年12月29日<br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　2026年12月30日　｜　<a href="#history">更新履歴</a></div>
 <p class="meta" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が用意した構成案と原稿をもとに，生成AIを用いて本文を執筆し，数式の整理と HTML の整形を行いました．</p>
 <p>球面上を自由に動く粒子の Schrödinger 方程式を，緯度と経度を使って変数分離すると，経度の部分には三角関数が，緯度の部分には Legendre 陪関数が現れます．ところが，同じ球面上で球面楕円座標を使ってみると，今度は二つの変数のどちらにも Lamé 関数が現れます．</p>
 <p>粒子の運動を支配する方程式は同じです．それならば，<strong>ずいぶん違った姿をしたこれらの関数は，どのようにして同じエネルギーの状態を表しているのでしょうか．</strong></p>
@@ -319,7 +319,14 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 (-1)^{\max(m-n,0)}
 \sqrt{\frac{b!\,(b+A+B)!}{(b+A)!\,(b+B)!}}
 \]
-です．たとえば $d^{1/2}_{1/2,-1/2}=-\sin(\beta/2)$，$d^{1/2}_{-1/2,1/2}=\sin(\beta/2)$ です．回転の向きや添字の順序を変えると符号も変わり得ます． <a href="#back34" aria-label="注34の本文に戻る">↩</a></li>
+です．たとえば $d^{1/2}_{1/2,-1/2}=-\sin(\beta/2)$，$d^{1/2}_{-1/2,1/2}=\sin(\beta/2)$ です．回転の向きや添字の順序を変えると符号も変わり得ます．
+<p><strong>Schur の直交関係（Schur orthogonality）</strong>　各行列要素 $D^j_{mn}(g)$ を，群の元 $g$ を変数とする一つの関数とみなします．$G=SU(2)$ とし，全体の測度を1に規格化した Haar 測度 $dg$ を用いると，</p>
+\[
+\int_G \overline{D^j_{mn}(g)}\,D^{j'}_{m'n'}(g)\,dg
+=\frac{\delta_{jj'}\delta_{mm'}\delta_{nn'}}{2j+1}.
+\]
+<p>ここで $\delta_{ab}$ は $a=b$ のとき1，それ以外では零です．従って，同じ行列の中でも行か列のどちらかが異なれば，二つの成分は関数として直交します．たとえば，式 (9) の第一列の $z_1$ と $z_2$ は，それぞれ $D^{1/2}_{1/2,1/2}$ と $D^{1/2}_{-1/2,1/2}$ ですから，$\int_{S^3}\overline{z_1}z_2\,d\mu=0$ です．</p>
+<p>三つの添字がすべて一致すると，右辺はノルムの二乗 $1/(2j+1)$ です．これが式 (12) で各成分に $\sqrt{2j+1}$ を掛ける理由です．$G=SO(3)$ でも，$j,j'$ を非負整数に限れば同じ公式が成り立ちます．</p> <a href="#back34" aria-label="注34の本文に戻る">↩</a></li>
 <li id="note35"><strong>スピン $j$</strong>　ここでは $SU(2)$ の既約表現を区別する数です．粒子自身に内部自由度を追加していません．$S^3$ では $g$ と $-g$ が別の点なので，半整数の $j$ も一価な関数を与えます．例えば $j=1/2$ のとき $m,n$ はそれぞれ $\pm1/2$ をとります．二つの添字の組は四通りあり，式 (3) の $k=1$ の四状態が得られます． <a href="#back35" aria-label="注35の本文に戻る">↩</a></li>
 <li id="note36"><strong>最高ウェイト</strong>　対角行列 $\mathrm{diag}(e^{it},e^{-it})$ に対し位相 $e^{2imt}$ を得るベクトルのうち $m$ が最大のものを選びます．$V_j$ は基本表現の $2j$ 次対称テンソル冪で，第一基底ベクトルを $2j$ 個重ねた成分が $g_{11}^{2j}$ です．例えば $j=1$ では，第一基底ベクトルを二つ重ねた $e_1\otimes e_1$ が最高ウェイトベクトルです．両方に $g$ を作用させると，$e_1\otimes e_1$ に戻る成分の係数は $g_{11}^2=z_1^2$ です． <a href="#back36" aria-label="注36の本文に戻る">↩</a></li>
 <li id="note37"><strong>二重被覆</strong>　作用の核は $(I,I),(-I,-I)$ です．実際，すべての $g$ で $lg=gr$ なら $l=r$ は中心に属します．像は6次元で連結な $SO(4)$ 全体です．従って $j_L+j_R$ が整数のときに限り表現は $SO(4)$ に降ります．リー代数では $\mathfrak{so}(4)\simeq\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ です． <a href="#back37" aria-label="注37の本文に戻る">↩</a></li>
@@ -345,7 +352,7 @@ d^2_{11}(\beta)=\cos^2\frac\beta2\,P_1^{(0,2)}(\cos\beta)
 <li>N. R. Wallach, <a href="https://libcat.canterbury.ac.nz/Record/301398"><i>Harmonic Analysis on Homogeneous Spaces</i></a>, Pure and Applied Mathematics 19, Marcel Dekker (1973)．等質空間上の関数を群の表現から調べるための専門書です．</li>
 <li>S. Helgason, <a href="https://shop.elsevier.com/books/groups-and-geometric-analysis/helgason/978-0-12-338301-3"><i>Groups and Geometric Analysis: Integral Geometry, Invariant Differential Operators, and Spherical Functions</i></a>, Academic Press (1984)．対称空間の幾何，不変微分作用素，球関数の関係を扱います．</li>
 <li>G. Warner, <i>Harmonic Analysis on Semi-Simple Lie Groups</i>, <a href="https://doi.org/10.1007/978-3-642-50275-0">I</a>, <a href="https://doi.org/10.1007/978-3-642-51640-5">II</a>, Springer (1972)．非コンパクトな半単純リー群上の調和解析へ進むための二巻本です．</li></ul></section>
-<section id="history"><h2>更新履歴</h2><dl><dt>2026年12月29日</dt><dd>初稿を執筆し，HTML 版を作成しました．球面幾何の脚注を補い，球面調和関数，球関数，Gelfand 対の参考文献を加えました．第4章に，円周上の二重縮退と $O(2)$ の既約表現の関係を追記しました．Wigner の $D$ 行列と Jacobi 多項式の対応を示し，調和解析，誘導表現，Hecke 代数の解説を補いました．球面極座標を中心に扱う理由を第4章に，分離座標と特殊関数の対応を注23に加えました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd><a href="#note34">注34</a>に Wigner の $D$ 行列の成分が満たす Schur の直交関係と，式 (12) の規格化係数の説明を加えました．<dt>2026年12月29日</dt><dd>初稿を執筆し，HTML 版を作成しました．球面幾何の脚注を補い，球面調和関数，球関数，Gelfand 対の参考文献を加えました．第4章に，円周上の二重縮退と $O(2)$ の既約表現の関係を追記しました．Wigner の $D$ 行列と Jacobi 多項式の対応を示し，調和解析，誘導表現，Hecke 代数の解説を補いました．球面極座標を中心に扱う理由を第4章に，分離座標と特殊関数の対応を注23に加えました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
