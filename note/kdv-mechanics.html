@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>場の解析力学による KdV 方程式の定式化 —— ポテンシャルの変分から波形の時間発展へ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>場の解析力学による KdV 方程式の定式化</h1><p class="subtitle">—— ポテンシャルの変分から波形の時間発展へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2023-01-28">2023年1月28日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
+<p>波の形を表す $u(x,t)$ が従う KdV 方程式<a class="cite" id="c1" href="#r1">[1]</a></p>
+\[u_t=uu_x+u_{xxx}\]
+<p>は時間について一階です．一方，力学でよく見る Euler–Lagrange 方程式は時間について二階です．どのような作用を選ぶと，この一階の方程式が得られるでしょうか．</p>
+<p>鍵になるのは，$u$ をある場 $\phi$ の空間微分と見て，作用に $\phi_x\phi_t/2$ という項を入れることです．この積の二つの因子をそれぞれ変分すると，同じ項が二度現れます．</p>
+<p>ソリトン解をもつ KdV 方程式について，Gardner<a class="cite" id="c2" href="#r2">[2]</a> は Hamilton 系としての定式化を与え，Zakharov と Faddeev<a class="cite" id="c3" href="#r3">[3]</a> は完全可積分性を論じました．本稿では，その出発点となる Hamilton 方程式を場の変分から導きます．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　Lagrange形式</a><a href="#ch2">2　Hamilton形式</a><a href="#ch3">3　ポテンシャル</a><a href="#ch4">4　作用からの導出</a><a href="#ch5">5　正準方程式</a><a href="#ch6">6　波形の汎関数</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">場の解析力学の Lagrange 形式</a></li><li><a href="#ch2">場の解析力学の Hamilton 形式</a></li><li><a href="#ch3">ポテンシャルが陽に現れない場合の変分</a></li><li><a href="#ch4">Lagrange 形式による KdV 方程式の導出</a></li><li><a href="#ch5">Hamilton 形式による KdV 方程式の導出</a></li><li><a href="#ch6">波形の汎関数から KdV 方程式を導く</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>場の解析力学の Lagrange 形式</h2>
+<h3>場の作用</h3>
+<p>時刻 $t$ ごとに，空間領域 $X$ の各点に実数 $\phi(x,t)$ を割り当てます．質点の座標 $q(t)$ に対応するのは，この関数 $\phi(\cdot,t)$ 全体です．場の解析力学<a class="cite" id="c4" href="#r4">[4]</a> では，Lagrangian 密度 $l$ を空間について積分し，さらに時間区間 $T$ で積分して作用を作ります．</p>
+\[\begin{aligned}L[\phi,\phi_t]&=\int_X l(\phi,\phi_x,\phi_{xx},\ldots,\phi_t,(\phi_t)_x,\ldots)\,dx,\\S[\phi]&=\int_T L[\phi,\phi_t]\,dt .\end{aligned}\]
+<p>以下では場は滑らかで，密度に現れる微分は有限階とします．時間微分は一階までとし，空間微分との混合を許します．</p>
+<h3>変分導関数</h3>
+<p>まず時刻を固定して $v=\phi_t$ と置き，$\phi,v$ を独立に変えます．$D=\partial_x$ と書くと，空間について部分積分した結果は次の形になります．<sup><a id="note-ref1" role="doc-noteref" href="#note1">注1</a></sup></p>
+\[\delta L=\int_X\left(\frac{\delta L}{\delta\phi}\delta\phi+\frac{\delta L}{\delta v}\delta v\right)dx .\]
+<p>各係数を変分導関数と呼びます．<sup><a id="note-ref2" role="doc-noteref" href="#note2">注2</a></sup></p>
+\[\begin{aligned}\frac{\delta L}{\delta\phi}&=\frac{\partial l}{\partial\phi}-D\frac{\partial l}{\partial\phi_x}+D^2\frac{\partial l}{\partial\phi_{xx}}-\cdots,\\\frac{\delta L}{\delta v}&=\frac{\partial l}{\partial v}-D\frac{\partial l}{\partial v_x}+D^2\frac{\partial l}{\partial v_{xx}}-\cdots .\end{aligned}\]
+<h3>Euler–Lagrange 方程式</h3>
+<p>作用を変分するときには $v=\phi_t$ に戻します．$\delta v=\partial_t\delta\phi$ なので，今度は時間について部分積分すると</p>
+\[\delta S=\int_T\!\int_X\left(\frac{\delta L}{\delta\phi}-\partial_t\frac{\delta L}{\delta\phi_t}\right)\delta\phi\,dx\,dt .\]
+<p>任意の変分に対して作用が停留する条件 $\delta S=0$ から，</p>
+\[\boxed{\partial_t\frac{\delta L}{\delta\phi_t}-\frac{\delta L}{\delta\phi}=0}\]
+<p>を得ます．<sup><a id="note-ref3" role="doc-noteref" href="#note3">注3</a></sup></p>
+</section><section id="ch2"><h2><span>第2章</span>場の解析力学の Hamilton 形式</h2>
+<h3>共役運動量と Legendre 変換</h3>
+<p>場 $\phi$ に共役な運動量密度を $\pi=\delta L/\delta v$ と定義します．まずこの関係から $v$ を $\phi,\pi$ で表せる場合を考えます．<sup><a id="note-ref4" role="doc-noteref" href="#note4">注4</a></sup></p>
+\[H[\phi,\pi]=\int_X\pi v\,dx-L[\phi,v]=\int_X h\,dx,\qquad h=\pi v-l .\]
+<p>これが速度についての Legendre 変換です．$H$ を Hamiltonian，$h$ を Hamiltonian 密度と呼びます．変分を取ると</p>
+\[\begin{aligned}\delta H&=\int_X\left[v\,\delta\pi+\left(\pi-\frac{\delta L}{\delta v}\right)\delta v-\frac{\delta L}{\delta\phi}\delta\phi\right]dx\\&=\int_X\left(v\,\delta\pi-\frac{\delta L}{\delta\phi}\delta\phi\right)dx .\end{aligned}\]
+<h3>正準方程式</h3>
+<p>ここで $\delta\pi$ の係数は $\phi_t$ です．また，Euler–Lagrange 方程式より $\delta L/\delta\phi=\pi_t$ なので，$\delta\phi$ の係数は $-\pi_t$ です．従って</p>
+\[\boxed{\phi_t=\frac{\delta H}{\delta\pi},\qquad \pi_t=-\frac{\delta H}{\delta\phi}}\]
+<p>となります．この二式を KdV 方程式に適用する際には，速度について解けるという仮定に注意が必要です．</p>
+</section><section id="ch3"><h2><span>第3章</span>ポテンシャルが陽に現れない場合の変分</h2>
+<h3>波形とポテンシャル</h3>
+<p>$u=\phi_x$ と置き，$\phi$ を波形 $u$ のポテンシャルと呼びます．<sup><a id="note-ref5" role="doc-noteref" href="#note5">注5</a></sup></p>
+\[l=\frac12\phi_x\phi_t-f(\phi_x,\phi_{xx},\ldots),\qquad F[u]=\int_X f(u,u_x,\ldots)\,dx .\]
+<p>この密度に $\phi$ 自身は現れません．$\pi=\phi_x/2$ なので，$\pi\phi_t-l=f$ です．一方，$\pi$ の値から速度 $\phi_t$ は決まりません．この点は<a href="#ch5">第5章</a>で扱います．</p>
+<h3>二つの半分が足し合わされる理由</h3>
+\[G:=\frac{\delta F}{\delta u}=\frac{\partial f}{\partial u}-D\frac{\partial f}{\partial u_x}+D^2\frac{\partial f}{\partial u_{xx}}-\cdots\]
+<p>と書きます．$\delta u=D\delta\phi$ ですから，$-F$ の変分は</p>
+\[-\delta F=-\int_X G\,D\delta\phi\,dx=\int_X(DG)\,\delta\phi\,dx\]
+<p>です．一方，積 $\phi_x\phi_t/2$ の変分を作用の中で部分積分すると，</p>
+\[\begin{aligned}\frac12\int_T\!\int_X(\phi_t\,\delta\phi_x+\phi_x\,\delta\phi_t)\,dx\,dt&=-\frac12\int_T\!\int_X(\phi_{tx}+\phi_{xt})\delta\phi\,dx\,dt\\&=-\int_T\!\int_X u_t\,\delta\phi\,dx\,dt .\end{aligned}\]
+<p>同じ計算を第1章の記号で書けば，</p>
+\[\frac{\delta L}{\delta\phi_t}=\frac12u,\qquad \frac{\delta L}{\delta\phi}=-\frac12u_t+DG .\]
+<p>従って Euler–Lagrange 方程式は，波形だけを使って</p>
+\[\boxed{u_t=D\frac{\delta F}{\delta u}}\]
+<p>と書けます．</p>
+</section><section id="ch4"><h2><span>第4章</span>Lagrange 形式による KdV 方程式の導出</h2>
+<p>まず $\phi$ を使って直接計算しましょう．</p>
+\[l=\frac12\phi_x\phi_t-\frac16\phi_x^3+\frac12\phi_{xx}^2 .\]
+<p>$\phi_x$ に関する偏微分は $\phi_t/2-\phi_x^2/2$，$\phi_{xx}$ に関する偏微分は $\phi_{xx}$ です．よって</p>
+\[\begin{aligned}\frac{\delta L}{\delta\phi}&=-D\left(\frac12\phi_t-\frac12\phi_x^2\right)+D^2\phi_{xx}\\&=D\left(-\frac12\phi_t+\frac12\phi_x^2+\phi_{xxx}\right),\\\frac{\delta L}{\delta\phi_t}&=\frac12\phi_x .\end{aligned}\]
+<p>これを Euler–Lagrange 方程式に代入すると</p>
+\[D\left(\phi_t-\frac12\phi_x^2-\phi_{xxx}\right)=0 .\]
+<p>括弧の中は，時間だけの関数であっても構いません．<sup><a id="note-ref6" role="doc-noteref" href="#note6">注6</a></sup></p>
+<p>ここでは空間微分を実行して $u=\phi_x$ と置けば，</p>
+\[\boxed{u_t=D\left(\frac12u^2+u_{xx}\right)=uu_x+u_{xxx}}\]
+<p>となります．ポテンシャルの四階微分が，波形の三階微分に変わりました．</p>
+</section><section id="ch5"><h2><span>第5章</span>Hamilton 形式による KdV 方程式の導出</h2>
+<h3>拘束条件と Hamiltonian の選び方</h3>
+<p>第4章の Lagrangian から求まる運動量は，次の拘束条件を満たします．</p>
+\[C:=\pi-\frac12\phi_x=0 .\]
+<p>この条件のもとでは $\pi\phi_t-l=\phi_x^3/6-\phi_{xx}^2/2$ です．しかし，正準方程式では $\phi$ と $\pi$ を独立に変分します．そこで，拘束条件を課す前の二変数の密度を次のように選びます．</p>
+\[h=\frac1{12}\phi_x^3-\frac14\phi_{xx}^2+\frac23\pi^3-\pi_x^2 .\]
+<p>この係数は，第3章の $F$ を使うと理解しやすくなります．</p>
+\[H[\phi,\pi]=\frac12F[\phi_x]+\frac12F[2\pi],\qquad F[w]=\int_X\left(\frac16w^3-\frac12w_x^2\right)dx .\]
+<p>拘束面では両方の引数が $u$ に一致します．この延長の妥当性は，拘束が時間発展で保たれることまで確かめて判断します．<sup><a id="note-ref7" role="doc-noteref" href="#note7">注7</a></sup></p>
+<h3>二つの正準方程式</h3>
+<p>独立に変分した結果は</p>
+\[\begin{aligned}\pi_t&=-\frac{\delta H}{\delta\phi}=D\left(\frac14\phi_x^2+\frac12\phi_{xxx}\right),\\\phi_t&=\frac{\delta H}{\delta\pi}=2\pi^2+2\pi_{xx} .\end{aligned}\]
+<p>ここで初めて $2\pi=\phi_x$ を代入します．第二式は $\phi_t=\phi_x^2/2+\phi_{xxx}$ となり，第一式の右辺はその空間微分の半分です．従って</p>
+\[\left.C_t\right|_{C=0}=\left.\left(\pi_t-\tfrac12D\phi_t\right)\right|_{C=0}=0 .\]
+<p>二式は拘束面上で整合します．第一式で $\pi_t=u_t/2$ としても，第二式を空間微分しても，$u_t=uu_x+u_{xxx}$ が得られます．第二式では第4章の積分定数を零に選んでいます．</p>
+</section><section id="ch6"><h2><span>第6章</span>波形の汎関数から KdV 方程式を導く</h2>
+<h3>波形だけで計算する</h3>
+<p>最後に，第3章の公式をそのまま使います．$l=\phi_x\phi_t/2-f(\phi_x,\phi_{xx})$ と書いたとき，</p>
+\[f(u,u_x)=\frac16u^3-\frac12u_x^2 .\]
+<p>波形を $u+\varepsilon\eta$ に変えて一次の項を取ると，</p>
+\[\begin{aligned}\delta F&=\int_X\left(\frac12u^2\eta-u_x\eta_x\right)dx\\&=\int_X\left(\frac12u^2+u_{xx}\right)\eta\,dx .\end{aligned}\]
+<p>従って</p>
+\[\boxed{u_t=D\frac{\delta F}{\delta u}=D\left(\frac12u^2+u_{xx}\right)=uu_x+u_{xxx}} .\]
+<p>三次の項から非線形項が，勾配の二乗から分散項が生じます．<sup><a id="note-ref8" role="doc-noteref" href="#note8">注8</a></sup></p>
+<h3>Hamiltonian が保存される理由</h3>
+<p>周期境界条件のもとで $G=\delta F/\delta u$ と置くと，</p>
+\[\frac{dF}{dt}=\int_X G u_t\,dx=\int_X G\,DG\,dx=\frac12\int_X D(G^2)\,dx=0 .\]
+<p>この計算の要点は，空間微分 $D$ が部分積分で符号を変えることです．これが波形に対する Poisson 括弧<sup><a id="note-ref9" role="doc-noteref" href="#note9">注9</a></sup>に現れます．</p>
+<p>同じ時間発展をもう一つの Poisson 括弧で表す方法は，続編の<a href="https://adharam.github.io/note/kdv-hierarchy.html#ch4">「KdV 階層における双 Hamiltonian 構造と可積分構造」第4章</a>で扱います．<sup><a id="note-ref10" role="doc-noteref" href="#note10">注10</a></sup></p>
+</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1">境界項を消すため，例えば変分を領域の内部に台をもつものに取ります．周期境界条件でも両端の寄与は相殺します．時間については両端で変分を零とします． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li><li id="note2">汎関数は関数を一つの数に対応させます．例えば $A[q]=\int_X q_x^2/2\,dx$ の方向微分は $\int_X q_x\eta_x\,dx=-\int_X q_{xx}\eta\,dx$ なので，$\delta A/\delta q=-q_{xx}$ です． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li><li id="note3">停留とは一次の変化が消えることです．作用が極小や極大になるとは限りません． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li><li id="note4">例えば $l=v^2/2-\phi_x^2/2$ なら $\pi=v$ です．$v_x$ も含むと，速度を決めるのに空間の微分方程式を解く必要が生じる場合があります． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li><li id="note5">$\phi(x,t)=\int_{x_0}^x u(y,t)\,dy+a(t)$ と書けます．周期的な $u$ が周期的なポテンシャルをもつ条件は，一周期の積分が零になることです． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li><li id="note6">括弧内を $c(t)$ とすると，$\phi$ を $\phi-\int^t c(s)\,ds$ に取り直せば括弧内は零になります．この変更は $u$ に影響しません．ポテンシャルの境界値を指定する場合は，この自由度が残るか確認します． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li><li id="note7">拘束面上の値だけでは，面を横切る方向の微分は決まりません．例えば $H=F[\phi_x]$ とだけ置いて正準方程式を使うと，$\pi$ に依存しないため $\phi_t=0$ になってしまいます． <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li><li id="note8">線形部分 $u_t=u_{xxx}$ に平面波 $e^{i(kx-\omega t)}$ を代入すると $\omega=k^3$ です．位相速度 $\omega/k=k^2$ が波数によって異なるため，分散と呼びます． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li><li id="note9">$\{A,B\}=\int_X(\delta A/\delta u)D(\delta B/\delta u)\,dx$ と定めます．周期境界条件のもとで反対称となり，$D$ が場に依存しないので Jacobi 恒等式も成り立ちます．試験関数 $a$ に対し $A=\int_X au\,dx$ と取ると，$\dot A=\{A,F\}$ から第3章の式が得られます． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li><li id="note10">続編では $v(x,t)=u(x,t/4)/6$ に相当する規格化を用います．実際に微分すると $v_t=v_{xxx}/4+3vv_x/2$ です． <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1"><a href="https://ja.wikipedia.org/wiki/KdV方程式">「KdV方程式」</a>，Wikipedia． <a href="#c1" aria-label="引用箇所に戻る">↩</a></li><li id="r2">C. S. Gardner, “Korteweg‐de Vries Equation and Generalizations. IV. The Korteweg‐de Vries Equation as a Hamiltonian System,” Journal of Mathematical Physics 12 (1971), 1548–1551. <a href="https://doi.org/10.1063/1.1665772">DOI 10.1063/1.1665772</a>        <a href="#c2" aria-label="引用箇所に戻る">↩</a></li><li id="r3">V. E. Zakharov and L. D. Faddeev, “Korteweg–de Vries equation: A completely integrable Hamiltonian system,” Functional Analysis and Its Applications 5 (1971), 280–287. <a href="https://doi.org/10.1007/BF01086739">DOI 10.1007/BF01086739</a> <a href="#c3" aria-label="引用箇所に戻る">↩</a></li><li id="r4">高橋康・柏太郎『量子場を学ぶための場の解析力学入門』増補第2版，講談社サイエンティフィク，2005年． <a href="#c4" aria-label="引用箇所に戻る">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-30">2026年12月30日</time></dt><dd>HTML 版を作成しました．変分の途中計算，正準方程式と拘束条件の整合性，KdV 階層との関係を補いました．</dd><dt><time datetime="2023-01-28">2023年1月28日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
