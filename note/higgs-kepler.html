@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>球面上の Kepler 問題と Higgs 代数 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}table{white-space:normal;min-width:690px;line-height:1.7}td,th{vertical-align:top}td:first-child{width:22%}td:nth-child(2){width:35%}dt{color:var(--accent)}@media print{table{min-width:0;font-size:8pt}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>球面上の Kepler 問題と Higgs 代数</h1>
+<div class="subtitle">—— Laplace–Runge–Lenz ベクトルと動径方程式の因数分解</div>
+<div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-30">2026年12月30日</time><br>公開日　未定　｜　最終更新日　2026年12月30日　｜　<a href="#history">更新履歴</a></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys の企画に基づき，本文の執筆，数式の導出と検算，比較表の作成，HTML の整形に生成AIを用いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>球面上の水素原子を扱った<a href="https://adharam.github.io/note/hydrogen-rosen-morse.html">前稿</a>では，動径方程式を因数分解してエネルギーを求めました．その計算には少し不思議なところがあります．角運動量の量子数を一つ変える演算子が，角度変数を消したあとの方程式に現れたのです．</p>
+<p>角度変数を元に戻したら，この演算子は何になるのでしょうか．二次元球面では，この問いに具体的に答えられます．動径方向の微分演算子に方位角の因子を掛けると，球面版の Laplace–Runge–Lenz ベクトルの成分が得られます．</p>
+<p>一方，<a href="https://adharam.github.io/note/rosochatius.html">Rosochatius 系</a>では，角運動量の二乗に補正項を加えて保存量を作りました．ここでも二次の保存量を作りますが，その交換関係には角運動量の三乗が現れます．この三乗の係数に，球面の曲率がどのように入っているかを調べましょう．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球面の引力</a><a href="#ch2">2　古典軌道</a><a href="#ch3">3　因数分解</a><a href="#ch4">4　Higgs 代数</a><a href="#ch5">5　動径方程式</a><a href="#ch6">6　七つの系</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">測地距離と球面上の Kepler ポテンシャル</a></li><li><a href="#ch2">軌道の向きを記憶する二つの保存量</a></li><li><a href="#ch3">動径方程式から Laplace–Runge–Lenz 演算子を作る</a></li><li><a href="#ch4">三次の交換関係とエネルギーの縮重</a></li><li><a href="#ch5">二次元球面と三次元球面の Rosen–Morse 方程式</a></li><li><a href="#ch6">球面上の五つの力学系と二つの一次元有効問題</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>測地距離と球面上の Kepler ポテンシャル</h2><p>半径 $R$ の二次元球面で，北極から測った中心角を $x$，方位角を $\phi$ とします．北極までの測地距離は $r=Rx$ です．<a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>と同じ計量から出発し，Higgs が研究した二つの中心力ポテンシャルを並べます．<a class="cite" id="c1-1" href="#r1">[1]</a></p>
+\[ds^2=R^2(dx^2+\sin^2x\,d\phi^2),\qquad 0&lt;x&lt;\pi.\]
+\[ V_{\rm K}=-\frac{\kappa}{R}\cot x,\qquad V_{\rm osc}=\frac{\mu\omega^2R^2}{2}\tan^2x.\tag{1}\]
+<p>ここで $\mu$ は質量，$\kappa>0$ は引力の強さ，$\omega$ は振動子の角振動数です．$r$ を固定して $R\to\infty$ とすると，順に $-\kappa/r$ と $\mu\omega^2r^2/2$ に近づきます．ところが赤道では，前者はゼロを通過し，後者は発散します．この違いは運動できる領域を決めます．</p>
+<h3>なぜ余接関数を選ぶのか</h3><p>球面上で半径 $r$ の円の周長を $2\pi$ で割ると $R\sin x$ です．式 (1) の引力は</p>
+\[ -\frac{dV_{\rm K}}{dr}=-\frac{\kappa}{(R\sin x)^2}\]
+<p>となります．平面の逆二乗則で距離の役割を担っていた量が，ここでは方位角方向の長さを決める係数になっています．この選択が軌道の方程式を簡単にします．<sup><a role="doc-noteref" id="n1" href="#fn1">注1</a></sup></p>
+</section><section id="ch2"><h2><span>第2章</span>軌道の向きを記憶する二つの保存量</h2><p>古典力学から始めます．$x,\phi$ の共役運動量を $p_x,L$ と書くと，</p>
+\[ H=\frac{p_x^2+L^2\csc^2x}{2\mu R^2}-\frac{\kappa}{R}\cot x,\qquad \dot\phi=\frac{L}{\mu R^2\sin^2x}.\]
+<p>$\phi$ は Hamiltonian に陽に現れないので $L$ は一定です．$L\ne0$ として $u=\cot x$ を導入すると，$du/dx=-\csc^2x$ と $\dot\phi$ の中の因子が打ち消し合います．</p>
+\[ \frac{du}{d\phi}=-\frac{p_x}{L},\qquad
+\frac{dp_x}{d\phi}=L u-\frac{\mu\kappa R}{L}.\]
+<p>したがって $u''+u=\mu\kappa R/L^2$ です．積分定数を $A_1,A_2$ として</p>
+\[ L^2\cot x=\mu\kappa R+A_1\cos\phi+A_2\sin\phi.\tag{2}\]
+<p>一周すれば位置と運動量はともに元に戻ります．さらに $A_1+iA_2=|A|e^{i\phi_0}$ と書くと，右辺が最大になる $\phi_0$ が北極に最も近づく方位です．円軌道では $|A|=0$ となり，特別な方位はありません．<sup><a role="doc-noteref" id="n2" href="#fn2">注2</a></sup></p>
+<h3>積分定数を相空間の関数に戻す</h3><p>式 (2) とその導関数から連立方程式を解くと，</p>
+\[ A_1+iA_2=e^{i\phi}\bigl(L^2\cot x-\mu\kappa R-iLp_x\bigr).\tag{3}\]
+<p>これが本稿の規格化での Laplace–Runge–Lenz ベクトルです．平面極限をとる際は両辺を $R$ で割ります．絶対値を二乗し，$\cot^2x=\csc^2x-1$ を使うと</p>
+\[ A_1^2+A_2^2=(\mu\kappa R)^2+2\mu R^2 HL^2-L^4.\tag{4}\]
+<p>ここに平面では見慣れない四次の項が現れました．実はこの項から三次の括弧が出てきます．</p>
+<p>$\{\phi,L\}=1$ の規約では $\{L,A_1\}=A_2$，$\{L,A_2\}=-A_1$ です．式 (4) の両辺と $A_1$ との Poisson 括弧をとれば，左辺は $-2A_2\{A_1,A_2\}$，右辺は $(4\mu R^2 HL-4L^3)A_2$ です．よって</p>
+\[ \boxed{\left\{\frac{A_1}{R},\frac{A_2}{R}\right\}=-2\mu HL+\frac{2}{R^2}L^3.}\tag{5}\]
+<p>$A_2=0$ の点にも連続性から延長できます．三乗の係数は球面の Gauss 曲率 $1/R^2$ の二倍です．<sup><a role="doc-noteref" id="n3" href="#fn3">注3</a></sup></p>
+</section><section id="ch3"><h2><span>第3章</span>動径方程式から Laplace–Runge–Lenz 演算子を作る</h2><p>量子力学に移ります．記号を短くするため，以下では</p>
+\[ h=\frac{\mu R^2}{\hbar^2}\widehat H,\quad b=\frac{\mu\kappa R}{\hbar^2},\quad J=-i\partial_\phi,\quad D=\partial_x \]
+<p>と置きます．球面の Laplace–Beltrami 演算子を使い，波動関数を $e^{im\phi}f(x)$ と書くと，$J$ の固有値は整数 $m$ であり，$h$ はこの成分上で</p>
+\[ h_m=-\tfrac12(D^2+\cot x\,D-m^2\csc^2x)-b\cot x\tag{6}\]
+<p>として作用します．ここでは面積要素の $\sin x$ を残したまま因数分解します．<sup><a role="doc-noteref" id="n4" href="#fn4">注4</a></sup></p>
+<h3>半整数が入る理由</h3><p>古典式 (3) を手掛かりに $B_m=a(-D+m\cot x)-b$ と置きます．$D^\dagger=-D-\cot x$ ですから，</p>
+\[ B_m^\dagger=a\{D+(m+1)\cot x\}-b.\]
+<p>$D\cot x=\cot x\,D-\csc^2x$ を使って掛け合わせると，</p>
+\[ B_m^\dagger B_m=a^2(-D^2-\cot x\,D+m^2\csc^2x-m(m+1))-ab(2m+1)\cot x+b^2.\]
+<p>引力項を $2a^2h_m$ のそれに合わせる条件が $a(2m+1)=2a^2$ です．そこで $a=m+1/2$ と選び，積の順序を逆にした場合も計算すると，</p>
+\[ \begin{aligned}B_m^\dagger B_m&=a^2\{2h_m-m(m+1)\}+b^2,\\
+ B_m B_m^\dagger&=a^2\{2h_{m+1}-m(m+1)\}+b^2.\end{aligned}\tag{7}\]
+<p>一行目に左から $B_m$ を掛け，二行目に右から $B_m$ を掛けると，左辺は一致します．したがって $h_{m+1}B_m=B_mh_m$ です．<sup><a role="doc-noteref" id="n5" href="#fn5">注5</a></sup></p>
+<h3>方位角を戻す</h3><p>$B_m$ だけでは波動関数の方位角依存性は変わりません．そこで</p>
+\[ A_+(e^{im\phi}f)=e^{i(m+1)\phi}B_m f,\quad
+ A_-(e^{im\phi}f)=e^{i(m-1)\phi}B_{m-1}^\dagger f.\tag{8}\]
+<p>これで $[h,A_\pm]=0$，$[J,A_\pm]=\pm A_\pm$ となります．古典式 (3) との対応は，$A_+=e^{i\phi}[(J+1/2)(-D+J\cot x)-b]$ と書くと明瞭です．古典量を $\hbar^2$ で割り，演算子の順序に由来する半整数の補正を加えた形になっています．</p>
+</section><section id="ch4"><h2><span>第4章</span>三次の交換関係とエネルギーの縮重</h2><p>式 (7) の右辺を一つの多項式にまとめましょう．</p>
+\[ F(t)=b^2+(t+\tfrac12)^2\{2h-t(t+1)\}.\]
+<p>式 (8) で，上げてから下げれば $A_-A_+=F(J)$，下げてから上げれば $A_+A_-=F(J-1)$ です．$t(t+1)=(t+1/2)^2-1/4$ を使うと，差をとる計算は偶数乗の差だけになります．</p>
+\[ \boxed{[J,A_\pm]=\pm A_\pm,\qquad [A_+,A_-]=4J^3+(\tfrac12-4h)J.}\tag{9}\]
+<p>これがここでいう Higgs 代数です．<a class="cite" id="c2-1" href="#r2">[2]</a> 固定したエネルギーの空間では $h$ は数になります．それでも $J^3$ が残るため，一般には三つの生成子の線形結合だけで交換関係を表せません．<sup><a role="doc-noteref" id="n6" href="#fn6">注6</a></sup></p>
+<h3>上端の波動関数から出発する</h3><p>固有値を $h=\epsilon$ とします．規格化された状態で $F(m)$ は上げた状態のノルムの二乗です．大きな $|m|$ では $F(m)$ が負になるので，上げ続けることはできません．$m\leftrightarrow-m$ の対称性から上端を $j\ge0$ とすれば，$B_j f_j=0$ より</p>
+\[ f_j(x)=C(\sin x)^j\exp\!\left(-\frac{b x}{j+1/2}\right).\]
+<p>この関数は両極で正則です．$F(j)=0$ を解いて単位を戻すと</p>
+\[ \boxed{E_j=\frac{\hbar^2j(j+1)}{2\mu R^2}-\frac{\mu\kappa^2}{2\hbar^2(j+1/2)^2}},\qquad j=0,1,2,\ldots .\tag{10}\]
+<p>下端まで途中で止まらないことも確かめておきます．$q=j+1/2$，$z=m+1/2$ とすれば</p>
+\[ F(m)=(q^2-z^2)\left(z^2+\frac{b^2}{q^2}\right).\]
+<p>$-j\le m&lt;j$ で正，$m=-j-1$ でゼロです．したがって $m=j,j-1,\ldots,-j$ の $2j+1$ 状態が得られます．上端の一次方程式の解は定数倍を除き一つなので，同じ上端をもつ独立な系列はありません．</p>
+<p>例えば $j=1$ では，$m=1$ の動径関数は $\sin x\,e^{-2bx/3}$ です．$B_0^\dagger$ を一度作用させると $(\cos x-\tfrac{4b}{3}\sin x)e^{-2bx/3}$ が得られます．節が一つ増え，方位角依存性は消えます．この二つの変化が同じエネルギーで起きています．</p>
+<h3>曲率をゼロに近づける</h3><p>$X_1\pm iX_2=\hbar^2 A_\pm/R$，$\widehat L=\hbar J$ と置くと，式 (9) は</p>
+\[ \frac{[X_1,X_2]}{i\hbar}=-2\mu\widehat H\widehat L+\frac{2\widehat L^3}{R^2}+\frac{\hbar^2\widehat L}{4R^2}.\]
+<p>古典式 (5) との差は最後の項です．平坦極限では曲率を含む二項がともに消えます．負のエネルギー $E$ に固定して $X_1,X_2$ を $\sqrt{-2\mu E}$ で割ると，$\widehat L$ と合わせて平面 Kepler 問題の $\mathfrak{so}(3)$ が戻ります．</p>
+</section><section id="ch5"><h2><span>第5章</span>二次元球面と三次元球面の Rosen–Morse 方程式</h2><p>前稿の三次元球面では分母に整数 $n$ が現れたのに，式 (10) には半整数が現れました．このずれを測度から導きます．$S^d_R$ の角度部分の固有値を $\ell(\ell+d-2)$ と書き，$d=2$ では $\ell=|m|$ とします．</p>
+\[ [-D^2-(d-1)\cot x\,D+\ell(\ell+d-2)\csc^2x-2b\cot x]f=2\epsilon f.\]
+<p>$\rho=(d-1)/2$ と置くと，動径測度は $\sin^{2\rho}x\,dx$ です．$u=(\sin x)^\rho f$ に移ると一階微分が消え，</p>
+\[ [-D^2+s(s-1)\csc^2x-2b\cot x]u=(2\epsilon+\rho^2)u,\quad s=\ell+\rho.\tag{11}\]
+<p>これが三角関数型 Rosen–Morse 方程式です．$Q_s=D-s\cot x+b/s$ と置けば，左辺の演算子は $Q_s^\dagger Q_s+s^2-b^2/s^2$ です．積を逆にすると $s(s-1)$ が $s(s+1)$ に変わります．<sup><a role="doc-noteref" id="n7" href="#fn7">注7</a></sup></p>
+<p>従って <a href="https://adharam.github.io/note/hydrogen-rosen-morse.html">前稿の因数分解</a>を $n_r$ 回繰り返して得る固有値は $2\epsilon+\rho^2=q^2-b^2/q^2$，$q=n_r+\ell+\rho$ です．$N=n_r+\ell$ とすると，次のように整理できます．</p>
+<div class="scroll"><table><thead><tr><th>配置空間</th><th>エネルギーの指標</th><th>固定した $N$ での状態数</th></tr></thead><tbody><tr><td>$S^2_R$</td><td>$q=N+1/2$</td><td>$1+2N=2N+1$</td></tr><tr><td>$S^3_R$</td><td>$q=N+1$</td><td>$\sum_{\ell=0}^N(2\ell+1)=(N+1)^2$</td></tr></tbody></table></div>
+<p>二次元では $N=j$，三次元では $N+1=n$ です．$\kappa=0$ にすると $q^2-\rho^2=N(N+d-1)$ となり，<a href="https://adharam.github.io/note/free-particle-sphere.html">自由粒子の球面調和関数</a>の固有値を再現します．引力があるときにも，各準位で数える状態の個数は同じです．</p>
+</section><section id="ch6"><h2><span>第6章</span>球面上の五つの力学系と二つの一次元有効問題</h2><p>最後に，球面上の振動子という言葉の二通りの意味を整理します．単位方向ベクトルを $y=(\sin x\cos\phi,\sin x\sin\phi,\cos x)$ と書きます．<a href="https://adharam.github.io/note/c_neumann.html">Neumann 系</a>の二つの係数を等しくすると，定数を除いて $V=C\sin^2x$ です．他方，<a href="https://adharam.github.io/note/rosochatius.html">Rosochatius 系</a>で $y_3$ の逆二乗項だけを残すと</p>
+\[ \frac{C}{y_3^2}-C=C\tan^2x.\]
+<p>$C=\mu\omega^2R^2/2$ とすれば，こちらが式 (1) の Higgs 振動子です．両者は北極近くで同じ二次の項をもちますが，赤道での振る舞いが違います．<sup><a role="doc-noteref" id="n8" href="#fn8">注8</a></sup></p>
+<h3>同じ遠心力項に何が加わるか</h3>
+<p>式 (11) の導出で，Kepler ポテンシャルを Higgs 振動子に置き換えます．北半球 $0&lt;x&lt;\pi/2$ に限り，$\lambda=\mu\omega R^2/\hbar$ と置きます．測度も角度方向の方程式も変わらないので，$s=\ell+(d-1)/2$ はそのままです．$\tan^2x=\sec^2x-1$ の定数項だけを右辺に移すと，</p>
+\[ \left[-D^2+s(s-1)\csc^2x+\lambda^2\sec^2x\right]u
+=(2\epsilon+\rho^2+\lambda^2)u.\tag{12}\]
+<p>$t=(1+\sqrt{1+4\lambda^2})/2$ とすれば $t(t-1)=\lambda^2$ です．式 (12) は三角関数型 Pöschl–Teller 方程式です．<sup><a role="doc-noteref" id="n9" href="#fn9">注9</a></sup> 式 (11) の Rosen–Morse 型と比べると，どちらにも北極側の遠心力項があり，違いはもう一つの項にあります．$-2b\cot x$ は赤道を通過すると符号を変えますが，$t(t-1)\sec^2x$ は赤道で発散します．</p>
+<p>両端で正則な枝を選ぶと，$u=(\sin x)^s(\cos x)^t v(\cos 2x)$ とおけます．$z=\cos 2x$，式 (12) の右辺の固有値を $\Lambda$ と書いて代入すると，</p>
+\[ (1-z^2)v''+[t-s-(s+t+1)z]v'+\frac{\Lambda-(s+t)^2}{4}v=0.\]
+<p>これは Jacobi の微分方程式です．次数 $n_r$ の多項式解では最後の係数が $n_r(n_r+s+t)$ になるので，</p>
+\[ v=P_{n_r}^{(s-1/2,t-1/2)}(z),\qquad \Lambda=(2n_r+s+t)^2.\]
+<p>ここで動径量子数を一つ増やすと，$2n_r+\ell$ は二つ増えます．一方，Kepler 系の $n_r+\ell$ は一つ増えます．したがって動径の節を一つ増やして同じエネルギーにとどまるには，振動子では $\ell$ を二つ，Kepler 系では一つ下げる必要があります．</p>
+<h3>ポテンシャルと保存量の一覧</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="七つの系の比較"><table><caption>表1　ポテンシャルと保存量の比較</caption><thead><tr><th>系・変数</th><th>ポテンシャル</th><th>運動の特徴と解法</th></tr></thead><tbody>
+<tr><td><a href="https://adharam.github.io/note/free-particle-sphere.html">Free Particle</a><br>$S^2$</td><td>$0$</td><td>大円運動．角運動量の三成分が保存し，量子固有関数は球面調和関数です．<a class="cite" id="c4-1" href="#r4">[4]</a></td></tr>
+<tr><td><a href="https://adharam.github.io/note/c_neumann.html">C. Neumann</a><br>$S^2$</td><td>$\sum_i a_i y_i^2$</td><td>一般の異なる係数では Uhlenbeck 積分を使って変数分離できます．すべての軌道が閉じるとは限りません．<a class="cite" id="c5-1" href="#r5">[5]</a></td></tr>
+<tr><td><a href="https://adharam.github.io/note/rosochatius.html">Rosochatius</a><br>$S^2$</td><td>$\sum_i c_i/y_i^2$</td><td>三つの $c_i>0$ で球面八分域に閉じ込められます．角運動量の二乗を補正した保存量と Racah 代数が現れます．<a class="cite" id="c6-1" href="#r6">[6]</a></td></tr>
+<tr><td>Higgs oscillator<br>半球</td><td>$C\tan^2x$</td><td>赤道が障壁です．振動子の対称テンソルに対応する二次の保存量があります．<a class="cite" id="c1-2" href="#r1">[1]</a></td></tr>
+<tr><td>Higgs Kepler<br>$S^2$</td><td>$-(\kappa/R)\cot x$</td><td>赤道を越える軌道もあります．近点の方位を定める保存量から式 (9) が得られます．<a class="cite" id="c1-3" href="#r1">[1]</a></td></tr>
+<tr><td><a href="https://adharam.github.io/note/hydrogen-rosen-morse.html">Rosen–Morse</a><br>$0&lt;x&lt;\pi$</td><td>$s(s-1)\csc^2x$<br>$-2b\cot x$</td><td>式 (11) の一次元有効問題です．角運動量はパラメータ $s$ に入り，因数分解で $s$ が一つ変わります．<a class="cite" id="c7-1" href="#r7">[7]</a></td></tr>
+<tr><td>Pöschl–Teller<br>$0&lt;x&lt;\pi/2$</td><td>$s(s-1)\csc^2x$<br>$+t(t-1)\sec^2x$</td><td>Higgs 振動子の動径方程式 (12) です．両端の因子を取り出すと Jacobi 多項式が現れます．<a class="cite" id="c8-1" href="#r8">[8]</a></td></tr></tbody></table></div>
+<p>上五行では球面の運動エネルギーを共通に取り，下二行では式 (11)，(12) の無次元化を用い，定数項を固有値に含めました．$a_i,c_i$ には半径や質量に由来する係数を含めています．</p>
+<p>前稿の動径方程式に残っていた角運動量のパラメータを一つ動かす操作には，球面全体での意味がありました．式 (8) のように方位角の因子を戻すと，同じエネルギーの状態を結ぶ保存量になります．その上げ下げを二通りの順で行った差が，球面の曲率を含む Higgs 代数です．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="fn1">二次元の静電気との区別．$S^2$ の軸対称な調和関数は極を除いて $(\sin x\,V')'=0$ を満たすので，定数を除くと $\log\tan(x/2)$ に比例します．$\cot x$ が極以外で調和になるのは $(\sin^2x\,V')'=0$ を満たす三次元球面です．ここでいう Kepler 問題は中心力の力学的な拡張です． <a href="#n1" aria-label="注1の本文へ">↩</a></li><li id="fn2">$L=0$ では方位角を時間の代わりに使えません．北極に衝突する動径軌道について，衝突後の延長を仮定して閉軌道と数えることはしていません． <a href="#n2" aria-label="注2の本文へ">↩</a></li><li id="fn3">二自由度の最大超可積分性．$H,L,A_1,A_2$ の間には式 (4) があります．一般の非円軌道では，エネルギー，角運動量，近点の方位を独立に変えられるので，独立な保存量は三つです．これらのすべてが互いに可換である必要はありません． <a href="#n3" aria-label="注3の本文へ">↩</a></li><li id="fn4">内積と境界条件．動径内積は $\int_0^\pi\overline f g\sin x\,dx$ です．部分積分による恒等式はまず開区間内に台をもつ滑らかな関数上で考えます．固有状態には両極で正則な枝を選び，$m=0$ の対数的な枝を除きます．以下の随伴はこの内積での形式随伴です． <a href="#n4" aria-label="注4の本文へ">↩</a></li><li id="fn5">絡作用素．二つの作用素 $P,Q$ に対し $TP=PT$ という通常の可換性を一般化した $QT=TP$ を満たす $T$ を絡作用素と呼びます．$Pf=\lambda f$ なら $Tf$ はゼロか，$Q$ の同じ固有値の固有関数です． <a href="#n5" aria-label="注5の本文へ">↩</a></li><li id="fn6">Racah 代数との関係．Rosochatius 系で異なる座標対に付随する中間 Casimir 作用素を選ぶと，三つの表現の結合順序を変える問題に現れる Racah 代数が得られます．一方，Higgs 代数は生成子を組み替えると Hahn 代数の形に書けます．複素数上で，例えば $K_1=J$，$K_2=i(A_++A_-)+2J^2$ とすれば，$K_3=[K_1,K_2]=i(A_+-A_-)$，$[K_3,K_1]=-K_2+2K_1^2$，$[K_2,K_3]=2\{K_1,K_2\}_++(1-8h)K_1$ です．ここで $\{X,Y\}_+=XY+YX$ です．三次項が消え，二次の関係が得られました．Hahn 代数は Racah 代数の縮約としても得られます．この縮約と，いま行った生成子の変更は別の操作です．文献 <a class="cite" id="c2-2" href="#r2">[2]</a>，<a class="cite" id="c3-1" href="#r3">[3]</a> を参照してください． <a href="#n6" aria-label="注6の本文へ">↩</a></li><li id="fn7">ここでは内積が $dx$ に変わったので $D^\dagger=-D$ です．$d=2$，$m\ge0$ では $(\sin x)^{1/2}B_m(\sin x)^{-1/2}=-sQ_s$ です．第3章の因数分解と直接照合できます． <a href="#n7" aria-label="注7の本文へ">↩</a></li><li id="fn8">Rosochatius の名称．ここでは逆二乗項だけを含む系を指します．Neumann の二次項と逆二乗項を併せた Neumann–Rosochatius 系から出発する場合は，二次項も消すか，球面上で定数となるように選びます． <a href="#n8" aria-label="注8の本文へ">↩</a></li><li id="fn9">ここでは双曲線関数型と区別して，三角関数型（Darboux–Pöschl–Teller とも呼ばれます）を扱います．<a href="https://adharam.github.io/note/rosochatius.html">Rosochatius 系</a>でも，$y_1,y_2$ の逆二乗項をまとめると $\sin^{-2}x\,(c_1\sec^2\phi+c_2\csc^2\phi)$ です．方位角方向で $-\partial_\phi^2$ と組み合わさる括弧内の項が，同じ型のポテンシャルになります．Higgs 振動子では極角，この例では方位角に現れる点が違います． <a href="#n9">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">P. W. Higgs, “Dynamical symmetries in a spherical geometry. I,” <i>J. Phys. A</i> <b>12</b> (1979), 309–323. <a href="https://doi.org/10.1088/0305-4470/12/3/006">10.1088/0305-4470/12/3/006</a>　<a href="#c1-1">↩ 引用箇所1</a>　<a href="#c1-2">↩ 引用箇所2</a>　<a href="#c1-3">↩ 引用箇所3</a></li><li id="r2">L. Frappat, J. Gaboriaud, L. Vinet, S. Vinet and A. Zhedanov, “The Higgs and Hahn algebras from a Howe duality perspective” (2018). <a href="https://doi.org/10.48550/arXiv.1811.09359">10.48550/arXiv.1811.09359</a>　<a href="#c2-1">↩ 引用箇所1</a>　<a href="#c2-2">↩ 引用箇所2</a></li><li id="r3">N. Crampé, D. Shaaban Kabakibo and L. Vinet, “New realizations of algebras of the Askey-Wilson type in terms of Lie and quantum algebras” (2020). <a href="https://doi.org/10.48550/arXiv.2005.06957">10.48550/arXiv.2005.06957</a>　<a href="#c3-1">↩ 引用箇所1</a></li><li id="r4">NIST Digital Library of Mathematical Functions, §14.30, “Spherical and Spheroidal Harmonics.” <a href="https://dlmf.nist.gov/14.30">dlmf.nist.gov/14.30</a>　<a href="#c4-1">↩ 引用箇所1</a></li><li id="r5">G. Arutyunov and D. Medina-Rincón, “Deformed Neumann model from spinning strings on $(AdS_5 \times S^5)_\eta$” (2014), §2（変形前の Neumann 系）. <a href="https://arxiv.org/abs/1406.2536">arxiv.org/abs/1406.2536</a>　<a href="#c5-1">↩ 引用箇所1</a></li><li id="r6">V. X. Genest, L. Vinet and A. Zhedanov, “Superintegrability in two dimensions and the Racah-Wilson algebra” (2013). <a href="https://arxiv.org/abs/1307.5539">arxiv.org/abs/1307.5539</a>　<a href="#c6-1">↩ 引用箇所1</a></li><li id="r7">C. B. Compean and M. Kirchbach, “The Trigonometric Rosen-Morse Potential in the Supersymmetric Quantum Mechanics and its Exact Solutions” (2005). <a href="https://arxiv.org/abs/quant-ph/0509055">arxiv.org/abs/quant-ph/0509055</a>　<a href="#c7-1">↩ 引用箇所1</a></li><li id="r8">S. Odake and R. Sasaki, “Infinitely many shape invariant potentials and new orthogonal polynomials” (2009), §4. <a href="https://arxiv.org/abs/0906.0142">arxiv.org/abs/0906.0142</a>　<a href="#c8-1">↩ 引用箇所1</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>初稿を執筆し，HTML版を作成しました．同日，Laplace–Runge–Lenz の表記を統一し，三角関数型 Pöschl–Teller 系の導出と比較文献を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
