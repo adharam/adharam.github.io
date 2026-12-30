@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>水素様原子の Schrödinger 方程式と Fock の解法 —— 運動量空間から超球面へ，束縛状態とその縮重度 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>水素様原子の Schrödinger 方程式と Fock の解法</h1><p class="subtitle">—— 運動量空間から超球面へ，束縛状態とその縮重度</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-29">2016年5月29日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数学的準備の三稿の統合，境界積分と規格化の補足，数式の整理，HTML の整形を行いました．</p><p>$D$ 次元空間で中心力を受ける粒子の運動量は，大きさと $S^{D-1}$ 上の方向で指定できます．ところが $-\kappa/x$ の束縛状態では，この大きさまで角度の一つに組み込むと，エネルギーと縮重度を同時に求められます．</p>
+<p>Fock の解法<a class="cite" id="c1" href="#r1">[1]</a>では，運動量空間を単位超球面 $S^D$ に写し，その上で積分方程式を解きます．本稿では主に Bander と Itzykson の総説第 I 部<a class="cite" id="c2" href="#r2">[2]</a>に沿って，この仕組みを一般の $D$ 次元で調べます．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　運動量表示</a><a href="#ch2">2　立体射影</a><a href="#ch3">3　Green 関数</a><a href="#ch4">4　球面調和関数</a><a href="#ch5">5　境界積分</a><a href="#ch6">6　束縛状態</a><a href="#ch7">7　四次元回転</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">束縛状態の積分方程式</a></li><li><a href="#ch2">立体射影による積分核と測度の変換</a></li><li><a href="#ch3">超球の体積と Laplacian の基本解</a></li><li><a href="#ch4">超球面の極座標と球面調和解析</a></li><li><a href="#ch5">Green の公式による積分作用素の対角化</a></li><li><a href="#ch6">エネルギー準位と運動量波動関数の規格化</a></li><li><a href="#ch7">三次元の水素原子と四次元回転対称性</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>束縛状態の積分方程式</h2><p>核を固定し，電子の質量を $m_e$ とします．$D\ge2$ として，$x=|\boldsymbol x|$ に対し</p>
+$$H=-\frac{\hbar^2}{2m_e}\Delta-\frac{\kappa}{x},\qquad H\psi=E\psi,\qquad E<0$$
+<p>を考えます．$\kappa>0$ とし，次元を変えても距離に反比例する引力ポテンシャルを用います<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．スピンは数えません．</p>
+<p>前稿「<a href="https://adharam.github.io/note/hydrogen-fourier.html#ch5">水素様原子の Schrödinger 方程式のフーリエ変換</a>」<a class="cite" id="c3" href="#r3">[3]</a>と同じく，</p>
+$$\widetilde\psi(\boldsymbol p)=\frac{1}{(2\pi\hbar)^{D/2}}\int_{\mathbb R^D}e^{-i\boldsymbol p\cdot\boldsymbol x/\hbar}\psi(\boldsymbol x)\,d^Dx$$
+<p>とします．$p=|\boldsymbol p|$，$p_0=\sqrt{-2m_eE}>0$ とおくと，前稿の結果は</p>
+$$\frac{p^2+p_0^2}{2m_e}\widetilde\psi(\boldsymbol p)=\frac{\kappa}{\pi S_{D-2}\hbar}\int_{\mathbb R^D}\frac{\widetilde\psi(\boldsymbol p')}{|\boldsymbol p-\boldsymbol p'|^{D-1}}\,d^Dp' \tag{1}$$
+<p>です．$S^j$ は単位 $j$ 次元球面，$S_j$ はその面積です．前稿では $1/x$ に減衰因子を掛けてから極限を取りました<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p>
+<aside>左辺には原点からの距離，右辺には二点間の距離が現れます．二点間の距離の変換式に，両端での $p^2+p_0^2$ が一つずつ現れるように座標を選ぶのが次の計算の要点です．</aside>
+</section><section id="ch2"><h2><span>第2章</span>立体射影による積分核と測度の変換</h2><h3>二点間の弦の長さ</h3>
+<p>長さの次元をもたない座標 $u=(\boldsymbol v,w)$ を</p>
+$$a(p)=\frac{p^2+p_0^2}{2p_0},\qquad \boldsymbol v=\frac{\boldsymbol p}{a(p)},\qquad w=\frac{p_0^2-p^2}{p_0^2+p^2}$$
+<p>で定めます．$|\boldsymbol v|^2+w^2=1$ で，逆に $\boldsymbol p=p_0\boldsymbol v/(1+w)$ です．原点，$p=p_0$，無限遠は順に北極，赤道，南極に対応します<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p>
+<p>$a'=a(p')$ と略記します．$1+w=p_0/a$，$1-w=p^2/(p_0a)$ を使うと，</p>
+$$\begin{aligned}aa'|u-u'|^2&=aa'\{(1-w)(1+w')+(1+w)(1-w')\}-2\boldsymbol p\cdot\boldsymbol p'\\&=p^2+p'^2-2\boldsymbol p\cdot\boldsymbol p'.\end{aligned}$$
+<p>ここで用いる距離は球面を通る円弧の長さではなく，両端を結ぶ線分の長さです．</p>
+<h3>面積要素と波動関数</h3>
+<p>$w=\cos\alpha$ と書けば $p=p_0\tan(\alpha/2)$ です．したがって $dp=a\,d\alpha$，$p=a\sin\alpha$ となり，</p>
+$$d^Dp=p^{D-1}dp\,d\Omega_{D-1}=a^D\sin^{D-1}\alpha\,d\alpha\,d\Omega_{D-1}=a^D d\Omega_D.$$
+<p>式 (1) の右辺で $a'$ の指数は $D-(D-1)/2=(D+1)/2$ です．左辺にも $a^{(D-1)/2}$ を掛けると同じ指数になります．そこで</p>
+$$\Psi(u)=\sqrt{\frac{S_D}{p_0}}\,a(p)^{(D+1)/2}\widetilde\psi(\boldsymbol p) \tag{2}$$
+<p>とおけば，$d\Omega=d\Omega_D$ と略して，</p>
+$$\Psi(u)=\frac{m_e\kappa}{\pi S_{D-2}\hbar p_0}\int_{S^D}\frac{\Psi(u')}{|u-u'|^{D-1}}\,d\Omega'.\tag{3}$$
+<p>これで両辺から $p$ が陽には消えました．式 (2) の定数因子はここでは任意です．この選び方で何が規格化されるかは<a href="#ch6">第6章</a>で確かめます．</p>
+</section><section id="ch3"><h2><span>第3章</span>超球の体積と Laplacian の基本解</h2><p>式 (3) の指数 $D-1$ は，球面を含む空間の次元 $d=D+1$ を使うと $d-2$ です．この二つの差が，積分方程式を解く手掛かりになります．</p>
+<h3>単位球の体積と境界の面積</h3>
+<p>$d$ 次元単位球の体積を $V_d$ とします．半径 $R$ の球の体積 $V_d R^d$ を $R$ で微分すると表面積になるので $S_{d-1}=dV_d$ です．一方，Gauss 積分を直交座標と極座標で計算すると</p>
+$$\pi^{d/2}=\left(\int_{\mathbb R}e^{-t^2}dt\right)^d=S_{d-1}\int_0^\infty e^{-r^2}r^{d-1}dr=\frac{S_{d-1}}2\Gamma(d/2).$$
+<p>従って<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup></p>
+$$V_d=\frac{\pi^{d/2}}{\Gamma(1+d/2)},\qquad S_{d-1}=\frac{2\pi^{d/2}}{\Gamma(d/2)},\qquad (D-1)S_D=2\pi S_{D-2}.$$
+<h3>点源を囲む流束</h3>
+<p>$-\Delta G_d=\delta_0$ という符号を採用します．原点を除くと動径方程式は $(r^{d-1}G_d')'=0$ です．小球から外向きに出る $-\nabla G_d$ の流束を $1$ とすれば</p>
+$$-S_{d-1}r^{d-1}G_d'(r)=1,\qquad G_d(r)=\begin{cases}\dfrac{r^{2-d}}{(d-2)S_{d-1}}&d>2,\\[4pt]-\dfrac1{2\pi}\log(r/r_*)&d=2.\end{cases}$$
+<p>$d>2$ では無限遠で零となる解を選び，二次元では基準長 $r_*>0$ を選びました．点源の意味は試験関数で確かめられます<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．</p>
+<p>以下，$G(z)=G_{D+1}(|z|)$ とおきます．補助空間の次元は $D+1\ge3$ なので，常にべき関数の方を使います．式 (3) は</p>
+$$\Psi=\frac{2m_e\kappa}{\hbar p_0}K\Psi,\qquad (Kf)(u)=\int_{S^D}G(u-u')f(u')\,d\Omega' \tag{4}$$
+<p>となります．$G$ は全空間の基本解で，$K$ は球面上に分布させた点源のポテンシャルを同じ球面で測る作用素です<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．</p>
+</section><section id="ch4"><h2><span>第4章</span>超球面の極座標と球面調和解析</h2><p>$K$ の核は二点を同時に回転しても変わりません．そこで球面上の関数を角度方向の振動の細かさで分類します．</p>
+<p>物理空間の次元 $D$ と区別するため，球面を含む Euclid 空間の次元を $d$ と書きます．</p>
+<aside>運動量の方向だけを扱うときは $d=D$，立体射影の後は $d=D+1$ です．どちらの場合も，角度の個数は $d-1$ 個です．</aside>
+<h3>超球面の座標と面積要素</h3>
+<p>円周上の点 $u_1=(\cos\theta_0,\sin\theta_0)$ から始めます．一つ上の次元に移るたびに，それまでの座標を同じ割合で縮め，新しい成分を末尾に加えます．</p>
+$$u_j=(\sin\theta_{j-1}\,u_{j-1},\cos\theta_{j-1})\in S^j,\qquad 2\le j\le d-1.$$
+<p>$0\le\theta_0<2\pi$，他の角は $0\le\theta_i\le\pi$ です．例えば $y=ru_{d-1}$ の成分は，空積を $1$ として</p>
+$$\begin{aligned}(y_1,y_2)&=r(\cos\theta_0,\sin\theta_0)\prod_{i=1}^{d-2}\sin\theta_i,\\
+y_b&=r\cos\theta_{b-2}\prod_{i=b-1}^{d-2}\sin\theta_i\quad(3\le b\le d).\end{aligned}$$
+<p>$u_{j-1}\cdot du_{j-1}=0$ を使って微分の二乗を取ると，$\beta=\theta_{j-1}$ として</p>
+$$ds_{S^j}^2=d\beta^2+\sin^2\beta\,ds_{S^{j-1}}^2,\qquad d\Omega_j=\sin^{j-1}\beta\,d\beta\,d\Omega_{j-1}.$$
+<p>緯度を固定した断面では $j-1$ 個の接方向がそれぞれ $\sin\beta$ 倍になるためです．これを円周まで繰り返すと</p>
+$$d\Omega_{d-1}=d\theta_0\prod_{i=1}^{d-2}\sin^i\theta_i\,d\theta_i.$$
+<p>特に $j=D$ の最後の角が<a href="#ch2">第2章</a>の $\alpha$ です．$u_{D-1}$ が運動量の方向，$\alpha$ が大きさ $p=p_0\tan(\alpha/2)$ を指定します．</p>
+<h3>動径と角度の分離</h3>
+<p>$\mathbb R^d$ の点を $y=ru$ と書きます．$u\cdot du=0$ なので $ds^2=dr^2+r^2ds_{S^{d-1}}^2$ です．角度部分の逆計量には $r^{-2}$，体積要素には $r^{d-1}$ が掛かることから<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>，</p>
+$$\Delta=\frac1{r^{d-1}}\partial_r(r^{d-1}\partial_r)+\frac1{r^2}\Delta_{S^{d-1}}.$$
+<p>同じ計算を先ほどの球面の線素に適用すると，角度部分にも漸化式が得られます．</p>
+$$\Delta_{S^j}=\frac{1}{\sin^{j-1}\beta}\partial_\beta\!\left(\sin^{j-1}\beta\,\partial_\beta\right)+\frac{\Delta_{S^{j-1}}}{\sin^2\beta},\qquad \Delta_{S^1}=\partial_{\theta_0}^2.$$
+<h3>斉次調和多項式と球面への制限</h3>
+<p>非負整数の組 $\gamma=(\gamma_1,\ldots,\gamma_d)$ に対し $|\gamma|=\sum_i\gamma_i$，$y^\gamma=\prod_i y_i^{\gamma_i}$ と書きます．</p>
+$$\mathcal P_k(\mathbb R^d)=\left\{\sum_{|\gamma|=k}a_\gamma y^\gamma:a_\gamma\in\mathbb C\right\}.$$
+<p>各項の次数が等しいため $P(ru)=r^kP(u)$ です．従って球面に制限した関数 $Y$ から，$P(y)=|y|^kY(y/|y|)$ として元の多項式を一意に復元できます．原点の値は連続性で決まります．</p>
+<p>$k$ 次斉次多項式 $P_k$ が調和，すなわち $\Delta P_k=0$ を満たすとします．$P_k(ru)=r^kY_k(u)$ を代入すると</p>
+$$0=r^{k-2}\{k(k+d-2)Y_k+\Delta_{S^{d-1}}Y_k\}.$$
+<p>従って $d=D+1$ での固有値は $-k(k+D-1)$ です．この $Y_k$ を次数 $k$ の球面調和関数と呼び，全体を $\mathcal H_k$ と書きます．</p>
+<h3>独立な関数の数</h3>
+<p>$d$ 変数の $k$ 次斉次多項式全体 $\mathcal P_k$ には，単項式が $\binom{k+d-1}{k}$ 個あります．例えば二次なら，二次形式からトレースに比例する $r^2$ の項を除くと調和になります．一般にも</p>
+$$\mathcal P_k=\ker(\Delta|_{\mathcal P_k})\oplus r^2\mathcal P_{k-2}$$
+<p>です<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．斉次性から球面への制限で情報は失われないので，</p>
+$$\dim\mathcal H_k=\binom{k+D}{k}-\binom{k+D-2}{k-2}.\tag{5}$$
+<p>下の添字が負の項は零です．次数の異なる空間は球面上の部分積分により直交します．また分解を繰り返し，球面上で $r^2=1$ とすれば，多項式の制限はすべて球面調和関数の有限和になります．多項式の稠密性<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>から，これで $L^2(S^D)$ の完全系が得られます．</p>
+<h3>球面上の Fourier 展開</h3>
+<p>複素数値の波動関数を扱うので，内積には複素共役を入れます．</p>
+$$\langle f,g\rangle=\int_{S^D}\overline{f(u)}g(u)\,d\Omega,\qquad \|f\|_2^2=\langle f,f\rangle.$$
+<p>$Y_j\in\mathcal H_j$，$Y_k\in\mathcal H_k$ とします．境界のない球面上で部分積分すると</p>
+$$0=\langle-\Delta_{S^D}Y_j,Y_k\rangle-\langle Y_j,-\Delta_{S^D}Y_k\rangle=(j-k)(j+k+D-1)\langle Y_j,Y_k\rangle.$$
+<p>これが異なる次数の直交性です．同じ次数の中では別途正規直交基底 $Y_{ka}$ を選びます．$g_k=\dim\mathcal H_k$ と書くと，先ほどの完全性は任意の $f\in L^2(S^D,d\Omega)$ に対して</p>
+$$\lim_{N\to\infty}\left\|f-\sum_{k=0}^N\sum_{a=1}^{g_k}c_{ka}Y_{ka}\right\|_2=0,\qquad c_{ka}=\langle Y_{ka},f\rangle$$
+<p>という意味です．各点での収束は仮定しません．次章で一つの $Y_{ka}$ に対する積分を計算すれば，第6章ではこの展開の係数ごとに式 (4) を解けます．</p>
+</section><section id="ch5"><h2><span>第5章</span>Green の公式による積分作用素の対角化</h2><p>求めたいのは $KY_k$ です．球面の内側に $Y_k$ を $P(y)=r^kY_k(y/r)$ として延長したのは，内部で $\Delta P=0$，境界で $\partial_rP=kY_k$ という二つの条件を同時に使うためです．</p>
+<h3>球面上の点を小球で除く</h3>
+<p>$u\in S^D$ を固定し，単位球から $u$ を中心とする半径 $\varepsilon$ の閉球を除いた領域を $U_\varepsilon$ とします．$g(y)=G(y-u)$ もこの領域で調和です．Green の第二公式<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>より，外向き単位法線を $\nu$ として</p>
+$$0=\int_{\partial U_\varepsilon}(P\,\partial_\nu g-g\,\partial_\nu P)\,dS.$$
+<p>まず単位球面の残った部分では $\nu=y$ です．$y\cdot(y-u)=|y-u|^2/2$ なので，</p>
+$$\partial_\nu g=-\frac{y\cdot(y-u)}{S_D|y-u|^{D+1}}=-\frac{D-1}{2}g.$$
+<p>従ってこの部分の積分は $-(k+(D-1)/2)(KY_k)(u)$ に収束します．実際，$u$ から角距離 $\theta$ のところで弦長は $2\sin(\theta/2)$，面積要素は $\sin^{D-1}\theta\,d\theta\,d\Omega_{D-1}$ です．両者のべきが打ち消し合い，除いた部分の寄与は $O(\varepsilon)$ です．主値を取る必要はありません．</p>
+<h3>小球面に残る半分の流束</h3>
+<p>小球面では $y=u+\varepsilon\omega$ と書きます．領域から見た外向きは穴の中心に向かうので $\nu=-\omega$ です．従って</p>
+$$\partial_\nu g=\frac1{S_D\varepsilon^D},\qquad dS=\varepsilon^D d\Omega_\omega.$$
+<p>さらに $|y|<1$ は $u\cdot\omega<-\varepsilon/2$ と同値です．従って</p>
+$$\int_{\text{小球面}}P\,\partial_\nu g\,dS=\frac1{S_D}\int_{u\cdot\omega<-\varepsilon/2}P(u+\varepsilon\omega)\,d\Omega_\omega\longrightarrow\frac12Y_k(u).$$
+<p>積分域が半球に近づき，$P(u+\varepsilon\omega)$ は一様に $P(u)$ に近づきます．もう一方の項は $\nabla P$ が有界なので $O(\varepsilon^{1-D}\varepsilon^D)=O(\varepsilon)$ です．二つの境界からの寄与を足すと</p>
+$$0=\frac12Y_k(u)-\left(k+\frac{D-1}{2}\right)(KY_k)(u).$$
+<aside>従って $\displaystyle KY_k=\frac{Y_k}{2k+D-1}$ です．点源が境界上にあるために流束が半分になることと，単位球面での法線微分に現れた $1/2$ が，この分母を決めています．</aside>
+</section><section id="ch6"><h2><span>第6章</span>エネルギー準位と運動量波動関数の規格化</h2><h3>負のエネルギーを選び出す条件</h3>
+<p>$K$ は $L^2$ 上の有界な自己共役作用素です<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．従って式 (4) を各 $\mathcal H_k$ に射影すると，成分が零でない次数について</p>
+$$\frac{2m_e\kappa}{\hbar p_0}=2k+D-1$$
+<p>が必要です．右辺は単調に増えるので，一つのエネルギーには一つの次数しか寄与しません．逆にその次数の関数はすべて解になります．$p_0^2=-2m_eE$ に戻して</p>
+$$\boxed{E_k=-\frac{m_e\kappa^2}{2\hbar^2[k+(D-1)/2]^2}},\qquad k=0,1,2,\ldots$$
+<p>を得ます．縮重度は<a href="#ch4">式 (5)</a>です．実際，第4章の係数を用いると式 (4) は</p>
+$$\left(1-\frac{2m_e\kappa}{\hbar p_0(2k+D-1)}\right)c_{ka}=0$$
+<p>となります．条件を満たす次数では $a$ に制限はなく，それ以外の係数はすべて零です．</p>
+<h3>運動量の方向と大きさによる基底の選択</h3>
+<p>エネルギーを固定したまま，運動量の方向に関する量子数を指定しましょう．$\omega=\boldsymbol p/p$ とし，$S^{D-1}$ 上の次数 $\ell$ の球面調和関数を $Y_{\ell b}(\omega)$ とします．その固有値は $-\ell(\ell+D-2)$ です．第4章の漸化式で $\Psi=F(\alpha)Y_{\ell b}(\omega)$ とおけば</p>
+$$F''+(D-1)\cot\alpha\,F'+\left[k(k+D-1)-\frac{\ell(\ell+D-2)}{\sin^2\alpha}\right]F=0.$$
+<p>両極での振る舞いを取り出し，$F=(\sin\alpha)^\ell h(w)$，$w=\cos\alpha$ とすると</p>
+$$(1-w^2)h''-(2\ell+D)wh'+(k-\ell)(k+\ell+D-1)h=0.$$
+<p>従って $\ell=0,\ldots,k$ で Gegenbauer 多項式を用いて</p>
+$$\Psi_{k\ell b}\propto(\sin\alpha)^\ell C_{k-\ell}^{\,\ell+(D-1)/2}(\cos\alpha)\,Y_{\ell b}(\omega).$$
+<p>最初の因子と $Y_{\ell b}$ の積は $\boldsymbol v=\sin\alpha\,\omega$ の斉次多項式なので，方向が定まらない両極でも正則です．$S^j$ 上の次数 $q$ の空間の次元を $g_q^{(j)}$ と書くと，式 (5) の二項係数を足して</p>
+$$\sum_{\ell=0}^k g_\ell^{(D-1)}=\sum_{\ell=0}^k\left[\binom{\ell+D-1}{\ell}-\binom{\ell+D-3}{\ell-2}\right]=\binom{k+D}{k}-\binom{k+D-2}{k-2}=g_k^{(D)}.$$
+<p>方向部分で直交する解が必要な数だけ揃いました．例えば $D=2$ では円周上の定数関数が一つ，$\ell\ge1$ では $e^{\pm i\ell\theta_0}$ が二つずつで，合計は $1+2k$ です．</p>
+<h3>球面平均と確率の積分</h3>
+<p>式 (2) を逆に解くと，運動量波動関数は</p>
+$$\widetilde\psi(\boldsymbol p)=\sqrt{\frac{p_0}{S_D}}\left(\frac{2p_0}{p^2+p_0^2}\right)^{(D+1)/2}\Psi(u).$$
+<p>測度も変換すると一つ余分な因子が残ります．</p>
+$$\int_{\mathbb R^D}|\widetilde\psi|^2\,d^Dp=\frac1{S_D}\int_{S^D}(1+w)|\Psi(u)|^2\,d\Omega.$$
+<p>ところが固定した次数では $\Psi(-u)=(-1)^k\Psi(u)$ です．対蹠点を組にすれば $w|\Psi|^2$ の積分は消え，原稿の規格化条件</p>
+$$\frac1{S_D}\int_{S^D}|\Psi|^2\,d\Omega=1$$
+<p>が得られます．ここで使ったのは全座標の同時反転です．任意の関数に対し式 (2) が通常の球面測度でノルムを保つとはいえません<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．</p>
+</section><section id="ch7"><h2><span>第7章</span>三次元の水素原子と四次元回転対称性</h2><p>ここで $D=3$ とし，$\kappa=Ze^2/(4\pi\epsilon_0)$ とおきます．水素原子では $Z=1$ です．核を固定した非相対論的な近似のもとで，主量子数 $n=k+1$ を使うと</p>
+$$E_n=-\frac{m_e\kappa^2}{2\hbar^2n^2},\qquad g_n=n^2,\qquad n=1,2,\ldots.$$
+<p>三次元の水素原子で，主量子数 $n=2$ の準位には $2s$ が一つ，$2p$ が三つあります．通常の空間回転では $s$ 状態を $p$ 状態に移せません．この四つを一緒に回転させる空間はあるでしょうか．</p>
+<h3>基底状態での検算</h3>
+<p>$D=3$，$k=0$ なら $\Psi=1$，$S_3=2\pi^2$，$p_0=m_e\kappa/\hbar$ です．従って</p>
+$$\widetilde\psi_{1s}(\boldsymbol p)=\frac{2\sqrt2}{\pi}\frac{p_0^{5/2}}{(p^2+p_0^2)^2}.$$
+<p>実際，$t=p/p_0$ とおくとノルムの二乗は $\frac{32}{\pi}\int_0^\infty t^2(1+t^2)^{-4}dt=1$ です<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．</p>
+<h3>四次元の角度と通常の角運動量</h3><p>$S^3$ 上で次数 $k$ を固定したとき，通常の角運動量 $\ell$ はどこに現れるのでしょうか．</p>
+
+<p>$\boldsymbol e_r=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ として</p>
+$$y=(\boldsymbol x_*,z)=r(\sin\alpha\,\boldsymbol e_r,\cos\alpha)$$
+<p>と書きます．ここで $r$ は補助空間の半径です．$0\le\alpha,\theta\le\pi$，$0\le\phi<2\pi$ とします．四つの座標微分ベクトルは互いに直交し，長さは順に $1,r,r\sin\alpha,r\sin\alpha\sin\theta$ です．従って</p>
+$$\begin{aligned}ds^2&=dr^2+r^2[d\alpha^2+\sin^2\alpha(d\theta^2+\sin^2\theta\,d\phi^2)],\\d^4y&=r^3\sin^2\alpha\sin\theta\,dr\,d\alpha\,d\theta\,d\phi.\end{aligned}$$
+<a href="#ch4">第4章</a>の公式を角度部分にも使うと，
+$$\begin{aligned}\Delta_4&=\partial_r^2+\frac3r\partial_r+\frac1{r^2}\Delta_{S^3},\\\Delta_{S^3}&=\frac1{\sin^2\alpha}\partial_\alpha(\sin^2\alpha\,\partial_\alpha)+\frac{\Delta_{S^2}}{\sin^2\alpha},\\\Delta_{S^2}&=\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\frac1{\sin^2\theta}\partial_\phi^2.\end{aligned}$$
+<p>$\Delta_{S^2}Y_{\ell m}=-\ell(\ell+1)Y_{\ell m}$，$m=-\ell,\ldots,\ell$ です．この $2\ell+1$ 個が三次元回転群の一つの既約表現をなします<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup>．</p>
+<h3>通常の角運動量による分類</h3>
+<p>$\Psi=F(\alpha)Y_{\ell m}$ とおけば</p>
+$$F''+2\cot\alpha\,F'+\left[k(k+2)-\frac{\ell(\ell+1)}{\sin^2\alpha}\right]F=0.$$
+<p>$F=(\sin\alpha)^\ell h(w)$，$w=\cos\alpha$ を代入すると</p>
+$$(1-w^2)h''-(2\ell+3)wh'+(k-\ell)(k+\ell+2)h=0.$$
+<p>これは Gegenbauer 方程式<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup>です．$\ell=0,\ldots,k$ に対し，両極で正則な解として</p>
+$$\Psi_{k\ell m}\propto(\sin\alpha)^\ell C_{k-\ell}^{\ell+1}(\cos\alpha)Y_{\ell m}(\theta,\phi)$$
+<p>を得ます．この時点で $\sum_{\ell=0}^k(2\ell+1)=(k+1)^2$ 個の独立な解が揃うため，漏れはありません．</p>
+<aside>$k=1$ では $C_1^1(w)=2w$ です．$\ell=0$ は $w$，$\ell=1$ の実基底は $v_1,v_2,v_3$ に比例します．$w$ と $v_3$ の平面での回転が，この章の冒頭の $2s$ と $2p_z$ を混ぜる変換です．</aside>
+<h3>六つの回転生成子</h3>
+<p>$\hbar$ を除いた無次元の演算子 $J_{ab}=-i(y_a\partial_b-y_b\partial_a)$ を使い，</p>
+$$\boldsymbol L=(J_{23},J_{31},J_{12}),\qquad M_i=J_{4i}\quad(i=1,2,3)$$
+<p>とします．$\boldsymbol e_\theta=\partial_\theta\boldsymbol e_r$，$\boldsymbol e_\phi=(\partial_\phi\boldsymbol e_r)/\sin\theta$，$\nabla_\Omega=\boldsymbol e_\theta\partial_\theta+\boldsymbol e_\phi(\sin\theta)^{-1}\partial_\phi$ とおきます．</p>
+$$\begin{aligned}\nabla_{\boldsymbol x_*}&=\boldsymbol e_r\left(\sin\alpha\,\partial_r+\frac{\cos\alpha}{r}\partial_\alpha\right)+\frac{\nabla_\Omega}{r\sin\alpha},\\\partial_z&=\cos\alpha\,\partial_r-\frac{\sin\alpha}{r}\partial_\alpha.\end{aligned}$$
+<p>従って $\boldsymbol M=-i(z\nabla_{\boldsymbol x_*}-\boldsymbol x_*\partial_z)$ の動径微分は消え，</p>
+$$\boldsymbol L=-i\boldsymbol e_r\times\nabla_\Omega,\qquad \boldsymbol M=-i(\boldsymbol e_r\partial_\alpha+\cot\alpha\,\nabla_\Omega).$$
+<p>二乗の際は基底ベクトルも微分されます．$\nabla_\Omega\cdot\boldsymbol e_r=2$ から</p>
+$$\boldsymbol L^2=-\Delta_{S^2},\quad \boldsymbol M^2=-\partial_\alpha^2-2\cot\alpha\,\partial_\alpha-\cot^2\alpha\,\Delta_{S^2}.$$
+<p>ゆえに $\boldsymbol L^2+\boldsymbol M^2=-\Delta_{S^3}$ です．また $\boldsymbol L\cdot\boldsymbol M=\boldsymbol M\cdot\boldsymbol L=0$ です<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup>．</p>
+<h3>二組の角運動量と既約表現</h3>
+<p>直接交換子を取ると，添字 $a$ の和を取る約束で</p>
+$$[L_i,L_j]=i\epsilon_{ija}L_a,\quad [L_i,M_j]=i\epsilon_{ija}M_a,\quad [M_i,M_j]=i\epsilon_{ija}L_a.$$
+<p>そこで $\boldsymbol A=(\boldsymbol L+\boldsymbol M)/2$，$\boldsymbol B=(\boldsymbol L-\boldsymbol M)/2$ とおくと，それぞれが角運動量の交換関係を満たし，$[A_i,B_j]=0$ です．二つの Casimir 演算子<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup>はこの関数空間で</p>
+$$\boldsymbol A^2=\boldsymbol B^2=-\frac14\Delta_{S^3}.$$
+<p>従って $\mathcal H_k$ では両方とも $j(j+1)=k(k+2)/4$，すなわち $j=k/2$ です．一つの $(j,j)$ 表現だけで次元は $(2j+1)^2=(k+1)^2$ に達します．通常の回転は $\boldsymbol L=\boldsymbol A+\boldsymbol B$ なので，角運動量の合成則からも $\ell=0,\ldots,k$ が一度ずつ現れます．</p>
+<p>こうして三次元では別々に数えた $s,p,d,\ldots$ の状態が，球面上では同じ次数の調和多項式にまとまります．この球面の半径を単位に揃える際に使った運動量尺度 $p_0$ が，<a href="#ch6">エネルギーの量子化条件</a>で決まるのが Fock の解法の特徴です．</p>
+</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>次元と引力．</strong>点電荷の流束を一定に保つと場は $x^{1-D}$ に比例します．対応するポテンシャルは $D>2$ で $x^{2-D}$，$D=2$ で対数型になります． <a href="#note-ref1">↩</a></li>
+<li id="note2"><strong>変換の意味．</strong>$1/x$ 自体は無限遠で絶対可積分ではありません．$e^{-ax}/x$ を変換し，$a\downarrow0$ の極限を試験関数に作用させて取ります．得られる $p^{1-D}$ は原点で局所可積分です． <a href="#note-ref2">↩</a></li>
+<li id="note3"><strong>射影の向き．</strong>南極と $u$ を結ぶ直線は赤道面を $\boldsymbol v/(1+w)$ で横切ります．前稿の脚注では最後の座標の符号を逆に選んでいます．これは鏡映であり，弦長も面積も保ちます． <a href="#note-ref3">↩</a></li>
+<li id="note4"><strong>Gamma 関数．</strong>$\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt$ です．$t=r^2$ と置換し，部分積分による $\Gamma(s+1)=s\Gamma(s)$ を使います．$S_0=2$ は二点を数えた値です． <a href="#note-ref4">↩</a></li>
+<li id="note5"><strong>超関数としての基本解．</strong>滑らかなコンパクト台の関数 $\varphi$ に対し，$r>\varepsilon$ で部分積分すると $\int G_d(-\Delta\varphi)$ の内側境界項は $\varphi$ の小球面平均と $\int G_d\partial_r\varphi\,dS$ の和です．後者は $d>2$ で $O(\varepsilon)$，$d=2$ で $O(\varepsilon|\log\varepsilon|)$ です．前者は $\varphi(0)$ に収束します． <a href="#note-ref5">↩</a></li>
+<li id="note6"><strong>単層ポテンシャル．</strong>面上の密度 $f$ が作る場 $\int G(y-u')f(u')d\Omega'$ は球の内外でそれぞれ調和です．ここでは境界値そのものを計算します． <a href="#note-ref6">↩</a></li>
+<li id="note7"><strong>Laplace–Beltrami 演算子．</strong>計量行列を $(g_{ij})$，逆行列を $(g^{ij})$，行列式を $g$ とすると，勾配の発散は $\Delta f=g^{-1/2}\partial_i(\sqrt g\,g^{ij}\partial_j f)$ です．重複添字について和を取ります． <a href="#note-ref7">↩</a></li>
+<li id="note8"><strong>調和分解の証明．</strong>多重指数 $\beta$ に対して単項式 $y^\beta$ を互いに直交させ，ノルムの二乗を $\beta!=\prod_i\beta_i!$ とします．この内積では $y_i$ の乗算の随伴が $\partial_i$ なので，$r^2$ の乗算の像の直交補空間が $\ker\Delta$ です． <a href="#note-ref8">↩</a></li>
+<li id="note9"><strong>完全性．</strong>座標多項式は定数を含み，異なる二点を区別し，複素共役で閉じます．Stone–Weierstrass の定理により連続関数を一様近似できます．連続関数は球面の $L^2$ で稠密です． <a href="#note-ref9">↩</a></li>
+<li id="note10"><strong>Green の第二公式．</strong>$P\nabla g-g\nabla P$ の発散は $P\Delta g-g\Delta P$ です．発散定理で体積積分を境界積分に移します．二つの球面の継ぎ目は面積零です． <a href="#note-ref10">↩</a></li>
+<li id="note11"><strong>作用素の有界性．</strong>$k=0$ の結果より $\int G(u-u')d\Omega'=1/(D-1)$ です．この正の測度で Cauchy–Schwarz を使うと $|Kf|^2\le K(|f|^2)/(D-1)$．積分して核の対称性を使えば $\|Kf\|_2\le\|f\|_2/(D-1)$ となり，対称性から自己共役性も従います． <a href="#note-ref11">↩</a></li>
+<li id="note12"><strong>解の範囲．</strong>通常の有限運動エネルギーの束縛状態を考えます．$\int|\Psi|^2d\Omega=(S_D/p_0)\int a|\widetilde\psi|^2d^Dp$ なので球面側は $L^2$ に入ります．逆に得られた多項式解では $\widetilde\psi=O(p^{-D-1})$ で運動エネルギーは有限です．式 (1) は弱い意味で解釈できます． <a href="#note-ref12">↩</a></li>
+<li id="note13"><strong>動径積分．</strong>$s=t^2$ とすれば積分は $\frac12 B(3/2,5/2)=\pi/32$ です．ここで $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ です． <a href="#note-ref13">↩</a></li>
+<li id="note14"><strong>三次元回転．</strong>$L_3=-i\partial_\phi$ の固有値 $m$ を $L_1\pm iL_2$ で一つずつ変えられます．規格化した状態に作用させたノルムの二乗は $\ell(\ell+1)-m(m\pm1)$ で，両端で零になります． <a href="#note-ref14">↩</a></li>
+<li id="note15"><strong>Gegenbauer 多項式．</strong>$(1-2wt+t^2)^{-\lambda}$ の $t^q$ の係数が $C_q^\lambda(w)$ です．微分方程式の定数項は $q(q+2\lambda)$ で，ここでは $q=k-\ell$，$\lambda=\ell+1$ です． <a href="#note-ref15">↩</a></li>
+<li id="note16"><strong>直交性．</strong>$\boldsymbol L$ は $\boldsymbol x_*\times\nabla_{\boldsymbol x_*}$ に比例します．これと $\boldsymbol x_*$ や $\nabla_{\boldsymbol x_*}$ の内積は，対称な二次式と反対称テンソルの縮約で零になります．同じ添字での $[L_i,M_i]$ も零です． <a href="#note-ref16">↩</a></li>
+<li id="note17"><strong>Casimir と二重被覆．</strong>すべての生成子と可換な二次式をここでは二次 Casimir と呼びます．$\mathfrak{so}(4)\simeq\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ に対応し，群では $SU(2)\times SU(2)$ が $SO(4)$ を二重に覆います．一般の対 $(j_+,j_-)$ が $SO(4)$ の表現になるには $j_++j_-$ が整数であることが必要十分です．球面上のスカラー関数ではさらに $j_+=j_-$ です． <a href="#note-ref17">↩</a></li>
+</ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c1">↩</a></li><li id="r2">M. Bander and C. Itzykson, <a href="https://doi.org/10.1103/RevModPhys.38.330">Group Theory and the Hydrogen Atom (I)</a>, Reviews of Modern Physics <b>38</b> (1966), 330–345． <a href="#c2">↩</a></li><li id="r3">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fourier.html">水素様原子の Schrödinger 方程式のフーリエ変換</a>，第5章，2026年． <a href="#c3">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>HTML 版を作成しました．第4章で球面調和解析の基礎を補い，第6章で一般次元の角度分離を導きました．超球の体積と Green 関数，超球面の調和関数，四次元極座標に関する三稿を統合し，境界積分の極限と規格化の議論を補いました．</dd><dt>2016年5月29日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>

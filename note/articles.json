@@ -169,6 +169,15 @@
       "html": "./note/hydrogen-fourier.html"
     },
     {
+      "id": "n17-2",
+      "title": "水素様原子の Schrödinger 方程式と Fock の解法 —— 運動量空間から超球面へ，束縛状態とその縮重度",
+      "categories": [
+        "1",
+        "3"
+      ],
+      "html": "./note/hydrogen-fock.html"
+    },
+    {
       "id": "n18",
       "title": "水素原子の波動関数とSO(4,2)群の代数構造",
       "categories": [
