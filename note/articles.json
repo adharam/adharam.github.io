@@ -363,7 +363,8 @@
         "1",
         "9"
       ],
-      "pdf": "https://adharam.github.io/pdf/非相対論的水素原子の等スペクトル一次元量子力学ポテンシャル.pdf"
+      "pdf": "https://adharam.github.io/pdf/非相対論的水素原子の等スペクトル一次元量子力学ポテンシャル.pdf",
+      "html": "./note/hydrogen-isospectral.html"
     },
     {
       "id": "n37",
