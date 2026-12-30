@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>非相対論的水素原子のスペクトル生成代数 su(1,1) | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>非相対論的水素原子のスペクトル生成代数</h1><div class="subtitle">\[\mathfrak{su}(1,1)\]</div><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2025-09-10">2025年9月10日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的なアイデアと数式上の骨格は adhara_mathphys が用意しました．本文の構成，記法の整理，脚注の補足および HTML 化には生成AIを用いました．最終的な内容の確認と責任は adhara_mathphys に属します．</p><p>水素原子の束縛状態では，エネルギーは離散的な値を取ります．一方，散乱状態のエネルギーは連続的に変わります．この違いは，動径方程式のどこに現れるのでしょうか．</p>
+<p>動径変数の尺度を調整すると，エネルギーの符号による違いが，微分演算子の中の一項に集約されます．この一項を手がかりに，三つの場合を一つのリー代数から眺めます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　序論</a><a href="#ch2">2　問題設定と準備</a><a href="#ch3">3　スペクトル生成代数</a><a href="#ch4">4　展望</a><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">序論</a></li><li><a href="#ch2">問題設定と準備</a></li><li><a href="#ch3">動径方程式に内在するスペクトル生成代数 $\mathfrak{su}(1,1)$</a></li><li><a href="#ch4">展望</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></nav>
+<section id="ch1"><h2><span>第1章</span>序論</h2>
+<p>非相対論的水素原子の Schrödinger 方程式の解を，エネルギーの符号に従って三つに分けます<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．古典的な Kepler 問題で角運動量がゼロでない場合の軌道も併記します．</p>
+<ol><li>負のエネルギーをもつ束縛状態は離散スペクトルをなします．古典軌道は楕円です．</li>
+<li>正のエネルギーをもつ散乱状態は連続スペクトルに属します．古典軌道は双曲線です．</li>
+<li>エネルギーがゼロの状態は連続スペクトルの端に位置します．古典軌道は放物線です．</li>
+</ol><p>三つの場合に共通する代数構造の一つが，スペクトル生成代数 $\mathfrak{su}(1,1)$ <a class="cite" id="c1-0" href="#r1">[1]</a><a class="cite" id="c2-0" href="#r2">[2]</a> です．以下では角運動量量子数 $l$ を固定して，動径方向の励起を考えます．</p>
+</section><section id="ch2"><h2><span>第2章</span>問題設定と準備</h2>
+<h3>2.1　問題設定</h3>
+<p>核電荷が $+Ze$ の水素様原子について，相対座標 $\boldsymbol r$ に対する定常 Schrödinger 方程式を考えます．</p>
+<div id="eq0">\[\begin{aligned}H\Psi(\boldsymbol r) 
+&amp;= 
+ \left[-\frac{\hbar^2}{2m_e} \nabla^2- \frac{Ze^2}{4\pi\epsilon_0 r} \right]\Psi(\boldsymbol r) \\
+ &amp;= 
+ \left[-\frac{\hbar^2}{2m_e} \nabla^2- \frac \kappa r \right]\Psi(\boldsymbol r) \\
+ &amp;= 
+  E\Psi(\boldsymbol r)\end{aligned}\]</div>
+<p>ここで $r=|\boldsymbol r|$，$Z$ は原子番号，$\kappa=Ze^2/(4\pi\epsilon_0)$ です．以下では $m_e$ で電子と原子核の換算質量<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>を表します．</p>
+<h3>2.2　球極座標表示による変数分離</h3>
+<p>中心力のもとでは，角運動量 $\boldsymbol L=\boldsymbol r\times(-\mathrm i\hbar\nabla_{\boldsymbol r})$ の各成分が $H$ と可換です．そこで $H,\boldsymbol L^2,L_z$ の同時固有状態<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>を求めます．角運動量を使ってラプラシアンの角度部分を書き換えると，</p>
+<div id="eq1">\[\begin{aligned}\left[ 
+\frac{d^2}{dr^2} + \frac{2}{r}\frac{d}{dr}-\frac{\boldsymbol L^2}{\hbar^2 r^2}
++ \frac{2\kappa}{r}\frac{m_e}{\hbar^2} + 2E\frac{m_e}{\hbar^2}
+\right]\Psi(\boldsymbol r) &amp;= 0\end{aligned}\]</div>
+<p>となります．球面調和関数 $Y_{lm}$ を用いて，解を次の積の形に置きます．</p>
+<div id="eq2">\[\begin{aligned}\Psi(\boldsymbol r) = Y_{lm}(\theta,\phi) R_l(r)\end{aligned}\]</div>
+<p>角運動量量子数 $l$ と磁気量子数 $m$ は $l\geq0$，$-l\leq m\leq l$ を満たす整数です．角度部分は次の固有値方程式と規格化条件を満たします．</p>
+<div id="eq3">\[\begin{aligned}\boldsymbol L^2 Y_{lm}(\theta,\phi) &amp;= l(l+1)\hbar^2Y_{lm}(\theta,\phi) \\
+\boldsymbol L_z Y_{lm}(\theta,\phi) &amp;= m \hbar Y_{lm}(\theta,\phi)\end{aligned}\]</div><div id="eq4">\[\begin{aligned}\int_0^{2\pi}d\phi \int_0^\pi \sin\theta d\theta \left| Y_{lm}(\theta,\phi) \right|^2 &amp;= 1\end{aligned}\]</div>
+<p>これらを用いて角度部分を分離し，両辺に $r$ を掛けると，動径関数の方程式が得られます．</p>
+<div id="eq5">\[\begin{aligned}\left[ 
+r\frac{d^2}{dr^2} + 2\frac{d}{dr}-\frac{l(l+1)}{ r}
++ 2\kappa \frac{m_e}{\hbar^2} + 2E\frac{m_e}{\hbar^2}r
+\right]R_l( r) &amp;= 0 \end{aligned}\tag{1}\]</div>
+<h3>2.3　動径方程式の書き換え</h3>
+<p><a href="#eq5">動径方程式（1）</a>の中で，エネルギーを含む項は $r$ に比例します．この項の係数の絶対値を変数の尺度に吸収します．</p>
+<h4>束縛状態　$E&lt;0$</h4>
+<p>正の数 $\beta_-,\alpha_-$ を次のように定めます<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p>
+<div id="eq6">\[\begin{aligned}\beta_-^2 = -\frac{\kappa^2}{2E}\frac{m_e}{\hbar^2}\end{aligned}\]</div><div id="eq7">\[\begin{aligned}\alpha_-^2= -2E\frac{m_e}{\hbar^2} = \left(\frac{m_e\kappa}{\beta_-\hbar^2}\right)^2\end{aligned}\]</div>
+<p>式（1）で定数項を右辺に移し，両辺に $-1/2$ を掛けます．</p>
+<div id="eq8">\[\begin{aligned}\frac12 \left[
+-r\frac{d^2}{dr^2} - 2\frac{d}{dr} + \frac{l(l+1)}{r} + \alpha_-^2 r
+\right]R_l(r)
+=  \alpha_- \beta_- R_l(r)\end{aligned}\]</div>
+<p>無次元変数を</p>
+<div id="eq9">\[\begin{aligned}t = \alpha_- r\end{aligned}\]</div>
+<p>と置き，$d/dr=\alpha_-d/dt$ を用いて両辺を $\alpha_-$ で割ります．</p>
+<div id="eq10">\[\begin{aligned}\frac12 \left[
+-t\frac{d^2}{dt^2} - 2\frac{d}{dt} + \frac{l(l+1)}{t} + t
+\right]R_l(t/\alpha_-)
+=   \beta_- R_l(t/\alpha_-)\end{aligned}\]</div>
+<p>さらに未知関数を次のように取り直します<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．</p>
+<div id="eq11">\[\begin{aligned}\psi_{l}(t) = t^{\frac12}R_{l}(t/\alpha_-)\end{aligned}\]</div>
+<p>すると，次の固有値方程式を得ます．</p>
+<div id="eq12">\[\begin{aligned}\frac12 \left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} + t
+\right]\psi_l(t)
+=   \beta_- \psi_l(t)\end{aligned}\]</div>
+<h4>散乱状態　$E&gt;0$</h4>
+<p>今度は正の数 $\beta_+,\alpha_+$ を次のように定めます．</p>
+<div id="eq13">\[\begin{aligned}\beta_+^2 = \frac{\kappa^2}{2E}\frac{m_e}{\hbar^2}   (&gt;0)\end{aligned}\]</div><div id="eq14">\[\begin{aligned}\alpha_+^2= 2E\frac{m_e}{\hbar^2} = \left(\frac{m_e\kappa}{\beta_+\hbar^2}\right)^2\end{aligned}\]</div>
+<p><a href="#eq5">式（1）</a>の $r$ に比例する項の符号が，束縛状態の場合と逆になります．</p>
+<div id="eq15">\[\begin{aligned}\frac12 \left[
+-r\frac{d^2}{dr^2} - 2\frac{d}{dr} + \frac{l(l+1)}{r} - \alpha_+^2 r
+\right]R_l(r)
+=  \alpha_+ \beta_+ R_l(r)\end{aligned}\]</div>
+<p>変数を</p>
+<div id="eq16">\[\begin{aligned}t = \alpha_+ r\end{aligned}\]</div>
+<p>と置くと，</p>
+<div id="eq17">\[\begin{aligned}\frac12 \left[
+-t\frac{d^2}{dt^2} - 2\frac{d}{dt} + \frac{l(l+1)}{t} - t
+\right]R_l(t/\alpha_+)
+=   \beta_+ R_l(t/\alpha_+)\end{aligned}\]</div>
+<p>となります．再び</p>
+<div id="eq18">\[\begin{aligned}\psi_{l}(t) = t^{\frac12}R_{l}(t/\alpha_+)\end{aligned}\]</div>
+<p>と置けば，左辺の括弧内で最後の項だけが $+t$ から $-t$ に変わります．</p>
+<div id="eq19">\[\begin{aligned}\frac12 \left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} - t
+\right]\psi_l(t)
+=   \beta_+ \psi_l(t)\end{aligned}\]</div>
+<h4>しきい値　$E=0$</h4>
+<p>この場合は $r$ に比例する項が消えます．そこで $\beta_0=2\kappa m_e/\hbar^2$，$t=\beta_0 r$ と置き，右辺の固有値を $1$ にそろえます．</p>
+<div id="eq20">\[\begin{aligned}\left[ 
+-t\frac{d^2}{dt^2} - 2\frac{d}{dt}+\frac{l(l+1)}{t}
+\right]
+R_l(t/\beta_0) =  R_l(t/\beta_0)\end{aligned}\]</div>
+<p>先ほどと同様に</p>
+<div id="eq21">\[\begin{aligned}\psi_{l}(t) = t^{\frac12}R_{l}(t/\beta_0)\end{aligned}\]</div>
+<p>と置くと，次式を得ます．</p>
+<div id="eq22">\[\begin{aligned}\left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} 
+\right]\psi_l(t)
+=    \psi_l(t)\end{aligned}\]</div>
+<aside>三式に共通する部分を $D=-\frac{d}{dt}t\frac{d}{dt}+(l+\frac12)^2/t$ と書きます．左辺の演算子は順に $(D+t)/2$，$(D-t)/2$，$D$ です．三つ目は最初の二つの和になっています．</aside>
+</section><section id="ch3"><h2><span>第3章</span>動径方程式に内在するスペクトル生成代数 $\mathfrak{su}(1,1)$</h2>
+<h3>3.1　リー代数 $\mathfrak{su}(1,1)$</h3>
+<p>まず行列を使ってリー代数を定義します．$X^\dagger$ は共役転置を表します．</p>
+<div id="eq23">\[\begin{aligned}\mathfrak{su}(1,1) := \left\{ X \in M_2(\mathbb{C}) \;\middle|\; 
+X^\dagger 
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} + 
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} X = 0, \;\mathrm{tr}(X) = 0 \right\}.\end{aligned}\]</div>
+<p>比較のために $\mathfrak{su}(2)$ の定義も書いておきます．</p>
+<div id="eq24">\[\begin{aligned}\mathfrak{su}(2) := \left\{ X \in M_2(\mathbb{C}) \;\middle|\; 
+X^\dagger + X = 0, \;\mathrm{tr}(X) = 0 \right\}\end{aligned}\]</div>
+<p>どちらも実次元は $3$ です．一方，対応するリー群 $SU(2)$ はコンパクトで，$SU(1,1)$<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup> は非コンパクトです．後者の非自明な既約ユニタリ表現は無限次元になります<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．</p>
+<p>$\mathfrak{su}(1,1)$ の実基底を，次の交換関係を満たすように選びます．</p>
+<div id="eq26">\[\begin{aligned}\left[ J_1, J_2 \right] = J_0,\ 
+\left[ J_0, J_1 \right] = -J_2,\ 
+\left[ J_2, J_0 \right] = -J_1.\end{aligned}\]</div>
+<p>最初の交換関係の右辺を $-J_0$ に変えると，$\mathfrak{su}(2)$ の交換関係になります．複素化した代数で昇降演算子を</p>
+<div id="eq27">\[\begin{aligned}J_{\pm} = J_1\pm \mathrm{i}J_2\end{aligned}\]</div>
+<p>と定めると，交換関係は</p>
+<div id="eq28">\[\begin{aligned}\left[ J_0, J_\pm \right] = \pm \mathrm{i}J_\pm , \quad \left[ J_+, J_- \right] = -2\mathrm{i} J_0
+\end{aligned}\]</div>
+<p>となります．また，すべての生成子と可換な Casimir 演算子<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>は次の形に書けます．</p>
+<div id="eq29">\[\begin{aligned}C = -J_0^2 + J_1^2 + J_2^2 = -J_0^2 + \frac{1}{2}\left( J_+ J_- + J_- J_+\right)\end{aligned}\]</div>
+<h3>3.2　Cartan–Killing 形式による分類</h3>
+<p>リー代数の元を分類するために，対称双線形形式</p>
+<div id="eq30">\[\begin{aligned}B(x,y) := \mathrm{tr}\!\left( \mathrm{ad}(x)\,\mathrm{ad}(y) \right)\end{aligned}\]</div>
+<p>を導入します．ここで $\mathrm{ad}$ はリー代数の随伴表現です．</p>
+<div id="eq31">\[\begin{aligned}\mathrm{ad}: \mathfrak{g} \to \mathfrak{gl}(\mathfrak{g}), \quad x \mapsto [x,\cdot]\end{aligned}\]</div>
+<p>基底を $J_0,J_1,J_2$ の順に並べ，第 $j$ 列に対応する基底の像を書き込むと，次の行列を得ます．</p>
+<div id="eq32">\[\begin{aligned}\mathrm{ad}(J_0) &amp;=
+ \begin{pmatrix}
+ 0 &amp; 0 &amp; 0 \\
+ 0 &amp; 0 &amp; 1 \\
+ 0 &amp; -1 &amp; 0 
+ \end{pmatrix}, &amp;
+\mathrm{ad}(J_1) &amp;=
+ \begin{pmatrix}
+ 0 &amp; 0 &amp; 1 \\
+ 0 &amp; 0 &amp; 0 \\
+ 1 &amp; 0 &amp; 0 
+ \end{pmatrix}, &amp;
+\mathrm{ad}(J_2) &amp;=
+ \begin{pmatrix}
+ 0 &amp; -1 &amp; 0 \\
+ -1 &amp; 0 &amp; 0 \\
+ 0 &amp; 0 &amp; 0 
+ \end{pmatrix},\end{aligned}\]</div>
+<p>それぞれの行列を二乗して跡を取ると，</p>
+<div id="eq33">\[\begin{aligned}B(J_0,J_0) &amp;= -2, \\
+B(J_1,J_1) &amp;= 2, \\
+B(J_2,J_2) &amp;= 2,\end{aligned}\]</div>
+<p>となります．異なる二つの行列の積の跡はすべてゼロです．したがって，一般の元</p>
+<div id="eq34">\[\begin{aligned}X=aJ_0+bJ_1+cJ_2\ (a,b,c\in\mathbb R)\end{aligned}\]</div>
+<p>について，</p>
+<div id="eq35">\[\begin{aligned}B(X,X)
+&amp;=B(aJ_0+bJ_1+cJ_2,aJ_0+bJ_1+cJ_2)  \\
+&amp;= a^2 B(J_0,J_0) + b^2 B(J_1,J_1) + c^2 B(J_2,J_2) \\
+&amp;= 2(-a^2 + b^2 + c^2),\end{aligned}\]</div>
+<p>を得ます．ゼロでない元を，この値の符号で三つに分類します<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．</p>
+<ol><li>楕円型　$B(X,X)&lt;0$，すなわち $a^2&gt;b^2+c^2$</li>
+<li>放物型　$B(X,X)=0$，すなわち $a^2=b^2+c^2$</li>
+<li>双曲型　$B(X,X)&gt;0$，すなわち $a^2&lt;b^2+c^2$</li>
+</ol><p>楕円型の元が生成する一径数部分群 $\{\exp(\theta X)\mid\theta\in\mathbb R\}$ はコンパクトです．放物型と双曲型では非コンパクトになります．</p>
+<h3>3.3　分類の意味</h3>
+<h4>リー群の随伴表現</h4>
+<p>リー群 $G$ の単位元 $e$ における接空間を $\mathfrak g$ とします．各 $g\in G$ に対し，共役による内部自己同型</p>
+<div id="eq36">\[\begin{aligned}\phi _{g}:G\to G,\,\phi _{g}:h\mapsto ghg^{-1}\end{aligned}\]</div>
+<p>を考えます．この写像は $e$ を固定するので，そこでの微分</p>
+<div id="eq37">\[\begin{aligned}d\phi_g|_e:{\mathfrak {g}}\to {\mathfrak {g}}\end{aligned}\]</div>
+<p>はリー代数の自己同型になります．これを $g$ の関数と見たものがリー群の随伴表現です<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．</p>
+<div id="eq38">\[\begin{aligned}\mathrm{Ad}:G\to GL({\mathfrak {g}}),\quad g\mapsto d\phi_g|_e\end{aligned}\]</div>
+<h4>ローレンツ変換との対応</h4>
+<p>$G=SU(1,1)$ の場合，随伴表現の核は $\{\pm I\}$ です．その像は Killing 形式を保存し，単位成分全体を与えます<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．</p>
+<div id="eq39">\[\begin{aligned}\mathrm{Ad}(SU(1,1)) \cong SU(1,1)/\{\pm I\} \cong  SO^+(2,1)\end{aligned}\]</div>
+<p>したがって $\mathrm{Ad}(g)$ は符号型 $(-,+,+)$ の Minkowski 空間でのローレンツ変換と見なせます．$B(X,X)$ 自体が不変なので，符号の異なる元は共役で移り合いません．同じ符号でも，例えば $J_0$ と $2J_0$ は値が異なるため共役ではありません．</p>
+<h3>3.4　物理で用いる生成子</h3>
+<p>ユニタリ表現の微分を同じ記号 $J_i$ で表し，$J_i=\mathrm i K_i$（$i=0,1,2$）と置きます<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．以下では $K_i$ の実線形結合を「$\mathfrak{su}(1,1)$ の演算子」と呼びます．交換関係は</p>
+<div id="eq41">\[\begin{aligned}\left[ K_1, K_2 \right] = -\mathrm{i}K_0 ,\ 
+\left[ K_0, K_1 \right] = \mathrm{i}K_2 ,\ 
+\left[ K_2, K_0 \right] = \mathrm{i}K_1\end{aligned}\]</div>
+<p>です．ここで</p>
+<div id="eq42">\[\begin{aligned}K_{\pm} = K_1\pm \mathrm{i}K_2\end{aligned}\]</div>
+<p>と定めると，</p>
+<div id="eq43">\[\begin{aligned}\left[ K_0, K_\pm \right] = \pm K_\pm , \quad \left[ K_+, K_- \right] = -2 K_0
+\end{aligned}\tag{2}\]</div>
+<p>となります．Casimir 演算子も次のように書き直せます．</p>
+<div id="eq44">\[\begin{aligned}C = K_0^2 - K_1^2 - K_2^2 = K_0^2 -\frac{1}{2}\left( K_+ K_- + K_- K_+\right)\end{aligned}\]</div>
+<p>一般の演算子</p>
+<div id="eq45">\[\begin{aligned}X=aK_0+bK_1+cK_2\ (a,b,c\in\mathbb R)\end{aligned}\]</div>
+<p>の型は $\mathrm i X$ に対して先ほどの分類を適用して決めます．つまり $a^2-b^2-c^2$ が正なら楕円型，ゼロなら放物型，負なら双曲型です．ここでも零元は除きます．</p>
+<h3>3.5　動径方程式に現れる微分演算子</h3>
+<p><a href="#ch2">第2章</a>で得た演算子 $(D+t)/2$ を $K_0$ とし，次の三つの微分演算子を考えます<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．</p>
+<div id="eq46">\[\begin{aligned}K_0 &amp;= 
+\frac12 \left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} + t
+\right] \\
+K_+ &amp;= 
+\frac12 \left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} - t + 2t\frac{d}{dt} + 1
+\right] \\
+K_- &amp;=
+\frac12 \left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} - t - 2t\frac{d}{dt} - 1
+\right]\end{aligned}\]</div>
+<p>これらは<a href="#eq43">式（2）</a>と同じ交換関係を満たします．</p>
+<div id="eq47">\[\begin{aligned}\left[K_0 , K_\pm \right] = \pm K_\pm , \left[K_+,K_-\right] = -2K_0\end{aligned}\]</div>
+<p>$K_\pm=K_1\pm\mathrm i K_2$ となるように $K_1,K_2$ を定めれば，</p>
+<div id="eq48">\[\begin{aligned}\left[ K_1, K_2 \right] &amp;= -\mathrm{i}K_0 \\
+\left[ K_0, K_1 \right] &amp;= \mathrm{i}K_2 \\
+\left[ K_2, K_0 \right] &amp;= \mathrm{i}K_1\end{aligned}\]</div>
+<p>が成り立ちます．二つの演算子の具体形は</p>
+<div id="eq49">\[\begin{aligned}K_1 
+&amp;= \frac12 (K_+ + K_-) 
+= 
+\frac12 \left[
+-t\frac{d^2}{dt^2} - \frac{d}{dt} + \frac{\left(l+\frac12\right)^2}{t} - t
+\right]  \\
+K_2 
+&amp;= \frac{1}{2\mathrm{i}} (K_+ - K_-) 
+= 
+\frac{1}{2\mathrm{i}} \left[
+2t\frac{d}{dt} + 1
+\right]\end{aligned}\]</div>
+<p>です．Casimir 演算子を計算すると，微分を含む項は打ち消し合います<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup>．</p>
+<div id="eq50">\[\begin{aligned}C&amp;=
+K_0^2 -\frac{1}{2}\left( K_+ K_- + K_- K_+\right) \\
+&amp;=
+l(l+1)\end{aligned}\]</div>
+<p>これで，動径方程式の三つの型を判定できます．以下では $\psi_l$ の添字を省略します．</p>
+<h4>束縛状態　$E&lt;0$　楕円型</h4>
+<div id="eq51">\[\begin{aligned}K_0 \psi(t) = \beta_- \psi(t)\end{aligned}\]</div>
+<h4>しきい値　$E=0$　放物型</h4>
+<div id="eq52">\[\begin{aligned}(K_0+K_1) \psi(t) =  \psi(t)\end{aligned}\]</div>
+<h4>散乱状態　$E&gt;0$　双曲型</h4>
+<div id="eq53">\[\begin{aligned}K_1 \psi(t) = \beta_+ \psi(t)\end{aligned}\]</div>
+<p>$K_0,K_0+K_1,K_1$ の係数 $(a,b,c)$ は順に $(1,0,0),(1,1,0),(0,1,0)$ です．したがって $a^2-b^2-c^2$ は順に $1,0,-1$ となります．</p>
+<h3>3.6　なぜスペクトル生成代数と呼ぶのか</h3>
+<p>もう一度，束縛状態の式に戻ります．</p>
+<div id="eq54">\[\begin{aligned}K_0 \psi(t) = \beta_- \psi(t)\end{aligned}\]</div>
+<p>交換関係 $[K_0,K_+]=K_+$ を使って $K_0$ を右に移すと，</p>
+<div id="eq55">\[\begin{aligned}K_0 K_+\psi(t) = (K_+ K_0 + K_+ ) \psi(t) = (\beta_- + 1) K_+ \psi(t)\end{aligned}\]</div>
+<p>となります．すなわち $K_+$ は $\beta_-$ を一つ増やします．最低状態 $\psi_0(t)\propto t^{l+1/2}e^{-t}$ は $K_-\psi_0=0$ と $K_0\psi_0=(l+1)\psi_0$ を満たします．ここで添字 $0$ は動径励起がゼロであることを示します．</p>
+<p>したがって $n_r$ 回の上昇で $\beta_-=l+1+n_r=n$ となり，<a href="#eq6">$\beta_-$ の定義</a>からエネルギーが求まります．</p>
+<p>\[\boxed{E_n=-\frac{m_e\kappa^2}{2\hbar^2 n^2}},\qquad n=l+1,l+2,\ldots\]</p>
+<p>例えば $l=0$ では $K_+$ を一度作用させると，$\sqrt t\,e^{-t}$ から $2(1-t)\sqrt t\,e^{-t}$ が得られます．新しい尺度で $r$ に戻すと，これは節を一つもつ $2s$ 軌道の動径関数に対応します<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup>．このように異なるエネルギーの状態を順に作れることから，この代数をスペクトル生成代数と呼びます <a class="cite" id="c1-1" href="#r1">[1]</a><a class="cite" id="c2-1" href="#r2">[2]</a>．</p>
+</section><section id="ch4"><h2><span>第4章</span>展望</h2>
+<p>ここまでの計算から，次のような問いが生まれます．</p>
+<ol><li>水素原子の対称性を記述する，より大きな代数の中で，この $\mathfrak{su}(1,1)$ はどこに位置するのでしょうか <a class="cite" id="c1-2" href="#r1">[1]</a><a class="cite" id="c2-2" href="#r2">[2]</a>．</li>
+<li>連続基底を用いると，散乱状態やしきい値の解はどのように記述できるでしょうか <a class="cite" id="c3-0" href="#r3">[3]</a>．</li>
+<li>経路積分や一般化コヒーレント状態の構成に，この代数をどう利用できるでしょうか <a class="cite" id="c4-0" href="#r4">[4]</a>．</li>
+<li>放物線座標など，他の座標で変数分離すると，どのような生成子が現れるでしょうか．</li>
+<li>相対論的な方程式に移ると，動径方向の代数はどう変わるでしょうか．</li>
+<li>同じリー代数をもつ他の可解系と，どのような対応をつけられるでしょうか．</li>
+</ol></section><section id="notes"><h2>脚注</h2><ol><li id="note1"><strong>一般化固有状態</strong>　散乱波は全空間で二乗可積分ではありません．連続スペクトルの固有関数は，波束を重ね合わせるための一般化固有関数として扱います．しきい値にも通常の規格化可能な束縛状態はありません． <a href="#note-ref1" aria-label="注1の本文へ戻る">↩</a></li>
+<li id="note2"><strong>換算質量</strong>　電子の質量を $m$，核の質量を $M$ とすると，重心運動を分離した相対運動の質量は $m_e=mM/(m+M)$ です．核が十分重いときは $m_e\simeq m$ です． <a href="#note-ref2" aria-label="注2の本文へ戻る">↩</a></li>
+<li id="note3"><strong>同時固有状態</strong>　$[L_x,L_y]=\mathrm i\hbar L_z$ なので，角運動量の三成分を一般に同時に指定することはできません．二乗と一成分を選ぶと $[\boldsymbol L^2,L_z]=0$ となります． <a href="#note-ref3" aria-label="注3の本文へ戻る">↩</a></li>
+<li id="note4"><strong>二つの尺度</strong>　$\alpha_-$ は長さの逆数，$\beta_-$ は無次元量です．積 $\alpha_-\beta_-=m_e\kappa/\hbar^2$ はエネルギーに依存しません．正のエネルギーでも同じ積が現れます． <a href="#note-ref4" aria-label="注4の本文へ戻る">↩</a></li>
+<li id="note5"><strong>未知関数の変換</strong>　$R=t^{-1/2}\psi$ を代入すると，$\sqrt t(-tR''-2R')=-t\psi''-\psi'+\psi/(4t)$ です．最後の項が遠心力項と合わさり，$l(l+1)+1/4=(l+1/2)^2$ になります． <a href="#note-ref5" aria-label="注5の本文へ戻る">↩</a></li>
+<li id="note6"><strong>特殊不定値ユニタリ群</strong>　不定値エルミート形式を保存し，行列式が $1$ である行列全体です．<div id="eq25">\[\begin{aligned}SU(1,1) &amp;:= \left\{ g \in GL(2,\mathbb{C}) \;\middle|\; 
+g^\dagger 
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} g 
+= \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix},\;\det g = 1 \right\}  \\
+&amp;= 
+\left\{
+\begin{pmatrix} \alpha &amp; \beta \\ \beta^* &amp; \alpha^* \end{pmatrix} 
+\;\middle|\; 
+\alpha,\beta \in \mathbb{C},|\alpha|^2-|\beta|^2=1
+\right\}.\end{aligned}\]</div> $\alpha=\cosh u,\ \beta=\sinh u$ とすると成分がいくらでも大きくなります．<a href="https://adharam.github.io/note/unitary-pq.html">不定値ユニタリ群の解説</a>も参照してください． <a href="#note-ref6" aria-label="注6の本文へ戻る">↩</a></li>
+<li id="note7"><strong>ユニタリ表現</strong>　群の各元を内積を保つ線形変換で表します．有限次元で微分表現が非自明なら，単純性から単射です．反エルミート行列上の正定値な不変内積 $-\mathrm{tr}(XY)$ を引き戻すと，すべての随伴作用が歪対称になりますが，$\mathrm{ad}(J_1)$ は実固有値 $\pm1$ をもち，矛盾します． <a href="#note-ref7" aria-label="注7の本文へ戻る">↩</a></li>
+<li id="note8"><strong>Casimir 演算子</strong>　生成子の積を扱える普遍包絡代数の中心にある元です．例えば $[J_0,J_1^2]=-J_2J_1-J_1J_2$ は $[J_0,J_2^2]$ と相殺します． <a href="#note-ref8" aria-label="注8の本文へ戻る">↩</a></li>
+<li id="note9"><strong>三つの呼び名</strong>　定義表現のトレースゼロの行列では $X^2=-\det(X)I$，$B(X,X)=-8\det X$ です．指数関数に三角関数が現れる場合，$I+\theta X$ で打ち切られる場合，双曲線関数が現れる場合に対応します． <a href="#note-ref9" aria-label="注9の本文へ戻る">↩</a></li>
+<li id="note10"><strong>二つの随伴表現</strong>　行列群では $\mathrm{Ad}(g)Y=gYg^{-1}$ です．$g=\exp(sX)$ と置き，$s=0$ で微分すると $\mathrm{ad}(X)Y=[X,Y]$ になります． <a href="#note-ref10" aria-label="注10の本文へ戻る">↩</a></li>
+<li id="note11"><strong>ローレンツ群と単位成分</strong>　<div id="eq40">\[\begin{aligned}O(2,1) = \{ g \in GL(3,\mathbb{R}) \mid g^T \eta g = \eta \}, 
+\quad \eta = \mathrm{diag}(1,1,-1).\end{aligned}\]</div> ここでは負の成分を最後に並べました．四つの連結成分のうち単位行列を含むものが $SO^+(2,1)$ です．随伴表現の微分は単射で，両辺の次元はともに $3$ なので像は開部分群です．連結性から単位成分全体になります． <a href="#note-ref11" aria-label="注11の本文へ戻る">↩</a></li>
+<li id="note12"><strong>虚数単位の規約</strong>　ユニタリな一径数群を $U(s)=\exp(\mathrm i s K)$ と書けば，その生成子は $J=\mathrm i K$ です．物理では自己共役な $K$ の方を生成子と呼ぶこともあります． <a href="#note-ref12" aria-label="注12の本文へ戻る">↩</a></li>
+<li id="note13"><strong>微分演算子の交換関係</strong>　まず $t&gt;0$ に台をもつ滑らかなコンパクト台の関数で計算します．$A=t\,d/dt+1/2$ と置くと $[D,t]=-2A,\ [A,D]=-D,\ [A,t]=t$ です．$K_\pm=K_1\pm A$ を代入すれば交換関係が従います． <a href="#note-ref13" aria-label="注13の本文へ戻る">↩</a></li>
+<li id="note14"><strong>Casimir の計算</strong>　$K_2=-\mathrm iA$ なので $C=(Dt+tD)/2+A^2$ です．前半は $-t^2\partial_t^2-2t\partial_t+(l+1/2)^2-1/2$，後半は $t^2\partial_t^2+2t\partial_t+1/4$ となります． <a href="#note-ref14" aria-label="注14の本文へ戻る">↩</a></li>
+<li id="note15"><strong>物理座標への復元</strong>　$a=\hbar^2/(m_e\kappa)$ と置くと，主量子数 $n$ に対して $t=r/(na)$ です．$R_{nl}(r)\propto\psi(t)/\sqrt t$ に戻す際，$1s$ では $t=r/a$，$2s$ では $t=r/(2a)$ を使います．したがって $R_{20}(r)\propto(1-r/(2a))e^{-r/(2a)}$ です． <a href="#note-ref15" aria-label="注15の本文へ戻る">↩</a></li>
+</ol></section><section id="refs"><h2>参考文献</h2><ol><li id="r1">A. Bohm, Y. Ne'Eman,  &amp; A. O. Barut (1989), “Dynamical Groups and Spectrum Generating Algebras.” World Scientific. <a href="#c1-0" aria-label="引用箇所1へ戻る">↩1</a> <a href="#c1-1" aria-label="引用箇所2へ戻る">↩2</a> <a href="#c1-2" aria-label="引用箇所3へ戻る">↩3</a></li>
+<li id="r2"><a href="https://www.worldscientific.com/worldscibooks/10.1142/7548">C. E. Wulfman (2010),“Dynamical Symmetry.” World Scientific.</a> <a href="#c2-0" aria-label="引用箇所1へ戻る">↩1</a> <a href="#c2-1" aria-label="引用箇所2へ戻る">↩2</a> <a href="#c2-2" aria-label="引用箇所3へ戻る">↩3</a></li>
+<li id="r3"><a href="https://www.numdam.org/item/AIHPA_1970__13_1_27_0.pdf">G. Lindblad, &amp; B. Nagel (1970), “Continuous bases for unitary irreducible representations of $SU(1,1)$.” In Annales de l'institut Henri Poincaré. Section A, Physique Théorique (Vol. 13, No. 1, pp. 27-56).</a> <a href="#c3-0" aria-label="引用箇所1へ戻る">↩1</a></li>
+<li id="r4"><a href="https://iopscience.iop.org/article/10.1088/0305-4470/29/12/002/meta"> J. R. Klauder (1996), “Coherent states for the hydrogen atom.” Journal of Physics A: Mathematical and General 29.12: L293.</a> <a href="#c4-0" aria-label="引用箇所1へ戻る">↩1</a></li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-30">2026年12月30日</time></dt><dd>HTML版を作成しました．第3章の楕円型・双曲型の見出しのエネルギー符号を訂正し，脚注と束縛状態の具体例を補いました．</dd><dt><time datetime="2025-09-10">2025年9月10日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
