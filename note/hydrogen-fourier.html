@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="adhara_mathphys">
-<title>水素様原子の Schrödinger 方程式のフーリエ変換 —— Fock の解法への準備と D 次元の Coulomb 核 | adhara_mathphys</title>
+<title>水素様原子の Schrödinger 方程式の Fourier 変換 —— Fock の解法への準備と D 次元の Coulomb 核 | adhara_mathphys</title>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
@@ -43,15 +43,15 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>水素様原子の Schrödinger 方程式のフーリエ変換</h1><p class="subtitle">—— Fock の解法への準備と D 次元の Coulomb 核</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-20">2016年5月20日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div>
+<h1>水素様原子の Schrödinger 方程式の Fourier 変換</h1><p class="subtitle">—— Fock の解法への準備と D 次元の Coulomb 核</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-20">2016年5月20日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，収束に関する議論の補足，数式の整理，HTML の整形を行いました．</p>
-<p>水素原子の電子の運動量を測ると，どのような値がどれくらいの確率で現れるでしょうか．位置表示の固有関数がわかっていれば，そのフーリエ変換から運動量の確率密度を求められます．Podolsky と Pauling は，1929 年に水素様原子の運動量分布をこの方法で調べました<a class="cite" id="c1" href="#r1">[1]</a>．</p>
-<p>ここでは一歩手前に戻り，波動関数を求める前に，<strong>Schrödinger 方程式そのもの</strong>をフーリエ変換します．これが Fock の解法<a class="cite" id="c2" href="#r2">[2]</a> の出発点です．計算の中心は，無限遠でゆっくり減衰する $1/x$ をどう変換するかにあります．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　変換の規約</a><a href="#ch3">3　角度積分</a><a href="#ch4">4　動径積分</a><a href="#ch5">5　積分方程式</a><a href="#app">付録　運動量表示</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">水素様原子の束縛状態と運動量表示</a></li><li><a href="#ch2">微分演算子と積のフーリエ変換</a></li><li><a href="#ch3">超球面上の積分と Bessel 関数</a></li><li><a href="#ch4">減衰因子を残した Bessel 積分の漸化式</a></li><li><a href="#ch5">Coulomb 核の極限と運動量空間の方程式</a></li></ol><a href="#app">付録　運動量表示を読む際の注意事項</a><br><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>水素様原子の束縛状態と運動量表示</h2>
+<p>水素原子の電子の運動量を測ると，どのような値がどれくらいの確率で現れるでしょうか．位置表示の固有関数がわかっていれば，その Fourier 変換から運動量の確率密度を求められます．Podolsky と Pauling は，1929 年に水素様原子の運動量分布をこの方法で調べました<a class="cite" id="c1" href="#r1">[1]</a>．</p>
+<p>ここでは一歩手前に戻り，波動関数を求める前に，<strong>Schrödinger 方程式そのもの</strong>を Fourier 変換します．これが Fock の解法<a class="cite" id="c2" href="#r2">[2]</a> の出発点です．計算の中心は，無限遠でゆっくり減衰する $1/x$ をどう変換するかにあります．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　変換の規約</a><a href="#ch3">3　角度積分</a><a href="#ch4">4　動径積分</a><a href="#ch5">5　積分方程式</a><a href="#app">付録　運動量表示</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">水素様原子の束縛状態と運動量表示</a></li><li><a href="#ch2">微分演算子と積の Fourier 変換</a></li><li><a href="#ch3">超球面上の積分と Bessel 関数</a></li><li><a href="#ch4">減衰因子を残した Bessel 積分の漸化式</a></li><li><a href="#ch5">Coulomb 核の極限と運動量空間の方程式</a></li></ol><a href="#app">付録　運動量表示を読む際の注意事項</a><br><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>水素様原子の束縛状態と運動量表示</h2>
 <p>原子核を原点に固定し，電子の質量を $m_e$，核電荷を $Ze$ とします．$\boldsymbol x\in\mathbb R^D$，$x=|\boldsymbol x|$ と書き，整数 $D\ge2$ に対して</p>
 $$\left(-\frac{\hbar^2}{2m_e}\Delta-\frac{\kappa}{x}\right)\psi=E\psi,\qquad
 \Delta=\sum_{j=1}^D\frac{\partial^2}{\partial x_j^2},\quad E<0$$
 <p>を考えます．三次元では $\kappa=Ze^2/(4\pi\epsilon_0)$ です．他の次元でも $\kappa>0$ として，距離に反比例するポテンシャルをそのまま用います<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p>
-<p>三次元の Fock の解法では，$p_0=\sqrt{-2m_eE}$ を尺度に運動量空間を立体射影で三次元球面 $S^3$ に移し，束縛状態を球面調和関数で記述します<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．この解法と対称性の関係については Bander と Itzykson の解説<a class="cite" id="c3" href="#r3">[3]</a> が参考になります．本稿では射影の直前まで，すなわち $D$ 次元の運動量空間の積分方程式を導くところまでを扱います．</p></section><section id="ch2"><h2><span>第2章</span>微分演算子と積のフーリエ変換</h2>
+<p>三次元の Fock の解法では，$p_0=\sqrt{-2m_eE}$ を尺度に運動量空間を立体射影で三次元球面 $S^3$ に移し，束縛状態を球面調和関数で記述します<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．この解法と対称性の関係については Bander と Itzykson の解説<a class="cite" id="c3" href="#r3">[3]</a> が参考になります．本稿では射影の直前まで，すなわち $D$ 次元の運動量空間の積分方程式を導くところまでを扱います．</p></section><section id="ch2"><h2><span>第2章</span>微分演算子と積の Fourier 変換</h2>
 <p>$p=|\boldsymbol p|$，$N=(2\pi\hbar)^{-D/2}$ とおき，順変換と逆変換に同じ係数をつけます．</p>
 $$\begin{aligned}
 \widetilde\psi(\boldsymbol p)&=N\int_{\mathbb R^D}\psi(\boldsymbol x)e^{-i\boldsymbol x\cdot\boldsymbol p/\hbar}\,d^D x,\\
@@ -138,7 +138,7 @@ $$\int_{q>R}q^{-2(D-1)}d^D q=S_{D-1}\int_R^\infty q^{1-D}dq<\infty$$
 <p>こうして得た式の左辺は運動量ごとの掛け算ですが，右辺ではすべての運動量が結びついています．三次元でこの積分核に潜む対称性を調べるのが Fock の解法です．</p>
 </section><section id="app"><h2><span>付録</span>運動量表示を読む際の注意事項</h2>
 <p>三次元で「運動量表示の動径部分」と書かれていたとき，その変数は運動量の<strong>大きさ</strong>でしょうか．それとも位置の動径座標に<strong>共役な運動量</strong>でしょうか．両者は古典力学の段階ですでに異なります．</p>
-<h3>フーリエ変換のあとで極座標をとる場合</h3>
+<h3>Fourier 変換のあとで極座標をとる場合</h3>
 <p>第2章の変換は，同時に測定できる三つの直交成分 $\hat p_j=-i\hbar\partial_{x_j}$ を，それぞれ $p_j$ の掛け算に移します．その結果を</p>
 $$\boldsymbol p=p(\sin\theta_p\cos\phi_p,\sin\theta_p\sin\phi_p,\cos\theta_p)$$
 <p>と書けば，$\theta_p,\phi_p$ は運動量ベクトルが向く方向です．これは同じ三成分の測定結果に別の座標をつけたものです．したがって確率要素は</p>
@@ -165,7 +165,7 @@ $$P(p)\,dp=4\pi p^2|\widetilde\psi_{1s}|^2\,dp
 <p>です．こちらは原点でゼロになり，微分すると $p=b\hbar/\sqrt3$ で最大になります．「最も確からしい運動量」の答えが違うのは，等しい体積を比べるか，等しい厚さの球殻を比べるかが違うためです．</p>
 </section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>次元と Gauss の法則．</strong>点源を囲む球面の面積は $x^{D-1}$ に比例します．流束を一定に保つ場の強さは $x^{1-D}$ に比例するので，ポテンシャルの距離依存性は $D>2$ では $x^{2-D}$，$D=2$ では $\log x$ です． <a href="#note-ref1">↩</a></li>
 <li id="note2"><strong>立体射影．</strong>逆射影の一つは $\boldsymbol u=(2p_0\boldsymbol p,p^2-p_0^2)/(p^2+p_0^2)$ です．$|\boldsymbol u|=1$ で，二点の弦長の二乗は $4p_0^2|\boldsymbol p-\boldsymbol p'|^2/[(p^2+p_0^2)(p'^2+p_0^2)]$ となります．積分核の差と左辺の二次式が同時に現れるのが利点です． <a href="#note-ref2">↩</a></li>
-<li id="note3"><strong>Schwartz 空間．</strong>滑らかで，関数自身とすべての導関数が無限遠で任意の逆べきより速く減衰する関数の空間です．フーリエ変換後も同じ性質をもちます． <a href="#note-ref3">↩</a></li>
+<li id="note3"><strong>Schwartz 空間．</strong>滑らかで，関数自身とすべての導関数が無限遠で任意の逆べきより速く減衰する関数の空間です．Fourier 変換後も同じ性質をもちます． <a href="#note-ref3">↩</a></li>
 <li id="note4"><strong>球面積．</strong>$\int e^{-|\boldsymbol x|^2}d^{j+1}x$ は直交座標で $\pi^{(j+1)/2}$，極座標で $S_j\Gamma((j+1)/2)/2$ です．二次元の角度計算では $S^0$ が二点からなり，$S_0=2$ が上下の半円を数えます． <a href="#note-ref4">↩</a></li>
 <li id="note5"><strong>無限遠の判定．</strong>$J_\nu(t)=\sqrt{2/(\pi t)}[\cos(t-\pi\nu/2-\pi/4)+O(t^{-1})]$ です．$\nu=0$ では振動する主項は Dirichlet の判定法で収束し，残りは絶対可積分です．$\nu\ge1/2$ では余弦が $1/2$ 以上の固定長の区間を順に選ぶと，その区間の積分がゼロに近づかず，Cauchy 条件に反します． <a href="#note-ref5">↩</a></li>
 <li id="note6"><strong>境界項と微分．</strong>原点では $J_\nu(t)=O(t^\nu)$ なので境界項は $O(t^{2\nu+1})$ です．無限遠では指数減衰が効きます．$s_0>0$ の近くで $s>s_0/2$ とすれば，微分後も $e^{-s_0t/2}t^{\nu+1}|J_\nu(t)|$ で抑えられます． <a href="#note-ref6">↩</a></li>
