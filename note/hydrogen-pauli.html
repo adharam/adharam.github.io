@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Pauli の解法で求める水素様原子のエネルギー準位と縮退度 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Pauli の解法で求める水素様原子のエネルギー準位と縮退度</h1><p class="subtitle">—— 量子 Laplace–Runge–Lenz ベクトルと $\mathfrak{so}(4)$ 代数</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-04-14">2016年4月14日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて四つの原稿の統合，導出の補足，文献の調査，HTML の整形を行いました．</p><p>水素様原子の束縛状態では，主量子数 $n$ が大きくなると，エネルギーの絶対値は $1/n^2$ に比例して小さくなり，同じエネルギーをもつ状態の数は $n^2$ に増えます．この二つの式に，なぜ同じ $n^2$ が現れるのでしょうか．</p>
+<p>本稿では，Pauli の解法を現代の表現論の言葉でたどります<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup><a class="cite" id="cintro" href="#r1">[1]</a>．動径方程式を解かずに，角運動量と量子 Laplace–Runge–Lenz ベクトル<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>から，互いに可換な二組の角運動量を作ります．両者に共通する量子数を $j$ とすると，エネルギーを決める式にも，状態を数える式にも，$2j+1$ が現れます．これが主量子数 $n$ です．</p>
+<p>第1〜4章では，この解法に必要な保存則と演算子の恒等式を導きます．解法の全体像を先に見たい方は，必要な式をまとめた<a href="#ch5">第5章</a>からお読みください．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　定義と演算子の順序</a><a href="#ch2">2　保存性</a><a href="#ch3">3　直交性と二乗</a><a href="#ch4">4　交換関係</a><a href="#ch5">5　四次元の回転</a><a href="#ch6">6　既約表現</a><a href="#ch7">7　準位と縮退度</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">量子化と演算子の順序</a></li><li><a href="#ch2">Coulomb ポテンシャルと保存則</a></li><li><a href="#ch3">角運動量との直交性と二乗の量子補正</a></li><li><a href="#ch4">六つの保存量が満たす交換関係</a></li><li><a href="#ch5">束縛固有空間と四次元の回転代数</a></li><li><a href="#ch6">二組の角運動量と既約表現</a></li><li><a href="#ch7">Pauli の解法によるエネルギー準位と縮退度</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>量子化と演算子の順序</h2>
+<p>原子核を原点に固定し，電子のスピンを無視します．核電荷を $+Ze$，電子の電荷を $-e$ とします．$Z$ は原子番号です．電子質量を $m=m_e$ と書くと<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>，定常 Schrödinger 方程式は</p>
+\[H\Psi=E\Psi,\qquad H=\frac{\boldsymbol p^2}{2m}-\frac{\kappa}{r},\qquad \kappa=\frac{Ze^2}{4\pi\epsilon_0}\]
+<p>です．ここで $\boldsymbol p=-i\hbar\nabla$，$r=|\boldsymbol x|$ とし，原点から見た方向を $\boldsymbol n=\boldsymbol x/r$ と書きます．以下，演算子の積は右から順に作用します<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p>
+<p>古典的な Kepler 問題では，角運動量 $\boldsymbol L=\boldsymbol x\times\boldsymbol p$ が軌道面を決めます．その面内で近日点の方向を指定するのが $\boldsymbol p\times\boldsymbol L/m-\kappa\boldsymbol n$ です<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．これを量子化するとき，外積の順序に注意が必要です．</p>
+<h3>球対称性が説明する縮退</h3>
+<p>中心力場では空間回転によって $r$ と $\boldsymbol p^2$ が変わらないので，$[L_i,H]=[\boldsymbol L^2,H]=0$ です．各束縛固有空間で，$\boldsymbol L^2$ と $L_z$ も同時に対角化する基底を選べます．固有空間内の任意の重ね合わせが $\boldsymbol L^2$ の固有状態になるとは限りません．</p>
+<p>回転群 $SO(3)$ の一つの既約表現では，$\boldsymbol L^2$ の固有値は $\hbar^2\ell(\ell+1)$ で，磁気量子数 $m_\ell$ は $-\ell$ から $\ell$ までの $2\ell+1$ 通りです．これで $2p$ 状態三つの縮退を説明できます．しかし，回転は $\ell$ を変えないので，$2s$ 状態まで同じエネルギーになる理由はまだわかりません．そこで，もう一つの保存量を探します．</p>
+<h3>外積の随伴</h3>
+<p>$c=i\hbar$ と略記します．正準交換関係 $[x_i,p_j]=c\delta_{ij}$ と $[x_i,x_j]=[p_i,p_j]=0$ から，たとえば<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup></p>
+\[[L_i,p_j]=\epsilon_{iab}[x_a p_b,p_j]=c\epsilon_{ijk}p_k\]
+<p>です．したがって $\boldsymbol B=\boldsymbol p\times\boldsymbol L$ の各成分の形式随伴は</p>
+\[\begin{aligned}B_i^\dagger&=\epsilon_{ijk}L_kp_j=-(\boldsymbol L\times\boldsymbol p)_i\\&=B_i+c\epsilon_{ijk}\epsilon_{kjl}p_l=B_i-2c p_i.\end{aligned}\]
+<p>そこで $\boldsymbol B$ とその形式随伴の平均を $\boldsymbol Q$ とおき，量子 Laplace–Runge–Lenz ベクトルを次式で定めます<a class="cite" id="c1" href="#r1">[1]</a>．</p>
+\[\boxed{\boldsymbol M=\frac{\boldsymbol Q}{m}-\kappa\boldsymbol n},\qquad \boldsymbol Q=\frac{\boldsymbol p\times\boldsymbol L-\boldsymbol L\times\boldsymbol p}{2}=\boldsymbol B-c\boldsymbol p.\]
+<p>この順序を選ぶと各 $M_i$ は共通の定義域上で対称になります．以下では $-c\boldsymbol p$ が保存性と二乗の両方にどう寄与するかを追います．</p>
+<h3>位置と運動量による表示</h3>
+<p>$P=\boldsymbol p^2$，$D=\boldsymbol x\cdot\boldsymbol p$ とおきます．二つの交代記号を縮約し，位置を左に移すと</p>
+\[\begin{aligned}B_i&=p_j x_i p_j-p_j x_j p_i\\&=(x_iP-cp_i)-(D-3c)p_i,\\ Q_i&=x_iP-(D-c)p_i.\end{aligned}\]
+<p>ここで $p_jx_j=D-3c$ の $3$ は空間の次元です．この表示は<a href="#ch4">第4章</a>で使います．</p>
+</section><section id="ch2"><h2><span>第2章</span>Coulomb ポテンシャルと保存則</h2>
+<p>$\boldsymbol p$ も $\boldsymbol L$ も $P$ と可換です．後者は $[L_i,P]=2c\epsilon_{ijk}p_kp_j=0$ からわかります．また $n_i$ と $1/r$ はともに掛け算ですから，$[M_i,H]$ には二つの項だけが残ります．</p>
+\[[M_i,H]=-\frac{\kappa}{m}\left([Q_i,r^{-1}]+\frac12[n_i,P]\right).\]
+<h3>運動量がポテンシャルを微分する項</h3>
+<p>動径関数 $f(r)$ について $[L_i,f]=-c(\boldsymbol x\times\nabla f)_i=0$ です．$[p_i,r^{-1}]=cx_i/r^3$ を用いると</p>
+\[\begin{aligned}[Q_i,r^{-1}]&=\frac{c}{r^3}(\boldsymbol x\times\boldsymbol L)_i-c^2\frac{x_i}{r^3}\\&=-cT_i-c^2\frac{x_i}{r^3},\\ T_i&=\frac1r p_i-\frac{x_i}{r^3}D.\end{aligned}\]
+<p>最後に $\boldsymbol x\times\boldsymbol L=\boldsymbol xD-r^2\boldsymbol p$ を使いました．$T_i$ は運動量から動径方向を取り除き，左から $1/r$ を掛けたものです．</p>
+<h3>運動エネルギーが方向ベクトルを微分する項</h3>
+<p>任意の滑らかな関数 $f$ に対し，積の微分を二度行うと<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup></p>
+\[[f,P]=2c(\partial_j f)p_j-c^2\Delta f.\]
+<p>$n_i=x_i/r$ では $\partial_j n_i=\delta_{ij}/r-x_ix_j/r^3$，$\Delta n_i=-2x_i/r^3$ です．したがって</p>
+\[\frac12[n_i,P]=cT_i+c^2\frac{x_i}{r^3},\qquad \boxed{[M_i,H]=0}.\]
+<aside>もし $\boldsymbol Q$ を $\boldsymbol B$ のままにしていたら，最初の交換子に $-c^2x_i/r^3$ が現れません．方向ベクトルの二階微分を打ち消すのが，第1章で加えた補正です．</aside>
+</section><section id="ch3"><h2><span>第3章</span>角運動量との直交性と二乗の量子補正</h2>
+<h3>内積の順序を入れ替える</h3>
+<p>$\boldsymbol x\cdot\boldsymbol L=\boldsymbol p\cdot\boldsymbol L=0$ は，交代記号と対称な積の縮約から従います<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．第1章の表示で $P$ を $L_i$ の右に移せば</p>
+\[\boldsymbol Q\cdot\boldsymbol L=(\boldsymbol x\cdot\boldsymbol L)P-(D-c)(\boldsymbol p\cdot\boldsymbol L)=0.\]
+<p>$\boldsymbol n\cdot\boldsymbol L=0$ でもあるので，形式随伴を取った式と合わせて</p>
+\[\boxed{\boldsymbol M\cdot\boldsymbol L=\boldsymbol L\cdot\boldsymbol M=0}\]
+<p>を得ます．次に長さの二乗を求めます．非可換な積を含むため，交差項には両方の順序を残します．</p>
+\[\boldsymbol M^2=\frac{\boldsymbol Q^2}{m^2}-\frac{\kappa}{m}(\boldsymbol n\cdot\boldsymbol Q+\boldsymbol Q\cdot\boldsymbol n)+\kappa^2.\]
+<h3>運動量を含む二乗項</h3>
+<p>$\boldsymbol B$ の二乗を展開します．</p>
+\[\boldsymbol B^2=p_j L_k p_j L_k-p_j L_k p_k L_j=P\boldsymbol L^2.\]
+<p>第1項では $p_j[L_k,p_j]=0$，第2項では $L_kp_k=0$ を使いました．また $\boldsymbol p\cdot\boldsymbol B=0$ ですが，逆順では</p>
+\[\boldsymbol B\cdot\boldsymbol p=\epsilon_{ijk}p_j[L_k,p_i]=2cP\]
+<p>です．よって $c^2=-\hbar^2$ に注意すると</p>
+\[\boldsymbol Q^2=P\boldsymbol L^2-2c^2P+c^2P=P(\boldsymbol L^2+\hbar^2).\]
+<h3>方向ベクトルとの交差項</h3>
+<p>$\boldsymbol x\cdot(\boldsymbol p\times\boldsymbol L)=\boldsymbol L^2$ は積の順序を変えずに得られます．したがって</p>
+\[\begin{aligned}\boldsymbol n\cdot\boldsymbol Q&=\frac1r\boldsymbol L^2-c\boldsymbol n\cdot\boldsymbol p,\\ \boldsymbol Q\cdot\boldsymbol n&=\frac1r\boldsymbol L^2+c\boldsymbol p\cdot\boldsymbol n.\end{aligned}\]
+<p>ここで $\boldsymbol p\cdot\boldsymbol n-\boldsymbol n\cdot\boldsymbol p=-c\nabla\cdot\boldsymbol n=-2c/r$ です．二式の和は $2(\boldsymbol L^2+\hbar^2)/r$ となります．二乗項と交差項に同じ因子が現れたので，$H$ をくくり出せます．</p>
+\[\boxed{\boldsymbol M^2=\kappa^2+\frac{2H}{m}(\boldsymbol L^2+\hbar^2)}.\]
+<p>古典式からのずれは，運動量を角運動量の右へ移す計算と，単位ベクトルの発散を取る計算の双方に由来します．</p>
+</section><section id="ch4"><h2><span>第4章</span>六つの保存量が満たす交換関係</h2>
+<h3>回転に対する変換</h3>
+<p>第1章の $[L_i,p_j]$ と同様に $[L_i,x_j]=c\epsilon_{ijk}x_k$ が得られます．この二式を $L_j=\epsilon_{jab}x_a p_b$ に適用すると</p>
+\[[L_i,L_j]=c\epsilon_{jab}(\epsilon_{iak}x_k p_b+\epsilon_{ibk}x_a p_k)=c\epsilon_{ijk}L_k.\]
+<p>一方，$[L_i,D]=c\epsilon_{ijk}(x_kp_j+x_jp_k)=0$ です．$P,D,r$ がいずれも回転に対して不変なので，$Q_j=x_jP-(D-c)p_j$ の自由な添字 $j$ だけが回転します．これで</p>
+\[[L_i,M_j]=c\epsilon_{ijk}M_k,\qquad [M_i,L_j]=c\epsilon_{ijk}M_k\]
+<p>が従います<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．たとえば $[L_z,M_x]=i\hbar M_y$ です．</p>
+<h3>二つの成分の交換子</h3>
+<p>残る $[M_i,M_j]$ では，まず運動量を含む項同士を計算し，次に方向ベクトルとの交差項を加えます．$J_{ij}=x_i p_j-x_j p_i=\epsilon_{ijk}L_k$，$F=D-c$ とおきます．</p>
+\[[F,x_i]=-cx_i,\quad [F,p_i]=cp_i,\quad [F,P]=2cP.\]
+<p>このため $[x_iP,F]=-cx_iP$ です．積の交換則を適用すると</p>
+\[\begin{aligned}[x_iP,x_jP]&=-2cJ_{ij}P,\\ [x_iP,Fp_j]&=-cx_i p_jP+c\delta_{ij}FP,\\ [Fp_i,Fp_j]&=0.\end{aligned}\]
+<p>最後の式は $Fp_iFp_j=F(F-c)p_i p_j$ が $i,j$ について対称だからです．第2式から添字を入れ替えた式を引くと，$\delta_{ij}$ の項が消えます．$Q_i$ の負号を含めて足せば</p>
+\[[Q_i,Q_j]=-2cJ_{ij}P+cJ_{ij}P=-cJ_{ij}P.\]
+<p>次に $[F,n_j]=-c\,\boldsymbol x\cdot\nabla n_j=0$ を使います<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．<a href="#ch2">第2章</a>の $[n_j,P]$ から</p>
+\[[Q_i,n_j]=-2cx_iT_j-2c^2\frac{x_ix_j}{r^3}+cF(\partial_i n_j).\]
+<p>右辺の最後の二項は添字について対称です．$x_iT_j-x_jT_i=J_{ij}/r$ ですから</p>
+\[[Q_i,n_j]-[Q_j,n_i]=-\frac{2c}{r}J_{ij}.\]
+<p>これで，運動エネルギーとポテンシャルが再び $H$ にまとまります．</p>
+\[\begin{aligned}[M_i,M_j]&=-\frac{c}{m^2}J_{ij}P+\frac{2c\kappa}{mr}J_{ij}\\&=\boxed{-\frac{2i\hbar}{m}H\epsilon_{ijk}L_k}.\end{aligned}\]
+<p>たとえば $[M_x,M_y]=-(2i\hbar/m)HL_z$ です．角運動量だけの交換関係と違い，右辺にエネルギー演算子が現れます．この違いが，束縛状態と散乱状態で対称性が変わる理由です．</p>
+</section><section id="ch5"><h2><span>第5章</span>束縛固有空間と四次元の回転代数</h2>
+<p>ここからは，通常の Coulomb Hamiltonian の負の固有値 $E$ に属する有限次元の固有空間で考えます．$\boldsymbol M$ がこの空間を保つことを前提に<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>，Pauli の代数的解法を二組の角運動量で書きます<a class="cite" id="c2" href="#r2">[2]</a>．</p>
+<h3>エネルギーを固定する理由</h3>
+<p>六つの保存量のうち，$\boldsymbol M$ の成分同士の交換子には $H$ が含まれます．$\mathcal H_E=\ker(H-E)$ に制限すれば，任意の $\psi\in\mathcal H_E$ に対し $HL_k\psi=EL_k\psi$ です．そこで $E&lt;0$ を使って次のように規格化します．</p>
+\[\boldsymbol A=\sqrt{\frac{m}{-2E}}\,\boldsymbol M.\]
+<p><a href="#ch4">第4章</a>の交換関係と<a href="#ch3">第3章</a>の恒等式は，それぞれ次の形になります．</p>
+\[\begin{aligned}
+[L_i,L_j]&=i\hbar\epsilon_{ijk}L_k,\\
+[L_i,A_j]&=i\hbar\epsilon_{ijk}A_k,\\
+[A_i,A_j]&=i\hbar\epsilon_{ijk}L_k.
+\end{aligned}\]
+\[\boldsymbol L\cdot\boldsymbol A=\boldsymbol A\cdot\boldsymbol L=0,\qquad
+\boldsymbol L^2+\boldsymbol A^2=-\hbar^2-\frac{m\kappa^2}{2E}.\]
+<p>交換関係から対称性の種類がわかります．残る二つの恒等式が，その対称性のもとで許される表現とエネルギーを絞り込みます．</p>
+<h3>六つの座標平面に対応する生成子</h3>
+<p>比較のため，四次元 Euclid 空間の座標 $y_a$ と共役運動量 $\pi_a$ を考えます．座標軸を二本選んでできる平面は $\binom42=6$ 個です．各平面内の回転を生成する演算子を $K_{ab}=y_a\pi_b-y_b\pi_a$ とします．$K_{ab}=-K_{ba}$ です．</p>
+\[[y_a\pi_b,y_c\pi_d]=i\hbar(\delta_{ad}y_c\pi_b-\delta_{bc}y_a\pi_d)\]
+<p>を用いて添字の各組を反対称化すると，</p>
+\[[K_{ab},K_{cd}]=i\hbar(\delta_{ac}K_{bd}-\delta_{ad}K_{bc}
+-\delta_{bc}K_{ad}+\delta_{bd}K_{ac})\]
+<p>を得ます．たとえば $[K_{14},K_{24}]=i\hbar K_{12}$ です．これは $[A_1,A_2]=i\hbar L_3$ と同じ形です．実際，</p>
+\[\begin{aligned}
+(K_{23},K_{31},K_{12})&\longleftrightarrow (L_1,L_2,L_3),\\
+(K_{14},K_{24},K_{34})&\longleftrightarrow (A_1,A_2,A_3)
+\end{aligned}\]
+<p>と対応させると，すべての交換関係が一致します．この意味で，三次元の水素様原子の束縛固有空間に，四次元の回転代数 $\mathfrak{so}(4)$ が作用します．添字 $4$ は電子の新たな位置座標を仮定するものではありません．</p>
+</section><section id="ch6"><h2><span>第6章</span>二組の角運動量と既約表現</h2>
+<p>$\boldsymbol A$ 同士の交換子は $\boldsymbol L$ に戻ります．そこで和と差を取り，それぞれの三成分だけで交換関係が閉じるようにします．</p>
+\[\boldsymbol J_\pm=\frac12(\boldsymbol L\pm\boldsymbol A).\]
+<p>たとえば和の成分同士では，</p>
+\[[J_{+,i},J_{+,j}]=\frac{i\hbar}{4}\epsilon_{ijk}(L_k+A_k+A_k+L_k)=i\hbar\epsilon_{ijk}J_{+,k}.\]
+<p>和と差の間では同じ項が逆符号で現れて消えます．まとめると，</p>
+\[[J_{\pm,i},J_{\pm,j}]=i\hbar\epsilon_{ijk}J_{\pm,k},\qquad [J_{+,i},J_{-,j}]=0.\]
+<p>これが $\mathfrak{so}(4)\simeq\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ という分解です<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．</p>
+<h3>二つの Casimir 演算子と積基底</h3>
+<p>六つの生成子すべてと可換な演算子を Casimir 演算子と呼びます．ここでは $\boldsymbol J_+^2$ と $\boldsymbol J_-^2$ が独立な二つの二次 Casimir 演算子です．Schur の補題により，それぞれが一つの既約表現上で定数倍の恒等演算子になります．</p>
+<p>一般の有限次元既約表現は，$j_+,j_-=0,\tfrac12,1,\ldots$ を独立に選び，二つの角運動量の表現空間のテンソル積 $V_{j_+}\otimes V_{j_-}$ として書けます．積基底の一つを</p>
+\[|v\rangle=|j_+,m_+\rangle\otimes|j_-,m_-\rangle\]
+<p>と書くと，</p>
+\[\boldsymbol J_\pm^2|v\rangle=\hbar^2j_\pm(j_\pm+1)|v\rangle,\qquad
+J_{\pm,z}|v\rangle=\hbar m_\pm|v\rangle.\]
+<p>$m_\pm$ はそれぞれ $-j_\pm$ から $j_\pm$ まで一つずつ増えます．したがって次元は $(2j_++1)(2j_-+1)$ です．水素様原子では，この二つの量子数を独立に選べるでしょうか．</p>
+</section><section id="ch7"><h2><span>第7章</span>Pauli の解法によるエネルギー準位と縮退度</h2>
+<h3>直交性が選ぶ表現</h3>
+<p>$\boldsymbol L^2$ は回転代数 $\mathfrak{so}(3)$ の Casimir 演算子ですが，$\mathfrak{so}(4)$ の生成子 $A_i$ とは一般に可換ではありません．そこで，<a href="#ch5">第5章の二つの恒等式</a>を使って，$\boldsymbol J_\pm^2$ を評価します．</p>
+\[\begin{aligned}
+4\boldsymbol J_\pm^2&=\boldsymbol L^2+\boldsymbol A^2
+\pm(\boldsymbol L\cdot\boldsymbol A+\boldsymbol A\cdot\boldsymbol L)\\
+&=-\hbar^2-\frac{m\kappa^2}{2E}.
+\end{aligned}\]
+<p>両符号で同じ値ですから，$j_+(j_++1)=j_-(j_-+1)$ です．非負の量子数に限れば $j_+=j_-=j$ となり，許される表現は $(j,j)$ に絞られます．</p>
+<h3>共通の量子数と主量子数</h3>
+<p>共通の Casimir 固有値を代入すると $4\hbar^2j(j+1)=-m\kappa^2/(2E)-\hbar^2$ です．右辺の $-\hbar^2$ を左辺に移すと，$4j(j+1)+1=(2j+1)^2$ という完全平方が現れます．$n=2j+1$ と書けば</p>
+\[\boxed{E_n=-\frac{m\kappa^2}{2\hbar^2 n^2}},\qquad n=1,2,\ldots\]
+<p>です．$\kappa=Ze^2/(4\pi\epsilon_0)$ なので，同じ $n$ なら束縛エネルギーの絶対値は $Z^2$ に比例します．</p>
+<h3>同じ状態を二通りに数える</h3>
+<p>積基底では $m_+$ と $m_-$ がそれぞれ $2j+1=n$ 通りあるので，$\dim(V_j\otimes V_j)=n^2$ です．一方，実空間の回転では二組が同時に回ります．二組を足した $\boldsymbol L=\boldsymbol J_++\boldsymbol J_-$ の量子数は $\ell=0,1,\ldots,2j$ を一度ずつ取ります<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．これを表現の分解と次元の等式で書くと，</p>
+\[\left.(V_j\otimes V_j)\right|_{\mathfrak{so}(3)}
+\simeq\bigoplus_{\ell=0}^{n-1}V_\ell,\qquad
+\sum_{\ell=0}^{n-1}(2\ell+1)=n^2.\]
+<p>たとえば $n=2$ では $j=1/2$ なので，$\ell=0$ の $2s$ 状態一つと $\ell=1$ の $2p$ 状態三つが一つの四次元表現に入ります．</p>
+<aside><strong>基底状態での検算</strong>　$\Psi_{1s}\propto e^{-r/a}$，$a=\hbar^2/(m\kappa)$ では $\boldsymbol L\Psi_{1s}=0$，$\boldsymbol p\Psi_{1s}=(i\hbar/a)\boldsymbol n\Psi_{1s}$ です．したがって $\boldsymbol M\Psi_{1s}=(\hbar^2/(ma)-\kappa)\boldsymbol n\Psi_{1s}=0$ です．二乗の公式でも $\kappa^2+2E_1\hbar^2/m=0$ となります．</aside>
+<p>同じ固有空間で $L_z$ とともに $M_z$ を対角化する方法は<a href="https://adharam.github.io/note/hydrogen-parabolic.html">放物線座標による変数分離</a>につながります．一方，運動量空間で四次元の回転対称性を幾何学的に見る方法は<a href="https://adharam.github.io/note/hydrogen-fock.html">Fock の方法</a>で扱います．</p>
+</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>Pauli の解法と四次元回転の発見</strong>　Pauli は1926年の論文で，角運動量と量子 Laplace–Runge–Lenz ベクトルの交換関係を用いてエネルギー準位を求めました．ただし，これら六つの成分（後者は規格化したもの）を四次元回転群 $SO(4)$ の生成子として明示的に同定してはいません．1935年に Fock は，運動量空間の束縛状態の問題を四次元 Euclid 空間内の単位球面 $S^3$ 上の積分方程式に移し，四次元回転対称性を示しました<a class="cite" id="c3" href="#r3">[3]</a>．続いて Bargmann が1936年に，Pauli の保存量と Fock の四次元回転の生成子との対応を明らかにしました<a class="cite" id="c4" href="#r4">[4]</a>．本稿の<a href="#ch5">第5章</a>以降では，こうした後の理解を取り入れて Pauli の計算を説明します．<a href="https://doi.org/10.1088/2399-6528/ac69ae">この経緯を述べた解説</a>も参照してください． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2"><strong>呼称について</strong>　量子版は Lenz–Pauli ベクトルとも呼ばれます．Pauli の名を含む表記には Runge–Lenz–Pauli や Laplace–Runge–Lenz–Pauli もあります．後者の用例は <a href="https://indico.fysik.su.se/event/4134/attachments/2706/3007/Henn.pdf#page=4">J. Henn の講演資料，p. 4</a>に見られます．文献によっては本稿の $m\boldsymbol M$ を採用するので，交換関係を比較する際には定義の係数に注意してください． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li>
+<li id="note3"><strong>換算質量</strong>　核質量 $m_N$ を有限とする場合は重心運動を分離し，$\boldsymbol x$ を相対位置，$m$ を $\mu=m_e m_N/(m_e+m_N)$ と読み替えます． <a href="#note-ref3" aria-label="本文に戻る">↩</a></li>
+<li id="note4"><strong>定義域と随伴</strong>　第1〜4章では $L^2(\mathbb R^3)$ の稠密な部分空間 $\mathcal D=C_c^\infty(\mathbb R^3\setminus\{0\})$ を使います．滑らかで原点と無限遠の近くで消える関数の空間です．各演算子はこれを保ち，部分積分の境界項が消えます．ここでの $\dagger$ は形式随伴です．対称性 $\langle u,M_i v\rangle=\langle M_i u,v\rangle$ だけから，随伴作用素との定義域の一致まではいえません． <a href="#note-ref4" aria-label="本文に戻る">↩</a></li>
+<li id="note5"><strong>近日点の方向</strong>　古典的には $\boldsymbol M\cdot\boldsymbol n=L^2/(mr)-\kappa$ です．したがって $L\ne0$ なら $r=L^2/[m(\kappa+|\boldsymbol M|\cos\theta)]$ です．$\theta$ は $\boldsymbol M$ と位置のなす角で，離心率は $|\boldsymbol M|/\kappa$ です．円軌道では $\boldsymbol M=0$ となり，特別な方向はありません． <a href="#note-ref5" aria-label="本文に戻る">↩</a></li>
+<li id="note6"><strong>添字と交換子</strong>　同一項で二度現れる添字は $1,2,3$ について和を取ります．$\epsilon_{123}=1$ の完全反対称記号を使い，$\epsilon_{ijk}\epsilon_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}$ とします．$[A,B]=AB-BA$ には $[AB,C]=A[B,C]+[A,C]B$ が成り立ちます． <a href="#note-ref6" aria-label="本文に戻る">↩</a></li>
+<li id="note7"><strong>微分の作用先</strong>　$\Delta(fu)=f\Delta u+2(\partial_j f)\partial_j u+(\Delta f)u$ に $P=-\hbar^2\Delta$ を代入します．$(\partial_j f)$ は微分後の関数を掛ける演算子です．$\Delta(1/r)=0$ を用いるのは $r>0$ に限ります．全空間での分布微分では $-4\pi\delta_0$ が現れます． <a href="#note-ref7" aria-label="本文に戻る">↩</a></li>
+<li id="note8"><strong>三重積</strong>　たとえば $\epsilon_{ijk}p_i x_jp_k=\epsilon_{ijk}x_jp_ip_k-c\epsilon_{ijk}\delta_{ij}p_k$ です．第1項は $i,k$ の交換で，第2項は $i=j$ で消えます．演算子の三重積では順序を変えるたびにこの確認が必要です． <a href="#note-ref8" aria-label="本文に戻る">↩</a></li>
+<li id="note9"><strong>ベクトル演算子</strong>　$[L_i,V_j]=i\hbar\epsilon_{ijk}V_k$ は微小回転に対する変換則です．$[M_i,L_j]=-[L_j,M_i]$ では交換子と交代記号の符号がともに反転します． <a href="#note-ref9" aria-label="本文に戻る">↩</a></li>
+<li id="note10"><strong>零次同次性</strong>　$t>0$ に対して $n_j(t\boldsymbol x)=n_j(\boldsymbol x)$ です．$t=1$ で微分すると $x_k\partial_k n_j=0$ を得ます． <a href="#note-ref10" aria-label="本文に戻る">↩</a></li>
+<li id="note11"><strong>形式的保存則の範囲</strong>　$\mathcal D$ 上の交換子が零でも，自己共役作用素のスペクトル射影が互いに可換であることは一般には従いません．束縛固有関数は $\mathcal D$ に属さないので，固有空間への制限には別の確認が要ります．たとえば既知の正則な動径解に作用させ，原点の境界条件と無限遠での二乗可積分性を調べる方法があります． <a href="#note-ref11" aria-label="本文に戻る">↩</a></li>
+<li id="note12"><strong>エネルギーの符号</strong>　$E>0$ では $\sqrt{m/(2E)}$ 倍すると $[A_i,A_j]=-i\hbar\epsilon_{ijk}L_k$ となり，形式的な代数は $\mathfrak{so}(3,1)$ です．$E=0$ では規格化せず，互いに可換な $M_i$ と回転から $\mathfrak{iso}(3)$ が得られます． <a href="#note-ref12" aria-label="本文に戻る">↩</a></li>
+<li id="note13"><strong>表現の次元と多重度</strong>　角運動量の合成則から一つの $(j,j)$ 表現の次元は $\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$ です．交換関係だけでは各 $n$ の実現や同じ表現のコピー数は決まりません．通常の動径方程式では $n=n_r+\ell+1$，$n_r=0,1,\ldots$ で，各 $(n,\ell)$ の正則な束縛動径解は定数倍を除き一つです．これを合わせるとスピンを除く縮退度が $n^2$ と確定します． <a href="#note-ref13" aria-label="本文に戻る">↩</a></li>
+</ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">W. Pauli, <a href="https://doi.org/10.1007/BF01450175">Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik</a>, Zeitschrift für Physik <b>36</b> (1926), 336–363． <a href="#cintro">冒頭へ戻る</a> <a href="#c1" aria-label="本文に戻る">↩</a></li>
+<li id="r2">M. Bander and C. Itzykson, <a href="https://doi.org/10.1103/RevModPhys.38.330">Group Theory and the Hydrogen Atom (I)</a>, Reviews of Modern Physics <b>38</b> (1966), 330–345． <a href="#c2" aria-label="本文に戻る">↩</a></li>
+<li id="r3">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c3">↩</a></li>
+<li id="r4">V. Bargmann, <a href="https://doi.org/10.1007/BF01338811">Zur Theorie des Wasserstoffatoms. Bemerkungen zur gleichnamigen Arbeit von V. Fock</a>, Zeitschrift für Physik <b>99</b> (1936), 576–582． <a href="#c4">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-30">2026年12月30日</time></dt><dd>量子 Laplace–Runge–Lenz ベクトルに関する3編と Pauli の解法に関する1編を統合しました．四次元回転の生成子と既約表現から縮退度を導きました．演算子の定義域と積の順序を明記し，束縛状態のエネルギー準位と基底状態での検算を加えました．</dd><dt><time datetime="2016-04-14">2016年4月14日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
