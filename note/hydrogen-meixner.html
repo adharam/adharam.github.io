@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>水素原子とMeixner多項式 —— SU(1,1) の表現論から眺める直交関数系 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid #c7d5dd;padding:.55em;text-align:left}th{background:#edf4f8}.lab{background:white;color:#19384a;border:1px solid #c7d5dd;padding:14px;font:15px/1.9 system-ui;border-radius:8px}.lab button,.lab select{font:inherit;padding:3px 10px;color:#164566;background:#f4f8fb;border:1px solid #afc2cf;border-radius:5px;cursor:pointer}.lab button[aria-pressed=true]{background:#245a78;color:white}.lab svg{width:100%;display:block}.lab input{vertical-align:middle;width:44%}.readout{background:#edf4f8;padding:6px 12px;margin:10px 0;border-left:3px solid #245a78;font-variant-numeric:tabular-nums}details{margin:1em 0}summary{cursor:pointer;color:var(--accent)}.eq{overflow:auto}#refs li{overflow-wrap:anywhere} @media(max-width:600px){.scroll table{min-width:620px}.lab{padding:7px}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>水素原子とMeixner多項式</h1><div class="subtitle">—— $SU(1,1)$ の表現論から眺める直交関数系</div><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-30">2026年12月30日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>著者の動径方程式および因数分解に関する既稿をもとに，本文の執筆，計算の整理，数値実験のプログラムと図の作成，HTML化に生成AIを利用しました．</p>
+<p>水素原子の波動関数を求めると，Laguerre陪多項式が現れます．それでは，動径変数の尺度を変えた波動関数を，もとの尺度の関数で展開すると，その係数には何が現れるでしょうか．</p>
+<p>まず，最も簡単な $1s$ 状態で計算してみます．そのあとで，束縛状態から散乱状態へ移ると，展開係数を決める方程式がどのように変わるかを調べます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">序章</a><a href="#ch2">2　古典軌道と動径方程式</a><a href="#ch3">3　三つの生成子</a><a href="#ch4">4　尺度を変えた水素原子</a><a href="#ch5">5　一つの三項漸化式</a><a href="#ch6">6　多項式の満たす方程式</a><a href="#ch7">7　数値実験</a><a href="#ch8">8　物理的な直交性</a><a href="#appendix">付録A　五分類と直交性</a><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">序章　 三つの軌道と三つの直交多項式</a></li><li><a href="#ch2">古典軌道と動径方程式 ―― エネルギーの符号</a></li><li><a href="#ch3">三つの生成子 ―― 正離散系列の中の連続基底</a></li><li><a href="#ch4">尺度を変えた水素原子 ―― Meixner の重みの出現</a></li><li><a href="#ch5">一つの三項漸化式 ―― 二次式の根による分類</a></li><li><a href="#ch6">多項式の満たす方程式 ―― 実格子・半直線・実軸</a></li><li><a href="#ch7">数値実験 ―― 軌道とスペクトルの変化</a></li><li><a href="#ch8">物理的な直交性 ―― 固定した量を振り返る</a></li><li><a href="#appendix">付録A　Meixner の五分類と三つの直交多項式</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章　序章</span>三つの軌道と三つの直交多項式</h2>
+<p>古典力学で Kepler 問題を解くと，楕円，放物線，双曲線が現れます．量子力学では，これらに対応して，束縛状態，電離の閾値，散乱状態を考えます．この対応に，もう一行，直交多項式の名前を書き加えてみましょう．</p>
+<div class="scroll"><table><caption>表1　引力型 Coulomb 問題の三つの場合．演算子は正の定数倍とユニタリ変換を除いて示します．</caption><thead><tr><th>着眼点</th><th>負のエネルギー</th><th>零エネルギー</th><th>正のエネルギー</th></tr></thead><tbody>
+<tr><th>軌道と離心率</th><td>楕円　$e&lt;1$</td><td>放物線　$e=1$</td><td>双曲線　$e&gt;1$</td></tr>
+<tr><th>物理的な準位</th><td>離散，零に集積</td><td>連続域の下端</td><td>連続</td></tr>
+<tr><th>生成子の型</th><td>楕円型</td><td>放物型</td><td>双曲型</td></tr>
+<tr><th>代表元</th><td>$K_0$</td><td>$K_0+K_1$</td><td>$K_1$</td></tr>
+<tr><th>代表元のスペクトル</th><td>$k+\mathbb N_0$</td><td>$[0,\infty)$</td><td>$\mathbb R$</td></tr>
+<tr><th>展開係数の直交系</th><td>Meixner（第一種）</td><td>Laguerre</td><td>Meixner–Pollaczek（第二種）</td></tr>
+<tr><th>多項式の方程式</th><td>実格子の差分式</td><td>微分方程式</td><td>虚数方向の差分式</td></tr></tbody></table></div>
+<p>表の中央の列には，少々奇妙なところがあります．エネルギーは $0$ という一つの値に決まっているのに，演算子のスペクトルは半直線全体に広がっています．また，左の列でも，水素原子の準位間隔は次第に狭くなりますが，$K_0$ の固有値は等間隔です．何を固定して，何を固有値に選んだかを追うと，二つの疑問が一緒に解けます．</p>
+<h3>1.1　読み進め方</h3>
+<p>古典力学と量子力学の対応に関心のある方は，まず<a href="#ch2">第2章</a>の軌道方程式と動径方程式を見比べてください．<a href="#ch3">第3章</a>では，内積を一つ変える理由を説明します．<a href="#ch4">第4章</a>では，指数関数一つの積分から Meixner 多項式の重みが出てきます．</p>
+<p>直交多項式に関心のある方には，<a href="#ch5">第5章</a>の母関数の計算が本稿の中心です．二次式の二つの根が合流し，やがて複素共役になる様子を追います．<a href="#ch6">第6章</a>では，同じ多項式を変数の側からも調べます．先に<a href="#ch7">数値実験</a>で三つの場合を切り替え，図を見ながら式に戻っていただいても構いません．最後の<a href="#ch8">第8章</a>で，物理的な動径関数の直交性に戻ります．</p>
+<p>前稿「<a href="https://adharam.github.io/note/hydrogen-su11.html">非相対論的水素原子のスペクトル生成代数</a>」<a class="cite" id="c1-1" href="#r1">[1]</a> の記号を用います．正離散系列における直交多項式の扱いは Van der Jeugt と Jagannathan <a class="cite" id="c2-1" href="#r2">[2]</a> を，連続基底については Lindblad と Nagel <a class="cite" id="c3-1" href="#r3">[3]</a> を参照しました．</p>
+</section><section id="ch2"><h2><span>第2章</span>古典軌道と動径方程式 ―― エネルギーの符号</h2>
+<h3>2.1　焦点を原点に取る</h3>
+<p>換算質量を $\mu$，引力の強さを $\kappa>0$ と書き，ポテンシャルを $-\kappa/r$ とします．角運動量の大きさ $L$ が零でないとき，運動は一つの平面上に限られます<sup><a role="doc-noteref" id="note-ref1" href="#note1">注1</a></sup>．$u=1/r$ とおくと，$\dot r=-(L/\mu)du/d\theta$ ですから，</p>
+<div class="eq">\[E=\frac{L^2}{2\mu}\left[\left(\frac{du}{d\theta}\right)^2+u^2\right]-\kappa u.\]</div>
+<p>平方完成すると，$u$ は $\mu\kappa/L^2$ のまわりで角度に対して単振動します．近点を $\theta=0$ に選ぶと，</p>
+<div class="eq">\[r=\frac{p}{1+e\cos\theta},\qquad p=\frac{L^2}{\mu\kappa},\qquad e^2-1=\frac{2EL^2}{\mu\kappa^2}.\tag{1}\]</div>
+<p>$e$ が $1$ に近づくと，楕円の遠点 $p/(1-e)$ が無限遠に逃げていきます．$e>1$ では分母が零になる二つの方向ができ，その間の $r>0$ の枝を粒子がたどります<sup><a role="doc-noteref" id="note-ref2" href="#note2">注2</a></sup>．</p>
+<h3>2.2　同じ尺度で三つの場合を書く</h3>
+<p>波動関数を $\Psi=R_l(r)Y_l^m(\theta,\varphi)$ とし，$u_l=rR_l$ とおきます<sup><a role="doc-noteref" id="note-ref3" href="#note3">注3</a></sup>．</p>
+<div class="eq">\[\left[-\frac{d^2}{dr^2}+\frac{l(l+1)}{r^2}-\frac{2\mu\kappa}{\hbar^2r}\right]u_l=\frac{2\mu E}{\hbar^2}u_l.\]</div>
+<p>長さ $a>0$ を一つ用意し，$t=r/a$，$u_l(at)=\sqrt t\,f(t)$ とします．ここで $a$ はまだエネルギーによって決めません．</p>
+<div class="eq">\[\epsilon=\frac{2\mu Ea^2}{\hbar^2},\qquad g=\frac{\mu\kappa a}{\hbar^2},\qquad D=-\frac{d}{dt}t\frac{d}{dt}+\frac{(l+1/2)^2}{t}.\]</div>
+<p>実際，$(\sqrt t f)''=\sqrt t f''+f'/\sqrt t-f/(4t^{3/2})$ です．この最後の項と遠心力の項が合わさり，$l(l+1)+1/4=(l+1/2)^2$ になります．従って</p>
+<div class="eq">\[\boxed{(D-\epsilon t)f=2g f.}\tag{2}\]</div>
+<p>右辺には Coulomb 相互作用の強さが残りました．$E$ を固定すると，左辺の演算子がどの $g$ を許すか，という問題になります<sup><a role="doc-noteref" id="note-ref4" href="#note4">注4</a></sup>．</p>
+<h3>2.3　半径の平方根を変数にする方法</h3>
+<p>ここで，もう一つの計算をしておきます．$t=y^2$ とし，$Z(y)=y^{1/2}f(y^2)$ とおきます．これは $R_l(ay^2)$ を定数倍を除いて $y^{-3/2}Z(y)$ と書くことに相当します．$d/dt=(2y)^{-1}d/dy$ を二回使うと</p>
+<div class="eq">\[\left[-\frac{d^2}{dy^2}+\frac{4l(l+1)+3/4}{y^2}-4\epsilon y^2\right]Z=8gZ.\]</div>
+<p>負のエネルギーでは原点に逆二乗項をもつ調和振動子，正のエネルギーでは上下を逆にした振動子，零では逆二乗項だけが残ります<sup><a role="doc-noteref" id="note-ref5" href="#note5">注5</a></sup>．この表示でも，粒子を閉じ込める二次の項の符号が三つの場合を分けています．</p>
+<h3>2.4　無限遠の境界条件</h3>
+<p>$E&lt;0$ では無限遠で増大する解を捨て，原点でも正則となるエネルギーを選びます．$E>0$ では無限遠まで振動する解があり，波数は連続的に変わります<sup><a role="doc-noteref" id="note-ref6" href="#note6">注6</a></sup>．</p>
+<p>その中間の $E=0$ で，単に振動が止まると考えてよいでしょうか．式（2）に $z=\sqrt{8gt}$ を代入すると，</p>
+<div class="eq">\[z^2f_{zz}+zf_z+\{z^2-(2l+1)^2\}f=0.\]</div>
+<p>正則解は Bessel 関数 $J_{2l+1}(z)$ です．零点の間隔は $r$ とともに広がりますが，振動は続きます．$u_l$ の振幅は無限遠で $r^{1/4}$ 程度になり，束縛状態にはなりません<sup><a role="doc-noteref" id="note-ref7" href="#note7">注7</a></sup>．</p>
+</section><section id="ch3"><h2><span>第3章</span>三つの生成子 ―― 正離散系列の中の連続基底</h2>
+<h3>3.1　内積と交換関係</h3>
+<p>式（2）の $D$ は，部分積分ができる関数に対して $dt$ に関する対称な形をしています．実際，原点と無限遠で境界項を消すと，微分項の内積は $\int_0^\infty t\overline{f'}h'\,dt$ です．以下の基底はこの $L^2(dt)$ で正規直交化します<sup><a role="doc-noteref" id="note-ref8" href="#note8">注8</a></sup>．</p>
+<div class="eq">\[K_0=\tfrac12(D+t),\quad K_1=\tfrac12(D-t),\quad K_2=-i(t\partial_t+\tfrac12),\quad K_\pm=K_1\pm iK_2.\]</div>
+<p>$[D,t]=-2t\partial_t-1$ を使うと $[K_0,K_1]=iK_2$ です．同様にして</p>
+<div class="eq">\[[K_0,K_\pm]=\pm K_\pm,\qquad [K_+,K_-]=-2K_0,\qquad C=K_0^2-K_1^2-K_2^2=l(l+1).\]</div>
+<p>$k=l+1$ とおけば $C=k(k-1)$ です．$K_-e_0=0$ を満たす $e_0\propto t^{k-1/2}e^{-t}$ から出発して，$K_+$ を繰り返し作用させます．</p>
+<div class="eq">\[K_0e_j=(k+j)e_j,\qquad K_+e_j=\sqrt{(j+1)(j+2k)}\,e_{j+1}.\tag{3}\]</div>
+<p>$K_-$ はその随伴です．これが正離散系列 $D_k^+$ です<sup><a role="doc-noteref" id="note-ref9" href="#note9">注9</a></sup>．</p>
+<h3>3.2　共役変換で消える項</h3>
+<p>$U_s f(t)=\sqrt s f(st)$ とおくと，$s>0$ に対して $U_s$ はユニタリです．$U_s=\exp(i\log s\,K_2)$ であり，</p>
+<div class="eq">\[U_s^{-1}DU_s=sD,\qquad U_s^{-1}tU_s=t/s.\]</div>
+<p>従って $\epsilon\ne0$ なら $s=\sqrt{|\epsilon|}$ と取るだけで，式（2）の左辺は負のエネルギーで $2sK_0$，正のエネルギーで $2sK_1$ に移ります．零では $D=K_0+K_1$ がそのまま残ります．</p>
+<p>別の見方もあります．$D-\epsilon t=(1-\epsilon)K_0+(1+\epsilon)K_1$ ですから，係数の二乗の差は</p>
+<div class="eq">\[(1-\epsilon)^2-(1+\epsilon)^2=-4\epsilon.\tag{4}\]</div>
+<p>これは尺度変換をしても変わりません<sup><a role="doc-noteref" id="note-ref10" href="#note10">注10</a></sup>．式（1）の $1-e^2$ と式（4）の符号が一致します．古典軌道の型と生成子の型を結ぶのは，どちらの式にも一次で入るエネルギーです．</p>
+<h3>3.3　等間隔の固有値から不等間隔の準位へ</h3>
+<p>束縛状態では $g/s=k+m$，$m=0,1,\ldots$ です．$a$ を消すと</p>
+<div class="eq">\[\frac{\mu\kappa}{\hbar\sqrt{-2\mu E}}=k+m=n,\qquad E_n=-\frac{\mu\kappa^2}{2\hbar^2 n^2}.\tag{5}\]</div>
+<p>等間隔なのは $1/\sqrt{-E}$ に比例する量でした．一方，$K_1$ のスペクトルは実軸全体であり，$E>0$ ごとに $g/s>0$ の点を使います．$E=0$ では $D$ のスペクトル $[0,\infty)$ のうち $2g$ に対応する点を使います．この二つのスペクトルは第5章で重みとともに求めます．</p>
+<p>連続基底の個々の元は，波束を組み立てるための一般化固有ベクトルです<sup><a role="doc-noteref" id="note-ref11" href="#note11">注11</a></sup>．</p>
+</section><section id="ch4"><h2><span>第4章</span>尺度を変えた水素原子 ―― Meixner の重みの出現</h2>
+<h3>4.1　動径座標で書いた基底</h3>
+<p>以下 $\beta=2k=2l+2$ とします．式（3）の位相に合わせると</p>
+<div class="eq">\[e_j(t)=\sqrt{\frac{2j!}{\Gamma(j+\beta)}}(2t)^{(\beta-1)/2}e^{-t}L_j^{(\beta-1)}(2t).\tag{6}\]</div>
+<p>$x=2t$ と置換すると，積 $e_i e_j\,dt$ に含まれる重みは $x^{\beta-1}e^{-x}dx$ です．Laguerre 陪多項式の直交性から $\langle e_i,e_j\rangle=\delta_{ij}$ が従います<sup><a role="doc-noteref" id="note-ref12" href="#note12">注12</a></sup>．</p>
+<h3>4.2　まず $1s$ 状態を展開する</h3>
+<p>$l=0$ なら $e_0=2\sqrt t e^{-t}$ です．従って $U_se_0=2s\sqrt t e^{-st}$ で，もとの関数との重なりは</p>
+<div class="eq">\[\langle e_0,U_se_0\rangle=4s\int_0^\infty te^{-(1+s)t}dt=\frac{4s}{(1+s)^2}.\]</div>
+<p>例えば $s=1/3$ とすると，この重なりは $3/4$，二乗は $9/16$ です．残る $7/16$ は，どのように $j=1,2,\ldots$ に分配されるでしょうか．</p>
+<p>一般の $l$ に戻り，$h_j=(\beta)_j/j!$ とします．Laguerre の母関数に $x^{\beta-1}e^{-p x}$ を掛けて積分すると，</p>
+<div class="eq">\[\begin{aligned}\sum_{j\ge0}z^j\int_0^\infty x^{\beta-1}e^{-px}L_j^{(\beta-1)}(x)dx&=\frac{\Gamma(\beta)}{[p+(1-p)z]^\beta}.\end{aligned}\]</div>
+<p>$p=(1+s)/2$ を代入し，式（6）の定数を戻すと，</p>
+<div class="eq">\[\langle e_j,U_se_0\rangle=\sqrt{h_j}\left(\frac{2\sqrt s}{1+s}\right)^\beta\left(\frac{s-1}{s+1}\right)^j.\]</div>
+<p>従って $c=((1-s)/(1+s))^2$ とおけば，</p>
+<div class="eq">\[\boxed{|\langle e_j,U_se_0\rangle|^2=(1-c)^\beta h_j c^j.}\tag{7}\]</div>
+<p>これは負の二項分布，すなわち Meixner 多項式の直交重みです<sup><a role="doc-noteref" id="note-ref13" href="#note13">注13</a></sup>．先ほどの例では $c=1/4$ ですから，$j=1,2$ の分は順に $9/32,27/256$ です．</p>
+<h3>4.3　励起すると重みに多項式が掛かる</h3>
+<p>$0&lt;s&lt;1$ とし，$d=(1-s)/(1+s)=\sqrt c$ と書きます．$F_z=\sum_{j\ge0}\sqrt{h_j}e_j z^j$ を作ると，Laguerre の母関数から</p>
+<div class="eq">\[F_z(t)=e_0(t)(1-z)^{-\beta}\exp[-2tz/(1-z)].\]</div>
+<p>実変数 $z,w$ を原点の近くにとり，二つの $F$ の積を積分します．前節と同じ Gamma 積分で</p>
+<div class="eq">\[\langle F_z,U_sF_w\rangle=\frac{(1-c)^k}{[1+dz-dw-zw]^\beta}.\tag{8}\]</div>
+<p>分母の中を $(1+dz)-w(d+z)$ と書き，まず $w^m$ の係数を取ります．残った $(1+dz)^{-\beta-m}(1+z/d)^m$ を $z$ で展開すると</p>
+<div class="eq">\[\boxed{\langle e_j,U_se_m\rangle=(-1)^j(1-c)^k\sqrt{h_jh_m}\,c^{(j+m)/2}M_j(m;\beta,c)}\tag{9}\]</div>
+<p>となります．ここで</p>
+<div class="eq">\[M_j(m;\beta,c)=\sum_{q=0}^{\min(j,m)}\frac{(-j)_q(-m)_q}{(\beta)_q q!}(1-c^{-1})^q.\]</div>
+<p>$j$ と $m$ の交換で多項式は変わりません<sup><a role="doc-noteref" id="note-ref14" href="#note14">注14</a></sup>．$U_s$ がユニタリなので，異なる行の内積を取れば</p>
+<div class="eq">\[\sum_{m\ge0}(1-c)^\beta h_m c^m M_i(m)M_j(m)=\frac{\delta_{ij}}{h_jc^j}.\]</div>
+<p>これで一つの直交性を，動径変数の伸縮から証明できました．式（8）の導出では，すべての列に同じ $s$ を用いたことを覚えておいてください．</p>
+</section><section id="ch5"><h2><span>第5章</span>一つの三項漸化式 ―― 二次式の根による分類</h2>
+<h3>5.1　Jacobi 行列を作る</h3>
+<p>前章で行った積分を，散乱状態についても繰り返す必要があるでしょうか．式（3）に戻ると，三つの場合を同時に扱えます．$\epsilon>-1$ となるように尺度を選び，</p>
+<div class="eq">\[X_b=K_1+bK_0,\quad b=\frac{1-\epsilon}{1+\epsilon},\qquad \lambda=\frac{2g}{1+\epsilon}\]</div>
+<p>と書きます．式（2）は $X_b f=\lambda f$ です．以下，必要なら $a$ を小さくして $0\le b$ とします<sup><a role="doc-noteref" id="note-ref15" href="#note15">注15</a></sup>．</p>
+<p>$e_j$ 成分を $p_j(\lambda)$ とし，$p_{-1}=0,\ p_0=1$ に選ぶと，</p>
+<div class="eq">\[\boxed{\lambda p_j=a_jp_{j+1}+b(j+k)p_j+a_{j-1}p_{j-1},\qquad a_j=\tfrac12\sqrt{(j+1)(j+\beta)}.}\tag{10}\]</div>
+<p>例えば $p_1=2(\lambda-bk)/\sqrt\beta$ です．次数 $j$ の増加は行列の一つ隣へ進むことに対応します．対角成分を変えるだけで，どのように離散と連続が入れ替わるのでしょうか．</p>
+<p>Masson と Repka <a class="cite" id="c4-1" href="#r4">[4]</a> は両側に延びる $\ell^2(\mathbb Z)$ の Jacobi 行列を研究しました．ここでは最低ウェイトがあり，$a_{-1}=0$ で左側が切れます．従って $\ell^2(\mathbb N_0)$ の問題であり，左端の値一つから全成分が決まります<sup><a role="doc-noteref" id="note-ref16" href="#note16">注16</a></sup>．</p>
+<h3>5.2　母関数に現れる二次式</h3>
+<p>$Q_j=\sqrt{h_j}p_j$ とおきます．式（10）の平方根が外れ，</p>
+<div class="eq">\[2\lambda Q_j=(j+1)Q_{j+1}+2b(j+k)Q_j+(j+\beta-1)Q_{j-1}.\]</div>
+<p>$z^j$ を掛けて和を取ると，$G(z)=\sum Q_jz^j$ は</p>
+<div class="eq">\[(1+2bz+z^2)G'=(2\lambda-\beta b-\beta z)G,\qquad G(0)=1.\tag{11}\]</div>
+<p>ここで $B(z)=1+2bz+z^2$ とおくと，</p>
+<div class="eq">\[G(z)=B(z)^{-k}\exp\left(2\lambda\int_0^z\frac{du}{B(u)}\right).\tag{12}\]</div>
+<p>この形は Meixner が1934年に考えた母関数 $A(z)\exp[xH(z)]$ の具体例です <a class="cite" id="c6-1" href="#r6">[6]</a> <a class="cite" id="c7-1" href="#r7">[7]</a>（<a href="#appendix">付録A</a>参照）<sup><a role="doc-noteref" id="note-ref17" href="#note17">注17</a></sup>．</p>
+<div class="eq">\[b^2-1=\frac{-4\epsilon}{(1+\epsilon)^2}.\tag{13}\]</div>
+<p>式（4）の不変量が，今度は母関数の二次式の判別式に戻ってきました．以下では $e_0$ に関するスペクトル測度を常に全質量1に取ります<sup><a role="doc-noteref" id="note-ref18" href="#note18">注18</a></sup>．</p>
+<h3>5.3　相異なる実根 ―― Meixner 多項式</h3>
+<p>$b>1$ とし，$\omega=\sqrt{b^2-1}$，$d=b-\omega$ とおくと $0&lt;d&lt;1$，$B=(1+dz)(1+z/d)$ です．$s=\sqrt{-\epsilon}$ を使えば $d=(1-s)/(1+s)$ となり，第4章の $d$ に一致します．$X_b$ は $\omega K_0$ とユニタリ同値ですから $\lambda=\omega(m+k)$ です．式（12）を部分分数で積分すると，</p>
+<div class="eq">\[G=(1+dz)^{-\beta-m}(1+z/d)^m.\]</div>
+<p>式（8）から取り出した母関数と一致しました．従って $c=d^2$ として</p>
+<div class="eq">\[p_j=(-1)^j\sqrt{h_j c^j}\,M_j(m;\beta,c),\quad \nu_m=(1-c)^\beta h_m c^m.\]</div>
+<p>整数 $m$ が離散固有値を数えます．$j$ は固定した基底での展開の次数です．</p>
+<h3>5.4　重根 ―― Laguerre 多項式</h3>
+<p>$b=1$ で $B=(1+z)^2$ となります．二つの対数の差だった積分が $z/(1+z)$ に変わります．</p>
+<div class="eq">\[G=(1+z)^{-\beta}\exp\frac{2\lambda z}{1+z},\qquad p_j=\frac{(-1)^j}{\sqrt{h_j}}L_j^{(\beta-1)}(x),\quad x=2\lambda.\]</div>
+<div class="eq">\[d\nu=\frac{x^{\beta-1}e^{-x}}{\Gamma(\beta)}dx,\qquad x>0.\]</div>
+<p>ここでの $x$ は動径 $2t$ ではありません．式（2）の $E=0$ なら $\lambda=2g$ なので $x=4g$ です．動径座標では Bessel 関数だった解の展開係数が，Laguerre 多項式になっています<sup><a role="doc-noteref" id="note-ref19" href="#note19">注19</a></sup>．</p>
+<h3>5.5　複素共役根 ―― Meixner–Pollaczek 多項式</h3>
+<p>$0\le b&lt;1$ では $\cos\phi=-b$，$0&lt;\phi&lt;\pi$ とおきます．$x=\lambda/\sin\phi$ とすれば式（12）は</p>
+<div class="eq">\[G=(1-e^{i\phi}z)^{-k+ix}(1-e^{-i\phi}z)^{-k-ix}.\]</div>
+<p>これが $P_j^{(k)}(x;\phi)$ の母関数です．従って</p>
+<div class="eq">\[p_j=\frac{P_j^{(k)}(x;\phi)}{\sqrt{h_j}},\qquad d\nu=\frac{(2\sin\phi)^{2k}}{2\pi\Gamma(2k)}e^{(2\phi-\pi)x}|\Gamma(k+ix)|^2dx,\quad x\in\mathbb R.\]</div>
+<p>例えば $b=0$ なら $\phi=\pi/2$ で，重みは左右対称です．さらに $l=0$ では $k=1$ ですから，密度は $2x/\sinh(\pi x)$ になります<sup><a role="doc-noteref" id="note-ref20" href="#note20">注20</a></sup>．</p>
+<p>この連続系は Meixner の第二種とも呼ばれます <a class="cite" id="c7-2" href="#r7">[7]</a> <a class="cite" id="c8-1" href="#r8">[8]</a>．Inoue と Wakayama <a class="cite" id="c9-1" href="#r9">[9]</a> は，単位円板上の正則離散系列から分数 Hankel 変換を構成し，右半平面上の平行移動を通して角度 $\phi$ に幾何学的な解釈を与えました<sup><a role="doc-noteref" id="note-ref21" href="#note21">注21</a></sup>．</p>
+</section><section id="ch6"><h2><span>第6章</span>多項式の満たす方程式 ―― 実格子・半直線・実軸</h2>
+<h3>6.1　次数を動かすか，変数を動かすか</h3>
+<p>式（10）は，変数 $\lambda$ を動かさずに，添字 $j$ を一つずつ増減する式でした．今度は次数 $j$ を固定します．多項式の変数を $x$ と書き直し，三つの固有方程式を並べてみましょう．</p>
+<strong>楕円型．</strong> $y(x)=M_j(x;\beta,c)$ では
+<div class="eq">\[c(x+\beta)[y(x+1)-y(x)]+x[y(x-1)-y(x)]=-(1-c)j y(x).\tag{14}\]</div>
+<p>$x=0$ で後退項が消えるため，負の整数の値は要りません．重みを $w_x=\nu_x$ とすれば $w_x c(x+\beta)=w_{x+1}(x+1)$ です．従って隣り合う二点の間を行き来する項の重みが一致します<sup><a role="doc-noteref" id="note-ref22" href="#note22">注22</a></sup>．</p>
+<strong>放物型．</strong> $y(x)=L_j^{(\beta-1)}(x)$ では
+<div class="eq">\[x y''+(\beta-x)y'=-j y.\tag{15}\]</div>
+<p>$w=x^{\beta-1}e^{-x}$ とすれば左辺は $(xwy')'/w$ です．実際，式（14）で $\delta=1-c$，$x=\delta m$ として，格子 $m$ の一歩を $x$ の幅 $\delta$ に読み替えましょう．</p>
+<div class="eq">\[c(m+\beta)-m\longrightarrow \beta-x,\qquad \frac{\delta}{2}\{c(m+\beta)+m\}\longrightarrow x.\]</div>
+<p>前進・後退の Taylor 展開を式（14）に入れて $\delta$ で割ると，式（15）が出ます．格子間隔が消える極限で，差分方程式そのものが微分方程式に移ります．</p>
+<strong>双曲型．</strong> $y(x)=P_j^{(k)}(x;\phi)$ では
+<div class="eq">\[\begin{aligned}&e^{i\phi}(k-ix)[y(x+i)-y(x)]\\ &\quad-e^{-i\phi}(k+ix)[y(x-i)-y(x)]=2ij\sin\phi\,y(x).\end{aligned}\tag{16}\]</div>
+<p>直交積分を取る場所は実軸であるのに，差分は虚数方向です．試しに $y=2x\sin\phi+2k\cos\phi$ を代入すると，左辺は $4i\sin\phi(x\sin\phi+k\cos\phi)$ となり，$j=1$ の式を満たします<sup><a role="doc-noteref" id="note-ref23" href="#note23">注23</a></sup>．</p>
+<h3>6.2　三つの重みを一度に調べる</h3>
+<p>直交測度に関するモーメント母関数 $F(v)=\int e^{v\lambda}d\nu$ を原点近くで計算します．第5章の三つの重みから次の表が得られます．</p>
+<div class="scroll"><table><tr><th>条件</th><th>$F(v)^{-1/(2k)}$</th><th>計算方法</th></tr><tr><td>$b>1$</td><td>$\cosh(\omega v/2)-(b/\omega)\sinh(\omega v/2)$</td><td>負の二項級数</td></tr><tr><td>$b=1$</td><td>$1-v/2$</td><td>Gamma 積分</td></tr><tr><td>$b&lt;1$</td><td>$\cos(\sigma v/2)-(b/\sigma)\sin(\sigma v/2)$</td><td>$\sigma=\sqrt{1-b^2}$，Beta 積分</td></tr></table></div>
+<p>例えば最後の行では，$\sigma=\sin\phi$ なので $F(v)=[\sin\phi/\sin(\phi+\sigma v/2)]^{2k}$ です<sup><a role="doc-noteref" id="note-ref24" href="#note24">注24</a></sup>．$b=0$ なら $F(v)=\sec^{2k}(v/2)$ です．このように三角関数の展開係数と直交測度のモーメントが結び付きます．第二種をモーメントや連分数から眺める議論は Holtz <a class="cite" id="c8-2" href="#r8">[8]</a> に詳しくあります．</p>
+<p>ここまでの規格化を確かめるには，式（12）の $I(z)=\int_0^z du/B(u)$ を使って，</p>
+<div class="eq">\[\int G(z)G(w)d\nu=[B(z)B(w)]^{-k}F(2I(z)+2I(w))=(1-zw)^{-\beta}\]</div>
+<p>と計算します<sup><a role="doc-noteref" id="note-ref25" href="#note25">注25</a></sup>．両辺の $z^iw^j$ の係数を比較すると，三系列すべてに対して $\int p_i p_j\,d\nu=\delta_{ij}$ となります．</p>
+<h3>6.3　閾値に向かう二つの極限</h3>
+<p>$b$ を $1$ に近づけると，左の列からは $\omega\to0$，右の列からは $\sigma\to0$ です．表の双曲線関数と三角関数は，どちらも同じ一次式 $1-v/2$ に移ります．従って $\lambda$ を共通の横軸としたとき，両側の確率測度は同じ Gamma 分布へ弱収束します<sup><a role="doc-noteref" id="note-ref26" href="#note26">注26</a></sup>．</p>
+<p>ここには一つ注意があります．双曲型から近づくと $\phi\to\pi$ ですが，固定するのは $x$ ではなく $\lambda=x\sin\phi$ です．座標を伸縮しながら見てはじめて，実軸上の測度のうち負の側が消えていきます．</p>
+</section><section id="ch7"><h2><span>第7章</span>数値実験 ―― 軌道とスペクトルの変化</h2>
+<h3>7.1　円錐曲線と Jacobi 行列</h3>
+<p>最初に「楕円」「放物線」「双曲線」の順に選んでください．上段は古典軌道と物理的な準位，下段は式（10）の行列から求めた累積分布です．同じエネルギーの符号が，図のどこに現れるかを調べましょう．</p>
+<div class="lab" id="lab">
+<div><button data-v="-50">楕円</button> <button data-v="0">放物線</button> <button data-v="100">双曲線</button>　<label>行列の次数 <select id="dim"><option>12</option><option selected>36</option><option>96</option></select></label></div>
+<label>ε　<input type="range" min="-65" max="100" id="eps" value="-50"> <output id="energy"></output></label>
+<div class="readout" id="state" aria-live="polite"></div>
+<svg id="orbit" viewBox="0 0 600 230" role="img" aria-label="焦点を固定した古典軌道と量子準位"></svg>
+<svg id="cdf" viewBox="0 0 600 240" role="img" aria-label="有限Jacobi行列の累積スペクトル測度と理論値"></svg>
+<div id="check"></div>
+<details><summary>図の操作説明，意味の解説</summary>
+<p>三つのボタンで代表例に移り，スライダーで閾値の前後を動かします．古典軌道は $g=1,\ L=\hbar$ とした例で $e=\sqrt{1+\epsilon}$ です．橙の点が力の中心です．遠点が画面外に出ても，$e&lt;1$ なら軌道は閉じます．</p>
+<p>右図では $a=\hbar^2/(\mu\kappa)$ とし，青線が $\epsilon_n=-1/n^2$，水色が連続域です．橙の矢印は試しに与えたエネルギーです．負の値を自由に動かしても，青線と一致するときだけ束縛状態があります．下図は $l=0$ の例であり，上図の古典角運動量を量子数と同一視していません．</p>
+<p>下図は横軸が $\lambda$，縦軸が $\nu((-\infty,\lambda])$ です．青は有限行列の各固有値に，正規化固有ベクトルの第0成分の絶対値の二乗を置いたものです．橙の破線は第5章の重みの累積値です．離散の場合は和，連続の場合は積分です．</p>
+<p>行列の次数を12から96へ増やします．楕円型では大きな段差が同じ場所に残ります．放物型と双曲型では段が細かくなります．双曲型の負の側に注目してください．$b=0$ では全質量の半分があります．</p>
+<p>計算法　対角を $b(j+1)$，副対角を $\sqrt{(j+1)(j+2)}/2$ とし，三重対角行列の消去で負になるピボットの個数から各固有値を二分法で求めます．重みは理論上 $1/\sum_{j=0}^{N-1}p_j(\lambda)^2$ です．計算では高次の漸化式での誤差の増幅を避けるため，固有値を $10^{-9}$ ずらした逆反復を3回行い，固有ベクトルを求めています．連続密度は表示域の外も含め，刻み幅0.002以下の中点則で積分します．</p></details></div>
+
+<h3>7.2　尺度変換をほどく</h3>
+<p>式（9）の係数で $U_se_m$ を再構成します．まず $m=0$ のまま項数を減らしてみましょう．次に $m$ を増やすと，節の位置を再現するのに必要な項数も変化します．</p>
+<div class="lab"><label>励起数 m <select id="exc"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>　<button id="reset">最初の例</button><br>
+<label>尺度 s　<input id="scale" type="range" min="15" max="95" value="35"> <output id="sv"></output></label><br>
+<label>項数 N　<input id="terms" type="range" min="1" max="64" value="6"> <output id="nv"></output></label>
+<div class="readout" id="err" aria-live="polite"></div>
+<svg id="wave" viewBox="0 0 600 255" role="img" aria-label="伸縮した基底関数と有限和による再構成"></svg>
+<details><summary>図の操作説明，意味の解説</summary><p>橙の破線が $\sqrt s\,e_m(st)$，青線が $\sum_{j=0}^{N-1}\langle e_j,U_se_m\rangle e_j(t)$ です．$l=0$ に固定しています．横軸の表示範囲は尺度と節の数に応じて変わります．</p><p>誤差は図の範囲によらず，半直線全体の $L^2(dt)$ ノルムです．直交性から二乗誤差は $1-\sum_{j&lt;N}|\langle e_j,U_se_m\rangle|^2$ です．丸め誤差の影響が大きい場合は上限の目安を表示します．</p></details></div>
+<script>
+(function(){
+const el=id=>document.getElementById(id),blue='#215e83',orange='#be501d',ink='#243f51',grid='#d8e4ec';
+const line=(x,y,u,v,c=grid,w=1)=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+label=(x,y,t,c=ink,align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+align+'" font-family="system-ui" font-size="16">'+t+'</text>',
+path=(a,c,d=false)=>'<path d="M'+a.join(' L')+'" stroke="'+c+'" fill="none" stroke-width="2.5" '+(d?'stroke-dasharray="6 4"':'')+'/>';
+function measure(b,n){
+let out=[];
+for(let j=0;j<n;j++){
+ let lo=-2*n,hi=(b+2)*n;
+ for(let q=0;q<60;q++){
+ let x=(lo+hi)/2,p=1,count=0;
+ for(let i=0;i<n;i++){
+ p=b*(i+1)-x-i*(i+1)/(4*p);
+ if(Math.abs(p)<1e-28)p=-1e-28;
+ if(p<0)count++;
+ }
+ if(count>j)hi=x;else lo=x;
+ }
+ let x=(lo+hi)/2,v=Array.from({length:n},(_,i)=>Math.sin(1.31*(i+1)+j)),diag=[],l=[];
+ for(let i=0;i<n;i++){
+ let a=Math.sqrt(i*(i+1))/2;
+ l[i]=i?a/diag[i-1]:0;
+ diag[i]=b*(i+1)-x-1e-9-a*l[i];
+ if(Math.abs(diag[i])<1e-18)diag[i]=1e-18
+ }
+ for(let step=0;step<3;step++){
+ for(let i=1;i<n;i++)v[i]-=l[i]*v[i-1];
+ for(let i=n-1;i>=0;i--)v[i]=v[i]/diag[i]-(i+1<n?l[i+1]*v[i+1]:0);
+ let norm=Math.hypot(...v);v=v.map(y=>y/norm)
+ }
+ out.push([x,v[0]*v[0]]);
+}
+return out
+}
+function draw(){
+const eps=+el('eps').value/100,b=(1-eps)/(1+eps),e=Math.sqrt(1+eps),n=+el('dim').value;
+document.querySelectorAll('[data-v]').forEach(t=>t.setAttribute('aria-pressed',Math.sign(+t.dataset.v)===Math.sign(eps)));
+el('energy').textContent=eps.toFixed(2)+'　e = '+e.toFixed(3);
+el('state').textContent=(eps<0?'楕円軌道　｜　離散準位　｜　楕円型 K₀　｜　Meixner・実差分':eps>0?'双曲線軌道　｜　連続域　｜　双曲型 K₁　｜　Meixner–Pollaczek・虚差分':'放物線軌道　｜　電離閾値　｜　放物型 K₀ + K₁　｜　Laguerre・微分')+'　　b = '+b.toFixed(3);
+let a=[],Y=x=>119-85*x;
+for(let j=-1000;j<=1000;j++){
+ let t=j*Math.PI/1000,r=33/(1+e*Math.cos(t));
+ if(r>0&&r<2000)a.push([220+r*Math.cos(t),123-r*Math.sin(t)])
+}
+let g='<defs><clipPath id="cut"><rect x="5" y="30" width="310" height="192"/></clipPath></defs>'+label(150,21,'古典軌道　r = p / (1 + e cos θ)')+line(6,123,314,123)+line(220,30,220,220)+'<g clip-path="url(#cut)">'+path(a,blue)+'</g><circle cx="220" cy="123" r="4" fill="'+orange+'"/>'+label(460,21,'物理的な準位　ε')+'<rect x="387" y="34" width="121" height="85" fill="#d9eef6"/>'+label(447,74,'連続域');
+for(let i=1;i<=30;i++){let y=Y(-1/i/i);g+=line(387,y,508,y,blue,1.6);if(i<=2)g+=label(382,y+5,'n='+i,ink,'end')}
+g+=label(379,124,'0',ink,'end')+label(513,Y(eps)+5,'◀ '+eps.toFixed(2),orange,'start');
+el('orbit').innerHTML=g;
+let data=measure(b,n),max=Math.max(4,Math.ceil(b+3)),X=x=>48+524*(x+2)/(max+2),V=v=>202-160*v;
+g=label(145,21,'━ 有限行列',blue)+label(402,21,'┄ 理論値（累積分布）',orange);
+for(let x=-2;x<=max;x++)g+=line(X(x),42,X(x),202,x===0?ink:grid)+label(X(x),224,x);
+for(let v of [0,.5,1])g+=line(48,V(v),572,V(v))+label(39,V(v)+5,v,ink,'end');
+function stairs(arr,c,d){
+ let y=0,pts=[];
+ for(let [x,w] of arr){
+ if(x>max)break;
+ if(x>=-2){if(!pts.length)pts.push([48,V(y)]);pts.push([X(x),V(y)],[X(x),V(y+w)])}y+=w
+ }
+ if(!pts.length)pts.push([48,V(y)]);
+ pts.push([572,V(y)]);return path(pts,c,d)
+}
+g+=stairs(data,blue,false);
+if(b>1){
+ let o=Math.sqrt(b*b-1),c=(b-o)**2,arr=[];
+ for(let m=0;o*(m+1)<=max;m++)arr.push([o*(m+1),(1-c)**2*(m+1)*c**m]);
+ g+=stairs(arr,orange,true)
+}else{
+ let sig=Math.sqrt(1-b*b),phi=Math.acos(-b),pts=[],v=0;
+ function density(t){
+ if(b===1)return t>0?4*t*Math.exp(-2*t):0;
+ let x=t/sig,u=Math.abs(x);
+ return 4*sig*u*Math.exp(-2*(x<0?phi:Math.PI-phi)*u)/(-Math.expm1(-2*Math.PI*u))
+ }
+ for(let i=-6000;i<=max*500;i++){
+ let x=i/500;v+=density(x-.001)/500;
+ if(i>=-1000&&i%5===0)pts.push([X(x),V(v)])
+ }
+ g+=path(pts,orange,true)
+}
+el('cdf').innerHTML=g+label(587,222,'λ');
+let mass=data.reduce((r,z)=>r+z[1],0),mean=data.reduce((r,z)=>r+z[0]*z[1],0);
+el('check').textContent='全重み '+mass.toFixed(8)+'　平均 λ = '+mean.toFixed(6)+'（理論値 b = '+b.toFixed(6)+'）';
+}
+function basis(j,t){
+let h=0,p=1;
+for(let i=1;i<=j;i++){let v=(2*i-2*t)*p/i-h;h=p;p=v}
+return 2*Math.sqrt(t/(j+1))*Math.exp(-t)*p
+}
+function coeff(j,m,s){
+let d=(1-s)/(1+s),c=d*d,p=1,u=1;
+for(let q=1;q<=Math.min(j,m);q++){u*=(j-q+1)*(m-q+1)*(1-1/c)/(q*(q+1));p+=u}
+return (-d)**j*d**m*(1-c)*Math.sqrt((j+1)*(m+1))*p
+}
+function wave(){
+let m=+el('exc').value,s=+el('scale').value/100,n=+el('terms').value,co=Array.from({length:n},(_,j)=>coeff(j,m,s)),err=Math.sqrt(Math.max(0,1-co.reduce((v,x)=>v+x*x,0)));
+el('sv').textContent=s.toFixed(2);el('nv').textContent=n;el('err').textContent='c = '+((1-s)**2/(1+s)**2).toFixed(4)+'　再構成誤差 '+(err<1e-6?'＜ 10⁻⁶':err.toPrecision(4));
+let end=Math.ceil((5+2*m)/s),a=[],b=[],peak=0;
+for(let i=0;i<=700;i++){
+let t=end*(i/700)**2,x=Math.sqrt(s)*basis(m,s*t),y=co.reduce((v,c,j)=>v+c*basis(j,t),0);
+a.push([t,x]);b.push([t,y]);peak=Math.max(peak,Math.abs(x),Math.abs(y))
+}
+let X=t=>65+500*t/end,Y=y=>131-83*y/peak,g=label(148,21,'━ 有限和',blue)+label(404,21,'┄ 伸縮した関数',orange);
+for(let i=0;i<=4;i++)g+=line(X(end*i/4),41,X(end*i/4),219)+label(X(end*i/4),242,end*i/4);
+for(let y of [-peak,0,peak])g+=line(65,Y(y),565,Y(y),y===0?ink:grid)+label(59,Y(y)+5,y.toFixed(2),ink,'end');
+const pts=a=>a.map(([x,y])=>[X(x),Y(y)]);
+el('wave').innerHTML=g+path(pts(b),blue)+path(pts(a),orange,true)+label(587,242,'t')
+}
+document.querySelectorAll('[data-v]').forEach(t=>t.onclick=()=>{el('eps').value=t.dataset.v;draw()});
+el('eps').oninput=el('dim').onchange=draw;
+el('scale').oninput=el('terms').oninput=el('exc').onchange=wave;
+el('reset').onclick=()=>{el('scale').value=35;el('terms').value=6;el('exc').value=0;wave()};
+draw();wave()
+})();
+</script>
+
+</section><section id="ch8"><h2><span>第8章</span>物理的な直交性 ―― 固定した量を振り返る</h2>
+<h3>8.1　同じ核電荷をもつ二つの束縛状態</h3>
+<p>第4章のユニタリ行列で，水素原子の異なる準位の直交性まで証明できたでしょうか．同じ原子で $m$ を変えると，式（5）から $s_m=g/(k+m)$ が変わります．式（9）で列ごとに別々の $s_m$ を用いれば，もはや一つのユニタリ行列の列ではありません．</p>
+<p>$f_m=U_{s_m}e_m$ とおき，二本の式 $(D+s_m^2 t)f_m=2g f_m$ を書きます．一方に他方を掛け，積分して差を取ると，</p>
+<div class="eq">\[(s_m^2-s_n^2)\int_0^\infty t\overline{f_n(t)}f_m(t)\,dt=0.\]</div>
+<p>物理的な内積の $t$ が戻りました．例えば $l=0,\ g=1$ で，定数倍を除けば $f_0=\sqrt t e^{-t}$，$f_1=\sqrt t(2-t)e^{-t/2}$ です．</p>
+<div class="eq">\[\int_0^\infty t(2-t)e^{-3t/2}dt=\frac8{27},\qquad \int_0^\infty t^2(2-t)e^{-3t/2}dt=0.\]</div>
+<p>同じ二つの関数で，重みを一つ掛けるだけで結果が変わります．</p>
+<p>式（9）の係数列を $v_m$ とすると，この直交性は $v_n^*(K_0-K_1)v_m=0$ とも書けます．この式は三重対角の計量を含みます．Dunkl <a class="cite" id="c10-1" href="#r10">[10]</a> は物理的な重みに合わせた Laguerre 基底を使い，次数に応じて引数の尺度が変わる直交性を Meixner 多項式の側にも引き出しました<sup><a role="doc-noteref" id="note-ref27" href="#note27">注27</a></sup>．</p>
+<h3>8.2　二通りの昇降演算子</h3>
+<p>因数分解解法との違いも見ておきましょう．長さを $\hbar^2/(\mu\kappa)$，エネルギーを $\mu\kappa^2/\hbar^2$ で測り，無次元半径を $\rho$ とします．</p>
+<div class="eq">\[H_l=-\tfrac12\partial_\rho^2+\frac{l(l+1)}{2\rho^2}-\frac1\rho,\quad A_l=\frac1{\sqrt2}\left(\partial_\rho-\frac{l+1}{\rho}+\frac1{l+1}\right).\]</div>
+<p>積の順を変えると</p>
+<div class="eq">\[A_l^\dagger A_l=H_l+\frac1{2(l+1)^2},\qquad A_l A_l^\dagger=H_{l+1}+\frac1{2(l+1)^2}.\]</div>
+<p>従って $A_l H_l=H_{l+1}A_l$ です<sup><a role="doc-noteref" id="note-ref28" href="#note28">注28</a></sup>．例えば $2s$ の動径関数は $A_0$ によって $2p$ の動径関数に移ります．主量子数は同じです．一方，式（3）の $K_+$ は $l$ を固定して $e_0$ から $e_1$ を作ります．$1s$ から物理的な $2s$ へ進むには，その後さらに尺度を変えます．</p>
+<h3>8.3　もう一つの入口</h3>
+<p>Heisenberg 代数でも Meixner–Pollaczek 多項式が現れます．Koornwinder <a class="cite" id="c11-1" href="#r11">[11]</a> は対称化された演算子積に関する恒等式を，Laguerre 多項式との関係を使って考察しました．この接点を，伸縮の生成子から眺めてみます．</p>
+<p>半直線上で形式的に $p=-i\partial_t$ と書けば $(tp+pt)/2=K_2$ です<sup><a role="doc-noteref" id="note-ref29" href="#note29">注29</a></sup>．$t=e^u$ として $h(u)=e^{u/2}f(e^u)$ と写すと，$K_2$ は $-i\partial_u$ になります．従って普通の Fourier 変換で対角化できます．もとの変数では</p>
+<div class="eq">\[\widehat f(x)=\frac1{\sqrt{2\pi}}\int_0^\infty t^{-1/2-ix}f(t)\,dt\]</div>
+<p>という Mellin 変換です．式（6）の $j=0$ を入れると $\widehat e_0(x)=2^k\Gamma(k-ix)/\sqrt{2\pi\Gamma(2k)}$ です．その絶対値の二乗は，第5章で $\phi=\pi/2$ とした重みに一致します．$K_0$ による回転で $K_1$ と $K_2$ が移り合い，$e_0$ が位相倍されるだけなので，これは当然の一致でもあります．</p>
+<p>もう一歩進めます．第4章の $F_z$ を Mellin 変換し，$\widehat e_0(x)$ で割ると</p>
+<div class="eq">\[\frac{\widehat F_z(x)}{\widehat e_0(x)}=(1-z)^{-k-ix}(1+z)^{-k+ix}.\]</div>
+<p>第5章の母関数で $\phi=\pi/2$，母変数を $iz$ とした式です．そこで $z^j$ の係数を比較すると，</p>
+<div class="eq">\[\widehat e_j(x)=\widehat e_0(x)\,\frac{i^j}{\sqrt{h_j}}P_j^{(k)}(x;\pi/2).\]</div>
+<p>最初に $1s$ 状態から始めたときと同じように，最低状態の変換を一度計算すると，その後の励起は多項式を掛ける操作として書けました．</p>
+<p>この式を，Coffey <a class="cite" id="c12-1" href="#r12">[12]</a> の命題1と見比べてみましょう．Coffey は Laguerre 関数 $u^{\alpha/2}e^{-u/2}L_j^{(\alpha)}(u)$ の Mellin 変換から $2^{s+\alpha/2}\Gamma(s+\alpha/2)$ をくくり出し，残る多項式を超幾何関数で表しています．ここで $s$ は Mellin 変数です．この多項式を $\mathcal P_j^\alpha(s)$ と書き，$u=2t$，$\alpha=2k-1$，$s=1/2-ix$ と取ると，<a href="#app-p">付録A.3.3の定義</a>から</p>
+<div class="eq">\[\mathcal P_j^{2k-1}\!\left(\tfrac12-ix\right)=h_j\,{}_2F_1(-j,k-ix;2k;2)=i^jP_j^{(k)}(x;\pi/2)\]</div>
+<p>となります．この対応を使うと，Coffey が取り上げた零点の位置にも，直交性から説明がつきます．実軸上の正の重みに関して直交する $P_j^{(k)}(x;\pi/2)$ の $j$ 個の零点はすべて実数で，互いに異なります．従って，Mellin 変数に戻ると，多項式因子の零点はすべて直線 $\operatorname{Re}s=1/2$ 上にあり，いずれも単純零点です．</p>
+<aside>動径座標で Laguerre 関数を一つ選び，その尺度を変えて離散基底で読むと Meixner 多項式が現れます．同じ関数を対数座標に移し，伸縮の振動数で読むと Meixner–Pollaczek 多項式が現れます．その間をつなぐ放物型では，Laguerre 多項式が今度は結合定数の関数として現れました．</aside>
+</section><section id="appendix"><h2><span>付録A</span>Meixner の五分類と三つの直交多項式</h2>
+<p>第5章では，水素原子の動径方程式から三種類の直交多項式を得ました．ここでは逆に，直交多項式の側から出発して，五つの系列のうち，なぜこの三つがひとまとまりになるのかを考えます．</p>
+<h3>A.1　Meixner が分類したもの</h3>
+<p>1934年，Josef Meixner<sup><a role="doc-noteref" id="note-ref30" href="#note30">注30</a></sup>は，次の形の母関数をもつ直交多項式列を調べました <a class="cite" id="c6-2" href="#r6">[6]</a>．</p>
+<div class="eq">\[\mathcal G(x,z)=\sum_{j=0}^\infty R_j(x)\frac{z^j}{j!}=A(z)\exp\{xH(z)\},\qquad A(0)=1,\quad H(0)=0,\quad H'(0)=1.\tag{A.1}\]</div>
+<p>この規格化では $R_j(x)$ の最高次の項は $x^j$ です．$x$ を変えると，母関数のうち指数関数の部分だけが変わります．この条件を満たす多項式列を，今日では Sheffer 列と呼びます．</p>
+<p>さらに，正の測度に関して任意の次数まで直交し，各次数の二乗ノルムが正であることを要求します．変数の平行移動・伸縮と規格化の違いを除くと，次の五系列が残ります <a class="cite" id="c7-4" href="#r7">[7]</a>．例えば Legendre 多項式も直交多項式ですが，この五分類の対象には含まれません．</p>
+<div class="scroll"><table><caption>表A.1　直交する Sheffer 列の五分類．$B$ は式（A.2）で定めます．</caption><tr><th>系列</th><th>$B(z)$ の型</th><th>直交測度の例</th><th>本文との対応</th></tr>
+<tr><td>Hermite</td><td>定数</td><td>正規分布</td><td>—</td></tr>
+<tr><td>Charlier</td><td>一次式</td><td>Poisson 分布</td><td>—</td></tr>
+<tr><td><a href="#app-m">Meixner</a></td><td>異なる二実根</td><td>負の二項分布</td><td>楕円型</td></tr>
+<tr><td><a href="#app-l">Laguerre</a></td><td>実重根</td><td>Gamma 分布</td><td>放物型</td></tr>
+<tr><td><a href="#app-p">Meixner–Pollaczek</a></td><td>複素共役根</td><td>実軸上の連続分布</td><td>双曲型</td></tr></table></div>
+<h3>A.2　五つのうち三つが現れる理由</h3>
+<p>式（A.1）を $z$ で微分して，$x\mathcal G$ について解きます．</p>
+<div class="eq">\[x\mathcal G=B(z)\partial_z\mathcal G+C(z)\mathcal G,\qquad B=\frac1{H'},\quad C=-\frac{A'}{AH'}.\tag{A.2}\]</div>
+<p>直交性から $xR_j$ の展開に残るのは $R_{j+1},R_j,R_{j-1}$ だけです<sup><a role="doc-noteref" id="note-ref31" href="#note31">注31</a></sup>．$B=\sum B_qz^q,\ C=\sum C_qz^q$ として，右辺の $z^j/j!$ の係数で $R_{j-r}$ に掛かる因子を調べます．$r\ge2$ に対して</p>
+<div class="eq">\[\frac{j!}{(j-r)!}\left[(j-r)B_{r+1}+C_r\right]=0\qquad(j\ge r).\]</div>
+<p>$j=r$ と $j=r+1$ を順に代入すれば $C_r=B_{r+1}=0$ です．従って $B=1+uz+vz^2,\ C=d+hz$ と書けて，</p>
+<div class="eq">\[xR_j=R_{j+1}+(d+ju)R_j+j\{h+(j-1)v\}R_{j-1}.\tag{A.3}\]</div>
+<p>最後の係数は $\|R_j\|^2/\|R_{j-1}\|^2$ なので正です．すべての $j\ge1$ で正となるには $h>0,\ v\ge0$ が必要です．$v=0$ なら $u=0$ と $u\ne0$ の二通り，$v>0$ なら判別式 $u^2-4v$ の符号による三通りです．</p>
+<p>本文の式（11）では，$x=2\lambda,\ R_j=j!Q_j$ とすれば</p>
+<div class="eq">\[B=1+2bz+z^2,\qquad C=\beta(b+z),\qquad v=1,\quad h=\beta.\]</div>
+<p>従って $R_{j-1}$ の係数は $j(j+\beta-1)$ です．式（3）の下降演算子の係数の二乗が $j$ の二次式であるため，$v=0$ の二系列がここでは現れません．残る三系列を分ける判別式は $4(b^2-1)$ で，式（13）によりエネルギーの符号に結び付きます．</p>
+<h3>A.3　三系列の定義と直交関係</h3>
+<p>以下では重みの総質量を1にそろえ，多項式には慣用の規格化を用います．$\beta=2k>0,\ h_j=(\beta)_j/j!$ とし，$\delta_{ij}$ は Kronecker のデルタです．定義に使う超幾何級数は $(-j)_{j+1}=0$ のため有限和です．</p>
+<div class="eq">\[{}_2F_1(-j,a;\beta;z)=\sum_{q=0}^j\frac{(-j)_q(a)_q}{(\beta)_q q!}z^q,\qquad {}_1F_1(-j;\beta;z)=\sum_{q=0}^j\frac{(-j)_q}{(\beta)_q q!}z^q.\]</div>
+<h4 id="app-m">A.3.1　Meixner 多項式（第一種）</h4>
+<p>$0&lt;c&lt;1$ とします．直交和の変数 $m$ は非負整数を動きます．</p>
+<div class="eq">\[M_j(m;\beta,c)={}_2F_1(-j,-m;\beta;1-c^{-1}),\qquad M_1(m)=1-\frac{1-c}{\beta c}m.\]</div>
+<div class="eq">\[\boxed{\sum_{m=0}^\infty (1-c)^\beta\frac{(\beta)_m}{m!}c^m M_i(m;\beta,c)M_j(m;\beta,c)=\frac{\delta_{ij}}{h_j c^j}.}\tag{A.4}\]</div>
+<p>$M_0=1$ と $M_1$ の直交性は，負の二項分布の平均が $\beta c/(1-c)$ であることと同値です．また定義から $M_j(m)=M_m(j)$ が従います．次数と格子点を交換できるこの性質が，式（9）の行と列の対称性に現れます．</p>
+<h4 id="app-l">A.3.2　Laguerre 陪多項式</h4>
+<p>$\alpha=\beta-1>-1$ とします．直交積分は半直線上で取ります．</p>
+<div class="eq">\[L_j^{(\beta-1)}(x)=h_j\,{}_1F_1(-j;\beta;x),\qquad L_1^{(\beta-1)}(x)=\beta-x.\]</div>
+<div class="eq">\[\boxed{\int_0^\infty L_i^{(\beta-1)}(x)L_j^{(\beta-1)}(x)\frac{x^{\beta-1}e^{-x}}{\Gamma(\beta)}\,dx=h_j\delta_{ij}.}\tag{A.5}\]</div>
+<p>一次式の零点 $\beta$ は Gamma 分布の平均です．さらに $c\uparrow1$，$(1-c)m\to x$ として次数 $j$ を固定すると，</p>
+<div class="eq">\[\lim M_j(m;\beta,c)=\frac{L_j^{(\beta-1)}(x)}{h_j}.\]</div>
+<p>実際，各項の $(-m)_q(1-c^{-1})^q$ が $x^q$ に近づきます．第6章で差分方程式から得た極限を，多項式の定義からも確認できました．</p>
+<h4 id="app-p">A.3.3　Meixner–Pollaczek 多項式（Meixner の第二種）</h4>
+<p>$k>0,\ 0&lt;\phi&lt;\pi$ とします．</p>
+<div class="eq">\[P_j^{(k)}(x;\phi)=h_j e^{ij\phi}\,{}_2F_1(-j,k+ix;2k;1-e^{-2i\phi}).\]</div>
+<p>複素数を使って書きましたが，実数 $x$ に対しては実数値です．第5章の母関数で実数 $z$ を原点の近くに取ると，二つの因子が互いに複素共役になることから分かります．</p>
+<div class="eq">\[w_{k,\phi}(x)=\frac{(2\sin\phi)^{2k}}{2\pi\Gamma(2k)}e^{(2\phi-\pi)x}|\Gamma(k+ix)|^2.\]</div>
+<div class="eq">\[\boxed{\int_{-\infty}^\infty P_i^{(k)}(x;\phi)P_j^{(k)}(x;\phi)w_{k,\phi}(x)\,dx=h_j\delta_{ij}.}\tag{A.6}\]</div>
+<p>$P_1^{(k)}=2x\sin\phi+2k\cos\phi$ の零点は $-k\cot\phi$ です．特に $\phi=\pi/2$ では重みが偶関数になり，$P_j^{(k)}(-x;\pi/2)=(-1)^jP_j^{(k)}(x;\pi/2)$ が成り立ちます．</p>
+<h3>A.4　直交関係から本文の正規直交系へ</h3>
+<p>各多項式をノルムで割り，式（10）の副対角成分が正となるように符号を選びます．</p>
+<div class="scroll"><table><caption>表A.2　共通のスペクトル変数 $\lambda$ と正規直交多項式</caption><tr><th>条件</th><th>変数の対応</th><th>$p_j(\lambda)$</th></tr>
+<tr><td>$b>1$</td><td>$\lambda=\sqrt{b^2-1}(m+k)$</td><td>$(-1)^j\sqrt{h_j c^j}\,M_j(m;\beta,c)$</td></tr>
+<tr><td>$b=1$</td><td>$\lambda=x/2$</td><td>$(-1)^j L_j^{(\beta-1)}(x)/\sqrt{h_j}$</td></tr>
+<tr><td>$0\le b&lt;1$</td><td>$\lambda=x\sin\phi$</td><td>$P_j^{(k)}(x;\phi)/\sqrt{h_j}$</td></tr></table></div>
+<p>$c=(b-\sqrt{b^2-1})^2$，$\cos\phi=-b$ はそれぞれ該当する行で用います．表の三行で $j=1$ を代入してみてください．いずれも $p_1=2(\lambda-bk)/\sqrt{\beta}$ に戻ります．従って $p_0=1$ との直交性と $p_1$ の規格化から，三つの分布は共通の横軸 $\lambda$ で見ると，平均が $bk$，分散が $\beta/4=k/2$ です．<a href="#lab">数値実験の下図</a>で測度の形が大きく変わっても，$k$ を固定している限り分散は変わりません．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="note1"><strong>動径運動の除外</strong>　$L=0$ では原点への衝突が起こり得ます．以下で角度を独立変数にするには $\dot\theta=L/(\mu r^2)$ が零でないことが必要です．量子力学の $l=0$ は別に除く必要がありません． <a href="#note-ref1" aria-label="注1の本文へ戻る">↩</a></li>
+<li id="note2"><strong>円錐曲線</strong>　$x=r\cos\theta$ とすれば $r=p-ex$ です．二乗すると $(1-e^2)x^2+y^2+2pex-p^2=0$ となり，二次の項の符号から軌道の型を読めます．二乗の前の条件 $p-ex\geq0$ が双曲線の枝を指定します．円は $e=0$ の楕円です． <a href="#note-ref2" aria-label="注2の本文へ戻る">↩</a></li>
+<li id="note3"><strong>動径関数の記号</strong>　以下の $u_l$ は古典力学の逆半径 $u$ とは異なります．球面調和関数のノルムを1とすると，半径が $r$ と $r+dr$ の間にある確率は $|u_l(r)|^2dr$ です． <a href="#note-ref3" aria-label="注3の本文へ戻る">↩</a></li>
+<li id="note4"><strong>Sturm 型固有値問題</strong>　エネルギーを指定し，ポテンシャルに掛かる結合定数を固有値とする問題です．特に負のエネルギーで得られる関数を Coulomb Sturmian と呼びます．物理的な問題に戻すときは，実際の核電荷を与える $g$ と一致するように $E$ を選び直します． <a href="#note-ref4" aria-label="注4の本文へ戻る">↩</a></li>
+<li id="note5"><strong>平方根変換と内積</strong>　$\int_0^\infty |f(t)|^2dt=2\int_0^\infty|Z(y)|^2dy$ です．$y^{1/2}$ を掛けるのは，一階微分を消すことと，積分測度を定数倍まで合わせることの両方に役立ちます． <a href="#note-ref5" aria-label="注5の本文へ戻る">↩</a></li>
+<li id="note6"><strong>Coulomb 位相</strong>　$q=\sqrt{2\mu E}/\hbar$ とすると，大きな $r$ で局所波数は $q+\mu\kappa/(\hbar^2qr)+O(r^{-2})$ です．積分した位相に対数項が残るのは，Coulomb 力が長距離力であるためです． <a href="#note-ref6" aria-label="注6の本文へ戻る">↩</a></li>
+<li id="note7"><strong>閾値</strong>　$J_\nu(z)$ の主要項は $\sqrt{2/(\pi z)}\cos(z-\nu\pi/2-\pi/4)$ です．$z$ が $\sqrt r$ に比例することと $u_l=\sqrt t f$ を合わせると，この振幅が得られます． <a href="#note-ref7" aria-label="注7の本文へ戻る">↩</a></li>
+<li id="note8"><strong>二つの内積</strong>　$\int\overline{u_l}v_l\,dr=a\int t\bar f h\,dt$ ですが，$\int\overline{u_l}v_l\,dr/r=\int\bar f h\,dt$ です．追加の $t$ 一つが，第8章で物理的な直交性を考える際に効いてきます． <a href="#note-ref8" aria-label="注8の本文へ戻る">↩</a></li>
+<li id="note9"><strong>正離散系列</strong>　「正」と「離散」は $K_0$ の固有値に関する言葉です．$K_1$ に連続スペクトルがあることと矛盾しません．係数の二乗は $K_-K_+=K_0(K_0+1)-C$ の固有値です．ここでの $k$ は正整数なので群への持ち上げに関する被覆の違いは問題になりません． <a href="#note-ref9" aria-label="注9の本文へ戻る">↩</a></li>
+<li id="note10"><strong>共役類と不変量</strong>　$A K_0+B K_1$ の係数は $U_s$ による共役で双曲回転を受けます．$A^2-B^2$ が正なら $K_1$ の係数を，負なら $K_0$ の係数を消せます．零で元が非零ならどちらも消せません．これはリー代数の元の分類で，表現の Casimir 固有値 $k(k-1)$ とは別の量です． <a href="#note-ref10" aria-label="注10の本文へ戻る">↩</a></li>
+<li id="note11"><strong>Rigged Hilbert space（装備ヒルベルト空間）</strong>　滑らかな試験ベクトルの空間 $\Phi$ にヒルベルトノルムより強い位相を入れ，$\Phi\subset\mathcal H\subset\Phi^\times$ を考えます．最後は連続反線形汎関数の空間です．例えばスペクトル表示での一点評価の複素共役は，滑らかな試験関数には意味をもちますが，$L^2$ の同値類にはそのまま定まりません．Lindblad と Nagel <a class="cite" id="c3-2" href="#r3">[3]</a> は微分可能ベクトルとその双対を使って双曲型・放物型の連続基底を扱っています． <a href="#note-ref11" aria-label="注11の本文へ戻る">↩</a></li>
+<li id="note12"><strong>規格化</strong>　$L_j^{(\alpha)}(0)=(\alpha+1)_j/j!$ を採用します．二乗ノルムは重み $x^\alpha e^{-x}$ に対して $\Gamma(j+\alpha+1)/j!$ です．$(b)_j=b(b+1)\cdots(b+j-1)$，$(b)_0=1$ とします． <a href="#note-ref12" aria-label="注12の本文へ戻る">↩</a></li>
+<li id="note13"><strong>負の二項分布</strong>　$\sum h_j c^j=(1-c)^{-\beta}$ より総和は1です．平均は $\beta c/(1-c)$ です．ここでの確率は補助空間での基底成分の二乗であり，水素原子の遷移確率と同一視できません． <a href="#note-ref13" aria-label="注13の本文へ戻る">↩</a></li>
+<li id="note14"><strong>自己双対性</strong>　たとえば $M_1(m)=1-m(1-c)/(\beta c)$ です．式（9）の行と列を入れ替えると符号因子だけが変わります．$s>1$ は $U_s^*=U_{1/s}$ によって転置すればよく，$s=1$ では式（9）の極限が単位行列になります． <a href="#note-ref14" aria-label="注14の本文へ戻る">↩</a></li>
+<li id="note15"><strong>尺度と符号</strong>　$-1&lt;\epsilon\le1$ なら $0\le b&lt;\infty$ です．$\epsilon=-1$ は初めから $K_0$ が対角の場合です．負のエネルギーで非自明な基底変換を見るため，この尺度だけを避けました． <a href="#note-ref15" aria-label="注15の本文へ戻る">↩</a></li>
+<li id="note16"><strong>Jacobi 行列と直交性</strong>　実対称三重対角行列で副対角が正のものを考えています．Favard の定理は三項漸化式から正の直交測度の存在を保証します <a class="cite" id="c5-1" href="#r5">[5]</a>．ここでは $a_j\sim j/2$ なので $\sum 1/a_j=\infty$ となり，Carleman の条件により測度も一意です．両側の問題には同じ左端条件を課せません． <a href="#note-ref16" aria-label="注16の本文へ戻る">↩</a></li>
+<li id="note17"><strong>Meixner の分類</strong>　指数型母関数として読むときは $j!Q_j$ を多項式列とします．$x=2\lambda$ とすれば $H'(0)=1$ です．標準的な正定値の分類には Hermite，Charlier，Laguerre，Meixner，Meixner–Pollaczek の五系列があります．ここでは二次項の係数が固定されたため，そのうち三系列が現れます． <a href="#note-ref17" aria-label="注17の本文へ戻る">↩</a></li>
+<li id="note18"><strong>スペクトル測度</strong>　$X_b$ のスペクトル射影を $P$ とすると $\nu(S)=\langle e_0,P(S)e_0\rangle$ です．$e_j=p_j(X_b)e_0$ なので $\int p_i p_j\,d\nu=\delta_{ij}$ です．全基底が $e_0$ から生成できるので，測度の台から演算子全体のスペクトルを読めます． <a href="#note-ref18" aria-label="注18の本文へ戻る">↩</a></li>
+<li id="note19"><strong>二つの Laguerre 表示</strong>　$K_0-K_1=t$ のスペクトル表示はもともと座標表示です．基底に $e_j\mapsto(-1)^je_j$ を施すと $K_1$ の符号が反転し，$K_0+K_1=D$ になります．同じ Laguerre 多項式がもう一度現れる理由です． <a href="#note-ref19" aria-label="注19の本文へ戻る">↩</a></li>
+<li id="note20"><strong>Gamma 関数の絶対値</strong>　反射公式と $\Gamma(1+ix)=ix\Gamma(ix)$ を組み合わせると $|\Gamma(1+ix)|^2=\pi x/\sinh(\pi x)$ です．$x=0$ の密度は極限 $2/\pi$ で補います． <a href="#note-ref20" aria-label="注20の本文へ戻る">↩</a></li>
+<li id="note21"><strong>分数 Hankel 変換</strong>　通常の Hankel 変換は Bessel 関数を核に含む積分変換です．同論文では円板上の $U(1)$ の作用を Cayley 変換と逆 Laplace 変換に関係するユニタリ写像で移します．ここでの $\phi$ は二次式の根から定義した角度で，古典軌道上の偏角 $\theta$ とは異なります． <a href="#note-ref21" aria-label="注21の本文へ戻る">↩</a></li>
+<li id="note22"><strong>差分の部分積分</strong>　式（14）の左辺を $Ly$ とすると，$\langle f,Ly\rangle_w=-\sum_{x\ge0}w_x c(x+\beta)\overline{\Delta f(x)}\Delta y(x)$ です．$\Delta f(x)=f(x+1)-f(x)$ としました．多項式の増大は $c^x$ で抑えられます．異なる固有値の固有関数が直交することも分かります． <a href="#note-ref22" aria-label="注22の本文へ戻る">↩</a></li>
+<li id="note23"><strong>母関数での検算</strong>　第5章の最後の母関数に $x\mapsto x+i$ を施すと，もとの関数に $(1-e^{-i\phi}z)/(1-e^{i\phi}z)$ が掛かります．$x-i$ では逆数です．左辺を整理すると $2i\sin\phi\,z\partial_z G$ です．この操作は多項式の解析接続に対するもので，一般の $L^2$ 関数の虚数点での値を仮定していません． <a href="#note-ref23" aria-label="注23の本文へ戻る">↩</a></li>
+<li id="note24"><strong>連続測度の積分</strong>　Euler の Beta 積分で $t=e^u/(1+e^u)$ とおくと，$|\Gamma(k+ix)|^2/\Gamma(2k)$ は $(2\cosh(u/2))^{-2k}$ の Fourier 変換になります．反転して解析接続すると $\int_{\mathbb R} e^{ax}|\Gamma(k+ix)|^2dx=2\pi\Gamma(2k)/(2\cos(a/2))^{2k}$（$|a|&lt;\pi$）です．$a=2\phi-\pi+\sigma v$ と置きます． <a href="#note-ref24" aria-label="注24の本文へ戻る">↩</a></li>
+<li id="note25"><strong>加法定理</strong>　表の第2列を $C(v)$，$S(v)=\sinh(\omega v/2)/\omega$ とします．重根では $S=v/2$，複素根では $S=\sin(\sigma v/2)/\sigma$ です．微分して $C(2I(z))=1/\sqrt{B(z)}$，$S(2I(z))=z/\sqrt{B(z)}$ を確認できます．$C(u+v)=C(u)C(v)-S(u)S(v)$ に代入すれば最後の等号を得ます． <a href="#note-ref25" aria-label="注25の本文へ戻る">↩</a></li>
+<li id="note26"><strong>弱収束</strong>　原点の共通近傍でモーメント母関数が極限分布のものに収束することを使いました．離散測度の一点の質量と極限の密度を直接比べることはできません．区間ごとの質量や累積分布を比べます． <a href="#note-ref26" aria-label="注26の本文へ戻る">↩</a></li>
+<li id="note27"><strong>Dunkl の問題設定</strong>　通常の Laguerre 直交性では次数を変えても指数関数の減衰率は一定です．水素原子では減衰率が主量子数に反比例し，積分の重みの指数も一つずれます．Dunkl の一意性の主張には論文で課した関数形と重みの仮定があります．任意の直交関数系の分類ではありません． <a href="#note-ref27" aria-label="注27の本文へ戻る">↩</a></li>
+<li id="note28"><strong>超対称性量子力学</strong>　$A_l^\dagger A_l$ と $A_l A_l^\dagger$ を直和の対角成分に並べ，非対角成分に $A_l$ とその随伴を置いて超電荷を作れます．$A_l$ で消える $u\propto\rho^{l+1}e^{-\rho/(l+1)}$ は相手をもたない状態です． <a href="#note-ref28" aria-label="注28の本文へ戻る">↩</a></li>
+<li id="note29"><strong>半直線上の運動量</strong>　ここでの等号は台が半直線の内部にある滑らかな関数上の微分式です．半直線上の $p$ 自体に自己共役な運動量としての意味を仮定しません．伸縮は $U_s$ としてユニタリに定義できます． <a href="#note-ref29" aria-label="注29の本文へ戻る">↩</a></li>
+<li id="note30"><strong>Josef Meixner（1908–1994）</strong>　ドイツの理論物理学者で，研究生活の大半をアーヘンで送りました．物理学では不可逆過程の熱力学への貢献で知られています．特殊関数の研究も続け，F. W. Schäfke とともに回転楕円体関数と Mathieu 関数に関する専門書を著しました．この二つの関数は，別稿「<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標による変数分離</a>」にも登場します．生涯と1934年の論文の背景については，P. L. Butzer と T. H. Koornwinder による伝記 <a class="cite" id="c7-3" href="#r7">[7]</a> を参照しました． <a href="#note-ref30" aria-label="注30の本文へ戻る">↩</a></li>
+<li id="note31"><strong>三項に限られる理由</strong>　$i\le j-2$ なら $xR_i$ は高々 $j-1$ 次ですから，$\langle xR_j,R_i\rangle=\langle R_j,xR_i\rangle=0$ です．最高次数は $j+1$ なので，残る候補は三項です． <a href="#note-ref31" aria-label="注31の本文へ戻る">↩</a></li></ol></section><section id="refs"><h2>参考文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-su11.html">非相対論的水素原子のスペクトル生成代数 $\mathfrak{su}(1,1)$</a>，2026年． <a href="#c1-1">↩1</a></li>
+<li id="r2">J. Van der Jeugt and R. Jagannathan, <a href="https://arxiv.org/abs/math-ph/9807019">“Realizations of su(1,1) and Uq(su(1,1)) and generating functions for orthogonal polynomials”</a> (1998). <a href="#c2-1">↩1</a></li>
+<li id="r3">G. Lindblad and B. Nagel, <a href="https://www.numdam.org/item/AIHPA_1970__13_1_27_0/">“Continuous bases for unitary irreducible representations of SU(1, 1)”</a>, <i>Ann. Inst. H. Poincaré A</i> <b>13</b> (1970), 27–56. <a href="#c3-1">↩1</a> <a href="#c3-2">↩2</a></li>
+<li id="r4">D. R. Masson and J. Repka, <a href="https://doi.org/10.1137/0522073">“Spectral Theory of Jacobi Matrices in $\ell^2(\mathbb Z)$ and the $su(1,1)$ Lie Algebra”</a>, <i>SIAM J. Math. Anal.</i> <b>22</b> (1991), 1131–1146. <a href="#c4-1">↩1</a></li>
+<li id="r5">T. S. Chihara, <i>An Introduction to Orthogonal Polynomials</i>, Gordon and Breach, 1978. <a href="#c5-1">↩1</a></li>
+<li id="r6">J. Meixner, <a href="https://doi.org/10.1112/jlms/s1-9.1.6">“Orthogonale Polynomsysteme mit einer besonderen Gestalt der erzeugenden Funktion”</a>, <i>J. London Math. Soc.</i> <b>9</b> (1934), 6–13. <a href="#c6-1">↩1</a> <a href="#c6-2">↩2</a></li>
+<li id="r7">P. L. Butzer and T. H. Koornwinder, <a href="https://doi.org/10.1016/j.indag.2018.09.009">“Josef Meixner: His life and his orthogonal polynomials”</a>, <i>Indag. Math.</i> <b>30</b> (2019), 250–264. <a href="#c7-1">↩1</a> <a href="#c7-2">↩2</a> <a href="#c7-3">↩3</a> <a href="#c7-4">↩4</a></li>
+<li id="r8">O. Holtz, <a href="https://doi.org/10.48550/arXiv.2611.01422">“The Marvelous Meixner Polynomials: Second Kind, First Class”</a>, arXiv:2611.01422 (2026). <a href="#c8-1">↩1</a> <a href="#c8-2">↩2</a></li>
+<li id="r9">H. Inoue and M. Wakayama, <a href="https://imi.kyushu-u.ac.jp/~wakayama/img/preprint2013.pdf">“Fractional Hankel transforms, holomorphic discrete series and Meixner-Pollaczek polynomials”</a>, preprint, 15 August 2013. <a href="#c9-1">↩1</a></li>
+<li id="r10">C. F. Dunkl, <a href="https://arxiv.org/abs/math-ph/0011021">“A Laguerre Polynomial Orthogonality and the Hydrogen Atom”</a> (2000). <a href="#c10-1">↩1</a></li>
+<li id="r11">T. H. Koornwinder, <a href="https://doi.org/10.1063/1.528394">“Meixner–Pollaczek polynomials and the Heisenberg algebra”</a>, <i>J. Math. Phys.</i> <b>30</b> (1989), 767–769. <a href="#c11-1">↩1</a></li>
+<li id="r12">M. W. Coffey, <a href="https://doi.org/10.48550/arXiv.math-ph/0612085">“Special Functions and the Mellin Transforms of Laguerre and Hermite Functions”</a>, arXiv:math-ph/0612085 (2006), Proposition 1. <a href="#c12-1">↩1</a></li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>初稿を執筆し，二つの数値実験を含むHTML版を作成しました．付録Aに Meixner の五分類と三系列の直交関係を，脚注に Meixner の略歴を加えました．第8章に Coffey の Mellin 変換の公式と零点の解説を加えました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
