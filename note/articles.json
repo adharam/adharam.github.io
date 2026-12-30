@@ -564,12 +564,13 @@
     },
     {
       "id": "n56",
-      "title": "球面上の水素原子における Higgs 代数",
+      "title": "球面上の Kepler 問題と Higgs 代数 —— Laplace–Runge–Lenz ベクトルと動径方程式の因数分解",
       "categories": [
         "1",
         "4",
         "7"
-      ]
+      ],
+      "html": "./note/higgs-kepler.html"
     },
     {
       "id": "n57",
