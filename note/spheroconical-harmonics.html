@@ -46,7 +46,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <h1>球面調和関数の sphero-conal 座標表示</h1><p class="subtitle">—— Lamé 関数の零点から球面上の節線を描く</p>
 <div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-29">2026年12月29日</time><br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time>　｜　<a href="#history">更新履歴</a></div>
 <p class="meta" style="border-left:3px solid var(--accent);padding-left:1em">執筆と生成AIの利用について<br>本文の執筆，数式の導出，数値解析プログラムと図の作成に生成AIを用いました．</p>
-<p>球面調和関数といえば，経線と緯線に沿って符号の変わる実関数を思い浮かべるかもしれません．同じ固有値のまま，節線を楕円錐と球面の交線に変えることもできます．こうして得られる <i>spheroconical harmonics</i> を，二つの区間に分けて計算します．</p><p><a href="#orthogonality">二つの区間での直交性 ↓</a>　<a href="#ch5">球面を回してみる ↓</a></p></header>
+<p>球面調和関数といえば，経線と緯線に沿って符号の変わる実関数を思い浮かべるかもしれません．球極座標では，例えば $z$ 軸を量子化軸に選び，そのまわりの方位角から磁気量子数 $m$ が現れます．では，量子化軸を選ばずに変数分離することはできるでしょうか．</p><p><strong>sphero-conal 座標では，量子化軸がなくても変数分離できます．</strong>同じ固有値のまま，節線を楕円錐と球面の交線に変えることもできます．こうして得られる <i>spheroconical harmonics</i> を，二つの区間に分けて計算します．</p><p><a href="#orthogonality">二つの区間での直交性 ↓</a>　<a href="#ch5">球面を回してみる ↓</a></p></header>
 <nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　動径と角度の分離</a><a href="#ch2">2　二つの錐面と球面の計量</a><a href="#ch3">3　Lamé 微分方程式の導出</a><a href="#ch4">4　零点から分離定数を求める</a><a href="#ch5">5　数値実験 ―― 球面と二つの区間</a><a href="#ch6">6　極軸をつなぐ</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">動径と角度の分離</a></li><li><a href="#ch2">二つの錐面と球面の計量</a></li><li><a href="#ch3">Lamé 微分方程式の導出</a></li><li><a href="#ch4">零点から分離定数を求める</a></li><li><a href="#ch5">数値実験 ―― 球面と二つの区間</a></li><li><a href="#ch6">二つの球極座標基底を Lamé 関数でつなぐ</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav>
 <section id="ch1"><h2><span>第1章</span>動径と角度の分離</h2><p>三次元の Laplace 方程式から始めます．$x=ru$，$u\in S^2$ として，$G(x)=R(r)F(u)$ を代入すると，
 \[0=\Delta G=\frac{F}{r^2}(r^2R')'+\frac{R}{r^2}\Delta_{S^2}F.\]
@@ -183,12 +183,25 @@ $k\ne j$ では式（8）より $M_1=M_2=0$ です．$T_1,T_2$ の値を計算�
 <p class="meta">図2　球極座標の実球面調和関数．次数は図1と連動します．視点は別々に回せます．両図の番号はそれぞれの基底内での順番で，同じ番号が同じ関数を表すとは限りません．図1と同様，半径を一定にして符号と大きさを色で示しています．</p>
 <p>$l=2$，$m=2$ で余弦から正弦に切り替えてみてください．$P_2^2(\cos\theta)=3\sin^2\theta$ なので，余弦型は $3(u_1^2-u_2^2)$，正弦型は $6u_1u_2$ です．二つの節面は極軸のまわりに45度回転します．後者は図1の $p=110$ と定数倍を除いて一致します．一方，図1で $p=000$ を選ぶと，中央の極の位置に応じて節線の形そのものが変わります．</p>
 </section><section id="ch6"><h2><span>第6章</span>二つの球極座標基底を Lamé 関数でつなぐ</h2>
-<p>図2の極軸を $z$ 軸から $x$ 軸へ移すとき，途中で図1の模様を通る道があります．<a href="https://adharam.github.io/note/spherical-racah.html">「球面調和関数の基底を変える」</a>の第9章，数値実験3を，ここでは式（4）の分離定数と対応させてみます．</p>
+<p>図2で $z$ 軸を極軸に選んだ基底と，$x$ 軸を極軸に選んだ基底を，図1の量子化軸をもたない基底を介してつないでみましょう．<a href="https://adharam.github.io/note/spherical-racah.html">「球面調和関数の基底を変える」</a>の第9章，数値実験3を，ここでは式（4）の分離定数と対応させてみます．</p>
 <p>$(x,y,z)=(u_1,u_2,u_3)$，$\hbar=1$ とします．次数 $l$ を固定すると $\boldsymbol L^2=D=l(l+1)$ です．この空間で次の演算子の固有関数を追います．ここからは補間の変数を $t$，式（4）の独立変数を $s$ と書きます．</p>
 \[\boxed{K(t)=(1-t)L_z^2+tL_x^2},\qquad 0\le t\le1.\tag{11}\]
 <p>単に極軸を傾ける場合は $(L_z\cos\alpha+L_x\sin\alpha)^2$ に交差項が現れます．式（11）では二つの二乗演算子に掛ける重みを変えるので，座標反射の偶奇を保ったまま節線の形が変わります．中央で何が起こるかは次の三式から分かります．</p>
 \[K(0)=L_z^2,\quad K(1/2)=\tfrac12(D-L_y^2),\quad K(1)=L_x^2.\]
-<p>従って中央では固有値の小さい順に並べると $|m_y|$ は大きい順になります．各軸で選んでいるのは，角運動量成分の二乗と座標反射を同時に対角化する実基底です．</p>
+<div class="scroll"><table>
+<caption style="text-align:left;margin-bottom:.5em">表1　$t$ の値と $K(t)$ の固有関数</caption>
+<thead><tr><th scope="col">$t$</th><th scope="col">固有関数</th></tr></thead>
+<tbody>
+<tr><td>$0$</td><td>$z$ 軸を極軸とする球面調和関数</td></tr>
+<tr><td>$0\lt t\lt 1/2$</td><td>Spheroconical harmonics</td></tr>
+<tr><td>$1/2$</td><td>$y$ 軸を極軸とする球面調和関数</td></tr>
+<tr><td>$1/2\lt t\lt 1$</td><td>Spheroconical harmonics</td></tr>
+<tr><td>$1$</td><td>$x$ 軸を極軸とする球面調和関数</td></tr>
+</tbody></table></div>
+<h3>座標の主軸と量子化軸</h3>
+<p>表1の二つの開区間では，$L_x^2,L_y^2,L_z^2$ の係数 $t,0,1-t$ がすべて異なります．座標を定める三本の主軸はありますが，そのどれを中心に回転しても，式（11）の形は一般に変わります．例えば $z$ 軸のまわりに90度回すと，$tL_x^2$ は $tL_y^2$ に変わります．</p>
+<p>ここで<strong>「量子化軸がない」</strong>というのは，分離を定める演算子 $K(t)$ に，そのまわりの任意の角度の回転で不変となる軸がない，という意味です．球面ラプラシアン自体は引き続きすべての回転に対して不変です．そこで，一つの軸に沿った角運動量成分の代わりに，$\boldsymbol L^2$ と可換な $K(t)$ を用います．その固有値 $\kappa$ が，二つの Lamé 方程式に共通の分離定数を定めます．図3の棒グラフで $z$ 軸を使うのは，得られた解を展開して比較するためです．</p>
+<p>一方，$t=0,1/2,1$ では二つの係数が等しくなり，それぞれ $z,y,x$ 軸まわりの回転対称性が現れます．特に $t=1/2$ では固有値の小さい順に並べると $|m_y|$ は大きい順になります．各軸で選んでいるのは，角運動量成分の二乗と座標反射を同時に対角化する実基底です．</p>
 <div id="bridge">
 <strong>数値実験3　極軸の間で節線を追う</strong>
 <details><summary>図の操作説明と意味</summary><p>初期設定のまま「z 軸」「y 軸」「x 軸」を順に押し，次にスライダーでその間を往復してください．球はドラッグで回せます．図1・2と独立に次数と偶奇を選べます．偶奇は x，y，z の順に 0 が偶，1 が奇です．番号はその偶奇の中で固有値の小さい順に 0 から付けています．</p><p>棒は正規直交化した z 軸基底の係数です．左が負，右が正で，二乗和は1です．球面は図1と同じく青が負，朱が正です．全体の符号は選び方によります．解が一つだけの偶奇では，スライダーを動かしても模様は変わりません．</p></details>
@@ -211,7 +224,7 @@ $k\ne j$ では式（8）より $M_1=M_2=0$ です．$T_1,T_2$ の値を計算�
 <li id="note3">式（6）の左辺は，根同士の距離の対数を重み2で，根と極の距離の対数を重み $p_a+1/2$ で足した関数の勾配です．順序を固定した領域でこの関数は<strong>狭義凹</strong>で，境界では負の無限大に発散します．従って最大点がただ一つ存在します．実装の反復上限は300巡です． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
 <li id="note4"><strong>図1の色</strong>は関数値の符号を保ち，零付近の違いを見やすくするため絶対値の0.68乗で濃さを決めています．確率密度ではありません．二つのグラフは横幅も揃えているため，極を動かすと横軸の縮尺が変わります． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li>
 </ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/sphero-conal.html">Sphero-conal座標と一般化 Lamé 方程式（第3–5章，第8章）</a>．<a href="#c1">本文へ ↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-spheroidal.html">水素原子の回転楕円体座標変数分離解（第4章，第8章）</a>．<a href="#c2">本文へ ↩</a></li><li id="r3">野村隆昭，『球面調和函数と群の表現』，日本評論社，2018年，第6–7章．　 <a href="#c3">↩ 本文</a></li><li id="r4">G. Dassios, <a href="https://www.cambridge.org/core/books/ellipsoidal-harmonics/803CBC9F98DF279CC52F6AC53923ECD1"><i>Ellipsoidal Harmonics: Theory and Applications</i></a>, Cambridge University Press, 2012. <a href="https://doi.org/10.1017/CBO9781139017749">doi:10.1017/CBO9781139017749</a>　 <a href="#c4">↩ 本文</a><a href="#class4">　↩ 分類</a></li><li id="r5">H. Volkmer, <a href="https://doi.org/10.3842/SIGMA.2006.071">Generalized Ellipsoidal and Sphero-Conal Harmonics</a>, <i>SIGMA</i> <b>2</b> (2006), 071, 16 pp.　 <a href="#c5">↩ 準多項式</a>　<a href="#c5b">↩ 直交基底</a></li><li id="r6">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/2.7#i">§2.7(i) Regular Singularities: Fuchs–Frobenius Theory</a>.　 <a href="#c6">↩ 本文</a></li><li id="r7">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.15#E2">§31.15 Stieltjes Polynomials, Eq. (31.15.2)</a>. <a href="#c7">↩ 本文</a></li><li id="r8">G. Szegő, <a href="https://doi.org/10.1090/coll/023"><i>Orthogonal Polynomials</i></a>, 4th ed., American Mathematical Society Colloquium Publications 23, 1975, §6.8.　<a href="#c8">↩ 零点の配置</a></li>
-<li id="r9">G. Felder and T. Willwacher, <a href="https://doi.org/10.1112/jlms/jdv006">Jointly Orthogonal Polynomials</a>, <i>Journal of the London Mathematical Society</i> <b>91</b> (2015), no. 3, 750–768. <a href="https://arxiv.org/abs/1304.4482">arXiv:1304.4482</a>．　<a href="#c9">↩ 同時直交性</a>　<a href="#c9b">↩ 積型の内積</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月30日　第6章と数値実験3を加えました．</p><p>2026年12月29日　初稿を作成し，二つの区間での同時直交性と球面上の直交性の証明を加えました．</p></section><script>function solve(l,p,k,b){
+<li id="r9">G. Felder and T. Willwacher, <a href="https://doi.org/10.1112/jlms/jdv006">Jointly Orthogonal Polynomials</a>, <i>Journal of the London Mathematical Society</i> <b>91</b> (2015), no. 3, 750–768. <a href="https://arxiv.org/abs/1304.4482">arXiv:1304.4482</a>．　<a href="#c9">↩ 同時直交性</a>　<a href="#c9b">↩ 積型の内積</a></li></ol><h3>参考文献</h3><p>NIST DLMF，<a href="https://dlmf.nist.gov/29.12">§29.12 Lamé Polynomials</a>．楕円関数を用いた表示と本稿の代数形を比較する際に役立ちます．</p><p>J. F. Ogilvie，<a href="https://arxiv.org/abs/1612.05098">The hydrogen atom according to wave mechanics</a>（2016），Part IV．水素原子の動径部分と組み合わせた波動関数を読むための参考資料です．</p></section><section id="history"><h2>更新履歴</h2><p>2026年12月30日　第6章と数値実験3を加え，量子化軸を選ばずに変数分離できることを説明しました．</p><p>2026年12月29日　初稿を作成し，二つの区間での同時直交性と球面上の直交性の証明を加えました．</p></section><script>function solve(l,p,k,b){
  const e=[1,b,-1],n=(l-p[0]-p[1]-p[2])/2,s=[]
  for(let i=0;i<n;i++)s.push(i<n-k?-1+(1+b)*(i+1)/(n-k+1):b+(1-b)*(i-n+k+1)/(k+1))
  for(let it=0;it<300;it++){
