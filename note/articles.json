@@ -274,12 +274,12 @@
     },
     {
       "id": "n27",
-      "title": "Gegenbauer 多項式と帯球関数と再生核",
+      "title": "単位超球面上の球面調和解析 —— Laplacian の変数分離から Gegenbauer 多項式と再生核へ",
       "categories": [
         "3",
         "4"
       ],
-      "pdf": "https://adharam.github.io/pdf/Gegenbauer%E5%A4%9A%E9%A0%85%E5%BC%8F%E3%81%A8%E5%B8%AF%E7%90%83%E9%96%A2%E6%95%B0.pdf"
+      "html": "./note/hyperspherical-harmonics.html"
     },
     {
       "id": "n28",
