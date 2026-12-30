@@ -44,7 +44,7 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>KdV 階層における双 Hamiltonian 構造と可積分構造</h1><p class="subtitle">—— Lax 形式から無限個の保存量へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2023-02-18">2023年2月18日</time><br>公開日　<time datetime="2026-12-29">2026年12月29日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time></div>
-<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．</p>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
 <p>KdV 方程式を解かずに，解のどんな性質がわかるでしょうか．例えば，周期的な波形 $u$ が</p>
 \[u_t=\frac14 u_{xxx}+\frac32 uu_x\]
 <p>に従って変化するとき，波形の積分も，二乗の積分も一定です．実際，右辺は $\partial_x(u_{xx}+3u^2)/4$ で，さらに両辺を $2u$ 倍しても右辺は全微分になります．三つ目，四つ目の保存量はどう探せばよいでしょうか．</p>
