@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Document: hydrogen-sturmian
-  Revision: 20261231-05
+  Revision: 20261231-06
   Editor: adhara_mathphys
 -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -119,7 +119,7 @@ $$\sum_{\ell=0}^k\dim\mathcal H_\ell(S^{D-1})=\dim\mathcal H_k(S^D) =\frac{(2k+D
 <p>三次元で $q=b$ と固定し，積分作用素の固有値 $\mu=1/\lambda$ を比較します．横軸は主量子数 $n$ です．まず角運動量を変えてみてください．Fock 側では同じ次数のままですが，動径側では核も固有関数も変わります．それでも計算値は同じ $1/n$ に近づくでしょうか．</p>
 <figure id="compare" style="margin:1em 0;border:1px solid var(--line);padding:1em;border-radius:8px">
 <style>#compare{font:15px/1.7 system-ui,sans-serif}#compare label{display:inline-block;margin:4px 12px 4px 0}#compare select{font:inherit;color:var(--ink);background:white;padding:4px;border:1px solid #789597;border-radius:4px}#compare svg{display:block;width:100%;touch-action:pan-y}#compare output{display:block;background:var(--sand);padding:.7em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#compare figcaption{font-size:.93em;margin-top:.7em}</style>
-<label>角運動量 ℓ <select id="cmpL"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>角運動量 ℓ <select id="cmpL"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
 <label>分割数 M <select id="cmpM"><option>8</option><option>16</option><option selected>32</option><option>64</option><option>128</option><option>256</option><option>512</option></select></label>
 <label>表示 <select id="cmpV"><option>固有値 μ</option><option>絶対誤差（対数目盛）</option></select></label>
 <label>主量子数 n <select id="cmpN"></select></label>
@@ -137,7 +137,7 @@ $$\mu_{\rm F}=\frac{1}{\pi n}\int_0^\pi(1+\cos\theta)\frac{\sin(n\theta)}{\sin\t
 <p>区間を $M$ 等分して中点則を使います．被積分関数は最高周波数 $n$ の有限余弦和なので，$n\lt 2M$ では丸め誤差を除いて正確に積分できます．従ってこの図の緑の系列はほぼ初めから厳密値に重なります．</p>
 <p><strong>Szmytkowski 側．</strong>計算では $C_j=C_j^{\ell+1}(x)$ と略し，$C_0=1$，$C_1=2(\ell+1)x$ から $j C_j=2(j+\ell)xC_{j-1}-(j+2\ell)C_{j-2}$（$j\ge2$）で順に求めます．第4章の $v=v_{n-\ell-1}$ を使い，積分作用素を作用させた値を元の関数値で割ります．節を避けるため，$(0,\pi)$ を 256 等分した各中点のうち $|v|$ が最大になる点を $\alpha_*$ とします．</p>
 $$\mu_{\rm S}=\frac{1}{\pi v(\alpha_*)}\int_0^\pi Q_\ell\left(\frac{1-\cos\alpha_*\cos t}{\sin\alpha_*\sin t}\right)v(t)\,dt.$$
-<p>積分を $\alpha_*$ で左右に分け，各端点 $e=0,\pi$ に向かって $t=\alpha_*+(e-\alpha_*)u^2$ と変数変換します．$0&lt;u&lt;1$ の各側で $M$ 点の中点則を使い，重み $2|e-\alpha_*|u$ を掛けます．対数特異点に近いほど密に標本点を置く計算です．$Q_\ell$ は $Q_0$ と $Q_1=zQ_0-1$ から三項漸化式で求めます．</p>
+<p>積分を $\alpha_*$ で左右に分け，各端点 $e=0,\pi$ に向かって $t=\alpha_*+(e-\alpha_*)u^2$ と変数変換します．$0&lt;u&lt;1$ の各側で $M$ 点の中点則を使い，重み $2|e-\alpha_*|u$ を掛けます．対数特異点に近いほど密に標本点を置く計算です．$Q_\ell$ は $1\lt z\le1.1$ では $Q_0$ と $Q_1=zQ_0-1$ から三項漸化式で求めます．$z>1.1$ では高次での桁落ちを抑えるため，$R_j=Q_j/Q_{j-1}$ とおき，$R_{\ell+61}=0$ から $R_j=j/((2j+1)z-(j+1)R_{j+1})$ を次数の降順に計算し，$Q_0$ に $R_1$ から $R_\ell$ までを掛けます．</p>
 <aside>既知の固有関数を二つの核に代入して，固有値を独立に数値積分で求めています．未知の固有関数を行列の対角化で探す計算ではありません．一方は $M$ 点，他方は $2M$ 点を使うため，この図から解法一般の計算効率の優劣は判断できません．</aside></details><script>
 (()=>{
 const el=id=>document.getElementById('cmp'+id),L=el('L'),M=el('M'),N=el('N'),V=el('V'),svg=el('Plot'),{sin,cos,PI,abs,log}=Math;
@@ -155,7 +155,14 @@ function calc(n,l,m){
  for(let e of [0,PI])for(let i=0;i<m;i++){
  let u=(i+.5)/m,d=(e-a)*u*u,t=a+d,z=1+2*sin(d/2)**2/(sin(a)*sin(t));
  let q=log(sin((a+t)/2)/abs(sin(d/2))),p=1;
- if(l){[p,q]=[q,z*q-1];for(let j=2;j<=l;j++) [p,q]=[q,((2*j-1)*z*q-(j-1)*p)/j]}
+ if(l && z>1.1){
+   let ratio=0;
+   q=Math.atanh(1/z);
+   for(let j=l+60;j>=1;j--){
+     ratio=j/((2*j+1)*z-(j+1)*ratio);
+     if(j<=l)q*=ratio;
+   }
+ }else if(l){[p,q]=[q,z*q-1];for(let j=2;j<=l;j++) [p,q]=[q,((2*j-1)*z*q-(j-1)*p)/j]}
  s+=2*abs(e-a)*u*q*v(t)
  }
  return {n,f,s:s/(PI*m*best),r:1/n}
@@ -208,7 +215,7 @@ $$Q_0(z)=2\sum_{m=1}^\infty\frac{\sin(m\alpha)\sin(m\alpha')}{m}.$$
 <li id="note9"><strong>完全性と収束．</strong>$P(w)\mapsto(\sin\alpha)^a P(\cos\alpha)$ は重み $(1-w^2)^{a-1/2}dw$ の空間から $L^2(0,\pi)$ へのユニタリ写像です．有限区間上のこの重みに対し連続関数は稠密で，連続関数は多項式で一様近似できます．従って全次数の $u_j$ は完全です．また $\sum_j(j+a)^{-2}\lt \infty$ なので核の展開は二変数の二乗平均で収束します． <a href="#note-ref9">↩</a></li>
 <li id="note10"><strong>二つの完全性の区別．</strong>共通の $q$ を固定した $\sqrt{p^2+q^2}\,\Sigma_{n\ell\eta}$ は動径基底と角度基底の完全性により $L^2(\mathbb R^D)$ の完全正規直交系です．一方，物理的な束縛状態では $q_n$ が準位ごとに異なります．固定した Hamiltonian のスペクトル分解には正エネルギーの散乱状態も必要です． <a href="#note-ref10">↩</a></li>
 <li id="note11"><strong>角度の測度．</strong>$S^D$ の面積要素は $\sin^{D-1}\alpha\,d\alpha\,d\Omega_{D-1}$ です．この重みの平方根 $\sin^s\alpha$ を球面調和関数の極角部分に掛けると，第4章の $v_j$ に現れた指数 $\ell+s$ になります． <a href="#note-ref11">↩</a></li>
-<li id="note12"><strong>対数の Fourier 級数．</strong>$0\lt r\lt 1$ で $-\log(1-re^{it})=\sum_{m\ge1}r^me^{imt}/m$ の実部を取ります．$r\uparrow1$ とし，$|1-e^{it}|=2|\sin(t/2)|$ を使います．$t$ が $2\pi$ の整数倍なら発散するため，核については対角外で計算します． <a href="#note-ref12">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">R. Szmytkowski, <a href="https://arxiv.org/pdf/1111.1661">Solution of the momentum-space Schrödinger equation for bound states of the N-dimensional Coulomb problem (revisited)</a>, arXiv:1111.1661v2 (2011)，第3，4節． <a href="#c1">↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fock.html">水素様原子の Schrödinger 方程式と Fock の解法</a>．V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Z. Phys. 98 (1935), 145–154． <a href="#c2">↩</a></li><li id="r3">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fourier.html">水素様原子の Schrödinger 方程式の Fourier 変換</a>． <a href="#c3">↩</a></li><li id="r4">adhara_mathphys，<a href="https://adharam.github.io/note/hyperspherical-harmonics.html">単位超球面上の球面調和解析</a>． <a href="#c4">↩</a></li><li id="r5">H. S. Cohl, <a href="https://arxiv.org/abs/1105.2735">arXiv:1105.2735</a> (2011)．文献 [1] の式（3.12）–（3.14）を参照． <a href="#c5">↩</a></li><li id="r6">A. Ossicini, Boll. Un. Mat. Ital. 7 (1952), 315，式（11）．本稿では <a href="https://arxiv.org/pdf/1111.1661#page=6">文献 [1] の訂正版</a>を使用しました． <a href="#c6">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>図1の Gegenbauer 多項式の漸化式を訂正しました．動径量子数が 2 以上の計算値に影響します．</dd><dt>2026年12月31日</dt><dd>複数行の数式と脚注の不等式の表示を修正しました．</dd><dt>2026年12月31日</dt><dd>初稿を執筆しました．同日，第6章に二つの積分核を比較する数値実験を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="note12"><strong>対数の Fourier 級数．</strong>$0\lt r\lt 1$ で $-\log(1-re^{it})=\sum_{m\ge1}r^me^{imt}/m$ の実部を取ります．$r\uparrow1$ とし，$|1-e^{it}|=2|\sin(t/2)|$ を使います．$t$ が $2\pi$ の整数倍なら発散するため，核については対角外で計算します． <a href="#note-ref12">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">R. Szmytkowski, <a href="https://arxiv.org/pdf/1111.1661">Solution of the momentum-space Schrödinger equation for bound states of the N-dimensional Coulomb problem (revisited)</a>, arXiv:1111.1661v2 (2011)，第3，4節． <a href="#c1">↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fock.html">水素様原子の Schrödinger 方程式と Fock の解法</a>．V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Z. Phys. 98 (1935), 145–154． <a href="#c2">↩</a></li><li id="r3">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fourier.html">水素様原子の Schrödinger 方程式の Fourier 変換</a>． <a href="#c3">↩</a></li><li id="r4">adhara_mathphys，<a href="https://adharam.github.io/note/hyperspherical-harmonics.html">単位超球面上の球面調和解析</a>． <a href="#c4">↩</a></li><li id="r5">H. S. Cohl, <a href="https://arxiv.org/abs/1105.2735">arXiv:1105.2735</a> (2011)．文献 [1] の式（3.12）–（3.14）を参照． <a href="#c5">↩</a></li><li id="r6">A. Ossicini, Boll. Un. Mat. Ital. 7 (1952), 315，式（11）．本稿では <a href="https://arxiv.org/pdf/1111.1661#page=6">文献 [1] の訂正版</a>を使用しました． <a href="#c6">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>図1の角運動量を $0\le\ell\le10$ に拡張し，高次での第二種 Legendre 関数の計算方法を改めました．</dd><dt>2026年12月31日</dt><dd>図1の Gegenbauer 多項式の漸化式を訂正しました．動径量子数が 2 以上の計算値に影響します．</dd><dt>2026年12月31日</dt><dd>複数行の数式と脚注の不等式の表示を修正しました．</dd><dt>2026年12月31日</dt><dd>初稿を執筆しました．同日，第6章に二つの積分核を比較する数値実験を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
