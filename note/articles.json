@@ -604,6 +604,15 @@
         "2",
         "3"
       ]
+    },
+    {
+      "id": "n60",
+      "title": "Neumann 系から有限帯解へ —— 超楕円曲線と Jacobi の逆問題",
+      "categories": [
+        "2",
+        "3"
+      ],
+      "html": "./note/neumann-kdv.html"
     }
   ]
 }

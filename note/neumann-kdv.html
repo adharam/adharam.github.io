@@ -1,0 +1,407 @@
+<!doctype html>
+<!-- Document: neumann-kdv | Revision: 20261231-02 | Editor: adhara_mathphys -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Neumann 系から有限帯解へ —— 超楕円曲線と Jacobi の逆問題 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.nk{padding:1rem;margin:2rem 0;font-variant-numeric:tabular-nums}.nk canvas{display:block;width:100%;height:auto;margin:.6em auto}.nk #ball{max-width:440px;cursor:grab;touch-action:none}.nk #ball:active{cursor:grabbing}.nk .scale{height:10px;background:linear-gradient(90deg,#0d6877,#f7e19b,#c4482b)}.nk label{display:grid;grid-template-columns:4.7em 1fr 4em;align-items:center;gap:.4em}.nk input{width:100%;min-width:0;accent-color:var(--accent);height:32px}.nk output{text-align:right}.nk button{font:inherit;color:var(--accent);border:1px solid var(--accent);border-radius:5px;background:white;padding:.25em .8em;cursor:pointer;margin:.35em .15em}.nk summary{cursor:pointer;color:var(--accent);margin-top:.7rem}.nk button:hover{background:#e4f2ef}@media(max-width:600px){.nk{padding:.6rem}}@media print{.nk button,.nk input{display:none}}
+</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Neumann 系から有限帯解へ</h1><p class="subtitle">—— 超楕円曲線と Jacobi の逆問題</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-31">2026年12月31日</time><br>公開日　<time datetime="2026-12-31">2026年12月31日</time>　｜　最終更新日　2026年12月31日</div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が主題と参照するノートを指定し，生成AIを用いて本文の執筆，数式の整理，数値計算と作図プログラムの作成，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
+<p>球面上を動く質点の軌道を記録します．ばねの力に加えて，球面が質点を押したり引いたりする力も記録しておきます．この二つの記録のうち，後者だけを手もとに残したとしましょう．もとの軌道について，どれだけのことがわかるでしょうか．</p>
+<p><a href="https://adharam.github.io/note/c_neumann.html">C. Neumann 系のノート</a>では，球面楕円座標 $u,v$ を求めるところで，二つの Abel 積分が現れました．本稿では，その計算を逆向きにも使います．拘束力の符号つきの大きさをグラフに描き，横軸の時間を位置 $x$ と読み替えると，<a href="https://adharam.github.io/note/lame-kdv.html">Lamé 方程式のノート</a>で調べた有限帯ポテンシャルの仲間が得られます．</p>
+<p>さらに，二つの Abel 積分のうち，質点が動いても値の変わらなかった方を動かしてみます．ここに <a href="https://adharam.github.io/note/kdv-hierarchy.html">KdV 階層</a>の時間が入る余地があります．まず，球面上の力学に一次元の Schrödinger 方程式が現れる理由から見ていきます．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　拘束力</a><a href="#ch2">2　保存量</a><a href="#ch3">3　曲線</a><a href="#ch4">4　逆問題</a><a href="#ch5">5　有限帯</a><a href="#ch6">6　KdV 時間</a><a href="#ch7">7　具体例</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">球面の拘束力をポテンシャルと読む</a></li><li><a href="#ch2">球面楕円座標と保存量を二つの多項式にまとめる</a></li><li><a href="#ch3">五つの定数から一本の超楕円曲線を作る</a></li><li><a href="#ch4">Abel 積分の直線運動と Jacobi の逆問題</a></li><li><a href="#ch5">定常 KdV 方程式とスペクトルの帯</a></li><li><a href="#ch6">第二の時間を入れて波形を動かす</a></li><li><a href="#ch7">二つのギャップを動く点と波形の復元</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>球面の拘束力をポテンシャルと読む</h2>
+<p>前稿の位置 $x_i$ を $q_i$ と書き，古典力学の時間を $x$ とします．当面，プライムは $x$ 微分です．単位球面 $S^2$ 上で，質量が 1 の質点にポテンシャル $\frac12\sum_i a_iq_i^2$ を与えます．$a_1&lt;a_2&lt;a_3$ として，運動方程式は</p>
+\[\boldsymbol q''=-A\boldsymbol q+V\boldsymbol q,\qquad A=\operatorname{diag}(a_1,a_2,a_3),\qquad \boldsymbol q\cdot\boldsymbol q=1.\tag{1}\]
+<p>球面の法線は $\boldsymbol q$ ですから，右辺の第2項が拘束力です．<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup> 拘束条件を二度微分すると $\boldsymbol q\cdot\boldsymbol q''=-|\boldsymbol q'|^2$ です．そこで (1) と $\boldsymbol q$ の内積をとれば，運動エネルギーと位置エネルギーの差が現れます．</p>
+\[V=\sum_i a_iq_i^2-|\boldsymbol q'|^2=2\sum_i a_iq_i^2-2H_N,\qquad H_N=\tfrac12\left(|\boldsymbol q'|^2+\sum_i a_iq_i^2\right).\tag{2}\]
+<p>ここで，ばねの位置エネルギーを $U(\boldsymbol q)=\frac12\sum_i a_iq_i^2$ と書きます．式 (2) は $V=4U-2H_N$ です．球面上に描けるのは $U$ です．その上で一つの運動を選ぶと，質点が通った場所の色から，定数 $H_N$ を介して $V(x)$ が読み取れます．</p>
+<aside class="nk"><strong>図1　球面上の Neumann ポテンシャル $U$</strong>
+<canvas width="480" height="434" id="ball" tabindex="0" aria-label="球面の位置エネルギー．ドラッグまたは矢印キーで回転，タップでその点を中央に移動"></canvas>
+<div class="scale"></div><div style="display:flex;justify-content:space-between"><span>0　極小</span><span>U</span><span>極大　2</span></div>
+<div style="text-align:center">ドラッグで回転 · タップした点を中央へ</div>
+<div id="probe" aria-live="off"></div>
+<label>係数 a₂ <input type="range" min=".1" max="3.9" step=".1" value="2" id="mid"><output id="coef"></output></label>
+<div>正面に向ける　<button data-axis="0">q₁</button> <button data-axis="1">q₂</button> <button data-axis="2">q₃</button> <button id="homeBall">初期値</button></div>
+<details><summary>図の操作と等高線の読み方</summary>
+<p>第7章と同じ $a_1=0,\ a_2=2,\ a_3=4$ から始めます．色は青緑から黄，朱へと変わり，細線は $U$ が 0.25 ずつ違う等高線です．中央の十字にある点の座標と値を表示します．矢印キーでも回せます．丸印は手前側の座標軸の端点です．</p>
+<p>まず $q_2$ を正面に向けます．$q_2^2=1-q_1^2-q_3^2$ を使うと，$2U=a_2-a_2q_1^2+(4-a_2)q_3^2$ です．中央から $q_1$ 方向へは下り，$q_3$ 方向へは上るので，中央は鞍点です．$a_2$ を変えると，二方向の傾きの違いが見えてきます．球の裏側にも同じ値の鞍点があります．</p></details></aside>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),c=el('ball'),g=c.getContext('2d'),m=el('mid'),R=190;
+let B,down,frame;
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),norm=a=>a.map(v=>v/Math.hypot(...a)),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+function face(z){z=norm(z);let x=norm(cross(Math.abs(z[2])>.99?[0,1,0]:[0,0,1],z));B=[x,cross(z,x),z];paint()}
+function rotate(i,t){let u=B[i],v=B[2],s=Math.sin(t),k=Math.cos(t);B[i]=u.map((x,j)=>x*k+v[j]*s);B[2]=v.map((x,j)=>x*k-u[j]*s)}
+function paint(){
+let im=g.createImageData(480,434),a=+m.value,[X,Y,Z]=B;
+for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){
+ let x=i/R,y=j/R,r=1-x*x-y*y;if(r<0)continue;
+ let z=Math.sqrt(r),q=x*X[1]+y*Y[1]+z*Z[1],p=x*X[2]+y*Y[2]+z*Z[2],u=a*q*q/2+2*p*p;
+ let k=(240+i+480*(217-j))*4,t=Math.min(u,1),h=Math.max(0,u-1),l=Math.abs(4*u-Math.round(4*u))<.028&&u>.01&&u<1.99?.75:1;
+ im.data[k]=(13+234*t-51*h)*l;im.data[k+1]=(104+121*t-153*h)*l;im.data[k+2]=(119+36*t-112*h)*l;im.data[k+3]=255
+}
+g.putImageData(im,0,0);g.font='bold 19px system-ui';g.textAlign='center';
+for(let i=0;i<3;i++)for(let s of [-1,1]){
+ if(s*Z[i]<-1e-8)continue;
+ let x=240+s*R*X[i],y=217-s*R*Y[i];g.fillStyle='#182d41';g.strokeStyle='white';g.lineWidth=2;g.beginPath();g.arc(x,y,5,0,7);g.fill();g.stroke();
+ let txt=(s<0?'−':'')+'q'+'₁₂₃'[i];y+=y<217?22:-11;g.lineWidth=4;g.strokeText(txt,x,y);g.fillText(txt,x,y)
+}
+g.beginPath();g.moveTo(231,217);g.lineTo(249,217);g.moveTo(240,208);g.lineTo(240,226);g.strokeStyle='white';g.lineWidth=4;g.stroke();g.strokeStyle='#182d41';g.lineWidth=2;g.stroke();
+el('probe').textContent='中央　q = ('+Z.map(x=>x.toFixed(2)).join(', ')+')　 U = '+(a*Z[1]**2/2+2*Z[2]**2).toFixed(3);el('coef').value=a.toFixed(1)
+}
+function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,0]};
+c.onpointermove=e=>{if(!down)return;let dx=e.clientX-down[0],dy=e.clientY-down[1];down=[e.clientX,e.clientY,down[2]+Math.hypot(dx,dy)];rotate(0,dx*2.5/c.clientWidth);rotate(1,-dy*2.5/c.clientWidth);redraw()};
+c.onpointerup=e=>{if(down&&down[2]<4){let b=c.getBoundingClientRect(),x=((e.clientX-b.left)*480/b.width-240)/R,y=(217-(e.clientY-b.top)*434/b.height)/R,z=Math.sqrt(1-x*x-y*y);if(z>=0)face(B[0].map((v,i)=>x*v+y*B[1][i]+z*B[2][i]))}down=null};
+c.onlostpointercapture=()=>down=null;
+c.onkeydown=e=>{let i=['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].indexOf(e.key);if(i<0)return;e.preventDefault();rotate(i>>1,i%2?.12:-.12);redraw()};
+document.querySelectorAll('[data-axis]').forEach(b=>b.onclick=()=>face([0,1,2].map(i=>+(i===+b.dataset.axis))));
+m.oninput=redraw;el('homeBall').onclick=()=>{m.value=2;face([1,-1.3,.85])};el('homeBall').onclick()
+})();
+</script>
+<p>力学ではこれで $V$ を消去できます．ここでは $V$ を残して，(1) を成分ごとに書き直します．</p>
+\[\boxed{\quad Lq_i=a_iq_i,\qquad L=-\partial_x^2+V(x).\quad}\tag{3}\]
+<p>三つの座標は，<strong>同じポテンシャルに対する，エネルギーの異なる三つの解</strong>です．<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup> しかも，三つの解の二乗和はどこでも 1 です．この制約の強さを，以下で多項式の次数に読み替えます．Neumann 系と有限帯問題の関係については Veselov <a class="cite" id="c1" href="#r1">[1]</a> と Konyaev・Matveev <a class="cite" id="c2" href="#r2">[2]</a> を参照してください．</p>
+<h3>円周上で確かめる</h3>
+<p>座標を二つに減らし，$0&lt;m&lt;1$ として $q_1=\mathrm{cn}(x|m)$，$q_2=\mathrm{sn}(x|m)$ と置きます．$\mathrm{cn}^2+\mathrm{sn}^2=1$ です．微分公式<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>を使うと，</p>
+\[q_1''=(2m\,\mathrm{sn}^2-1)q_1,\qquad q_2''=(2m\,\mathrm{sn}^2-1-m)q_2.\]
+<p>したがって $a_1=1,\ a_2=1+m$ と選んだ円周上の振動子の拘束力は，ちょうど $V=2m\,\mathrm{sn}^2(x|m)$ です．これは次数 1 の Lamé ポテンシャルです．前稿のバンド端にはもう一つ，$\mathrm{dn}$ に対応する $m$ がありました．この値は力学のどこに入っているのでしょうか．</p>
+<aside class="nk"><strong>図2　円周上の一周と Lamé ポテンシャルの二周期</strong>
+<canvas id="orbit" width="1080" height="520" aria-label="左は円周上の質点，右は同じ時刻の拘束力 V と位置エネルギー U"></canvas>
+<div id="stats"></div>
+<label>母数 m<input id="mod" type="range" min=".01" max=".99" step=".01" value=".7"><output id="mv"></output></label>
+<label>時間 x<input id="phase" type="range" min="0" max="1000" value="0"><output id="px"></output></label>
+<button id="play">再生</button> <button id="half">半周へ</button> <button id="start">初期値</button>
+<details><summary>図の操作と二つの周期の意味</summary>
+<p>円周上の点と右の朱色の点は同じ $x$ に対応します．右の青緑の線はばねの位置エネルギー $U=(1+m\,\mathrm{sn}^2)/2$，朱色の線は $V=4U-2$ です．図では $H_N=1$ です．</p>
+<p>$K=K(m)$ は脚注3の積分の上端を $\pi/2$ とした完全楕円積分です．「半周へ」を押すと $x=2K$ となり，質点は出発点の対蹠点にいます．両座標の符号は反転しますが，二乗は変わらないので $U,V$ は出発時の値に戻ります．</p>
+<p>$m$ を 1 に近づけると，上下の頂点付近で角速度 $\sqrt{1-m\sin^2\phi}$ が小さくなります．再生は一周を12秒にそろえています．横軸の実際の長さ $4K$ は母数とともに変わります．計算では脚注3の積分を台形則で4096分割し，累積値を線形補間して角度を求めています．</p></details></aside>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),g=el('orbit').getContext('2d'),m=el('mod'),p=el('phase'),play=el('play'),N=4096,D=2*Math.PI/N;
+let xs=[0],T,frame,last;
+function init(){
+let f=i=>1/Math.sqrt(1-m.value*Math.sin(i*D)**2);
+for(let i=1;i<=N;i++)xs[i]=xs[i-1]+D*(f(i-1)+f(i))/2;
+T=xs[N];draw()
+}
+function draw(){
+let x=p.value*T/1000,i=1;while(i<N&&xs[i]<x)i++;
+let th=D*(i-1+(x-xs[i-1])/(xs[i]-xs[i-1])),q=Math.cos(th),r=Math.abs(Math.sin(th))<1e-12?0:Math.sin(th),V=2*m.value*r*r,U=.5+V/4;
+let ink='#182d41',red='#b3471a',green='#006a70';
+g.clearRect(0,0,1080,520);g.font='30px system-ui';g.textAlign='center';
+function label(t,a,b,c=ink){g.fillStyle=c;g.fillText(t,a,b)}
+function line(a,b,c,d){g.strokeStyle='#acbdc1';g.lineWidth=2;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
+function point(a,b,c){g.beginPath();g.arc(a,b,12,0,7);g.fillStyle=c;g.fill();g.strokeStyle='white';g.lineWidth=3;g.stroke()}
+line(12,251,385,251);line(198,72,198,430);
+g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.arc(198,251,157,0,7);g.stroke();
+label('q₁',379,232);label('q₂',198,54);label('V = 2m sn²',578,53,red);label('U = ½ + V/4',880,53,green);
+for(let j=0;j<=2;j++){line(470,412-160*j,1030,412-160*j);label(j,440,422-160*j)}
+for(let j=0;j<=4;j++){let a=470+j*140;line(a,92,a,412);label(['0','K','2K','3K','4K'][j],a,455)}
+for(let k of [0,1]){
+g.beginPath();for(let j=0;j<=N;j+=4){let v=2*m.value*Math.sin(j*D)**2;g.lineTo(470+560*xs[j]/T,412-160*(k?v:.5+v/4))}g.strokeStyle=k?red:green;g.lineWidth=5;g.stroke()}
+let a=470+.56*p.value;line(a,88,a,414);point(a,412-U*160,green);point(a,412-V*160,red);
+line(198,251,198+157*q,251-157*r);point(198+157*q,251-157*r,red);label('4K = '+T.toFixed(3),198,474);label('x →',750,502);
+el('stats').textContent='q = ('+q.toFixed(3)+', '+r.toFixed(3)+')　 U = '+U.toFixed(3)+'　 V = '+V.toFixed(3);el('mv').value=(+m.value).toFixed(2);el('px').value=x.toFixed(3)
+}
+function stop(){cancelAnimationFrame(frame);frame=0;play.textContent='再生'}
+function tick(t){p.value=Math.min(1000,Math.round((t-last)/12));draw();if(+p.value===1000)stop();else frame=requestAnimationFrame(tick)}
+play.onclick=()=>{if(frame)return stop();if(+p.value===1000)p.value=0;last=performance.now()-12*p.value;play.textContent='停止';frame=requestAnimationFrame(tick)};
+m.oninput=()=>{stop();init()};p.oninput=()=>{stop();draw()};el('half').onclick=()=>{stop();p.value=500;draw()};el('start').onclick=()=>{stop();m.value=.7;p.value=0;init()};init()
+})();
+</script>
+</section><section id="ch2"><h2><span>第2章</span>球面楕円座標と保存量を二つの多項式にまとめる</h2>
+<p>$S^2$ に戻ります．複素数 $z$ を補助変数とし，前稿の球面楕円座標の定義を，分母を払って書きます．</p>
+\[a(z)=\prod_{i=1}^3(z-a_i),\qquad F(z,x)=a(z)\sum_i\frac{q_i^2}{z-a_i}=(z-u)(z-v).\tag{4}\]
+<p>最高次の係数は $\sum q_i^2=1$ です．各 $q_i$ が零でなければ，右辺を $a(z)$ で割った関数は隣り合う極の間で $+\infty$ から $-\infty$ まで単調に減少します．したがって $a_1&lt;u&lt;a_2&lt;v&lt;a_3$ です．逆に $z=a_i$ を代入すれば</p>
+\[q_i^2=\frac{(a_i-u)(a_i-v)}{a'(a_i)},\qquad u+v=\sum_i a_i-\sum_i a_iq_i^2.\tag{5}\]
+<p>ここだけ $a'$ は多項式の $z$ 微分です．第2式は $z$ の係数の比較です．二つの根の和さえわかれば (2) の $V$ が決まります．</p>
+<h3>動かない二つの根</h3>
+<p>$p_i=q_i'$，$J_{ij}=q_ip_j-q_jp_i$ とします．$J_{ij}'=(a_i-a_j)q_iq_j$ なので，次の量は保存されます．</p>
+\[I_i=q_i^2+\sum_{j\ne i}\frac{J_{ij}^2}{a_i-a_j},\qquad b(z)=a(z)\sum_i\frac{I_i}{z-a_i}=(z-b_1)(z-b_2).\tag{6}\]
+<p>実際，$I_i'/2=q_ip_i+q_i\sum_j J_{ij}q_j=0$ です．また，添字を入れ替えて組にすると $\sum I_i=1$，$\sum a_iI_i=2H_N$ となります．<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup> したがって $b_1+b_2=\sum a_i-2H_N$ です．</p>
+<aside class="nk"><strong>図3　動く二根 $u,v$ と動かない二根 $b_1,b_2$</strong>
+<p>第7章で計算する初期条件を先に使います．$a_i=0,2,4$，$F(z,0)=(z-2)(z-4)$，$b(z)=(z-1)(z-3)$ です．</p>
+<canvas id="roots" width="1080" height="570" aria-label="動く F の放物線と固定した b の放物線，それぞれの横軸との交点"></canvas>
+<div id="rootsInfo"></div>
+<label>時間 x<input id="rootsX" type="range" min="0" max="800" value="0"><output id="rootsOut"></output></label>
+<button id="rootsPlay">再生</button> <button id="rootsReset">出発点へ</button>
+<details><summary>図の操作と二組の根の見分け方</summary>
+<p>放物線が横軸と交わる場所に注目してください．青緑の実線は座標から作った $F$ で，丸印が $u,v$ です．朱色の破線は保存量から作った $b$ で，ひし形が $b_1=1,b_2=3$ です．下段では同じ根を二列に分け，重なる瞬間にも見分けられるようにしました．</p>
+<p>この例では $u$ は $1$ と $2$ の間，$v$ は $3$ と $4$ の間を往復します．各根が左端に達すると，その瞬間だけ $F$ と $b$ が一つの根を共有します．第3章の式 (8) がこの折り返しを説明します．図3，4の計算は第7章の図5で $t=0$ としたものです．</p></details></aside>
+<p>円周の例なら $b$ は一次式で，$x=0$ では $\boldsymbol q=(1,0)$，$\boldsymbol p=(0,1)$ です．$2H_N=2$ ですから，$b$ の唯一の根は $1+(1+m)-2=m$ です．先ほどの三つ目のバンド端が，保存エネルギーから出てきました．</p>
+</section><section id="ch3"><h2><span>第3章</span>五つの定数から一本の超楕円曲線を作る</h2>
+<p>$F$ と $b$ をつなぐために，次の三つの有理関数を並べます．</p>
+\[Q=\sum_i\frac{q_i^2}{z-a_i},\qquad S=\sum_i\frac{q_ip_i}{z-a_i},\qquad T=\sum_i\frac{p_i^2}{z-a_i}.\]
+<p>積 $QT$ から $S^2$ を引くと，同じ添字の項が消え，異なる添字の項が $J_{ij}^2$ にまとまります．部分分数に分ければ</p>
+\[QT-S^2=\sum_{i&lt;j}\frac{J_{ij}^2}{(z-a_i)(z-a_j)}=\frac{b}{a}-Q.\]
+<p>一方，(1) より $Q_x=2S$，$Q_{xx}/2=T+(V-z)Q+1$ です．最後の 1 は $\sum q_i^2$ から来ます．これらを代入し，$a^2$ を掛けると，</p>
+\[\boxed{\quad \tfrac12 FF_{xx}-\tfrac14 F_x^2+(z-V)F^2=a(z)b(z)=:R(z).\quad}\tag{7}\]
+<p>左辺に動く座標，右辺に運動を通して変わらない量が集まりました．右辺の五つの根を小さい順に $E_0,\ldots,E_4$ とします．以下では実で相異なる場合を扱います．</p>
+<h3>平方根の符号も座標に含める</h3>
+<p>$z=u$ で (7) を評価します．偏微分 $F_x$ は $z$ を固定してから計算するので，$F_x(u)=-(u-v)u_x$ です．したがって</p>
+\[(u-v)^2u_x^2=-4R(u),\qquad(v-u)^2v_x^2=-4R(v).\tag{8}\]
+<p>ここで曲線と，その上を動く二点を導入します．</p>
+\[\mathcal C:\ y^2=-R(z),\qquad P_1=(u,-F_x(u)/2),\quad P_2=(v,-F_x(v)/2).\tag{9}\]
+<p>同じ $u$ を通っても，往路と復路では $y$ が違います．転回点で二枚のシートがつながるため，曲線上では滑らかに先へ進めます．<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup> 無限遠点を加えた $\mathcal C$ は種数 2 の超楕円曲線です．<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup></p>
+</section><section id="ch4"><h2><span>第4章</span>Abel 積分の直線運動と Jacobi の逆問題</h2>
+<p>$z_1=u,z_2=v$ とし，$P_j=(z_j,y_j)$ と書きます．(8)，(9) を使って $z_{j,x}=2y_j/(z_j-z_{3-j})$ と書けば，平方根の符号を毎回選ぶ必要がなくなります．そこで，二点の出発点 $P_j^0$ から測った積分を</p>
+\[w_1=\sum_{j=1}^2\int_{P_j^0}^{P_j}\frac{dz}{2y},\qquad w_2=\sum_{j=1}^2\int_{P_j^0}^{P_j}\frac{z\,dz}{2y}\tag{10}\]
+<p>とします．<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup> 上端を微分してみましょう．</p>
+\[\begin{aligned}w_{1,x}&=\frac1{u-v}+\frac1{v-u}=0,\\ w_{2,x}&=\frac u{u-v}+\frac v{v-u}=1.\end{aligned}\]
+<p>二つの分離座標は互いの速度に影響します．ところが，積分の和をとると，第一成分は静止し，第二成分だけが等速で動きます．出発時を $x=0$ とすれば $(w_1,w_2)=(0,x)$ です．</p>
+<h3>直線から二点を取り出す</h3>
+<p>今度は $x$ を与えて (10) を満たす二点を求めます．これが <strong>Jacobi の逆問題</strong>です <a class="cite" id="c3" href="#r3">[3]</a>．積分路を変えたときの差を周期とみなし，積分の組を Jacobian 上で考えます．<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup> 二点の順序を交換しても和は同じです．一般の積分値に対して順序を除いた一組の点が決まります．<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup></p>
+<aside class="nk"><strong>図4　積分値の直線から曲線上の二点へ</strong>
+<p>図3と同じ運動を使います．左の点を直線上で等速に進めると，右の二点は速さを変えながら，それぞれ別の閉曲線を周回します．一周にかかる時間は二点で違います．</p>
+<canvas id="inverse" width="1080" height="530" aria-label="左は w1 が零の直線，右は超楕円曲線の実部分の二つの卵形線を動く P1 と P2"></canvas>
+<div id="inverseInfo"></div>
+<label>時間 x<input id="inverseX" type="range" min="0" max="800" value="0"><output id="inverseOut"></output></label>
+<button id="inversePlay">再生</button> <button id="inverseReset">出発点へ</button>
+<details><summary>図の操作と逆問題の読み方</summary>
+<p>左図は周期で割る前の実積分値を表示しています．$w_1=0$ を保ったまま，$w_2=x$ だけが増えます．右図は $y^2=-z(z-1)(z-2)(z-3)(z-4)$ の実部分のうち，運動に使う二つの成分です．$z\le0$ の成分は省略しました．</p>
+<p>出発点は $(2,0),(4,0)$ です．再生すると，最初は $P_1$ が上半分，$P_2$ が下半分を進みます．横軸を横切るたびに $y$ の符号が変わり，横座標の進む向きが反転します．各点に続く太い線は直近の軌跡です．</p>
+<p>図では積分値を指定するたびに積分方程式を解き直す代わりに，(10) を微分して得た方程式を出発点から積分し，逆写像を直線に沿って数値的にたどっています．図3と同じ $x$ を選ぶと，右の二点の横座標がちょうど青緑の二根になります．</p></details></aside>
+<p>局所的には，$(u,v)$ から $(w_1,w_2)$ への微分の行列式は $(v-u)/(4y_1y_2)$ です．したがって，分岐点を離れ，$u\ne v$ なら二つの積分を同時に解けます．力学の軌道が欲しければ (5) に戻ります．一方，波形が欲しければ，二点の和だけを使います．</p>
+\[\boxed{\quad V=\sigma-2(u+v),\qquad \sigma=\sum_{k=0}^4E_k.\quad}\tag{11}\]
+<p>実際，$\sigma=2\sum a_i-2H_N$ ですから，(5) を右辺に代入すると (2) です．この式が有限帯理論の<strong>トレース公式</strong><sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>です．座標の符号も二点の順序もここには残りません．</p>
+</section><section id="ch5"><h2><span>第5章</span>定常 KdV 方程式とスペクトルの帯</h2>
+<p>曲線を作っただけで，なぜスペクトルに帯ができると言えるのでしょうか．ここでは微分方程式から直接計算できる部分と，実有限帯ポテンシャルのスペクトル定理を使う部分を分けます <a class="cite" id="c4" href="#r4">[4]</a>．</p>
+<h3>次数 2 の多項式が止める漸化式</h3>
+<p>(7) を $x$ で微分すると，$F_xF_{xx}$ の項が相殺します．多項式として共通因子 $F/2$ を除けば</p>
+\[F_{xxx}+4(z-V)F_x-2V_xF=0.\tag{12}\]
+<p>$F=z^2+fz+h$ と置きます．$z^2,z,1$ の順に係数を比較し，$\mathcal D a=-a_{xxx}/4+Va_x+V_xa/2$ と書くと</p>
+\[f_x=V_x/2,\qquad h_x=\mathcal D f,\qquad 0=\mathcal D h.\tag{13}\]
+<p>(11) から $f=(V-\sigma)/2$ です．第2式も積分すると</p>
+\[h=-\tfrac18 V_{xx}+\tfrac38 V^2-\tfrac{\sigma}{4}V+c.\tag{14}\]
+<p>これを第3式に入れると最高階が $V_{xxxxx}$ の常微分方程式になります．これが低次の流れを組み合わせた KdV 階層の定常方程式です．<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup> 「定常」は，ここで選んだ組合せについての言葉です．通常の三階の KdV 時間に対して波形が止まるとは限りません．</p>
+<h3>許容帯とギャップを見分ける符号</h3>
+<p>$F(z,x)\ne0$ の区間で，(7) を逆に使います．$y^2=-R(z)$ とすると</p>
+\[\psi_\pm(x)=\sqrt{F(z,x)}\exp\left(\pm y\int_{x_0}^{x}\frac{ds}{F(z,s)}\right)\tag{15}\]
+<p>は $L\psi=z\psi$ を満たします．<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup> $R(z)>0$ なら $y$ は純虚数で，指数因子の絶対値は 1 です．さらに (7) より，実数 $z$ で $F=0$ なら $R\le0$ です．つまりこの領域では途中で分母が零になる心配もありません．</p>
+<p>一方，$R&lt;0$ のギャップ内では $F$ が零になり得ます．そこで (15) の指数だけからスペクトル外と結論することはできません．ここで実有限帯理論の結果を使います．実の単純な端点をもち，各閉ギャップに一点ずつを置く正則な実解では，実直線全体の $L$ のスペクトルは <a class="cite" id="c5" href="#r5">[5]</a></p>
+\[\operatorname{spec}L=[E_0,E_1]\cup[E_2,E_3]\cup[E_4,\infty).\tag{16}\]
+<p>有限の開ギャップは二つです．<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup> この条件を満たす具体例を次章で作ります．一般には波形は準周期的です．周期的な Lamé ポテンシャルは，帯が有限個になる仕組みを一周期の計算でも調べられる例です．</p>
+</section><section id="ch6"><h2><span>第6章</span>第二の時間を入れて波形を動かす</h2>
+<p>前稿と同じ規約で $V_t=6VV_x-V_{xxx}$ を目標にします．<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup> $P=-4\partial_x^3+6V\partial_x+3V_x$ とすると，$L\psi=z\psi$ より $\psi_{xxx}=(V-z)\psi_x+V_x\psi$ なので</p>
+\[P\psi=(4z+2V)\psi_x-V_x\psi.\]
+<p>$\psi_t=P\psi$ に従う二つの解の積には，積の微分則により $-V_x$ が二度寄与します．(15) の積が $F$ であることから，次の発展を考える動機が得られます．</p>
+\[F_t=(4z+2V)F_x-2V_xF.\tag{17}\]
+<h3>Jacobian 上ではどちらへ進むか</h3>
+<p>根で (17) を評価すると，$u_t=(4u+2V)u_x$，$v_t=(4v+2V)v_x$ です．これを (10) の上端の微分に使います．</p>
+\[\begin{aligned}w_{1,t}&=\frac{4u+2V}{u-v}+\frac{4v+2V}{v-u}=4,\\w_{2,t}&=\frac{u(4u+2V)}{u-v}+\frac{v(4v+2V)}{v-u}\\&=4(u+v)+2V=2\sigma.\end{aligned}\]
+<p>そこで，曲線と出発点を固定して次の逆問題を解きます．</p>
+\[\boxed{\quad (w_1,w_2)=(4t,\ x+2\sigma t)\pmod{\Lambda}.\quad}\tag{18}\]
+<p>$t=0$ では前稿の Neumann 運動です．$t$ を動かすと，$x$ 方向の平行移動では変わり得なかった $w_1$ が変わります．種数 2 では，これが波形そのものを変える自由度になります．</p>
+<h3>逆問題から偏微分方程式へ戻る</h3>
+<p>逆に (18) から出発してもよいことを確かめます．(10) を微分した連立一次方程式から，先の $u_x,v_x,u_t,v_t$ が復元されます．(7) もこの逆構成で成り立ちます．<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup> (17) の両辺の差は $4f_x-2V_x=0$ により高々一次であり，二点 $u,v$ で消えるため恒等的に零です．最後に $z$ の係数を取り，(13) を使うと</p>
+\[\begin{aligned}\tfrac12 V_t=f_t&=4h_x+2Vf_x-2V_xf\\&=-f_{xxx}+6Vf_x\\&=-\tfrac12V_{xxx}+3VV_x.\end{aligned}\]
+<p>これで $V_t=6VV_x-V_{xxx}$ が得られました．直線の傾きを決めるだけで，非線形偏微分方程式を満たす波形が構成できました．</p>
+</section><section id="ch7"><h2><span>第7章</span>二つのギャップを動く点と波形の復元</h2>
+<p>$a_1=0,a_2=2,a_3=4$ とし，次の初期条件を選びます．</p>
+\[\boldsymbol q(0)=(1,0,0),\qquad\boldsymbol p(0)=(0,1/\sqrt2,\sqrt{3/2}).\]
+<p>(4) から $F(z,0)=(z-2)(z-4)$ です．また $S=0$ なので $b=aQ(1+T)$ を使うと</p>
+\[b(z)=(z-2)(z-4)+\tfrac12(z-4)+\tfrac32(z-2)=(z-1)(z-3).\]
+<p>このため $E_k=k$，$\sigma=10$ です．出発点は $u=2,v=4$ で，(8) の右辺が非負の側へ進むので，$1\le u\le2,\ 3\le v\le4$ です．どちらもギャップの両端で折り返します．出発時の $V=10-2(2+4)=-2$ は (2) の $-|\boldsymbol p|^2$ と一致します．</p>
+<aside style="padding:1em;margin-inline:0"><strong>図5　ギャップ内の二点とポテンシャル</strong>
+<svg viewBox="0 0 560 300" style="width:100%;display:block;font:16px system-ui" role="img" aria-label="上段はスペクトルの帯と二点，下段は位置に対するポテンシャル"><path stroke="#c2d4d7" stroke-width="18" d="M45 38H145 M245 38H345 M445 38H545"/><path stroke="#607681" fill="none" d="M45 38H545 M45 90V270H545 M45 180H545"/><g fill="#182d41" text-anchor="middle"><text x="95" y="18">許容帯</text><text x="195" y="18">u</text><text x="395" y="18">v</text><text x="45" y="68">0</text><text x="145" y="68">1</text><text x="245" y="68">2</text><text x="345" y="68">3</text><text x="445" y="68">4</text><text x="536" y="68">z →</text><text x="18" y="98">2</text><text x="18" y="185">0</text><text x="18" y="274">−2</text><text x="45" y="292">0</text><text x="295" y="292">4</text><text x="535" y="292">8</text><text x="410" y="292">x</text><text x="65" y="93">V</text></g>
+<circle id="pu" r="7" cy="38" fill="#006a70"/><circle id="pv" r="7" cy="38" fill="#ae5320"/><path id="wave" stroke="#006a70" stroke-width="2.6" fill="none"/><path id="pos" stroke="#ae5320" stroke-dasharray="4 3"/><circle id="val" fill="#ae5320" r="5"/></svg>
+<label>位置 x　<input id="space" type="range" style="width:55%" min="0" max="8" step=".01" value="0"> <output id="xx"></output></label><br>
+<label>時間 t　<input id="time" type="range" style="width:55%" min="0" max=".5" step=".001" value="0"> <output id="tt"></output></label>
+<button type="button" id="reset">初期値</button>
+<div id="values" style="font-variant-numeric:tabular-nums"></div>
+<details><summary>図の操作説明と計算方法</summary>
+<p>まず $t=0$ のまま位置を動かしてください．上段の二点がともに右端にあると，下段の波形は最小値 $-2$ をとります．次に時間を変えてみてください．灰色の帯の端は動かず，二点の位置と波形が変わります．右端の帯は無限遠まで続きます．</p>
+<p>$u=(3+\cos\alpha)/2,\ v=(7+\cos\beta)/2$ として，(8) の平方根に含まれる正弦因子を消去します．$x$ 方向の角速度はそれぞれ $2\sqrt{u(3-u)(4-u)}/(u-v)$，$2\sqrt{v(v-1)(v-2)}/(v-u)$ です．$t$ 方向には順に $4u+2V,\ 4v+2V$ を掛けます．原点で両角を零とし，まず $t$，次に $x$ の順に古典的4次 Runge–Kutta 法<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup>で積分しました．表示値は小数第3位までです．</p></details></aside>
+<script>
+(()=>{
+function points(t,n=1){
+ let a=0,b=0;
+ function pair(){return [(3+Math.cos(a))/2,(7+Math.cos(b))/2]}
+ function step(h,time){
+ function d(A,B){
+ let u=(3+Math.cos(A))/2,v=(7+Math.cos(B))/2,V=10-2*(u+v);
+ return [2*Math.sqrt(u*(3-u)*(4-u))/(u-v)*(time?4*u+2*V:1),2*Math.sqrt(v*(v-1)*(v-2))/(v-u)*(time?4*v+2*V:1)]
+ }
+ let [p,q]=d(a,b),[r,s]=d(a+h*p/2,b+h*q/2),[j,k]=d(a+h*r/2,b+h*s/2),[l,m]=d(a+h*j,b+h*k);
+ a+=h*(p+2*r+2*j+l)/6;b+=h*(q+2*s+2*k+m)/6
+ }
+ let N=Math.ceil(t*2000*n);
+ for(let i=0;i<N;i++)step(t/N,true);
+ let out=[];
+ for(let i=0;i<=800;i++){let [u,v]=pair();out.push([u,v,10-2*(u+v)]);for(let j=0;j<n;j++)step(.01/n,false)}
+ return out
+}
+const el=id=>document.getElementById(id),set=(id,key,x)=>el(id).setAttribute(key,x);
+let data,last;
+function draw(){
+let t=+el('time').value,x=+el('space').value;
+if(last!==t){data=points(t);last=t;set('wave','d',data.map((p,i)=>(i?'L':'M')+(45+i*.625)+' '+(180-45*p[2])).join(' '))}
+let [u,v,V]=data[Math.round(x*100)],X=45+62.5*x;
+set('pu','cx',45+100*u);set('pv','cx',45+100*v);set('pos','d','M'+X+' 90V270');set('val','cx',X);set('val','cy',180-45*V);
+el('xx').value=x.toFixed(2);el('tt').value=t.toFixed(3);el('values').textContent='u = '+u.toFixed(3)+'　 v = '+v.toFixed(3)+'　 V = '+V.toFixed(3)
+}
+el('time').oninput=el('space').oninput=draw;el('reset').onclick=()=>{el('time').value=el('space').value=0;draw()};draw()
+})();
+</script>
+
+<h3>種数 1 では波形が平行移動する</h3>
+<p>円周の例では，動く根は $\mu=1+m-m\,\mathrm{sn}^2(x|m)$ の一つだけです．三つの端点の和を $\sigma_1=2(1+m)$ とすると $V=\sigma_1-2\mu$ です．(17) の一次式版から $\mu_t=(4\mu+2V)\mu_x=2\sigma_1\mu_x$ です．したがって</p>
+\[V(x,t)=2m\,\mathrm{sn}^2\!\left(x+4(1+m)t\,\middle|\,m\right).\]
+<p>この場合には，どれだけ時間を進めても，$x$ の原点を取り直せば初めの波に戻ります．一つの楕円積分の逆関数で記述できた進行波が，二つの積分の同時反転によって，形を変える波へと広がりました．</p>
+<h3>拘束力の記録から何がわかるか</h3>
+<p>冒頭の問いに戻りましょう．ばねの定数と保存量が既知なら，(11) から $u+v$ がわかります．さらに (7) の $z^3$ の係数を $r_3$ とすると，$r_3=f^2+2h-2Vf+f_{xx}/2$ です．したがって $V$ とその二階微分から $h=uv$ も決まります．二次方程式を解けば $u,v$ が，(5) から $q_i^2$ が求まります．</p>
+<p>ところが，個々の座標の符号を反転しても記録は変わりません．拘束力から復元できるのは，座標平面に関する鏡映を同一視した運動です．<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup> 三つの座標の二乗を一つの波形にまとめられた理由は，波形の微分にも運動の情報が残っていたからです．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol>
+<li id="note1"><strong>拘束力．</strong>摩擦のない球面では，拘束力は接平面に垂直です．外向き単位法線を $\boldsymbol q$ としたので，$V>0$ なら外向き，$V&lt;0$ なら内向きです．速度と直交するため仕事率は零で，$H_N$ は保存されます． <a href="#note-ref1" role="doc-backlink">↩</a></li>
+<li id="note2"><strong>Schrödinger 方程式の解．</strong>ここで行ったのは古典運動の書き換えです．球面上の Laplace–Beltrami 作用素を用いる Neumann 系の量子化とは対象が違います．また，周期的な非零解は実直線上で二乗可積分ではありません．帯の端に現れる有界解と束縛状態の区別が必要です． <a href="#note-ref2" role="doc-backlink">↩</a></li>
+<li id="note3"><strong>Jacobi の楕円関数．</strong>母数 $m$ は楕円率 $k$ の二乗です．$x=\int_0^\phi(1-m\sin^2 s)^{-1/2}ds$ とすると，$\mathrm{sn}=\sin\phi,\ \mathrm{cn}=\cos\phi,\ \mathrm{dn}=\sqrt{1-m\sin^2\phi}$ です．$\phi'=\mathrm{dn}$ より順に微分は $\mathrm{cn}\,\mathrm{dn},-\mathrm{sn}\,\mathrm{dn},-m\,\mathrm{sn}\,\mathrm{cn}$ です． <a href="#note-ref3" role="doc-backlink">↩</a></li>
+<li id="note4"><strong>Uhlenbeck 積分．</strong>$I_i$ は Neumann 系の二次保存量です．重みなしの和では分母の符号が逆の項が相殺し，重み $a_i$ を掛けた和では各対から $J_{ij}^2$ が一つ残ります．$\sum_{i&lt;j}J_{ij}^2=|\boldsymbol q|^2|\boldsymbol p|^2-(\boldsymbol q\cdot\boldsymbol p)^2=|\boldsymbol p|^2$ が使えます． <a href="#note-ref4" role="doc-backlink">↩</a></li>
+<li id="note5"><strong>分岐点と転回点．</strong>単純根 $E$ の近傍では $z-E=\xi^2$ と書くと $y$ は $\xi$ の一次から始まります．$\xi$ が零を横切ると $y$ の符号が変わり，$z$ の進む向きが反転します．重根ではこの議論が変わります． <a href="#note-ref5" role="doc-backlink">↩</a></li>
+<li id="note6"><strong>Riemann–Hurwitz の公式．</strong>種数 $g$ のコンパクト Riemann 面から種数 $g_0$ の面への次数 $d$ の正則写像では，$2g-2=d(2g_0-2)+\sum_P(e_P-1)$ です．$e_P$ は局所的に $\xi\mapsto\xi^{e_P}$ と書いたときの分岐指数です．ここでは $z$ への射影が次数 2 で，有限の五点と無限遠の計六点で $e_P=2$ です．従って $2g-2=-4+6=2$ です． <a href="#note-ref6" role="doc-backlink">↩</a></li>
+<li id="note7"><strong>第一種 Abel 積分．</strong>コンパクトな曲線上で極をもたない正則微分を積分したものです．$dz/y$ は分岐点でも分子と分母の零が相殺します．無限遠で $z=s^{-2}$ とすると $dz/y$ は $s^2ds$，$z\,dz/y$ は $ds$ の定数倍を主要項とするので，どちらも正則です． <a href="#note-ref7" role="doc-backlink">↩</a></li>
+<li id="note8"><strong>周期格子と Jacobian．</strong>二つの微分を閉曲線に沿って積分し，得られる二成分ベクトル全体を $\Lambda$ とします．種数 2 では独立な四つの整数周期があり，$\mathbb C^2/\Lambda$ が Jacobian です．実の直線運動に周期 $T$ が存在する条件は，速度ベクトルの $T$ 倍が格子に入ることです． <a href="#note-ref8" role="doc-backlink">↩</a></li>
+<li id="note9"><strong>対称積と例外．</strong>順序を忘れた二点の空間を $\operatorname{Sym}^2\mathcal C$ と書きます．二点を同時に Abel 写像で送ると一般には逆が一意です．例外として，同じ $z$ の上下の点の組では両点の微分の寄与が打ち消し合い，組を動かしても像が変わりません． <a href="#note-ref9" role="doc-backlink">↩</a></li>
+<li id="note10"><strong>トレース公式．</strong>スペクトルの端点と各ギャップの補助スペクトルから，ポテンシャルなどの局所量を復元する関係式です．本稿の式は $V=E_0+\sum_{j=1}^2(E_{2j-1}+E_{2j}-2z_j)$ とも書けます．無限次元作用素 $L$ の固有値をそのまま足す操作ではありません． <a href="#note-ref10" role="doc-backlink">↩</a></li>
+<li id="note11"><strong>定常流と積分定数．</strong>$\mathcal D h=0$ に (14) を入れて32倍すると $V_{xxxxx}-10VV_{xxx}-20V_xV_{xx}+30V^2V_x+2\sigma(V_{xxx}-6VV_x)+16cV_x=0$ です．五階，三階，一階の流れの線形結合が消えています． <a href="#note-ref11" role="doc-backlink">↩</a></li>
+<li id="note12"><strong>対数微分．</strong>$W=\psi_\pm'/\psi_\pm=F_x/(2F)\pm y/F$ とすると，$W_x+W^2=F_{xx}/(2F)-F_x^2/(4F^2)+y^2/F^2$ です．(7) によってこれは $V-z$ となり，$\psi_\pm''=(V-z)\psi_\pm$ が従います． <a href="#note-ref12" role="doc-backlink">↩</a></li>
+<li id="note13"><strong>有限帯と有限ギャップ．</strong>実直線上のスペクトルの補集合のうち，有界な開区間をギャップとして数えます．$(-\infty,E_0)$ は含めません．周期系では一周期進めたときの倍率を Bloch 乗数と呼び，絶対値 1 の乗数をもつ実エネルギーが許容帯を作ります．準周期系には一般に共通の一周期がありません． <a href="#note-ref13" role="doc-backlink">↩</a></li>
+<li id="note14"><strong>KdV の規約．</strong>階層のノートの従属変数を $U$，時間を $\tau$ とすると $U_\tau=U_{xxx}/4+3UU_x/2$ です．$V(x,t)=-U(x,-4t)$ とすれば本稿の式になります．本稿の $u$ は球面楕円座標です． <a href="#note-ref14" role="doc-backlink">↩</a></li>
+<li id="note15"><strong>逆構成での多項式恒等式．</strong>(7) の左辺から右辺を引いた多項式は，最高次項の相殺と (11) により高々三次です．(8) により $u,v$ で消えます．その $x$ 偏微分は (12) の左辺に $F/2$ を掛けた形なので両根で零です．根に沿う全微分も零ですから，根の速度が非零なら $z$ 微分も零です．二つの重根をもつ三次以下の多項式は恒等的に零で，孤立した転回点には連続性で延長できます． <a href="#note-ref15" role="doc-backlink">↩</a></li>
+<li id="note16"><strong>符号の復元．</strong>各 $q_i$ は滑らかな係数の二階線形方程式を満たすため，ある点で値と一階微分が同時に零なら恒等的に零です．それ以外の零点では符号が変わります．従って各成分について一度符号を選べば，零点の前後を滑らかにつなげられます． <a href="#note-ref16" role="doc-backlink">↩</a></li>
+<li id="note17"><strong>Runge–Kutta 法．</strong>常微分方程式を一歩進める際，始点，中点二回，終点で順に傾きを評価し，重み $1:2:2:1$ で平均します．滑らかな問題で固定区間の大域誤差は刻み幅の四乗のオーダーです．図5では $\Delta x=0.01,\Delta t\le0.0005$ とし，$t=0,0.1,0.25,0.5$ の各801点で両刻みを半減した場合との $V$ の差は最大 $4\times10^{-9}$ 未満でした．これは厳密な誤差上界ではありません． <a href="#note-ref17" role="doc-backlink">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">A. P. Veselov, Finite-zone potentials and integrable systems on a sphere with quadratic potential, <i>Funktsional. Anal. i Prilozhen.</i> <b>14</b> (1980), no. 1, 48–50（ロシア語原版）． <a href="#c1">↩</a></li><li id="r2">A. Yu. Konyaev and V. S. Matveev, <a href="https://www.matrix-inst.org.au/wp_Matrix2016/wp-content/uploads/2024/2024_Dullin/Konyaev.pdf">Thoughts about potentials with finite-band spectrum and finite-dimensional reductions of integrable systems</a>． <a href="#c2">↩</a></li><li id="r3">S. Matsutani, <a href="https://doi.org/10.1007/978-981-97-8163-8"><i>The Weierstrass Sigma Function in Higher Genus and Applications to Integrable Equations</i></a>, Springer, 2025, §4.2.4.3, Neumann System and Hyperelliptic al Function． <a href="#c3">↩</a></li><li id="r4">F. Gesztesy, R. Ratnaseelan and G. Teschl, <a href="https://www.mat.univie.ac.at/~gerald/ftp/articles/KdV.pdf">The KdV hierarchy and associated trace formulas</a>, §§2–4． <a href="#c4">↩</a></li><li id="r5">F. Gesztesy and H. Holden, <i>Soliton Equations and Their Algebro-Geometric Solutions</i>, Vol. I, Cambridge University Press, 2003, Ch. 1（KdV 階層）． <a href="#c5">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>初稿を公開しました．球面上の位置エネルギー，円周上の運動，二組の根，Jacobi の逆問題を図1〜4に加えました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script><script>
+(()=>{
+function points(t,n=1){
+ let a=0,b=0;
+ function pair(){return [(3+Math.cos(a))/2,(7+Math.cos(b))/2]}
+ function step(h,time){
+ function d(A,B){
+ let u=(3+Math.cos(A))/2,v=(7+Math.cos(B))/2,V=10-2*(u+v);
+ return [2*Math.sqrt(u*(3-u)*(4-u))/(u-v)*(time?4*u+2*V:1),2*Math.sqrt(v*(v-1)*(v-2))/(v-u)*(time?4*v+2*V:1)]
+ }
+ let [p,q]=d(a,b),[r,s]=d(a+h*p/2,b+h*q/2),[j,k]=d(a+h*r/2,b+h*s/2),[l,m]=d(a+h*j,b+h*k);
+ a+=h*(p+2*r+2*j+l)/6;b+=h*(q+2*s+2*k+m)/6
+ }
+ let N=Math.ceil(t*2000*n);
+ for(let i=0;i<N;i++)step(t/N,true);
+ let out=[];
+ for(let i=0;i<=800;i++){let [u,v]=pair();out.push([u,v,10-2*(u+v),-.5*Math.sin(a)*Math.sqrt(u*(3-u)*(4-u)),-.5*Math.sin(b)*Math.sqrt(v*(v-1)*(v-2))]);for(let j=0;j<n;j++)step(.01/n,false)}
+ return out
+}
+
+const rows=points(0),el=id=>document.getElementById(id),red='#b3471a',green='#006a70',ink='#182d41',grid='#abbcc0';
+for(const id of ['roots','inverse']){
+const g=el(id).getContext('2d'),p=el(id+'X'),btn=el(id+'Play');
+let frame,last;
+function text(t,x,y,c=ink){g.font='30px system-ui';g.fillStyle=c;g.textAlign='center';g.fillText(t,x,y)}
+function path(pts,c=grid,w=2){g.beginPath();for(let [x,y] of pts)g.lineTo(x,y);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function mark(x,y,c,d=false){g.fillStyle=c;g.beginPath();if(d){g.moveTo(x,y-15);g.lineTo(x+15,y);g.lineTo(x,y+15);g.lineTo(x-15,y);g.closePath()}else g.arc(x,y,11,0,7);g.fill()}
+function draw(){
+let i=+p.value,[u,v,V,y1,y2]=rows[i],fmt=x=>x.toFixed(3);
+el(id+'Out').value=(i/100).toFixed(2);g.clearRect(0,0,1080,580);
+if(id==='roots'){
+const X=z=>95+220*z,Y=b=>298-51*b;
+text('●  F(z, x)   実線',275,40,green);text('◆  b(z)   破線',775,40,red);
+for(let j=-2;j<=4;j+=2){path([[95,Y(j)],[1041,Y(j)]],j?grid:ink);text(j,50,Y(j)+10)}
+for(let j=0;j<=4;j++){path([[X(j),73],[X(j),400]]);text(j,X(j),437)}
+text('z',1040,437);
+g.save();g.beginPath();g.rect(95,70,946,330);g.clip();
+for(let k of [0,1]){let line=[];for(let j=0;j<=430;j++){let z=j/100;line.push([X(z),Y(k?(z-1)*(z-3):(z-u)*(z-v))])}g.setLineDash(k?[15,10]:[]);path(line,k?red:green,6)}
+g.restore();
+for(let j of [483,540])path([[95,j],[975,j]]);
+text('F',42,493,green);text('b',42,550,red);
+for(let j of [1,3])for(let y of [298,540])mark(X(j),y,red,true);
+for(let j of [u,v])for(let y of [298,483])mark(X(j),y,green);
+el(id+'Info').textContent='u = '+fmt(u)+'　v = '+fmt(v)+'　｜　b₁ = 1　b₂ = 3'
+}else{
+text('積分値',160,40);text('P₁',520,40,green);text('P₂',900,40,red);
+path([[60,452],[277,452]]);path([[166,452],[166,83]],ink,4);text('w₁',263,493);text('w₂',164,73);
+for(let j of [0,2,4,6,8])text(j,113,462-45*j);
+mark(166,452-.45*i,ink);
+const X=z=>342+177*z,Y=y=>273-103*y;
+path([[379,273],[1070,273]],ink);path([[403,75],[403,459]],ink);
+text('y',401,63);text('z',1050,318);
+for(let j of [-1,0,1])text(j,364,Y(j)+9);
+for(let j=1;j<=4;j++)text(j,X(j),488);
+for(let k of [0,1]){
+let pts=[],color=k?red:green;
+for(let j=0;j<=600;j++){let a=j*Math.PI/300,z=1.5+2*k+.5*Math.cos(a),y=.5*Math.sin(a)*Math.sqrt(k?z*(z-1)*(z-2):z*(3-z)*(4-z));pts.push([X(z),Y(y)])}
+path(pts,color,3);path(rows.slice(Math.max(0,i-14),i+1).map(r=>[X(r[k]),Y(r[3+k])]),color,8);mark(X(rows[i][k]),Y(rows[i][k+3]),color)
+}
+el(id+'Info').textContent='P₁ = ('+fmt(u)+', '+fmt(y1)+')　 P₂ = ('+fmt(v)+', '+fmt(y2)+')'
+}
+}
+function stop(){cancelAnimationFrame(frame);frame=0;btn.textContent='再生'}
+function tick(t){p.value=Math.min(800,Math.round((t-last)/20));draw();if(+p.value===800)stop();else frame=requestAnimationFrame(tick)}
+btn.onclick=()=>{if(frame)return stop();if(+p.value===800)p.value=0;last=performance.now()-20*p.value;btn.textContent='停止';frame=requestAnimationFrame(tick)};
+p.oninput=()=>{stop();draw()};el(id+'Reset').onclick=()=>{stop();p.value=0;draw()};draw()
+}
+})();
+</script>
+</body></html>
+
