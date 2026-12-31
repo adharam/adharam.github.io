@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Document: hydrogen-meixner
-  Revision: 20261231-02
+  Revision: 20261231-03
   Editor: adhara_mathphys
 -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,7 +50,7 @@ html{scroll-padding-top:4.3rem}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid #c7d5dd;padding:.55em;text-align:left}th{background:#edf4f8}.lab{background:white;color:#19384a;border:1px solid #c7d5dd;padding:14px;font:15px/1.9 system-ui;border-radius:8px}.lab button,.lab select{font:inherit;padding:3px 10px;color:#164566;background:#f4f8fb;border:1px solid #afc2cf;border-radius:5px;cursor:pointer}.lab button[aria-pressed=true]{background:#245a78;color:white}.lab svg{width:100%;display:block}.lab input{vertical-align:middle;width:44%}.readout{background:#edf4f8;padding:6px 12px;margin:10px 0;border-left:3px solid #245a78;font-variant-numeric:tabular-nums}details{margin:1em 0}summary{cursor:pointer;color:var(--accent)}.eq{overflow:auto}#refs li{overflow-wrap:anywhere} @media(max-width:600px){.scroll table{min-width:620px}.lab{padding:7px}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
 <h1>水素原子とMeixner多項式</h1><div class="subtitle">—— $SU(1,1)$ の表現論から眺める直交関数系</div><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-30">2026年12月30日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-31">2026年12月31日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>著者の動径方程式および因数分解に関する既稿をもとに，本文の執筆，計算の整理，数値実験のプログラムと図の作成，HTML化に生成AIを利用しました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
 <p>古典的な Kepler 問題で角運動量が零でないとき，エネルギーが負なら楕円，零なら放物線，正なら双曲線を描きます．水素原子の Schrödinger 方程式を解くとき，この三つの曲線に対応する区別は，どこに現れるのでしょうか．</p>
-<p>角運動量量子数を固定し，動径方程式を一つの基底で表してみます．すると，エネルギーの符号によって，展開係数に現れる直交多項式が Meixner，Laguerre，Meixner–Pollaczek と移り変わります．その分かれ目を，$SU(1,1)$ の生成子と，母関数に現れる二次式の根から調べます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">序章</a><a href="#ch2">2　古典軌道と動径方程式</a><a href="#ch3">3　三つの生成子</a><a href="#ch4">4　尺度を変えた水素原子</a><a href="#ch5">5　一つの三項漸化式</a><a href="#ch6">6　多項式の満たす方程式</a><a href="#ch7">7　数値実験</a><a href="#appendix">付録A　五分類とAskeyスキーム</a><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">序章　 三つの軌道と三つの直交多項式</a></li><li><a href="#ch2">古典軌道と動径方程式 ―― エネルギーの符号</a></li><li><a href="#ch3">三つの生成子 ―― 正離散系列の中の連続基底</a></li><li><a href="#ch4">尺度を変えた水素原子 ―― Meixner の重みの出現</a></li><li><a href="#ch5">一つの三項漸化式 ―― 二次式の根による分類</a></li><li><a href="#ch6">多項式の満たす方程式 ―― 実格子・半直線・実軸</a></li><li><a href="#ch7">数値実験 ―― 軌道とスペクトルの変化</a></li><li><a href="#appendix">付録A　Meixner の五分類と三つの直交多項式</a>（<a href="#askey">Askey スキーム</a>・<a href="#classical">古典系との比較</a>・<a href="#limits">三つの極限</a>）</li></ol><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章　序章</span>三つの軌道と三つの直交多項式</h2>
+<p>角運動量量子数を固定し，動径方程式を一つの基底で表してみます．すると，エネルギーの符号によって，展開係数に現れる直交多項式が Meixner，Laguerre，Meixner–Pollaczek と移り変わります．その分かれ目を，$SU(1,1)$ の生成子と，母関数に現れる二次式の根から調べます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">序章</a><a href="#ch2">2　古典軌道と動径方程式</a><a href="#ch3">3　三つの生成子</a><a href="#ch4">4　尺度を変えた水素原子</a><a href="#ch5">5　一つの三項漸化式</a><a href="#ch6">6　多項式の満たす方程式</a><a href="#ch7">7　固有基底の間の内積</a><a href="#ch8">8　数値実験</a><a href="#appendix">付録A　五分類とAskeyスキーム</a><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">序章　 三つの軌道と三つの直交多項式</a></li><li><a href="#ch2">古典軌道と動径方程式 ―― エネルギーの符号</a></li><li><a href="#ch3">三つの生成子 ―― 正離散系列の中の連続基底</a></li><li><a href="#ch4">尺度を変えた水素原子 ―― Meixner の重みの出現</a></li><li><a href="#ch5">一つの三項漸化式 ―― 二次式の根による分類</a></li><li><a href="#ch6">多項式の満たす方程式 ―― 実格子・半直線・実軸</a></li><li><a href="#ch7">固有基底の間の内積 ―― 三種類の変換係数</a></li><li><a href="#ch8">数値実験 ―― 軌道とスペクトルの変化</a></li><li><a href="#appendix">付録A　Meixner の五分類と三つの直交多項式</a>（<a href="#askey">Askey スキーム</a>・<a href="#classical">古典系との比較</a>・<a href="#limits">三つの極限</a>）</li></ol><a href="#notes">脚注</a>　<a href="#refs">参考文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章　序章</span>三つの軌道と三つの直交多項式</h2>
 <p>まず，全体の見取り図を示します．縦に一列をたどると，一つのエネルギー領域で軌道，準位，演算子，直交多項式がどう対応するかが分かります．横に読むと，電離の閾値を挟んで何が変わるかを比較できます．古典軌道については角運動量が零でない場合を考えます．</p>
 <div class="scroll"><table><caption>表1　引力型 Coulomb 問題の三つの場合．演算子は正の定数倍とユニタリ変換を除いて示します．</caption><thead><tr><th>着眼点</th><th>負のエネルギー</th><th>零エネルギー</th><th>正のエネルギー</th></tr></thead><tbody>
 <tr><th>軌道と離心率</th><td>楕円　$e&lt;1$</td><td>放物線　$e=1$</td><td>双曲線　$e&gt;1$</td></tr>
@@ -63,7 +63,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>表の中央の列には，少々奇妙なところがあります．エネルギーは $0$ という一つの値に決まっているのに，演算子のスペクトルは半直線全体に広がっています．また，左の列でも，水素原子の準位間隔は次第に狭くなりますが，$K_0$ の固有値は等間隔です．何を固定して，何を固有値に選んだかを追うと，二つの疑問が一緒に解けます．</p>
 <h3>1.1　読み進め方</h3>
 <p><a href="#ch2">第2章</a>では，古典軌道と動径関数を<a href="#tab2">表2</a>で見比べます．特に，放物線に対応する零エネルギーで，動径関数の振動がどうなるかに注目してください．<a href="#ch3">第3章</a>では，同じ三列を保ったまま，対角化する演算子とその固有値を<a href="#tab3">表3</a>にまとめます．</p>
-<p><a href="#ch4">第4章</a>では，束縛側の具体例として $1s$ 状態から Meixner の重みを導きます．三分類の仕組みを先に知りたい方は，<a href="#ch5">第5章</a>へ進んでください．一つの三項漸化式から作った母関数に，二つの実根，重根，複素共役根が現れます．<a href="#ch6">第6章</a>では三系列の差分・微分方程式を比較し，<a href="#ch7">第7章</a>では軌道とスペクトルの変化を数値実験で追います．</p>
+<p><a href="#ch4">第4章</a>では，束縛側の具体例として $1s$ 状態から Meixner の重みを導きます．三分類の仕組みを先に知りたい方は，<a href="#ch5">第5章</a>へ進んでください．一つの三項漸化式から作った母関数に，二つの実根，重根，複素共役根が現れます．<a href="#ch6">第6章</a>では三系列の差分・微分方程式を比較します．<a href="#ch7">第7章</a>では，三種類の直交多項式を固有状態どうしの内積から求め，<a href="#lindblad">Lindblad–Nagel の展開係数</a>と照合します．<a href="#ch8">第8章</a>では軌道とスペクトルの変化を数値実験で追います．</p>
 <p>前稿「<a href="https://adharam.github.io/note/hydrogen-su11.html">非相対論的水素原子のスペクトル生成代数</a>」<a class="cite" id="c1-1" href="#r1">[1]</a> の記号を用います．正離散系列における直交多項式の扱いは Van der Jeugt と Jagannathan <a class="cite" id="c2-1" href="#r2">[2]</a> を，連続基底については Lindblad と Nagel <a class="cite" id="c3-1" href="#r3">[3]</a> を参照しました．</p>
 </section><section id="ch2"><h2><span>第2章</span>古典軌道と動径方程式 ―― エネルギーの符号</h2>
 <h3>2.1　焦点を原点に取る</h3>
@@ -223,8 +223,73 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <h3>6.3　閾値に向かう二つの極限</h3>
 <p>$b$ を $1$ に近づけると，左の列からは $\omega\to0$，右の列からは $\sigma\to0$ です．表の双曲線関数と三角関数は，どちらも同じ一次式 $1-v/2$ に移ります．従って $\lambda$ を共通の横軸としたとき，両側の確率測度は同じ Gamma 分布へ弱収束します<sup><a role="doc-noteref" id="note-ref26" href="#note26">注26</a></sup>．</p>
 <p>ここには一つ注意があります．双曲型から近づくと $\phi\to\pi$ ですが，固定するのは $x$ ではなく $\lambda=x\sin\phi$ です．座標を伸縮しながら見てはじめて，実軸上の測度のうち負の側が消えていきます．</p>
-</section><section id="ch7"><h2><span>第7章</span>数値実験 ―― 軌道とスペクトルの変化</h2>
-<h3>7.1　円錐曲線と Jacobi 行列</h3>
+</section><section id="ch7"><h2><span>第7章</span>固有基底の間の内積 ―― 三種類の変換係数</h2>
+<p>第5章で求めた三つの多項式には，共通の役割があります．$K_0$ の固有状態を一つ選び，別の生成子の固有状態と内積を取ります．この内積が，もとの状態の励起数とともにどう変わるかを記述するのが，三つの直交多項式です．</p>
+<h3>7.1　何と何の内積を取るか</h3>
+<p>左側には常に $K_0|e_n\rangle=(k+n)|e_n\rangle$ を満たす状態を置きます．この章の $n$ は式（6）の添字 $j$ で，主量子数とは区別します．右側には $X_b=K_1+bK_0$ の固有状態を置きます．以下，$\beta=2k$，$h_n=(2k)_n/n!$ です．</p>
+<div class="eq">\[C_n(y)=\langle e_n\mid y;b\rangle,\qquad X_b|y;b\rangle=\lambda(y)|y;b\rangle.\tag{17}\]</div>
+<p>連続基底では，この内積を一般化固有ベクトルと試験ベクトルの対として読みます（<a href="#note11">注11</a>）．規格化には表4の変数 $y$ を使い，離散なら $\langle y;b\mid y';b\rangle=\delta_{yy'}$，連続なら $\delta(y-y')$ とします．第5章で $p_0=1$ としたときには，最低状態との内積を割り算で取り除いていました．実際，式（17）に左から $\langle e_n|$ を作用させると式（10）と同じ漸化式になり，</p>
+<div class="eq">\[\frac{C_n(y)}{C_0(y)}=p_n(\lambda(y)),\qquad |C_0(y)|^2=w(y).\tag{18}\]</div>
+<p>最後の等号は，ある範囲の固有値をもつ成分に $e_0$ を射影したときのノルムの二乗が，その範囲のスペクトル測度になることを表します．位相を $C_0(y)>0$ と選ぶと，内積は $\sqrt{w(y)}\,p_n(\lambda(y))$ です．</p>
+<div class="scroll" id="tab4" style="scroll-margin-top:7rem"><table><caption>表4　左側を $K_0$ の固有状態 $e_n$ にそろえた三つの内積．$w$ は各列の変数に対する重みです．</caption><thead><tr><th scope="col">着眼点</th><th scope="col">$E&lt;0$　楕円型</th><th scope="col">$E=0$　放物型</th><th scope="col">$E&gt;0$　双曲型</th></tr></thead><tbody>
+<tr><th scope="row">右側の基底</th><td>$U_se_m$</td><td>$D=K_0+K_1$ の連続基底</td><td>$K_1$ の連続基底を伸縮したもの</td></tr>
+<tr><th scope="row">変数 $y$</th><td>$m=0,1,\ldots$</td><td>$x>0$</td><td>$x\in\mathbb R$</td></tr>
+<tr><th scope="row">$X_b$ の固有値</th><td>$\sqrt{b^2-1}(k+m)$</td><td>$x/2$</td><td>$x\sin\phi$</td></tr>
+<tr><th scope="row">$|C_0|^2$</th><td>負の二項分布 $w_M$</td><td>Gamma 密度 $w_L$</td><td>実軸上の密度 $w_{k,\phi}$</td></tr>
+<tr><th scope="row">$C_n/C_0$</th><td>$(-1)^n\sqrt{h_n c^n}\,M_n$</td><td>$(-1)^n L_n^{(2k-1)}/\sqrt{h_n}$</td><td>$P_n^{(k)}/\sqrt{h_n}$</td></tr>
+<tr><th scope="row">完全性に使う和・積分</th><td>$\sum_{m=0}^\infty$</td><td>$\int_0^\infty dx$</td><td>$\int_{\mathbb R}dx$</td></tr>
+</tbody></table></div>
+<p>連続の二列は $x$ に関する規格化です．$\lambda$ に関するデルタ関数規格化に変える場合は，内積に $\sqrt{|dx/d\lambda|}$ を掛けます．以下，三列の内積を実際に計算します．</p>
+<h3>7.2　楕円型 ―― 二つの離散基底の内積</h3>
+<p>$b>1$ とし，$s=\sqrt{(b-1)/(b+1)}$，$c=((1-s)/(1+s))^2$ とおきます．第3章の伸縮を用いると $U_s^{-1}X_bU_s=\sqrt{b^2-1}\,K_0$ です．従って右側には $U_s e_m$ を取れます．</p>
+<div class="eq">\[C_n(m)=\int_0^\infty e_n(t)\sqrt{s}\,e_m(st)\,dt.\]</div>
+<p>式（8）の母関数で $w^m$ の係数を先に取り，$d=\sqrt c$ と書くと，</p>
+<div class="eq">\[\sum_{n\ge0}\sqrt{h_n}\,C_n(m)z^n=(1-c)^k\sqrt{h_m}\frac{(d+z)^m}{(1+dz)^{2k+m}}.\]</div>
+<p>$z=0$ での値が $C_0(m)$ です．これをくくり出し，残りを $z$ で展開すると，式（9）は次の形になります．</p>
+<div class="eq">\[\boxed{C_n(m)=\sqrt{w_M(m)}\,(-1)^n\sqrt{h_n c^n}\,M_n(m;2k,c)},\quad w_M(m)=(1-c)^{2k}h_m c^m.\tag{19}\]</div>
+<p>二つの生成子はいずれも楕円型ですが，対角化する基底が異なります．同じ $K_0$ の固有基底どうしをそのまま重ねた場合の内積は $\delta_{nm}$ です．</p>
+<h3>7.3　放物型 ―― Bessel 関数と Laguerre 関数の内積</h3>
+<p>第2章の閾値で現れた Bessel 関数に戻ります．$\alpha=2k-1$ として，$D\psi_x=(x/2)\psi_x$ を満たす正則解を</p>
+<div class="eq">\[\psi_x(t)=\frac1{\sqrt2}J_\alpha(\sqrt{2xt}),\qquad C_n(x)=\int_0^\infty e_n(t)\psi_x(t)\,dt\]</div>
+<p>と取ります．$x=4g$ で第2章の引数 $\sqrt{8gt}$ が戻ります．係数 $1/\sqrt2$ は，$t=r^2$ と置いたときの Bessel 関数の閉包関係 $\int_0^\infty J_\alpha(ar)J_\alpha(br)r\,dr=\delta(a-b)/a$ に $a=\sqrt{2x}$，$b=\sqrt{2x'}$ を代入すると確かめられます．</p>
+<p>第4章の $F_z=\sum_n\sqrt{h_n}\,e_n z^n$ を用いて，すべての内積を一度に計算します．Bessel 関数の級数を項別積分すると，$p>0$ に対して</p>
+<div class="eq">\[\int_0^\infty t^{\alpha/2}e^{-pt}J_\alpha(\sqrt{2xt})\,dt=\frac{(x/2)^{\alpha/2}}{p^{\alpha+1}}e^{-x/(2p)}.\]</div>
+<p>$p=(1+z)/(1-z)$ を代入し，$F_z$ の定数を戻します．</p>
+<div class="eq">\[\int_0^\infty F_z(t)\psi_x(t)\,dt=\sqrt{\frac{x^\alpha e^{-x}}{\Gamma(\alpha+1)}}(1+z)^{-\alpha-1}\exp\!\frac{xz}{1+z}.\]</div>
+<p>右辺は Laguerre の母関数に $-z$ を入れた形です．従って</p>
+<div class="eq">\[\boxed{C_n(x)=\sqrt{w_L(x)}\,\frac{(-1)^n}{\sqrt{h_n}}L_n^{(2k-1)}(x)},\quad w_L(x)=\frac{x^{2k-1}e^{-x}}{\Gamma(2k)}.\tag{20}\]</div>
+<p>ここで直交多項式の変数になったのは，積分で消えた半径 $t$ ではなく，Bessel 関数の引数に入っていたスペクトル変数 $x$ です．</p>
+<h3>7.4　双曲型 ―― $K_0$ と $K_1$ の固有状態の内積</h3>
+<p>まず $b=0$，すなわち $X_0=K_1$ を考えます．$K_1|x;0\rangle=x|x;0\rangle$ とし，$a_n=\sqrt{(n+1)(n+2k)}/2$ と書きます．</p>
+<div class="eq">\[xC_n(x)=\langle e_n|K_1|x;0\rangle=a_n C_{n+1}(x)+a_{n-1}C_{n-1}(x).\]</div>
+<p>$a_{-1}=0$ ですから，最初の二段だけで $C_1/C_0=2x/\sqrt{2k}$，$C_2/C_0=(4x^2-2k)/\sqrt{4k(2k+1)}$ と決まります．式（12）で $b=0$ とすれば，全次数の母関数は</p>
+<div class="eq">\[\sum_{n\ge0}\sqrt{h_n}\frac{C_n(x)}{C_0(x)}z^n=(1+z^2)^{-k}e^{2x\arctan z}=(1-iz)^{-k+ix}(1+iz)^{-k-ix}.\]</div>
+<p>第5章の重みで $\phi=\pi/2$ とすれば，求める内積は</p>
+<div class="eq">\[\boxed{\langle e_n\mid x;0\rangle=\frac{2^k|\Gamma(k+ix)|}{\sqrt{2\pi\Gamma(2k)}}\,\frac{P_n^{(k)}(x;\pi/2)}{\sqrt{h_n}}.}\tag{21}\]</div>
+<p>一般の $0\le b&lt;1$ では $s=\sqrt{(1-b)/(1+b)}$ として $U_s^{-1}X_bU_s=\sqrt{1-b^2}\,K_1$ です．$\cos\phi=-b$ と置くと，$U_s|x;0\rangle$ の固有値は $x\sin\phi$ です．最低成分を正とする位相で，式（18）と第5章から</p>
+<div class="eq">\[\boxed{\langle e_n\mid x;b\rangle=\sqrt{w_{k,\phi}(x)}\,\frac{P_n^{(k)}(x;\phi)}{\sqrt{h_n}}.}\tag{22}\]</div>
+<p>密度 $w_{k,\phi}$ は<a href="#app-p">付録A.3.3</a>に掲げています．連続スペクトル全体の完全性には負の $x$ も必要ですが，引力型 Coulomb 問題で実際に選ぶのは $x=g/s>0$ です．</p>
+<h3 id="lindblad">7.5　Lindblad–Nagel の展開係数との照合</h3>
+<p>Lindblad と Nagel <a class="cite" id="c3-3" href="#r3">[3]</a> は，§4 で双曲型生成子 $J_2$ を対角化しています．正離散系列 $D_j^+$ に限り，原論文の $j,m,\lambda$ をそれぞれ $-k,k+n,x$ と読み替えます．原論文の式（4.3）の係数を $A_n=\langle j,k+n\mid j,x\rangle$ と略記すると，式（4.4）は</p>
+<div class="eq">\[xA_n=i(a_n A_{n+1}-a_{n-1}A_{n-1}).\]</div>
+<p>$A_n=(-i)^n B_n$ と置けば，$B_n$ の漸化式は7.4節の $C_n$ のものに一致します．この位相は，$K_1$ を $K_2$ に移す回転 $e^{-i\pi K_0/2}$ が $e_n$ に掛ける位相のうち，最低状態に共通する部分を除いたものです．従って</p>
+<div class="eq">\[\boxed{\frac{A_n}{A_0}=(-i)^n\frac{P_n^{(k)}(x;\pi/2)}{\sqrt{h_n}}.}\tag{23}\]</div>
+<p>原論文の積分表示からも確かめてみましょう．式（4.5）と（4.16）で $n=0$ の係数との比を取ると，規格化定数が消えます．</p>
+<div class="eq">\[\frac{A_n}{A_0}=\sqrt{h_n}\frac{I_n}{I_0},\qquad I_n=\int_{-1}^1 t^n(1+t)^{k-1-ix}(1-t)^{k-1+ix}\,dt.\]</div>
+<p>$u=(1-t)/2$ と置き，$(1-2u)^n$ を展開します．各項の Beta 積分を $I_0$ で割ると</p>
+<div class="eq">\[\frac{I_n}{I_0}=\sum_{q=0}^n\frac{(-n)_q(k+ix)_q}{(2k)_q q!}2^q={}_2F_1(-n,k+ix;2k;2).\]</div>
+<p>これは<a href="#app-p">付録A.3.3の定義</a>に $\phi=\pi/2$ を代入した式から，因子 $h_n i^n$ を除いたものです．従って式（23）が再び得られます．原論文が式（4.21）付近で述べる次数 $m+j$ の多項式を，本稿ではこのように Meixner–Pollaczek 多項式と同定できます．</p>
+<h3>7.6　完全性から三つの直交関係へ</h3>
+<p>最後に $\langle e_n\mid e_r\rangle$ の間に，表4の右側の基底から作った恒等演算子を挿入します．各列の内積を順に $C_n^M,C_n^L,C_n^P$ と区別すると，</p>
+<div class="eq">\[\begin{aligned}
+\delta_{nr}&amp;=\sum_{m=0}^\infty C_n^M(m)\overline{C_r^M(m)}\\
+&amp;=\int_0^\infty C_n^L(x)\overline{C_r^L(x)}\,dx\\
+&amp;=\int_{-\infty}^\infty C_n^P(x)\overline{C_r^P(x)}\,dx .
+\end{aligned}\tag{24}\]</div>
+<p>それぞれの内積に含まれる平方根が二つ掛かって直交重みとなり，付録の式（A.4）–（A.6）が得られます．特に $n=r=0$ とすれば，次章の数値実験で全重みが1になる理由も分かります．</p>
+</section>
+<section id="ch8"><h2><span>第8章</span>数値実験 ―― 軌道とスペクトルの変化</h2>
+<h3>8.1　円錐曲線と Jacobi 行列</h3>
 <p>最初に「楕円」「放物線」「双曲線」の順に選んでください．上段は古典軌道と物理的な準位，下段は式（10）の行列から求めた累積分布です．同じエネルギーの符号が，図のどこに現れるかを調べましょう．</p>
 <div class="lab" id="lab">
 <div><button data-v="-50">楕円</button> <button data-v="0">放物線</button> <button data-v="100">双曲線</button>　<label>行列の次数 <select id="dim"><option>12</option><option selected>36</option><option>96</option></select></label></div>
@@ -240,7 +305,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>行列の次数を12から96へ増やします．楕円型では大きな段差が同じ場所に残ります．放物型と双曲型では段が細かくなります．双曲型の負の側に注目してください．$b=0$ では全質量の半分があります．</p>
 <p>計算法　対角を $b(j+1)$，副対角を $\sqrt{(j+1)(j+2)}/2$ とし，三重対角行列の消去で負になるピボットの個数から各固有値を二分法で求めます．重みは理論上 $1/\sum_{j=0}^{N-1}p_j(\lambda)^2$ です．計算では高次の漸化式での誤差の増幅を避けるため，固有値を $10^{-9}$ ずらした逆反復を3回行い，固有ベクトルを求めています．連続密度は表示域の外も含め，刻み幅0.002以下の中点則で積分します．</p></details></div>
 
-<h3>7.2　尺度変換をほどく</h3>
+<h3>8.2　尺度変換をほどく</h3>
 <p>式（9）の係数で $U_se_m$ を再構成します．まず $m=0$ のまま項数を減らしてみましょう．次に $m$ を増やすと，節の位置を再現するのに必要な項数も変化します．</p>
 <div class="lab"><label>励起数 m <select id="exc"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>　<button id="reset">最初の例</button><br>
 <label>尺度 s　<input id="scale" type="range" min="15" max="95" value="35"> <output id="sv"></output></label><br>
@@ -486,7 +551,7 @@ draw();wave()
 <li id="note28"><strong>三項に限られる理由</strong>　$i\le j-2$ なら $xR_i$ は高々 $j-1$ 次ですから，$\langle xR_j,R_i\rangle=\langle R_j,xR_i\rangle=0$ です．最高次数は $j+1$ なので，残る候補は三項です． <a href="#note-ref28" aria-label="注28の本文へ戻る">↩</a></li><li id="note29"><strong>Bochner の定理と「古典」の範囲</strong>　ここでは多項式係数の二階微分作用素 $\sigma(x)\partial_x^2+\tau(x)\partial_x$ で，$\deg\sigma\le2,\ \deg\tau\le1$ のものを考えています．実軸上の正の直交測度と全次数の多項式固有関数を要求した場合の分類です．差分作用素まで含めて「古典」と呼ぶ文献もあります． <a href="#note-ref29">↩</a></li>
 </ol></section><section id="refs"><h2>参考文献</h2><ol><li id="r1">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-su11.html">非相対論的水素原子のスペクトル生成代数 $\mathfrak{su}(1,1)$</a>，2026年． <a href="#c1-1">↩1</a></li>
 <li id="r2">J. Van der Jeugt and R. Jagannathan, <a href="https://arxiv.org/abs/math-ph/9807019">“Realizations of su(1,1) and Uq(su(1,1)) and generating functions for orthogonal polynomials”</a> (1998). <a href="#c2-1">↩1</a></li>
-<li id="r3">G. Lindblad and B. Nagel, <a href="https://www.numdam.org/item/AIHPA_1970__13_1_27_0/">“Continuous bases for unitary irreducible representations of SU(1, 1)”</a>, <i>Ann. Inst. H. Poincaré A</i> <b>13</b> (1970), 27–56. <a href="#c3-1">↩1</a> <a href="#c3-2">↩2</a></li>
+<li id="r3">G. Lindblad and B. Nagel, <a href="https://www.numdam.org/item/AIHPA_1970__13_1_27_0/">“Continuous bases for unitary irreducible representations of SU(1, 1)”</a>, <i>Ann. Inst. H. Poincaré A</i> <b>13</b> (1970), 27–56. <a href="#c3-1">↩1</a> <a href="#c3-2">↩2</a> <a href="#c3-3">↩3</a></li>
 <li id="r4">D. R. Masson and J. Repka, <a href="https://doi.org/10.1137/0522073">“Spectral Theory of Jacobi Matrices in $\ell^2(\mathbb Z)$ and the $su(1,1)$ Lie Algebra”</a>, <i>SIAM J. Math. Anal.</i> <b>22</b> (1991), 1131–1146. <a href="#c4-1">↩1</a></li>
 <li id="r5">T. S. Chihara, <i>An Introduction to Orthogonal Polynomials</i>, Gordon and Breach, 1978. <a href="#c5-1">↩1</a></li>
 <li id="r6">J. Meixner, <a href="https://doi.org/10.1112/jlms/s1-9.1.6">“Orthogonale Polynomsysteme mit einer besonderen Gestalt der erzeugenden Funktion”</a>, <i>J. London Math. Soc.</i> <b>9</b> (1934), 6–13. <a href="#c6-1">↩1</a> <a href="#c6-2">↩2</a></li>
@@ -498,7 +563,7 @@ draw();wave()
 <li id="r12">M. W. Coffey, <a href="https://doi.org/10.48550/arXiv.math-ph/0612085">“Special Functions and the Mellin Transforms of Laguerre and Hermite Functions”</a>, arXiv:math-ph/0612085 (2006), Proposition 1. <a href="#c12-1">↩1</a></li>
 <li id="r13">T. H. Koornwinder, <a href="https://staff.fnwi.uva.nl/t.h.koornwinder/art/sheets/HypHierarchy2.pdf"><i>The hierarchy of hypergeometric functions</i></a>, lecture, 16ème colloque de la SMT, Sousse, Tunisia, 17 March 2008. <a href="#c13-1">↩1</a></li>
 <li id="r14">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.3">§18.3 Definitions</a>，<a href="https://dlmf.nist.gov/18.7">§18.7 Interrelations</a>，<a href="https://dlmf.nist.gov/18.8">§18.8 Differential Equations</a>，<a href="https://dlmf.nist.gov/18.21">§18.21 Hahn Class: Interrelations</a>． <a href="#c14-1">↩1</a> <a href="#c14-2">↩2</a></li>
-</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>三分類を軸に導入を改め，第2章と第3章に比較表を追加しました．旧第8章を削除し，関連文献を脚注に移しました．</dd><dt>2026年12月30日</dt><dd>初稿を執筆し，二つの数値実験を含むHTML版を作成しました．付録Aに Meixner の五分類と三系列の直交関係を，脚注に Meixner の略歴を加えました．当時の最終章に Coffey の Mellin 変換の公式と零点の解説を加えました．付録A.5–A.7に Askey スキーム，古典直交多項式との比較，Laguerre 多項式に至る三つの極限を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>三分類を軸に導入を改め，第2章と第3章に比較表を追加しました．旧第8章「物理的な直交性」を削除し，関連文献を脚注に移しました．続いて第7章に三種類の基底変換係数の計算と比較表を加え，数値実験を第8章に移しました．</dd><dt>2026年12月30日</dt><dd>初稿を執筆し，二つの数値実験を含むHTML版を作成しました．付録Aに Meixner の五分類と三系列の直交関係を，脚注に Meixner の略歴を加えました．当時の最終章に Coffey の Mellin 変換の公式と零点の解説を加えました．付録A.5–A.7に Askey スキーム，古典直交多項式との比較，Laguerre 多項式に至る三つの極限を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
