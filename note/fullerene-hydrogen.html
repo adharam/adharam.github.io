@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  Document: fullerene-hydrogen
+  Revision: 20261231-01
+  Editor: adhara_mathphys
+-->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="adhara_mathphys">
 <title>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性 | adhara_mathphys</title>
@@ -42,11 +47,11 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
-sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}h1,h2{overflow-wrap:anywhere} [id^="e"]{min-width:0} </style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性</h1><p class="subtitle">—— 同じ Lie 代数から，なぜ異なる縮退数が現れるのか</p><div class="meta">著者　<a href="https://twitter.com/adhara_mathphys">adhara_mathphys</a>　｜　初稿日　<time datetime="2022-12-20">2022年12月20日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-29">2026年12月29日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}h1,h2{overflow-wrap:anywhere} [id^="e"]{min-width:0} .rv{margin:1.6rem 0;padding:clamp(8px,2vw,20px);border:1px solid var(--line);background:var(--sand);font:15px/1.7 system-ui,sans-serif;border-radius:8px}.rv figcaption,.rv .read{font-weight:650;color:var(--accent);text-align:center}.rv canvas{display:block;width:100%;max-width:660px;margin:12px auto;background:white;border-radius:6px}.knobs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:12px 0}.knobs input{display:block;width:100%;margin:10px 0;accent-color:var(--accent)}.knobs output{display:block;font-weight:bold;color:var(--accent);font-variant-numeric:tabular-nums}.knobs label{min-width:0}.rv button{border:1px solid var(--accent);border-radius:5px;background:white;color:var(--accent);font:inherit;padding:6px 11px;margin:4px;cursor:pointer}.rv button:hover,#run4{background:var(--accent);color:white}.presets{text-align:center}#ch5 details{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--line)}#ch5 summary{color:var(--accent);cursor:pointer;font-weight:bold}.rv p{font:inherit}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Buckminsterfullerene 様剛体回転子と非相対論的水素様原子の力学的対称性</h1><p class="subtitle">—— 同じ Lie 代数から，なぜ異なる縮退数が現れるのか</p><div class="meta">著者　<a href="https://twitter.com/adhara_mathphys">adhara_mathphys</a>　｜　初稿日　<time datetime="2022-12-20">2022年12月20日</time><br>公開日　<time datetime="2026-12-28">2026年12月28日</time>　｜　最終更新日　<time datetime="2026-12-31">2026年12月31日</time>　｜　<a href="#history">更新履歴</a></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，インタラクティブ図の作成，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
 <p>球形こまの回転準位の縮退数を低い方から並べると $1,9,25,49,\ldots$ となります．一方，電子のスピンを除いた水素原子の束縛準位では $1,4,9,16,25,\ldots$ です．なぜ回転子の列には $4$ や $16$ が現れないのでしょうか．</p>
 <p>両者の保存量を調べると，どちらにも四次元回転群の Lie 代数 $\mathfrak{so}(4)$ が現れます．まず二組の角運動量がどこから生じるかを計算し，最後に，回転子の姿勢を表す空間と水素原子の運動量空間から得られる球面を比べます．</p>
-</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　対称性</a><a href="#ch2">2　剛体回転子</a><a href="#ch3">3　水素様原子</a><a href="#ch4">4　縮退数</a><a href="#ch5">5　二重被覆</a><a href="#appendix">付録</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">力学的対称性とは何か</a></li><li><a href="#ch2">Buckminsterfullerene 様剛体回転子の力学的対称性</a></li><li><a href="#ch3">非相対論的水素様原子の力学的対称性</a></li><li><a href="#ch4">回転準位と束縛準位の縮退数</a></li><li><a href="#ch5">二重被覆と縮退数の違い</a></li></ol><a href="#appendix">付録</a>　<a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>力学的対称性とは何か</h2>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　対称性</a><a href="#ch2">2　剛体回転子</a><a href="#ch3">3　水素様原子</a><a href="#ch4">4　縮退数</a><a href="#ch5">5　四次元の回転</a><a href="#ch6">6　二重被覆</a><a href="#appendix">付録</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">力学的対称性とは何か</a></li><li><a href="#ch2">Buckminsterfullerene 様剛体回転子の力学的対称性</a></li><li><a href="#ch3">非相対論的水素様原子の力学的対称性</a></li><li><a href="#ch4">回転準位と束縛準位の縮退数</a></li><li><a href="#ch5">二つの回転から四次元を見る</a></li><li><a href="#ch6">二重被覆と縮退数の違い</a></li></ol><a href="#appendix">付録</a>　<a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>力学的対称性とは何か</h2>
 <p>Hamiltonian $H$ と可換な演算子 $X$ は，$H\Psi=E\Psi$ を満たす状態をどこへ移すでしょうか．</p>
 \[\quad H(X\Psi)=X(H\Psi)=E(X\Psi)\]
 <p>したがって $X\Psi$ が零でなければ，元の状態と同じエネルギーをもちます．このような演算子が交換子のもとで Lie 代数 $\mathfrak g$ をなすとき，本稿では $\mathfrak g$ を系の力学的対称性と呼びます．<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup></p>
@@ -214,7 +219,7 @@ L^2 = K^2
 <p>剛体の重心を止めても，姿勢を変える自由度は残ります．では，粒子の位置に加えて「向き」を表す変数を導入すれば，粒子の内部状態を運動の言葉で記述できるでしょうか．後藤鉄男の『拡がりをもつ素粒子像』<a class="cite" id="c5" href="#r5">[5]</a>につながる問いです．後藤は1971年の解説<a class="cite" id="c6" href="#r6">[6]</a>の冒頭で，スピンやアイソスピンなどの自由度を，拡がりをもつ粒子像から理解しようとする動機を述べています．</p>
 <p>剛体がこの問題の手がかりになる理由は，<a href="#e22">二組の生成子が互いに可換</a>な点にあります．$R\mapsto gR$ は実験室で物体全体を回す操作です．これに対し $R\mapsto Rh^{-1}$ は，剛体に固定した軸を基準に姿勢を変える操作です．後者の生成子は実験室の回転と可換なので，その量子数を空間の向きと独立に指定できます．この構造を利用して，片方を粒子のスピンに，もう片方を内部のアイソスピンに対応させる模型を考えることができます．<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup></p>
 <p>原・後藤は1965年に，剛体球模型でアイソスピンと電磁場の関係を調べました<a class="cite" id="c7" href="#r7">[7]</a>．一方，原・後藤・Tsai・矢吹の1967年の論文<a class="cite" id="c8" href="#r8">[8]</a>は，非相対論的な剛体の姿勢を Euler 角の代わりに二成分スピノルで表し，回転に対する変換の仕方が式から読み取れるようにしたものです．</p>
-<p>ここで核子のスピンが $1/2$ であることを思い出すと，一つ問題が生じます．<a href="#ch4">第4章</a>で見るように，$SO(3)$ 上の一価な波動関数には整数角運動量しか現れません．<a href="#ch5">第5章</a>の二重被覆 $SU(2)\to SO(3)$ に移り，$f(-q)=-f(q)$ という条件を選ぶと，半整数の表現が現れます．<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup></p>
+<p>ここで核子のスピンが $1/2$ であることを思い出すと，一つ問題が生じます．<a href="#ch4">第4章</a>で見るように，$SO(3)$ 上の一価な波動関数には整数角運動量しか現れません．<a href="#ch6">第6章</a>の二重被覆 $SU(2)\to SO(3)$ に移り，$f(-q)=-f(q)$ という条件を選ぶと，半整数の表現が現れます．<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup></p>
 <p>例えば左右の量子数がともに $1/2$ なら，スピンの上下と，陽子・中性子の区別を組み合わせた四状態を表せます．ただし，<a href="#e21">二つの二乗和が等しい</a>という制約も同時に受けます．この素朴な模型だけでは，スピンとアイソスピンの大きさが異なる粒子まで一律に扱えません．以下では目印を付けた球形こまに戻り，$f(-q)=f(q)$ を課します．</p>
 </section><section id="ch3"><h2><span>第3章</span>非相対論的水素様原子の力学的対称性</h2>
 <h3>水素様原子の Schrödinger 方程式</h3>
@@ -365,12 +370,73 @@ E_n = -\frac{1}{2 n^2} \frac{m_e}{\hbar^2}\kappa^2 =  -\frac{1}{2 n^2} \frac{m_e
 \[V_{\tilde l}\otimes V_{\tilde l}\big|_{\mathrm{diag}\,SU(2)}\simeq\bigoplus_{\ell=0}^{n-1}V_\ell,\qquad \sum_{\ell=0}^{n-1}(2\ell+1)=n^2\]
 <p>を得ます．$\tilde l$ が半整数でも，軌道角運動量 $\ell$ は整数です．例えば $n=2$ では二つの $\tilde l=1/2$ を合成して，$2s$ の一状態と $2p$ の三状態を得ます．</p>
 <p>ここまでの交換関係から決まるのは，可能なエネルギーと既約表現の型です．実際に各 $n$ が現れ，重複がないことは，動径方程式の束縛解から確認できます．原点で正則かつ無限遠で減衰する解は $n_r=n-\ell-1=0,1,\ldots$ のとき各 $(n,\ell)$ につき定数倍を除いて一つです．したがって上の和が準位全体の縮退数になります．</p>
-</section><section id="ch5"><h2><span>第5章</span>二重被覆と縮退数の違い</h2>
+</section><section id="ch5"><h2><span>第5章</span>二つの回転から四次元を見る</h2>
+<p>球形こまは三次元の空間を回っています．それなのに，どうして四次元の回転が出てくるのでしょうか．まず，机の上でできる実験から始めます．</p>
+<h3>二つの指示を逆の順に実行する</h3>
+<p>立方体に赤い矢印を描き，一つの角に金色の印を付けます．次の二つの指示を，順序を変えて試してください．立方体は姿勢を見分けるための目印です．</p>
+<ul><li><strong>左からの操作</strong>　部屋の鉛直軸 $z$ のまわりに角度 $\alpha$ だけ回します．</li><li><strong>右からの操作</strong>　立方体の赤い軸 $a$ のまわりに角度 $-\beta$ だけ回します．負号はこの後の逆行列に合わせています．</li></ul>
+<figure class="rv" id="lab3"><figcaption>図1　途中の姿勢と最後の姿勢を比べる</figcaption>
+<div class="knobs"><label>部屋の軸　α <output></output><input type="range" min="-180" max="180" value="75"></label><label>赤い軸　β <output></output><input type="range" min="-180" max="180" value="55"></label></div>
+<label class="swap"><input type="checkbox"> 赤い軸の代わりに，初めに赤い軸が向いていた方向を部屋に固定する</label>
+<canvas width="1320" height="1020" aria-label="左から先に回す経路と右から先に回す経路の途中と結果"></canvas>
+<div class="read"></div><button type="button">初期状態に戻す</button>
+<details><summary>図の見方と試し方</summary>破線は部屋の鉛直軸，赤い矢印は立方体に描いた軸です．まず β を零にし，α だけを動かしてみてください．次に両方を 90° にし，チェックを入れたり外したりして，右列の金色の印を比べます．姿勢の差は，一方を他方に重ねるために必要な最小の回転角です．</details></figure>
+<h3>種明かし —— 二本目の軸はどこに固定されているか</h3>
+<p>最初の操作で立方体を回せば，赤い軸も一緒に動きます．これが仕掛けです．チェックを入れて二本とも部屋に固定すると，ふつうの三次元の回転になり，一般には順序を変えると結果が変わります．</p>
+<p>姿勢 $R$ は，剛体内での座標 $\boldsymbol a$ を，部屋での座標 $R\boldsymbol a$ に移す行列でした．部屋の側で回すなら，座標を移した後に $g$ を掛けます．剛体の側で回すなら，移す前に $h^{-1}$ を掛けます．</p>
+\[\begin{aligned}
+R&\longmapsto gR\longmapsto (gR)h^{-1},\\
+R&\longmapsto Rh^{-1}\longmapsto g(Rh^{-1}).
+\end{aligned}\]
+<p>二つの結果が等しいのは<strong>行列の積の結合則</strong>です．$gh=hg$ は使っていません．実際，赤い軸のまわりの回転を部屋の座標で書くと $Rh^{-1}R^{-1}$ であり，姿勢が変わればこの行列も変わります．これが<a href="#e22">第2章の交換関係</a>の幾何学的な意味です．</p>
+<p>では，これで自由度が六つに増えたのでしょうか．初めの姿勢を $R=1$ とし，$g=h$ を選ぶと，どれほど大きく回しても $g1g^{-1}=1$ です．しかし別の姿勢 $R'$ は一般に $gR'g^{-1}\ne R'$ となります．<strong>一つの姿勢を動かさない変換も，姿勢全体の空間では見分けられる</strong>のです．一点を固定する変換が三自由度あるため，姿勢の自由度は $3+3-3=3$ のままです．</p>
+<p>ここまでの操作はどの剛体にもできます．球形こまが特別なのは，どの主軸のまわりでも同じ角速度なら運動エネルギーが等しく，左右の両方が Hamiltonian の対称性になることです．非対称こまでは，剛体側で回転軸を変えると，一般にはエネルギーも変わります．</p>
+<h3>第四の座標はどこから来るのか</h3>
+<p>姿勢を「どの軸のまわりに，何度回したか」で表します．単位軸 $\boldsymbol n$ と角度 $\theta$ を次の四つの実数にまとめます．</p>
+\[q=(w,x,y,z)=\left(\cos\frac{\theta}{2},\,\boldsymbol n\sin\frac{\theta}{2}\right),\qquad w^2+x^2+y^2+z^2=1.\]
+<p>三成分に加えた成分 $w$ は回転角の情報を担います．四成分に条件が一つあるため，独立に動かせるのは三成分です．この単位球面が $S^3$ です．$\theta$ を $2\pi$ 増やすと四成分の符号がすべて反転しますが，剛体の姿勢は同じです．</p>
+<details><summary>四元数を使う理由と半角の由来</summary><p>$q=w+x\mathbf i+y\mathbf j+z\mathbf k$ と書き，$\mathbf i^2=\mathbf j^2=\mathbf k^2=\mathbf i\mathbf j\mathbf k=-1$ とします．三次元のベクトルを実部が零の四元数とみなすと，積は $\boldsymbol a\boldsymbol b=-\boldsymbol a\cdot\boldsymbol b+\boldsymbol a\times\boldsymbol b$ です．$q=\cos t+\boldsymbol n\sin t$ で挟むと</p>
+\[q\boldsymbol a q^{-1}=\boldsymbol a_\parallel+\cos(2t)\boldsymbol a_\perp+\sin(2t)\boldsymbol n\times\boldsymbol a_\perp.\]
+<p>軸に平行な成分は変わらず，垂直な成分が $2t$ 回るので，$t=\theta/2$ とします．この三次元回転を $\rho(q)$ と書けば，$\rho(uv)=\rho(u)\rho(v)$ です．</p></details>
+<p>左と右の回転をそれぞれ単位四元数 $u,v$ で表すと，姿勢の変換 $gRh^{-1}$ は四元数の積 $uqv^{-1}$ で表せます．ここで $u,v$ を固定し，$q$ を単位球面の外まで動かしてみます．</p>
+\[T_{u,v}:\mathbb R^4\longrightarrow\mathbb R^4,\qquad q\longmapsto uqv^{-1}.\]
+<p>四元数の積は各変数について実線形で，$|uqv^{-1}|=|q|$ です．しかも $u,v$ はともに $1$ から連続的に動かせるので行列式は $+1$ です．こうして，<strong>姿勢全体に対する操作が，四成分の空間を実際に回す行列</strong>になりました．</p>
+<h3>二つの平面で正八胞体を回す</h3>
+<p>回転を目で追えるように，ここからは左右とも $\mathbf i$ 方向を選びます．図1とは軸の選び方が変わります．$u=\exp(\mathbf i\alpha/2)$，$v=\exp(\mathbf i\beta/2)$ とし，$q=(w+x\mathbf i)+(y+z\mathbf i)\mathbf j$ と分けます．$\mathbf j\mathbf i=-\mathbf i\mathbf j$ なので，右から掛ける因子は後半だけ角度の符号が反転します．</p>
+\[uqv^{-1}=e^{\mathbf i(\alpha-\beta)/2}(w+x\mathbf i)+e^{\mathbf i(\alpha+\beta)/2}(y+z\mathbf i)\mathbf j.\]
+<p>つまり，四次元では互いに直交する二つの平面が，次の角度で同時に回ります．</p>
+\[\boxed{\theta_{wx}=(\alpha-\beta)/2,\qquad\theta_{yz}=(\alpha+\beta)/2}\]
+<figure class="rv" id="lab4"><figcaption>図2　四次元の回転と，一つの頂点が表す三次元の姿勢</figcaption>
+<div class="knobs"><label>左の回転　α <output></output><input type="range" min="0" max="720" value="60"></label><label>右の回転　β <output></output><input type="range" min="0" max="720" value="60"></label></div>
+<div class="presets"><button>両方 0°</button><button>左だけ 90°</button><button>左右とも 90°</button><button>左だけ 360°</button><button>左だけ 720°</button></div>
+<canvas width="1320" height="1000" aria-label="正八胞体の四次元透視投影，二平面への頂点の射影と対応する立方体の姿勢"></canvas>
+<div class="read"></div>
+<div class="presets"><button id="run4">左を二周させる</button><button id="flip4">もう一方の持ち上げに切替</button></div>
+<details open><summary>色と操作の意味</summary><p>青緑と紺の辺は初めに $w=+1/2,-1/2$ にある二つの立方体，灰色はそれらを結ぶ辺です．金色の点は初めの頂点 $q_0=(1,1,1,1)/2$，白丸は対蹠点です．下の二つの円では，破線が初期方向，実線が現在の方向です．右上の立方体は金色の頂点を単位四元数と読んだときの姿勢を示します．</p>
+<p>「もう一方の持ち上げに切替」は左の角度を 360° ずらします（720° を法とします）．右上の姿勢を見ながら，金色の点と白丸がどうなるかを確かめてください．</p></details></figure>
+<p><strong>左右とも 90°</strong> では $wx$ 平面は静止し，$yz$ 平面だけが 90° 回ります．これは $q\mapsto uqu^{-1}$ で，実部と $\mathbf i$ 成分が固定される，見慣れた三次元の軸回転です．<strong>左だけ 90°</strong> では両平面が 45° ずつ回ります．このときは原点以外に固定点がありません．三次元の軸回転では出会わない回転です．</p>
+<p><strong>左だけ 360°</strong> にすると，両平面は 180° 回り，すべての頂点が対蹠点へ移ります．正八胞体は中心対称なので輪郭だけを見ると変化を見落とします．印を付けた頂点は $-q_0$ に移り，右上の姿勢は元どおりです．720° で初めて印も戻ります．</p>
+<details><summary>図の作り方と参考文献</summary><p>正八胞体は立方体を第四の方向に引き延ばした図形で，頂点は $(\pm1,\pm1,\pm1,\pm1)/2$ の16個です．一成分だけ符号が違う頂点どうしを結ぶと32本の辺が得られます．頂点はすべて $S^3$ 上にありますが，辺の内部は球面上にはありません．</p><p>Hollasch の四次元可視化の解説<a class="cite" id="c11" href="#r11">[11]</a>と<a href="https://en.wikipedia.org/wiki/File:Tesseract.gif">Jason Hise の回転図</a>を参考に，毎回四次元で頂点を回し，$(x,y,z)/(1.7-w)$ で三次元に透視投影してから，斜めに見た平行投影を描いています．画面で辺が伸び縮みしても四次元での長さは一定です．</p></details>
+<h3>どちらがどちらを二重に覆うのか</h3>
+<p>図2で変えたのは左右それぞれの一軸分です．軸も自由にすると，$T_{u,v}$ は四次元の回転をすべて尽くします<a class="cite" id="c12" href="#r12">[12]</a>．実際，任意の $T\in SO(4)$ に対して $a=T(1)$ とし，$q\mapsto a^{-1}T(q)$ を考えます．これは $1$ を固定するので，その直交補空間である三次元の純虚四元数の空間を回転します．その回転を $q\mapsto vqv^{-1}$ と書けば，$T(q)=(av)qv^{-1}$ を得ます．</p>
+<p>単位四元数の群を $SU(2)$ と同一視します．単位四元数の群を $SU(2)$ と同一視します．ここで二段階の同一視を区別しましょう．</p>
+\[\begin{array}{c}
+SU(2)\times SU(2)\\
+\downarrow\ \scriptstyle 2:1\\
+SO(4)\\
+\downarrow\ \scriptstyle 2:1\\
+SO(3)\times SO(3)
+\end{array}\]
+<p><strong>一段目．</strong> $(u,v)$ と $(-u,-v)$ は同じ四次元回転です．実際，$uqv^{-1}=q$ がすべての $q$ で成り立つなら，$q=1$ より $u=v$ で，さらにすべての四元数と可換な単位四元数は $\pm1$ に限られます．</p>
+<p><strong>二段目．</strong> $T_{u,v}$ を $(\rho(u),\rho(v))$ に送ります．片方だけ符号を変えると，四次元では $T$ と $-T$ という異なる回転になりますが，剛体の姿勢には同じ作用をします．図2の切替ボタンがこの二つを行き来します．したがって</p>
+\[SO(4)/\{I_4,-I_4\}\simeq SO(3)\times SO(3).\]
+<p>左右を同時に 360° にしてみてください．今度は $wx$ 平面が 0°，$yz$ 平面が 360° となり，四次元でもすべての点が初めに戻ります．片側だけの一周との違いが，二段階の核の違いです．</p><p>この二重被覆があるので，微小な回転の交換関係は両者で同じです．一方，水素原子の Fock 変換後の球面では $q$ と $-q$ を区別します．水素原子で実空間の回転を生成するのは，<a href="#e39">二つの生成子</a>の和 $\boldsymbol L=\boldsymbol A+\boldsymbol B$ です．差 $\boldsymbol A-\boldsymbol B$ は規格化した LRL ベクトルであり，電子を実空間で二通りに回すわけではありません．この違いを，次章では波動関数の偶奇と縮退数から見ていきます．</p>
+</section><section id="ch6"><h2><span>第6章</span>二重被覆と縮退数の違い</h2>
 <h3>球面上で対蹠点を区別するか</h3>
 <p>単位四元数 $q$ は，純虚四元数 $v$ を $qvq^{-1}$ に移すことで三次元の回転を表します．$q$ と $-q$ は同じ回転を与えるので，</p>
 \[SU(2)\simeq S^3,\qquad SO(3)\simeq S^3/\{q\sim -q\}\]
 <p>です．したがって，回転子の波動関数を $S^3$ に引き戻すと，必ず $f(-q)=f(q)$ を満たします．</p>
-<p>一方，Fock は水素原子の束縛状態の運動量空間での積分方程式を，立体射影と波動関数の重みの変換によって，$S^3$ 上の球面調和関数の積分方程式に帰着しました<a class="cite" id="c11" href="#r11">[11]</a>．ここでは対蹠点を同一視する条件はありません．<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup></p>
+<p>一方，Fock は水素原子の束縛状態の運動量空間での積分方程式を，立体射影と波動関数の重みの変換によって，$S^3$ 上の球面調和関数の積分方程式に帰着しました<a class="cite" id="c13" href="#r13">[13]</a>．ここでは対蹠点を同一視する条件はありません．<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup></p>
 <p>次数 $N$ の球面調和関数 $Y_N$ は，四変数の斉次調和多項式を単位球面に制限したものです．斉次性から</p>
 \[Y_N(-q)=(-1)^NY_N(q),\qquad -\Delta_{S^3}Y_N=N(N+2)Y_N\]
 <p>です．四変数の次数 $N$ の斉次多項式から，半径の二乗と次数 $N-2$ の多項式との積にあたる部分を除くと，調和部分の次元は</p>
@@ -456,9 +522,9 @@ B_3 |l_b,m_b\rangle_b &amp;= m_b \hbar | l_b,m_b\rangle_b
 |l_a,m_a\rangle_a\otimes |l_b,m_b\rangle_b,\qquad -l_a\le m_a\le l_a,\quad -l_b\le m_b\le l_b
 \]</div>
 <p>であり，次元は $(2l_a+1)(2l_b+1)$ です．</p>
-<p>この表現は常に $SU(2)\times SU(2)$ の表現になります．$(-1,-1)$ の作用は $(-1)^{2(l_a+l_b)}$ なので，$SO(4)$ の表現になる条件は $l_a+l_b$ が整数であることです．さらに $SO(3)\times SO(3)$ の表現になるには，$l_a,l_b$ がそれぞれ整数でなければなりません．<a href="#ch5">第5章</a>の偶奇の条件が，ここでは表現のラベルに対する条件として現れます．</p>
+<p>この表現は常に $SU(2)\times SU(2)$ の表現になります．$(-1,-1)$ の作用は $(-1)^{2(l_a+l_b)}$ なので，$SO(4)$ の表現になる条件は $l_a+l_b$ が整数であることです．さらに $SO(3)\times SO(3)$ の表現になるには，$l_a,l_b$ がそれぞれ整数でなければなりません．<a href="#ch6">第6章</a>の偶奇の条件が，ここでは表現のラベルに対する条件として現れます．</p>
 </section><section id="notes"><h2>脚注</h2><ol><li id="note1">演算子の関係式は共通の不変な定義域で考えます．自己共役生成子 $X$ に対応する反自己共役生成子は $X/(\mathrm i\hbar)$ です． <a href="#note-ref1" aria-label="本文に戻る">↩</a></li>
-<li id="note2">実際の $^{12}\mathrm C_{60}$ では同種核の置換対称性が効きます．電子・振動基底状態では，正二十面体の回転群による核の置換に対して不変な回転状態を選びます<a class="cite" id="c12" href="#r12">[12]</a>．本稿で求めるのは，この制限を課す前の球形こまの縮退数です． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li>
+<li id="note2">実際の $^{12}\mathrm C_{60}$ では同種核の置換対称性が効きます．電子・振動基底状態では，正二十面体の回転群による核の置換に対して不変な回転状態を選びます<a class="cite" id="c14" href="#r14">[14]</a>．本稿で求めるのは，この制限を課す前の球形こまの縮退数です． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li>
 <li id="note3">$(x,y,z)$ 自身と $(y,z,x),(z,x,y)$ を取ります．三組からそれぞれ $12,24,24$ 個の頂点が得られます． <a href="#note-ref3" aria-label="本文に戻る">↩</a></li>
 <li id="note4">一般の実対称行列は直交変換で対角化できます．三つの固有値がすべて異なれば非対称こま，二つだけ等しければ対称こまです．球形こまという名前は慣性テンソルの性質を表します．切頂二十面体そのものを任意の角度だけ回しても，頂点集合が元と一致するとは限りません． <a href="#note-ref4" aria-label="本文に戻る">↩</a></li>
 <li id="note5">角速度ベクトルの向きは瞬間の回転軸を右ねじの規約で表し，大きさは単位時間あたりの回転角を表します．実験室系では $\dot R R^{\mathsf T}$ が反対称行列になります．これは $RR^{\mathsf T}=1$ を微分すれば分かります．この行列の作用を外積で書いたものが $\boldsymbol x\mapsto\boldsymbol\omega\times\boldsymbol x$ です． <a href="#note-ref5" aria-label="本文に戻る">↩</a></li>
@@ -479,9 +545,10 @@ B_3 |l_b,m_b\rangle_b &amp;= m_b \hbar | l_b,m_b\rangle_b
 <li id="r8"><a href="https://doi.org/10.1143/PTP.37.1319">Hara, O., Gotō, T., Tsai, S. Y., &amp; Yabuki, H. (1967). A Quantum Theory of the Rigid Body in Terms of a Two-Component Spinor. Progress of Theoretical Physics, 37(6), 1319-1329.</a> <a href="#c8" aria-label="本文に戻る">↩</a></li>
 <li id="r9">Schiff著『量子力学上』吉岡書店 <a href="#c9" aria-label="本文に戻る">↩</a></li>
 <li id="r10">Landau–Lifshitz著『量子力学 1 』東京図書 <a href="#c10" aria-label="本文に戻る">↩</a></li>
-<li id="r11">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c11" aria-label="本文に戻る">↩</a></li>
-<li id="r12">Petrov et al., <a href="https://doi.org/10.1007/s44464-026-00023-x">Quantum scattering of fullerene $^{12}\mathrm C_{60}$ with rare gas atoms and its selection rules for rotational quenching</a>, Discover Quantum Science <b>2</b> (2026), 19, §3． <a href="#c12" aria-label="本文に戻る">↩</a></li>
-</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>剛体の慣性テンソルと自由回転の説明を補い，Casimir の博士論文と，原・後藤らの素粒子模型を紹介しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>LaTeX 原稿をもとに HTML 版を公開しました．慣性テンソルと正準交換関係の式を訂正し，角運動量の合成と球面の対蹠点から縮退数の違いを説明しました．</dd><dt><time datetime="2022-12-20">2022年12月20日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+<li id="r11">S. R. Hollasch, <a href="https://hollasch.github.io/ray4/Four-Space_Visualization_of_4D_Objects.html">Four-Space Visualization of 4D Objects</a>, Master's thesis (1991)． <a href="#c11">↩</a></li>
+<li id="r12">J. E. Mebius, <a href="https://arxiv.org/abs/math/0501249">A matrix-based proof of the quaternion representation theorem for four-dimensional rotations</a> (2005)． <a href="#c12">↩</a></li>
+<li id="r13">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c13" aria-label="本文に戻る">↩</a></li>
+<li id="r14">Petrov et al., <a href="https://doi.org/10.1007/s44464-026-00023-x">Quantum scattering of fullerene $^{12}\mathrm C_{60}$ with rare gas atoms and its selection rules for rotational quenching</a>, Discover Quantum Science <b>2</b> (2026), 19, §3． <a href="#c14" aria-label="本文に戻る">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2026-12-31">2026年12月31日</time></dt><dd>第5章を新設し，剛体の左右の回転と正八胞体の回転を操作できる図を加えました．旧第5章を第6章としました．</dd><dt><time datetime="2026-12-29">2026年12月29日</time></dt><dd>剛体の慣性テンソルと自由回転の説明を補い，Casimir の博士論文と，原・後藤らの素粒子模型を紹介しました．</dd><dt><time datetime="2026-12-28">2026年12月28日</time></dt><dd>LaTeX 原稿をもとに HTML 版を公開しました．慣性テンソルと正準交換関係の式を訂正し，角運動量の合成と球面の対蹠点から縮退数の違いを説明しました．</dd><dt><time datetime="2022-12-20">2022年12月20日</time></dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
@@ -506,5 +573,75 @@ window.addEventListener('resize',schedule);
 window.addEventListener('load',schedule);
 if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
 update();
+})();
+</script><script>
+(()=>{
+const D=Math.PI/180,cos=Math.cos,sin=Math.sin,ink='#182d41',teal='#007773',red='#b34836',gold='#ffb329';
+const mul=([a,b,c,d],[w,x,y,z])=>[a*w-b*x-c*y-d*z,a*x+b*w+c*z-d*y,a*y-b*z+c*w+d*x,a*z+b*y-c*x+d*w];
+function view([x,y,z]){return [.8*x-.6*y,.3*x+.4*y-.8660254*z,.519615*x+.69282*y+.5*z]}
+const verts=Array.from({length:16},(_,i)=>[1,2,4,8].map(k=>(k&i)?-.5:.5));
+function setup(id){
+const box=document.getElementById(id),all=s=>Array.from(box.querySelectorAll(s)),inputs=all('input'),cv=all('canvas')[0],c=cv.getContext('2d'),four=id==='lab4',buttons=all('button'),status=all('.read')[0];
+c.scale(2,2);
+function line(a,b,color,w=2,dash=[]){c.beginPath();c.setLineDash(dash);c.moveTo(...a.slice(0,2));c.lineTo(...b.slice(0,2));c.lineWidth=w;c.strokeStyle=color;c.stroke();c.setLineDash([])}
+function dot(p,r,color){c.beginPath();c.arc(p[0],p[1],r,0,7);c.fillStyle=color;c.fill();c.strokeStyle=ink;c.lineWidth=1.5;c.stroke()}
+function label(x,y,t,color=ink){c.textAlign='center';c.fillStyle=color;c.font='600 20px system-ui';c.fillText(t,x,y)}
+function wire(P,N){
+let es=[];
+P.forEach((p,i)=>{for(let k=1;k<N;k*=2)if(!(i&k))es.push([p,P[i+k],k===1&&N===16?'#90a6b2':N===8?ink:i&1?ink:teal])});
+es.sort((a,b)=>a[0][2]+a[1][2]-b[0][2]-b[1][2]).forEach(([a,b,col])=>line(a,b,col,col==='#90a6b2'?1.7:2.8))
+}
+function cube(q,X,Y,S){
+let pt=xyz=>{let [a,b,d]=view(mul(mul(q,[0,...xyz]),[q[0],-q[1],-q[2],-q[3]]).slice(1));return [X+S*a,Y+S*b,d]};
+line([X,Y-S*1.16],[X,Y+S*1.16],'#79939d',2,[5,4]);
+wire(verts.slice(0,8).map(v=>pt(v.slice(0,3))),8);
+let p=pt([1.12,0,0]);line([X,Y],p,red,4);let t=Math.atan2(p[1]-Y,p[0]-X);for(let d of [-.5,.5])line(p,[p[0]-12*cos(t+d),p[1]-12*sin(t+d)],red,4);
+dot(pt([.5,.5,.5]),7,gold)
+}
+function draw(){
+c.clearRect(0,0,660,510);
+let [a,b]=inputs.map(i=>+i.value);all('output').forEach((o,i)=>o.textContent=[a,b][i]+'°');
+let A=a*D/2,B=b*D/2;
+if(!four){
+let g=[cos(A),0,0,sin(A)],h=[cos(B),-sin(B),0,0],q=[cos(.24),0,sin(.24),0],fixed=inputs[2].checked;
+let f=mul(mul(q,h),[q[0],0,-q[2],0]),left=x=>mul(g,x),right=x=>fixed?mul(f,x):mul(x,h);
+let p=right(left(q)),r=left(right(q));
+label(165,28,'① 部屋の軸から',teal);label(495,28,'② もう一方の軸で回す');
+label(165,282,'① もう一方の軸から',red);label(495,282,'② 部屋の軸で回す');
+for(let y of [144,398])label(330,y,'→');line([15,250],[645,250],'#cddcdc',1);
+cube(left(q),165,141,88);cube(p,495,141,88);cube(right(q),165,395,88);cube(r,495,395,88);
+let angle=2*Math.acos(Math.min(1,Math.abs(p.reduce((s,x,i)=>s+x*r[i],0))))/D;
+status.textContent='最後の姿勢の差　'+angle.toFixed(2)+'°'+(angle<.00001?'　両経路で一致':'　順序により変化');
+return
+}
+let t=A-B,u=A+B;
+let Q=verts.map(([w,x,y,z])=>[w*cos(t)-x*sin(t),w*sin(t)+x*cos(t),y*cos(u)-z*sin(u),y*sin(u)+z*cos(u)]);
+let P=Q.map(([w,x,y,z])=>{let [l,m,n]=view([x,y,z]);return [174+170*l/(1.7-w),157+170*m/(1.7-w),n/(1.7-w)]});
+label(174,26,'正八胞体の投影',teal);label(498,26,'金色の点が表す姿勢');
+wire(P,16);dot(P[15],7,'white');dot(P[0],8,gold);cube(Q[0],498,154,96);
+line([15,294],[645,294],'#cddcdc',1);
+function dial(X,T,name){
+let Y=392,pt=v=>[X+70*cos(v),Y-70*sin(v)];
+c.beginPath();c.arc(X,Y,70,0,7);c.strokeStyle='#92b7b5';c.lineWidth=2;c.stroke();
+line([X-82,Y],[X+82,Y],'#b7cace',1);line([X,Y-82],[X,Y+82],'#b7cace',1);
+line([X,Y],pt(Math.PI/4),ink,2,[4,4]);let p=T+Math.PI/4;
+line([X,Y],pt(p),teal,4);dot(pt(p+Math.PI),6,'white');dot(pt(p),7,gold);
+label(X,490,name+' 平面　'+ +(T/D).toFixed(1)+'°');label(X+99,Y+6,name[0]);label(X+18,Y-77,name[1])}
+dial(174,t,'wx');dial(498,u,'yz');
+let k=Q[0].reduce((s,x)=>s+x/2,0);
+status.textContent='初期頂点との内積　'+k.toFixed(3)+(k<-.999999?'　対蹠点（姿勢は初期と同じ）':k>.999999?'　初期頂点に一致':'')
+}
+let frame=0;
+function stop(){cancelAnimationFrame(frame);frame=0;if(four)buttons[5].textContent='左を二周させる'}
+function set(a,b){stop();inputs[0].value=a;inputs[1].value=b;draw()}
+inputs.forEach(i=>i.oninput=()=>{stop();draw()});
+if(four){
+[[0,0],[90,0],[90,90],[360,0],[720,0]].forEach((v,i)=>buttons[i].onclick=()=>set(...v));
+buttons[6].onclick=()=>set(+inputs[0].value>=360?+inputs[0].value-360:+inputs[0].value+360,inputs[1].value);
+buttons[5].onclick=()=>{if(frame){stop();return}set(0,0);buttons[5].textContent='停止';let start=performance.now();function tick(time){let ms=Math.max(0,time-start);inputs[0].value=Math.min(720,Math.round((ms<6000?ms:ms<7600?6000:ms-1600)*.06));draw();if(ms<13600)frame=requestAnimationFrame(tick);else stop()}frame=requestAnimationFrame(tick)}
+}else buttons[0].onclick=()=>{inputs[2].checked=false;set(75,55)};
+draw()
+}
+setup('lab3');setup('lab4')
 })();
 </script></body></html>
