@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Document: hydrogen-meixner
-  Revision: 20261231-03
+  Revision: 20261231-04
   Editor: adhara_mathphys
 -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -225,13 +225,21 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <p>ここには一つ注意があります．双曲型から近づくと $\phi\to\pi$ ですが，固定するのは $x$ ではなく $\lambda=x\sin\phi$ です．座標を伸縮しながら見てはじめて，実軸上の測度のうち負の側が消えていきます．</p>
 </section><section id="ch7"><h2><span>第7章</span>固有基底の間の内積 ―― 三種類の変換係数</h2>
 <p>第5章で求めた三つの多項式には，共通の役割があります．$K_0$ の固有状態を一つ選び，別の生成子の固有状態と内積を取ります．この内積が，もとの状態の励起数とともにどう変わるかを記述するのが，三つの直交多項式です．</p>
+<div class="scroll" id="tab4" style="scroll-margin-top:7rem"><table><caption>表4　三種類の基底変換と直交多項式</caption>
+<thead><tr><th scope="col">着眼点</th><th scope="col">楕円型</th><th scope="col">放物型</th><th scope="col">双曲型</th></tr></thead>
+<tbody>
+<tr><th scope="row">基底変換</th><td>離散→離散</td><td>離散→連続</td><td>離散→連続</td></tr>
+<tr><th scope="row">直交多項式</th><td>Meixner</td><td>Laguerre</td><td>Meixner–Pollaczek</td></tr>
+<tr><th scope="row">直交測度の台</th><td>非負整数</td><td>半直線</td><td>実軸全体</td></tr>
+</tbody></table></div>
+<p>放物型と双曲型は，どちらも離散基底から連続基底への変換です．両者の違いは，直交測度の台が半直線に限られるか，実軸全体に広がるかに現れます．各列の内積と重みは<a href="#tab5">表5</a>にまとめます．</p>
 <h3>7.1　何と何の内積を取るか</h3>
 <p>左側には常に $K_0|e_n\rangle=(k+n)|e_n\rangle$ を満たす状態を置きます．この章の $n$ は式（6）の添字 $j$ で，主量子数とは区別します．右側には $X_b=K_1+bK_0$ の固有状態を置きます．以下，$\beta=2k$，$h_n=(2k)_n/n!$ です．</p>
 <div class="eq">\[C_n(y)=\langle e_n\mid y;b\rangle,\qquad X_b|y;b\rangle=\lambda(y)|y;b\rangle.\tag{17}\]</div>
-<p>連続基底では，この内積を一般化固有ベクトルと試験ベクトルの対として読みます（<a href="#note11">注11</a>）．規格化には表4の変数 $y$ を使い，離散なら $\langle y;b\mid y';b\rangle=\delta_{yy'}$，連続なら $\delta(y-y')$ とします．第5章で $p_0=1$ としたときには，最低状態との内積を割り算で取り除いていました．実際，式（17）に左から $\langle e_n|$ を作用させると式（10）と同じ漸化式になり，</p>
+<p>連続基底では，この内積を一般化固有ベクトルと試験ベクトルの対として読みます（<a href="#note11">注11</a>）．規格化には表5の変数 $y$ を使い，離散なら $\langle y;b\mid y';b\rangle=\delta_{yy'}$，連続なら $\delta(y-y')$ とします．第5章で $p_0=1$ としたときには，最低状態との内積を割り算で取り除いていました．実際，式（17）に左から $\langle e_n|$ を作用させると式（10）と同じ漸化式になり，</p>
 <div class="eq">\[\frac{C_n(y)}{C_0(y)}=p_n(\lambda(y)),\qquad |C_0(y)|^2=w(y).\tag{18}\]</div>
 <p>最後の等号は，ある範囲の固有値をもつ成分に $e_0$ を射影したときのノルムの二乗が，その範囲のスペクトル測度になることを表します．位相を $C_0(y)>0$ と選ぶと，内積は $\sqrt{w(y)}\,p_n(\lambda(y))$ です．</p>
-<div class="scroll" id="tab4" style="scroll-margin-top:7rem"><table><caption>表4　左側を $K_0$ の固有状態 $e_n$ にそろえた三つの内積．$w$ は各列の変数に対する重みです．</caption><thead><tr><th scope="col">着眼点</th><th scope="col">$E&lt;0$　楕円型</th><th scope="col">$E=0$　放物型</th><th scope="col">$E&gt;0$　双曲型</th></tr></thead><tbody>
+<div class="scroll" id="tab5" style="scroll-margin-top:7rem"><table><caption>表5　左側を $K_0$ の固有状態 $e_n$ にそろえた三つの内積．$w$ は各列の変数に対する重みです．</caption><thead><tr><th scope="col">着眼点</th><th scope="col">$E&lt;0$　楕円型</th><th scope="col">$E=0$　放物型</th><th scope="col">$E&gt;0$　双曲型</th></tr></thead><tbody>
 <tr><th scope="row">右側の基底</th><td>$U_se_m$</td><td>$D=K_0+K_1$ の連続基底</td><td>$K_1$ の連続基底を伸縮したもの</td></tr>
 <tr><th scope="row">変数 $y$</th><td>$m=0,1,\ldots$</td><td>$x>0$</td><td>$x\in\mathbb R$</td></tr>
 <tr><th scope="row">$X_b$ の固有値</th><td>$\sqrt{b^2-1}(k+m)$</td><td>$x/2$</td><td>$x\sin\phi$</td></tr>
@@ -280,7 +288,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 <div class="eq">\[\frac{I_n}{I_0}=\sum_{q=0}^n\frac{(-n)_q(k+ix)_q}{(2k)_q q!}2^q={}_2F_1(-n,k+ix;2k;2).\]</div>
 <p>これは<a href="#app-p">付録A.3.3の定義</a>に $\phi=\pi/2$ を代入した式から，因子 $h_n i^n$ を除いたものです．従って式（23）が再び得られます．原論文が式（4.21）付近で述べる次数 $m+j$ の多項式を，本稿ではこのように Meixner–Pollaczek 多項式と同定できます．</p>
 <h3>7.6　完全性から三つの直交関係へ</h3>
-<p>最後に $\langle e_n\mid e_r\rangle$ の間に，表4の右側の基底から作った恒等演算子を挿入します．各列の内積を順に $C_n^M,C_n^L,C_n^P$ と区別すると，</p>
+<p>最後に $\langle e_n\mid e_r\rangle$ の間に，表5の右側の基底から作った恒等演算子を挿入します．各列の内積を順に $C_n^M,C_n^L,C_n^P$ と区別すると，</p>
 <div class="eq">\[\begin{aligned}
 \delta_{nr}&amp;=\sum_{m=0}^\infty C_n^M(m)\overline{C_r^M(m)}\\
 &amp;=\int_0^\infty C_n^L(x)\overline{C_r^L(x)}\,dx\\
@@ -563,7 +571,7 @@ draw();wave()
 <li id="r12">M. W. Coffey, <a href="https://doi.org/10.48550/arXiv.math-ph/0612085">“Special Functions and the Mellin Transforms of Laguerre and Hermite Functions”</a>, arXiv:math-ph/0612085 (2006), Proposition 1. <a href="#c12-1">↩1</a></li>
 <li id="r13">T. H. Koornwinder, <a href="https://staff.fnwi.uva.nl/t.h.koornwinder/art/sheets/HypHierarchy2.pdf"><i>The hierarchy of hypergeometric functions</i></a>, lecture, 16ème colloque de la SMT, Sousse, Tunisia, 17 March 2008. <a href="#c13-1">↩1</a></li>
 <li id="r14">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.3">§18.3 Definitions</a>，<a href="https://dlmf.nist.gov/18.7">§18.7 Interrelations</a>，<a href="https://dlmf.nist.gov/18.8">§18.8 Differential Equations</a>，<a href="https://dlmf.nist.gov/18.21">§18.21 Hahn Class: Interrelations</a>． <a href="#c14-1">↩1</a> <a href="#c14-2">↩2</a></li>
-</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>三分類を軸に導入を改め，第2章と第3章に比較表を追加しました．旧第8章「物理的な直交性」を削除し，関連文献を脚注に移しました．続いて第7章に三種類の基底変換係数の計算と比較表を加え，数値実験を第8章に移しました．</dd><dt>2026年12月30日</dt><dd>初稿を執筆し，二つの数値実験を含むHTML版を作成しました．付録Aに Meixner の五分類と三系列の直交関係を，脚注に Meixner の略歴を加えました．当時の最終章に Coffey の Mellin 変換の公式と零点の解説を加えました．付録A.5–A.7に Askey スキーム，古典直交多項式との比較，Laguerre 多項式に至る三つの極限を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>三分類を軸に導入を改め，第2章と第3章に比較表を追加しました．旧第8章「物理的な直交性」を削除し，関連文献を脚注に移しました．続いて第7章に三種類の基底変換係数の計算と比較表を加え，数値実験を第8章に移しました．第7章冒頭に三種類の基底変換を比較する表4を追加し，従来の詳細表を表5としました．</dd><dt>2026年12月30日</dt><dd>初稿を執筆し，二つの数値実験を含むHTML版を作成しました．付録Aに Meixner の五分類と三系列の直交関係を，脚注に Meixner の略歴を加えました．当時の最終章に Coffey の Mellin 変換の公式と零点の解説を加えました．付録A.5–A.7に Askey スキーム，古典直交多項式との比較，Laguerre 多項式に至る三つの極限を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
