@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  Document: hydrogen-fourier
+  Revision: 20261231-01
+  Editor: adhara_mathphys
+-->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="adhara_mathphys">
 <title>水素様原子の Schrödinger 方程式の Fourier 変換 —— Fock の解法への準備と D 次元の Coulomb 核 | adhara_mathphys</title>
@@ -43,7 +48,7 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>水素様原子の Schrödinger 方程式の Fourier 変換</h1><p class="subtitle">—— Fock の解法への準備と D 次元の Coulomb 核</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-20">2016年5月20日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div>
+<h1>水素様原子の Schrödinger 方程式の Fourier 変換</h1><p class="subtitle">—— Fock の解法への準備と D 次元の Coulomb 核</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-20">2016年5月20日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-31">2026年12月31日</time></div>
 <p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，収束に関する議論の補足，数式の整理，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
 <p>水素原子の電子の運動量を測ると，どのような値がどれくらいの確率で現れるでしょうか．位置表示の固有関数がわかっていれば，その Fourier 変換から運動量の確率密度を求められます．Podolsky と Pauling は，1929 年に水素様原子の運動量分布をこの方法で調べました<a class="cite" id="c1" href="#r1">[1]</a>．</p>
 <p>ここでは一歩手前に戻り，波動関数を求める前に，<strong>Schrödinger 方程式そのもの</strong>を Fourier 変換します．これが Fock の解法<a class="cite" id="c2" href="#r2">[2]</a> の出発点です．計算の中心は，無限遠でゆっくり減衰する $1/x$ をどう変換するかにあります．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　変換の規約</a><a href="#ch3">3　角度積分</a><a href="#ch4">4　動径積分</a><a href="#ch5">5　積分方程式</a><a href="#app">付録　運動量表示</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">水素様原子の束縛状態と運動量表示</a></li><li><a href="#ch2">微分演算子と積の Fourier 変換</a></li><li><a href="#ch3">超球面上の積分と Bessel 関数</a></li><li><a href="#ch4">減衰因子を残した Bessel 積分の漸化式</a></li><li><a href="#ch5">Coulomb 核の極限と運動量空間の方程式</a></li></ol><a href="#app">付録　運動量表示を読む際の注意事項</a><br><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>水素様原子の束縛状態と運動量表示</h2>
@@ -57,21 +62,21 @@ $$\begin{aligned}
 \widetilde\psi(\boldsymbol p)&=N\int_{\mathbb R^D}\psi(\boldsymbol x)e^{-i\boldsymbol x\cdot\boldsymbol p/\hbar}\,d^D x,\\
 \psi(\boldsymbol x)&=N\int_{\mathbb R^D}\widetilde\psi(\boldsymbol p)e^{i\boldsymbol x\cdot\boldsymbol p/\hbar}\,d^D p .
 \end{aligned}$$
-<p>この規約では，規格化された状態に対して $\int|\widetilde\psi|^2\,d^D p=\int|\psi|^2\,d^D x=1$ となります．運動量の変数と確率測度については<a href="#app">付録</a>で補足します．まず $\psi$ を急減少関数<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup> とします．部分積分すると，一回の微分ごとに $ip_j/\hbar$ が現れますから，</p>
+<p>この規約では，規格化された状態に対して $\int|\widetilde\psi|^2\,d^D p=\int|\psi|^2\,d^D x=1$<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup> となります．運動量の変数と確率測度については<a href="#app">付録</a>で補足します．まず $\psi$ を急減少関数<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup> とします．部分積分すると，一回の微分ごとに $ip_j/\hbar$ が現れますから，</p>
 $$\mathcal F[-\hbar^2\Delta\psi](\boldsymbol p)=p^2\widetilde\psi(\boldsymbol p)$$
-<p>です．一方，$V\in L^1(\mathbb R^D)$ に対し，積 $V\psi$ のうち $\psi$ だけを逆変換で書き換えると，</p>
+<p>です．一方，$V\in L^1(\mathbb R^D)$<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup> に対し，積 $V\psi$ のうち $\psi$ だけを逆変換で書き換えると，</p>
 $$\begin{aligned}
 \mathcal F[V\psi](\boldsymbol p)
 &=N^2\int d^D p'\,\widetilde\psi(\boldsymbol p')
 \int d^D x\,V(\boldsymbol x)e^{-i\boldsymbol x\cdot(\boldsymbol p-\boldsymbol p')/\hbar}\\
 &=N\int \widetilde V(\boldsymbol p-\boldsymbol p')\widetilde\psi(\boldsymbol p')\,d^D p'
 \end{aligned}$$
-<p>となります．積分順序を交換できるのは $\|V\|_1\|\widetilde\psi\|_1<\infty$ だからです．ところが $V=1/x$ では，半径 $1$ より外側の積分は $\int_1^\infty x^{D-2}\,dx$ に比例し，発散します．</p>
+<p>となります．積分順序を交換できる<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>のは $\|V\|_1\|\widetilde\psi\|_1<\infty$ だからです．ところが $V=1/x$ では，半径 $1$ より外側の積分は $\int_1^\infty x^{D-2}\,dx$ に比例し，発散します．</p>
 <aside>そこで $V_a(x)=e^{-ax}/x$，$a>0$ とします．原点付近でも $\int_0^1 x^{D-2}\,dx$ は有限ですから，この湯川型ポテンシャルなら上の計算ができます．$a$ は長さの逆数の次元をもち，最後に $a\downarrow0$ とします．</aside></section><section id="ch3"><h2><span>第3章</span>超球面上の積分と Bessel 関数</h2>
-<p>$p>0$ とし，$\boldsymbol p$ を極軸に選びます．$\boldsymbol x$ と極軸のなす角を $\theta$ とすると，内積は $xp\cos\theta$ です．半径 $x$ の球面を緯度ごとに切ると，残りの角度は $S^{D-2}$ を動きます．したがって<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>，</p>
+<p>$p>0$ とし，$\boldsymbol p$ を極軸に選びます．$\boldsymbol x$ と極軸のなす角を $\theta$ とすると，内積は $xp\cos\theta$ です．半径 $x$ の球面を緯度ごとに切ると，残りの角度は $S^{D-2}$ を動きます．したがって<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>，</p>
 $$d^D x=x^{D-1}dx\,(\sin\theta)^{D-2}d\theta\,d\Omega_{D-2},\qquad
  S_j=\int_{S^j}d\Omega_j=\frac{2\pi^{(j+1)/2}}{\Gamma((j+1)/2)}.$$
-<p>ここから $\nu=(D-2)/2$，$z=xp/\hbar$ とおきます．第一種 Bessel 関数の積分表示<a class="cite" id="c4" href="#r4">[4]</a></p>
+<p>ここから $\nu=(D-2)/2$，$z=xp/\hbar$ とおきます．第一種 Bessel 関数<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>の積分表示<a class="cite" id="c4" href="#r4">[4]</a></p>
 $$J_\nu(z)=\frac{(z/2)^\nu}{\sqrt\pi\,\Gamma(\nu+1/2)}
 \int_0^\pi e^{-iz\cos\theta}\sin^{2\nu}\theta\,d\theta\qquad(\nu>-1/2)$$
 <p>を使うと，残りの角度から来る $S_{D-2}$ と $\Gamma(\nu+1/2)$ が簡単になり，</p>
@@ -85,7 +90,7 @@ $$\begin{aligned}
 I_\nu(s)&=\int_0^\infty e^{-st}t^\nu J_\nu(t)\,dt .
 \end{aligned}$$
 <p>ここで無次元の減衰率 $s=a\hbar/p$ は運動量に依存します．$p=0$ を含む極限は，この依存性を保ったまま第5章で調べます．</p></section><section id="ch4"><h2><span>第4章</span>減衰因子を残した Bessel 積分の漸化式</h2>
-<p>$s=0$ と置くと何が起こるでしょうか．二次元の $\int_0^\infty J_0(t)\,dt$ は条件収束します．ところが三次元では $t^{1/2}J_{1/2}(t)=\sqrt{2/\pi}\sin t$ です．上端を $R$ で切った積分には $1-\cos R$ が現れ，極限はありません．四次元以上でも収束しません<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．そこで全次元を通じ，$s>0$ で積分したあとに $s\downarrow0$ とする Abel 極限を求めます．</p>
+<p>$s=0$ と置くと何が起こるでしょうか．二次元の $\int_0^\infty J_0(t)\,dt$ は条件収束<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>します．ところが三次元では $t^{1/2}J_{1/2}(t)=\sqrt{2/\pi}\sin t$ です．上端を $R$ で切った積分には $1-\cos R$ が現れ，極限はありません．四次元以上でも収束しません<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．そこで全次元を通じ，$s>0$ で積分したあとに $s\downarrow0$ とする Abel 極限<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>を求めます．</p>
 <h3>二つの初期値</h3>
 <p>半整数次では，正弦関数の Laplace 変換から直ちに</p>
 $$I_{1/2}(s)=\sqrt{\frac2\pi}\int_0^\infty e^{-st}\sin t\,dt
@@ -99,7 +104,7 @@ I_0(s)&=\frac1\pi\int_0^\pi d\theta\int_0^\infty e^{-st}\cos(t\cos\theta)\,dt\\
 \end{aligned}$$
 <p>最後の変数変換は $u=\tan\theta$ です．これで複素対数の分枝を選ばずに初期値が決まりました．</p>
 <h3>次数を一つ上げる計算</h3>
-<p>$J_{\nu+1}(t)=\nu J_\nu(t)/t-J_\nu'(t)$ を代入し，第二項を部分積分します<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．</p>
+<p>$J_{\nu+1}(t)=\nu J_\nu(t)/t-J_\nu'(t)$ を代入し，第二項を部分積分します<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．</p>
 $$\begin{aligned}
 I_{\nu+1}(s)
 &=\nu I_\nu(s)-\int_0^\infty e^{-st}t^{\nu+1}J_\nu'(t)\,dt\\
@@ -118,7 +123,7 @@ $$\widetilde V_a(\boldsymbol p)=
 C_D=N\pi^{(D-1)/2}\Gamma\!\left(\frac{D-1}{2}\right)(2\hbar)^{D-1}.$$
 <p>$a>0$ では $V_a$ が可積分なので，連続性によりこの式は $p=0$ にも延びます．一方，$a\downarrow0$ では原点の値は発散します．それでも半径 $\delta$ の球内で上から評価すると，</p>
 $$\int_{p<\delta}\frac{d^D p}{p^{D-1}}=S_{D-1}\int_0^\delta dp=S_{D-1}\delta$$
-<p>です．したがって $0\le\widetilde V_a\le C_D/p^{D-1}$ に急減少する試験関数の絶対値を掛ければ，可積分な優関数が得られます．位置側でも $V_a\le1/x$ が使えます．両側で優収束定理を適用すると，緩増加超関数<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup> として</p>
+<p>です．したがって $0\le\widetilde V_a\le C_D/p^{D-1}$ に急減少する試験関数の絶対値を掛ければ，可積分な優関数が得られます．位置側でも $V_a\le1/x$ が使えます．両側で優収束定理<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>を適用すると，緩増加超関数<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup> として</p>
 $$\boxed{\mathcal F[1/x](\boldsymbol p)=\frac{C_D}{p^{D-1}}}$$
 <p>が成立します．原点以外の値だけからは判別できないデルタ関数の項も，この極限には現れません．</p>
 <h3>畳み込みの係数</h3>
@@ -129,12 +134,12 @@ $$NC_D=\frac{\Gamma((D-1)/2)}{2\pi^{(D+1)/2}\hbar}
 $$\boxed{\left(\frac{p^2}{2m_e}-E\right)\widetilde\psi(\boldsymbol p)
 =\frac{\kappa}{\pi S_{D-2}\hbar}\int_{\mathbb R^D}
 \frac{\widetilde\psi(\boldsymbol p')}{|\boldsymbol p-\boldsymbol p'|^{D-1}}\,d^D p'}$$
-<p>二次元では $S_0=2$ なので核は $\kappa/(2\pi\hbar|\boldsymbol p-\boldsymbol p'|)$，三次元では $S_1=2\pi$ なので $\kappa/(2\pi^2\hbar|\boldsymbol p-\boldsymbol p'|^2)$ です．どちらも $\boldsymbol p'=\boldsymbol p$ の近くで局所可積分で，滑らかな波動関数に対して主値をとる必要はありません．</p>
+<p>二次元では $S_0=2$ なので核は $\kappa/(2\pi\hbar|\boldsymbol p-\boldsymbol p'|)$，三次元では $S_1=2\pi$ なので $\kappa/(2\pi^2\hbar|\boldsymbol p-\boldsymbol p'|^2)$ です．どちらも $\boldsymbol p'=\boldsymbol p$ の近くで局所可積分<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup>で，滑らかな波動関数に対して主値<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup>をとる必要はありません．</p>
 <h3>束縛状態への適用</h3>
 <p>水素原子の $1s$ 波動関数 $e^{-bx}$（規格化定数を省略，$b>0$）は，原点で滑らかではありません．そこで，ここまでの急減少関数に対する計算をどこまで延長できるか確認します．</p>
-<p>$\psi\in L^1\cap L^2$，$\psi/x\in L^1$ と仮定します．通常の正則な Coulomb 束縛解は，原点近くで有界で，無限遠で指数的に減衰するため，この条件を満たします．このとき $\widetilde\psi$ は有界かつ二乗可積分です．畳み込みを $\boldsymbol q=\boldsymbol p-\boldsymbol p'$ の長さで分けると，原点付近では有界性が使えます．遠方では $D\ge3$ なら</p>
+<p>$\psi\in L^1\cap L^2$，$\psi/x\in L^1$ と仮定します．以下では，さらに $\psi$ が有界連続な場合を扱います．通常の正則な Coulomb 束縛解は，原点近くで有界で，無限遠で指数的に減衰するため，この条件を満たします．このとき $\widetilde\psi$ は有界かつ二乗可積分です．畳み込みを $\boldsymbol q=\boldsymbol p-\boldsymbol p'$ の長さで分けると，原点付近では有界性が使えます．遠方では $D\ge3$ なら</p>
 $$\int_{q>R}q^{-2(D-1)}d^D q=S_{D-1}\int_R^\infty q^{1-D}dq<\infty$$
-<p>なので Cauchy–Schwarz の不等式が使えます．二次元を含めるには，固有方程式を超関数の意味で変換して $(p^2/2m_e-E)\widetilde\psi=\kappa\mathcal F[\psi/x]$ とすれば十分です．右辺が有界なので $\widetilde\psi=O(p^{-2})$ となり，固定した $\boldsymbol p$ に対し遠方の積分は $\int_R^\infty q^{-2}dq$ で抑えられます<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．</p>
+<p>なので Cauchy–Schwarz の不等式<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup>が使えます．二次元を含めるには，固有方程式を超関数の意味で変換して $(p^2/2m_e-E)\widetilde\psi=\kappa\mathcal F[\psi/x]$ とすれば十分です．右辺が有界なので $\widetilde\psi=O(p^{-2})$ となり，固定した $\boldsymbol p$ に対し遠方の積分は $\int_R^\infty q^{-2}dq$ で抑えられます<sup><a id="note-ref18" href="#note18" role="doc-noteref">注18</a></sup>．</p>
 <p>こうして得た式の左辺は運動量ごとの掛け算ですが，右辺ではすべての運動量が結びついています．三次元でこの積分核に潜む対称性を調べるのが Fock の解法です．</p>
 </section><section id="app"><h2><span>付録</span>運動量表示を読む際の注意事項</h2>
 <p>三次元で「運動量表示の動径部分」と書かれていたとき，その変数は運動量の<strong>大きさ</strong>でしょうか．それとも位置の動径座標に<strong>共役な運動量</strong>でしょうか．両者は古典力学の段階ですでに異なります．</p>
@@ -152,7 +157,7 @@ $$p_r=\boldsymbol p\cdot\boldsymbol e_r,\quad
 p_\theta=x\,\boldsymbol p\cdot\boldsymbol e_\theta,\quad
 p_\phi=x\sin\theta\,\boldsymbol p\cdot\boldsymbol e_\phi$$
 <p>となります．$\boldsymbol e_r,\boldsymbol e_\theta,\boldsymbol e_\phi$ は位置に応じた局所正規直交基底です．たとえば円軌道では $p_r=0$ でも $p>0$ です．また $p_\phi=L_z$ は角運動量の次元をもち，方向角 $\phi_p$ とは単位からして違います．</p>
-<p>量子論でも，$p$ は $\sqrt{-\hbar^2\Delta}$ のスペクトル変数で，非負です．これに対し，動径方向の形式的な対称演算子は三次元で $\hat p_r=-i\hbar(\partial_x+1/x)$ となります．半直線上では対称性と自己共役性の区別も必要です<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．したがって位置の球座標それぞれに独立な平面波を当てはめても，第2章の変換にはなりません．実際，変換核の位相には $\boldsymbol x\cdot\boldsymbol p=xp\cos\gamma$ と両ベクトルのなす角 $\gamma$ が入っています．</p>
+<p>量子論でも，$p$ は $\sqrt{-\hbar^2\Delta}$ のスペクトル変数で，非負です．これに対し，動径方向の形式的な対称演算子は三次元で $\hat p_r=-i\hbar(\partial_x+1/x)$ となります．半直線上では対称性と自己共役性の区別も必要です<sup><a id="note-ref19" href="#note19" role="doc-noteref">注19</a></sup>．したがって位置の球座標それぞれに独立な平面波を当てはめても，第2章の変換にはなりません．実際，変換核の位相には $\boldsymbol x\cdot\boldsymbol p=xp\cos\gamma$ と両ベクトルのなす角 $\gamma$ が入っています．</p>
 <p>Lombardi は 1980 年の論文<a class="cite" id="c6" href="#r6">[6]</a>で，位置の球座標に対応する三つの運動量 $(p_r,p_\theta,p_\phi)$ を用いて水素原子の波動関数を求めました．この論文の $p_r$ と，本稿の $p=|\boldsymbol p|$ を区別しておくと，両者が「運動量表示」という同じ言葉で何を表しているかが明確になります．</p>
 <aside>その後，Lombardi と Ogilvie<a class="cite" id="c7" href="#r7">[7]</a> は，Podolsky と Pauling が採用した変数の量子力学的な妥当性に疑問を呈しています．この批判を読む際には，何を同時に対角化する表示なのかを確認する必要があります．本稿で用いた $(p,\theta_p,\phi_p)$ は，直交運動量の同時スペクトルを極座標で表したものです．この意味での確率解釈は第2章のユニタリ変換から従い，$(p_r,p_\theta,p_\phi)$ を同時に測る表示が構成できるという仮定を必要としません．</aside>
 <h3>1s 状態で比べる二つの分布</h3>
@@ -163,23 +168,32 @@ $$\widetilde\psi_{1s}(\boldsymbol p)
 $$P(p)\,dp=4\pi p^2|\widetilde\psi_{1s}|^2\,dp
 =\frac{32}{\pi}\frac{(b\hbar)^5p^2}{[p^2+(b\hbar)^2]^4}\,dp$$
 <p>です．こちらは原点でゼロになり，微分すると $p=b\hbar/\sqrt3$ で最大になります．「最も確からしい運動量」の答えが違うのは，等しい体積を比べるか，等しい厚さの球殻を比べるかが違うためです．</p>
-</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>次元と Gauss の法則．</strong>点源を囲む球面の面積は $x^{D-1}$ に比例します．流束を一定に保つ場の強さは $x^{1-D}$ に比例するので，ポテンシャルの距離依存性は $D>2$ では $x^{2-D}$，$D=2$ では $\log x$ です． <a href="#note-ref1">↩</a></li>
-<li id="note2"><strong>立体射影．</strong>逆射影の一つは $\boldsymbol u=(2p_0\boldsymbol p,p^2-p_0^2)/(p^2+p_0^2)$ です．$|\boldsymbol u|=1$ で，二点の弦長の二乗は $4p_0^2|\boldsymbol p-\boldsymbol p'|^2/[(p^2+p_0^2)(p'^2+p_0^2)]$ となります．積分核の差と左辺の二次式が同時に現れるのが利点です． <a href="#note-ref2">↩</a></li>
-<li id="note3"><strong>Schwartz 空間．</strong>滑らかで，関数自身とすべての導関数が無限遠で任意の逆べきより速く減衰する関数の空間です．Fourier 変換後も同じ性質をもちます． <a href="#note-ref3">↩</a></li>
-<li id="note4"><strong>球面積．</strong>$\int e^{-|\boldsymbol x|^2}d^{j+1}x$ は直交座標で $\pi^{(j+1)/2}$，極座標で $S_j\Gamma((j+1)/2)/2$ です．二次元の角度計算では $S^0$ が二点からなり，$S_0=2$ が上下の半円を数えます． <a href="#note-ref4">↩</a></li>
-<li id="note5"><strong>無限遠の判定．</strong>$J_\nu(t)=\sqrt{2/(\pi t)}[\cos(t-\pi\nu/2-\pi/4)+O(t^{-1})]$ です．$\nu=0$ では振動する主項は Dirichlet の判定法で収束し，残りは絶対可積分です．$\nu\ge1/2$ では余弦が $1/2$ 以上の固定長の区間を順に選ぶと，その区間の積分がゼロに近づかず，Cauchy 条件に反します． <a href="#note-ref5">↩</a></li>
-<li id="note6"><strong>境界項と微分．</strong>原点では $J_\nu(t)=O(t^\nu)$ なので境界項は $O(t^{2\nu+1})$ です．無限遠では指数減衰が効きます．$s_0>0$ の近くで $s>s_0/2$ とすれば，微分後も $e^{-s_0t/2}t^{\nu+1}|J_\nu(t)|$ で抑えられます． <a href="#note-ref6">↩</a></li>
-<li id="note7"><strong>緩増加超関数．</strong>Schwartz 空間上の連続線形汎関数です．局所可積分で無限遠で高々多項式増大の関数は，試験関数との積を積分して汎関数を定めます．変換は $\langle\mathcal FT,f\rangle=\langle T,\mathcal Ff\rangle$ と定めます． <a href="#note-ref7">↩</a></li>
-<li id="note8"><strong>畳み込みの正当化．</strong>$\widetilde\psi$ に $e^{-\eta p^2}$ を掛ければ可積分となり，$V_a$ との第2章の計算ができます．逆変換した波動関数は Gaussian による平滑化です．位置側では有界連続な束縛解なら有界性と $V_a\in L^1$ から $\eta\downarrow0$ とできます．一般にも $1/x$ と規格化 Gaussian の畳み込みは $C/x$ 以下です（幅で尺度変換し，遠方では積分を変位が $x/2$ 以下の部分と指数減衰する残りに分けます）．したがって重み $1/x$ の $L^1$ で連続コンパクト台関数による近似が使えます．運動量側では本文の可積分な評価を用い，最後に $a\downarrow0$ とします． <a href="#note-ref8">↩</a></li>
-<li id="note9"><strong>半直線の微分演算子．</strong>動径測度 $x^2dx$ を $u=xR$ によって $dx$ に移すと，$\hat p_r$ は $-i\hbar\,d/dx$ になります．$C_c^\infty(0,\infty)$ 上で対称ですが，随伴作用素の固有値 $\pm i\lambda$（$\lambda>0$）に対する解 $e^{\mp\lambda x/\hbar}$ の片方だけが二乗可積分です．不足指数が異なるので，この空間では自己共役拡張がありません． <a href="#note-ref9">↩</a></li>
-</ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">B. Podolsky and L. Pauling, <a href="https://doi.org/10.1103/PhysRev.34.109">The Momentum Distribution in Hydrogen-Like Atoms</a>, Physical Review <b>34</b> (1929), 109–116． <a href="#c1">↩</a></li>
+</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>次元と Gauss の法則．</strong>点源を囲む球面の面積は $x^{D-1}$ に比例するので，流束を一定に保つ中心力の大きさは $x^{1-D}$ に比例します．対応するポテンシャルは定数を除いて $D=2$ では $\log x$，$D>2$ では $x^{2-D}$ に比例し，$- \kappa/x$ と一致するのは三次元だけです．<p>ここで一般化したいのは Kepler 問題の<strong>隠れた対称性</strong>です．どの中心力でも回転対称性 $SO(D)$ はありますが，$-\kappa/x$ ではさらに Laplace–Runge–Lenz ベクトルが保存され，量子論の束縛準位では対称性が $SO(D+1)$ に拡がります．$D\ne3$ で Gauss の法則から得た力に替えると，このベクトルは一般に保存されません．この違いが，次元を変えても $1/x$ を保つ理由です．</p> <a href="#note-ref1">↩</a></li>
+<li id="note2"><strong>立体射影．</strong>運動量空間を，単位球面から一点を除いた部分に一対一に対応させます．その写像の一つは $\boldsymbol u=(2p_0\boldsymbol p,p^2-p_0^2)/(p^2+p_0^2)$ です．$|\boldsymbol u|=1$ で，二点の弦長の二乗は $4p_0^2|\boldsymbol p-\boldsymbol p'|^2/[(p^2+p_0^2)(p'^2+p_0^2)]$ となります．波動関数に適切な重みを掛け直すと，二点への依存性がこの弦長だけで決まり，球面を回転しても積分核が変わらないことが見えてきます． <a href="#note-ref2">↩</a></li>
+<li id="note3"><strong>Plancherel の定理．</strong>この規約の Fourier 変換は二乗積分の値を保ち，逆変換で元に戻せます．この性質をユニタリ性といいます．波動関数が絶対可積分でない場合にも，二乗平均の意味で極限をとって変換を定められます． <a href="#note-ref3">↩</a></li>
+<li id="note4"><strong>Schwartz 空間．</strong>滑らかで，関数自身とすべての導関数が無限遠で任意の逆べきより速く減衰する関数の空間です．Fourier 変換後も同じ性質をもちます．たとえば Gaussian はこの空間に属します．部分積分で無限遠の境界項を落とせるのも，この減衰のおかげです． <a href="#note-ref4">↩</a></li>
+<li id="note5"><strong>可積分性と関数空間．</strong>$\|f\|_r=(\int_{\mathbb R^D}|f|^r\,d^D x)^{1/r}$ が有限な関数の空間を $L^r$ と書きます（ここでは $r=1,2$）．$L^1$ は絶対可積分，$L^2$ は二乗可積分を意味し，無限に広い空間では一方から他方は一般に従いません． <a href="#note-ref5">↩</a></li>
+<li id="note6"><strong>Fubini の定理と畳み込み．</strong>二重積分の被積分関数の絶対値が可積分なら，どちらの変数から積分しても同じ値になります．ここでは複素指数の絶対値が $1$ なので，絶対値の積分が二つのノルムの積に分かれます．得られた $\int f(\boldsymbol p-\boldsymbol p')g(\boldsymbol p')\,d^D p'$ を畳み込みと呼びます． <a href="#note-ref6">↩</a></li>
+<li id="note7"><strong>球面積と Gamma 関数．</strong>$S^j$ は単位球面，$S_j$ はその面積です．$\Gamma(u)=\int_0^\infty t^{u-1}e^{-t}\,dt$（$u>0$）とすると，動径積分に $t=x^2$ を用いることで，$\int e^{-|\boldsymbol x|^2}d^{j+1}x$ は直交座標で $\pi^{(j+1)/2}$，極座標で $S_j\Gamma((j+1)/2)/2$ です．二次元の角度計算では $S^0$ が二点からなり，$S_0=2$ が上下の半円を数えます． <a href="#note-ref7">↩</a></li>
+<li id="note8"><strong>第一種 Bessel 関数．</strong>$J_\nu(z)$ は $z^2y''+zy'+(z^2-\nu^2)y=0$ の解で，ここで扱う $\nu\ge0$ では原点近くで $J_\nu(z)\sim(z/2)^\nu/\Gamma(\nu+1)$ となります．記号 $\sim$ は比が $1$ に近づくことを表します．平面波を方向について平均すると動径だけの関数になり，角度の重み $\sin^{D-2}\theta$ が積分表示の $\sin^{2\nu}\theta$ に一致するため，次数は $(D-2)/2$ に決まります． <a href="#note-ref8">↩</a></li>
+<li id="note9"><strong>条件収束と絶対収束．</strong>上端を $R$ で切って $R\to\infty$ とした広義積分が収束しても，絶対値を積分すると発散する場合を条件収束といいます．$J_0$ では符号の交替が効きますが，絶対値をとると山ごとの面積がほぼ $1/\sqrt{t}$ の割合でしか減らず，総和が発散します． <a href="#note-ref9">↩</a></li>
+<li id="note10"><strong>無限遠の判定．</strong>$J_\nu(t)=\sqrt{2/(\pi t)}[\cos(t-\pi\nu/2-\pi/4)+O(t^{-1})]$ です．$O(t^{-1})$ は絶対値が十分大きな $t$ で $C/t$ 以下になる項です．$\nu=0$ では振動する主項は 余弦の原始関数が有界で振幅が単調にゼロへ下がるため収束し（Dirichlet の判定法），，残りは絶対可積分です．$\nu\ge1/2$ では余弦が $1/2$ 以上の固定長の区間を順に選ぶと，その区間の積分がゼロに近づかず，積分の上端をどれほど遠くに取っても値が安定しません． <a href="#note-ref10">↩</a></li>
+<li id="note11"><strong>Abel 極限．</strong>指数減衰を付けた積分の極限です．元の広義積分が収束すればその値と一致します．一方，$\int_0^\infty\sin t\,dt$ のように広義積分が発散しても，減衰を付けると $1/(1+s^2)$ となり，Abel 極限は $1$ です． <a href="#note-ref11">↩</a></li>
+<li id="note12"><strong>境界項と微分．</strong>原点では $J_\nu(t)=O(t^\nu)$ なので境界項は $O(t^{2\nu+1})$ です．無限遠では指数減衰が効きます．$s_0>0$ の近くで $s>s_0/2$ とすれば，微分後も $e^{-s_0t/2}t^{\nu+1}|J_\nu(t)|$ で抑えられます．この上界は積分でき，しかも $s$ に依存しないので，積分記号の内側で微分できます． <a href="#note-ref12">↩</a></li>
+<li id="note13"><strong>優収束定理．</strong>ほとんどすべての点で $f_a\to f$ となり，$a$ によらない可積分な関数 $g$ で $|f_a|\le g$ と抑えられれば，$\lim_{a\downarrow0}\int f_a=\int f$ です．この $g$ を優関数といいます．原点一つは体積がゼロなので，そこでの発散は妨げになりません． <a href="#note-ref13">↩</a></li>
+<li id="note14"><strong>緩増加超関数．</strong>Schwartz 空間上の連続線形汎関数です．局所可積分で無限遠で高々多項式増大の関数は，試験関数との積を積分して汎関数を定めます．変換は $\langle\mathcal FT,f\rangle=\langle T,\mathcal Ff\rangle$ と定めます．たとえば原点の Dirac デルタは $f$ に値 $f(0)$ を返します．原点を除いて関数を比較しただけでは，この項の有無はわかりません． <a href="#note-ref14">↩</a></li>
+<li id="note15"><strong>局所可積分．</strong>どの有界な球の中でも絶対値の積分が有限になることです．原点近くの $|\boldsymbol q|^{-\alpha}$ なら，体積要素を含めて $\int_0^\delta q^{D-1-\alpha}\,dq$ を調べればよく，条件は $\alpha<D$ です．本稿の $\alpha=D-1$ はこれを満たしますが，無限遠まで積分すると発散します． <a href="#note-ref15">↩</a></li>
+<li id="note16"><strong>Cauchy の主値．</strong>特異点を中心とする半径 $\varepsilon$ の球を除いて積分し，$\varepsilon\downarrow0$ とする方法です．たとえば $1/t$ の $[-1,1]$ 上の積分は左右を同じ幅だけ除けばゼロになります．本稿の核では特異点の近くで絶対値を積分できるため，このような相殺に頼りません． <a href="#note-ref16">↩</a></li>
+<li id="note17"><strong>遠方での積の評価．</strong>$\int|fg|\le\|f\|_2\|g\|_2$ です．ここでは $q>R$ に限った核と，平行移動・反転した波動関数がそれぞれ二乗可積分です．$D=2$ では核の二乗の積分が $\int_R^\infty dq/q$ となるため，次の評価が必要です． <a href="#note-ref17">↩</a></li>
+<li id="note18"><strong>畳み込みの正当化．</strong>第2章と違い，$\widetilde\psi$ が絶対可積分とは限りません．そこでまず $\widetilde\psi$ に $e^{-\eta p^2}$（$\eta>0$）を掛けます．逆変換は $\psi$ を幅が $\sqrt{\eta}\hbar$ に比例する規格化 Gaussian で平均したものです．有界連続な束縛解なら，$\eta\downarrow0$ でこの平均は各点で $\psi$ に戻り，絶対値は $\sup|\psi|$ 以下です．位置側は $V_a\in L^1$，運動量側は本文の評価により，まず $\eta\downarrow0$，次いで $a\downarrow0$ とできます．最後の位置側の優関数は $|\psi|/x$ です． <a href="#note-ref18">↩</a></li>
+<li id="note19"><strong>半直線の微分演算子．</strong>対称演算子は定義域上で $\langle Af,g\rangle=\langle f,Ag\rangle$ を満たします．自己共役であるには随伴演算子と定義域まで一致する必要があります．動径測度 $x^2dx$ を $u=xR$ によって $dx$ に移すと，$\hat p_r$ は $-i\hbar\,d/dx$ になります．$C_c^\infty(0,\infty)$ （原点と無限遠の近くで消える滑らかな関数の空間）上で対称ですが，随伴作用素の固有値 $\pm i\lambda$（$\lambda>0$）に対する解 $e^{\mp\lambda x/\hbar}$ の片方だけが二乗可積分です．この二つの解空間の次元（不足指数）が $1$ と $0$ で異なるので，この空間では自己共役拡張がありません． <a href="#note-ref19">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">B. Podolsky and L. Pauling, <a href="https://doi.org/10.1103/PhysRev.34.109">The Momentum Distribution in Hydrogen-Like Atoms</a>, Physical Review <b>34</b> (1929), 109–116． <a href="#c1">↩</a></li>
 <li id="r2">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Zeitschrift für Physik <b>98</b> (1935), 145–154． <a href="#c2">↩</a></li>
 <li id="r3">M. Bander and C. Itzykson, <a href="https://doi.org/10.1103/RevModPhys.38.330">Group Theory and the Hydrogen Atom (I)</a>, Reviews of Modern Physics <b>38</b> (1966), 330–345． <a href="#c3">↩</a></li>
 <li id="r4">M. Abramowitz and I. A. Stegun (eds.), <i>Handbook of Mathematical Functions</i>, Ch. 9 (1964)．現行の NIST DLMF では <a href="https://dlmf.nist.gov/10.9#E4">10.9.4</a>，<a href="https://dlmf.nist.gov/10.6">§10.6</a>，<a href="https://dlmf.nist.gov/10.17">§10.17</a> を参照． <a href="#c4">↩</a></li>
 <li id="r5">R. Szmytkowski, <a href="https://arxiv.org/abs/1111.1661">Solution of the momentum-space Schrödinger equation for bound states of the N-dimensional Coulomb problem (revisited)</a>, arXiv:1111.1661 (2011)． <a href="#c5">↩</a></li>
 <li id="r6">J. R. Lombardi, <a href="https://doi.org/10.1103/PhysRevA.22.797">Hydrogen atom in the momentum representation</a>, Physical Review A <b>22</b>, no. 3 (1980), 797–802． <a href="#c6">↩</a></li>
 <li id="r7">J. R. Lombardi and J. F. Ogilvie, <a href="https://doi.org/10.1016/j.chemphys.2020.110886">The hydrogen atom in the momentum representation; a critique of the variables comprising the momentum representation</a>, Chemical Physics (2020), 110886． <a href="#c7">↩</a></li>
-</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>HTML 版を作成しました．減衰因子を保った漸化式と超関数の意味での極限を導き，運動量表示の変数と確率測度に関する付録を加えました．</dd><dt>2016年5月20日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>次元を変えても逆距離ポテンシャルを用いる理由を補い，解析の用語と Bessel 関数の脚注を拡充しました．</dd><dt>2026年12月30日</dt><dd>HTML 版を作成しました．減衰因子を保った漸化式と超関数の意味での極限を導き，運動量表示の変数と確率測度に関する付録を加えました．</dd><dt>2016年5月20日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
