@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  Document: hyperspherical-harmonics
+  Revision: 20261231-01
+  Editor: adhara_mathphys
+-->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="adhara_mathphys">
 <title>単位超球面上の球面調和解析 —— Laplacian の変数分離から Gegenbauer 多項式と再生核へ | adhara_mathphys</title>
@@ -43,37 +48,37 @@ html{scroll-padding-top:4.3rem}
 #ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
 #ch10-summary p{margin:0}
 sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
-<h1>単位超球面上の球面調和解析</h1><p class="subtitle">—— Laplacian の変数分離から Gegenbauer 多項式と再生核へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-16">2016年5月16日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-30">2026年12月30日</time></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>水素原子の波動関数を球座標で求めると，角度の部分に $S^2$ 上の球面調和関数が現れます．一方，運動量空間での <a href="https://adharam.github.io/note/hydrogen-fock.html">Fock の解法</a>では，$S^3$ 上の球面調和関数が現れます．この二つの球面で，同じ次数の関数はいくつあり，それらをひとまとめにすると何が見えるでしょうか．</p>
+<h1>単位超球面上の球面調和解析</h1><p class="subtitle">—— Laplacian の変数分離から Gegenbauer 多項式と再生核へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2016-05-16">2016年5月16日</time><br>公開日　<time datetime="2026-12-30">2026年12月30日</time>　｜　最終更新日　<time datetime="2026-12-31">2026年12月31日</time></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．原稿をもとに，生成AIを用いて本文の執筆，数式の整理，HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>水素原子の波動関数を球座標で求めると，角度の部分に $S^2$ 上の球面調和関数が現れます．一方，運動量空間での <a href="https://adharam.github.io/note/hydrogen-fock.html">Fock の解法</a>では，$S^3$ 上の球面調和関数が現れます．この二つの球面で，同じ次数の関数はいくつあり，それらをひとまとめにすると何が見えるでしょうか．</p>
 <p>以下では整数 $D\ge3$ に対して，$\mathbb R^D$ の単位球面 $S^{D-1}$ を考えます．最後に，球面上の関数から指定した次数の成分だけを取り出す積分公式を，二点のなす角だけで表します．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　球極座標</a><a href="#ch2">2　球面の演算子</a><a href="#ch3">3　球面調和関数</a><a href="#ch4">4　球面調和解析</a><a href="#ch5">5　帯球関数</a><a href="#ch6">6　再生核</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">球極座標による Laplacian の変数分離</a></li><li><a href="#ch2">Laplace–Beltrami 演算子と回転対称性</a></li><li><a href="#ch3">同次調和多項式と球面調和関数</a></li><li><a href="#ch4">球面調和関数の直交性と完全性</a></li><li><a href="#ch5">Gegenbauer 多項式と帯球関数</a></li><li><a href="#ch6">再生核と加法定理，Poisson 核と Newton 核</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>球極座標による Laplacian の変数分離</h2><p>$x\in\mathbb R^D\setminus\{0\}$ を $x=r\omega$，$r=|x|$，$|\omega|=1$ と書きます．角度を一つずつ増やすため，まず $S^1$ 上で $\omega_2=(\cos\phi,\sin\phi)$ とし，$d=3,\ldots,D$ の順に</p>
 \[\omega_d=(\sin\theta_d\,\omega_{d-1},\cos\theta_d),\qquad \omega=\omega_D\]
 <p>と置きます．$0\le\phi&lt;2\pi$，$0\le\theta_d\le\pi$ です．たとえば $D=3$ では $x_3=r\cos\theta_3$ です．</p>
 <h3>体積要素と動径微分</h3>
-<p>$\omega\cdot d\omega=0$ なので，$dx=\omega\,dr+r\,d\omega$ の二項は直交します．単位球面の計量を $h$，その局所座標を $u^a$ と書けば，</p>
+<p>$\omega\cdot d\omega=0$ なので，$dx=\omega\,dr+r\,d\omega$ の二項は直交します．単位球面の計量<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>を $h$，その局所座標を $u^a$ と書けば，</p>
 \[ ds^2=dr^2+r^2h_{ab}\,du^a du^b,\qquad \sqrt{\det g}=r^{D-1}\sqrt{\det h}. \]
-<p>ここで $g$ は空間全体の計量です．体積要素は $d^Dx=r^{D-1}dr\,d\sigma(\omega)$ となります．以下，$d\sigma$ は面積測度，$A_{D-1}=2\pi^{D/2}/\Gamma(D/2)$ は球面の総面積です<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p><p>直交座標での $\Delta=\sum_i\partial_{x_i}^2$ を，勾配の発散として書き直します．$g^{ij}$ を逆行列の成分，$|g|=\det g$ とすると，和をとる添字を重ねて</p>
+<p>ここで $g$ は空間全体の計量です．体積要素は $d^Dx=r^{D-1}dr\,d\sigma(\omega)$ となります．以下，$d\sigma$ は面積測度，$A_{D-1}=2\pi^{D/2}/\Gamma(D/2)$ は球面の総面積です<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p><p>直交座標での $\Delta=\sum_i\partial_{x_i}^2$ を，勾配の発散<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>として書き直します．$g^{ij}$ を逆行列の成分，$|g|=\det g$ とすると，和をとる添字を重ねて</p>
 \[\Delta f=\frac1{\sqrt{|g|}}\partial_i(\sqrt{|g|}g^{ij}\partial_j f).\]
 <p>角度方向の逆計量は $r^{-2}h^{ab}$ です．従って，角度だけを微分する部分を $\Delta_S$ と書くと，</p>
 \[\boxed{\Delta=\frac1{r^{D-1}}\partial_r(r^{D-1}\partial_r)+\frac1{r^2}\Delta_S}.\]
 <h3>Laplace 方程式の分離</h3>
 <p>$\Delta(R(r)Y(\omega))=0$ に代入し，積が零でないところで $r^2/(RY)$ を掛けると，動径だけの式と角度だけの式が等しくなります．共通の値を $\mu$ と置けば，</p>
 \[r^2R''+(D-1)rR'-\mu R=0,\qquad -\Delta_S Y=\mu Y.\]
-<p>$R=r^s$ を試すと $s(s+D-2)=\mu$ です．ここではまだ $s$ が整数になる理由はありません．許される $\mu$ を決めるには，球面全体で滑らかな $Y$ を探す必要があります．</p>
+<p>$R=r^s$ を試すと $s(s+D-2)=\mu$ です．ここではまだ $s$ が整数になる理由はありません<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．許される $\mu$ を決めるには，球面全体で滑らかな $Y$ を探す必要があります．</p>
 </section><section id="ch2"><h2><span>第2章</span>Laplace–Beltrami 演算子と回転対称性</h2><p>前章の $\Delta_S$ が，単位球面の <strong>Laplace–Beltrami 演算子</strong>（Laplace–Beltramian）です．球面の計量だけから</p>
 \[\Delta_S f=\frac1{\sqrt{|h|}}\partial_a(\sqrt{|h|}h^{ab}\partial_b f)\]
 <p>と定まります．最後の角を $\theta=\theta_D$，残りの方向を $\xi=\omega_{D-1}$ とします．$\omega=(\sin\theta\,\xi,\cos\theta)$ を微分すると，</p>
 \[ds_S^2=d\theta^2+\sin^2\theta\,ds_{S^{D-2}}^2,\qquad d\sigma=\sin^{D-2}\theta\,d\theta\,d\sigma_{D-2}.\]
 <p>従って次元を一つ下げる漸化式を得ます．</p>
 \[\boxed{\Delta_{S^{D-1}}=\frac1{\sin^{D-2}\theta}\partial_\theta(\sin^{D-2}\theta\,\partial_\theta)+\frac{\Delta_{S^{D-2}}}{\sin^2\theta}}.\]
-<p>出発点は $\Delta_{S^1}=\partial_\phi^2$ です．極で分母が消えるのは，そこではどの $\xi$ も同じ点を表すためです<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p><h3>内積と符号</h3>
+<p>出発点は $\Delta_{S^1}=\partial_\phi^2$ です．極で分母が消えるのは，そこではどの $\xi$ も同じ点を表すためです<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．</p><h3>内積と符号</h3>
 <p>複素関数の内積を $\langle f,g\rangle=\int_S\overline f g\,d\sigma$ とし，$S=S^{D-1}$ と略記します．境界のない球面で発散定理を用いると，滑らかな $f,g$ に対し</p>
 \[\langle f,-\Delta_Sg\rangle=\int_S\overline{\nabla_S f}\cdot\nabla_S g\,d\sigma=\langle-\Delta_S f,g\rangle.\]
-<p>特に $f=g=Y$ なら $\mu\|Y\|_2^2=\|\nabla_S Y\|_2^2$ なので，固有値 $\mu$ は非負です．</p>
+<p>特に $f=g=Y$ なら $\mu\|Y\|_2^2=\|\nabla_S Y\|_2^2$ なので，固有値 $\mu$ は非負です<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．</p>
 <h3>回転の生成子</h3>
-<p>$Q\in SO(D)$ は距離も面積も保つので，$U_Qf(\omega)=f(Q^{-1}\omega)$ はユニタリで，$\Delta_S U_Q=U_Q\Delta_S$ です．この対称性を微分演算子で確かめてみます．</p>
+<p>$Q\in SO(D)$ は距離も面積も保つので，$U_Qf(\omega)=f(Q^{-1}\omega)$ はユニタリ<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>で，$\Delta_S U_Q=U_Q\Delta_S$ です．この対称性を微分演算子で確かめてみます．</p>
 \[J_{ij}=-i(x_i\partial_j-x_j\partial_i),\qquad E=\sum_i x_i\partial_i=r\partial_r.\]
 <p>二乗を展開すると $\sum_{i&lt;j}(x_i\partial_j-x_j\partial_i)^2=r^2\Delta-E^2-(D-2)E$ です．第1章の動径部分がちょうど打ち消され，</p>
 \[-\Delta_S=\sum_{i&lt;j}J_{ij}^2\]
-<p>を得ます．三次元でおなじみの角運動量の二乗を一般次元で表した式です<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p></section><section id="ch3"><h2><span>第3章</span>同次調和多項式と球面調和関数</h2><p>$n$ 次同次多項式 $p$ は $p(r\omega)=r^np(\omega)$ を満たします．従って，球面上の値だけで多項式全体が決まります．第1章の公式から</p>
+<p>を得ます．三次元でおなじみの角運動量の二乗を一般次元で表した式です<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．</p></section><section id="ch3"><h2><span>第3章</span>同次調和多項式と球面調和関数</h2><p>$n$ 次同次多項式 $p$ は $p(r\omega)=r^np(\omega)$ を満たします．従って，球面上の値だけで多項式全体が決まります．第1章の公式から</p>
 \[\Delta p(r\omega)=r^{n-2}\{n(n+D-2)+\Delta_S\}p(\omega)\quad(r>0).\]
 <p>$\Delta p=0$ を満たす同次多項式を球面に制限したものを，$n$ 次の<strong>球面調和関数</strong>と呼びます．その空間を $\mathcal H_n$ と書けば，</p>
 \[\boxed{-\Delta_S Y=n(n+D-2)Y,\qquad Y\in\mathcal H_n}.\]
@@ -83,7 +88,7 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[\mathcal P_n=(\ker\Delta\cap\mathcal P_n)\oplus |x|^2\mathcal P_{n-2}.\]
 <p>単項式に対し $\langle x^\beta,x^\gamma\rangle_F=\beta!\,\delta_{\beta\gamma}$ と定めます．$x_i$ を掛けると指数が一つ増え，階乗に $\beta_i+1$ が現れます．これは相手の単項式を $\partial_i$ で微分した係数です．従って</p>
 \[\langle |x|^2q,p\rangle_F=\langle q,\Delta p\rangle_F.\]
-<p>左辺がすべての $q\in\mathcal P_{n-2}$ に対して零になる条件は $\Delta p=0$ です．有限次元空間を部分空間とその直交補空間に分ければ，上の分解が得られます<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p><p>$|x|^2$ の乗算と同次多項式の球面への制限はともに単射です．従って</p>
+<p>左辺がすべての $q\in\mathcal P_{n-2}$ に対して零になる条件は $\Delta p=0$ です．有限次元空間を部分空間とその直交補空間に分ければ，上の分解が得られます<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．</p><p>$|x|^2$ の乗算と同次多項式の球面への制限はともに単射です．従って</p>
 \[\begin{aligned}h_n:=\dim\mathcal H_n&=\binom{n+D-1}{n}-\binom{n+D-3}{n-2}\\&=\frac{(2n+D-2)(n+D-3)!}{n!(D-2)!}.\end{aligned}\]
 <p>下の添字が負の二項係数は零とします．この分解を繰り返すと，球面上では $|x|^2=1$ なので，$n$ 次同次多項式は次数 $n,n-2,\ldots$ の球面調和関数の和になります．</p>
 <aside><strong>二次式の例．</strong> $\Delta x_D^2=2$，$\Delta |x|^2=2D$ です．従って $\omega_D^2=(\omega_D^2-1/D)+1/D$ の右辺は順に二次と零次の成分です．第5章では，この二次成分が帯球関数の例になります．</aside>
@@ -91,94 +96,114 @@ sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em}
 \[(\mu_m-\mu_n)\langle Y,Z\rangle=0.\]
 <p>$\mu_n$ は狭義単調増加ですから，異なる次数は直交します．同じ次数の中では，正規直交基底 $Y_{na}$，$1\le a\le h_n$ を一組選んでおきます．</p>
 <h3>多項式近似から完全性へ</h3>
-<p>球面に制限した多項式全体は，定数を含み，複素共役で閉じ，異なる二点を座標関数で区別できます．従って Stone–Weierstrass の定理により，任意の連続関数を一様に近似できます<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．</p><p>$\|g\|_2\le\sqrt{A_{D-1}}\|g\|_\infty$ であり，連続関数は $L^2(S,d\sigma)$ に稠密です．さらに前章で，多項式の制限は有限個の球面調和関数の和になることを示しました．以上から Hilbert 空間としての直交直和を得ます．</p>
+<p>球面に制限した多項式全体は，定数を含み，複素共役で閉じ，異なる二点を座標関数で区別できます．従って Stone–Weierstrass の定理により，任意の連続関数を一様に近似できます<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．</p><p>$\|g\|_2\le\sqrt{A_{D-1}}\|g\|_\infty$ であり，連続関数は $L^2(S,d\sigma)$ に稠密です<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．さらに前章で，多項式の制限は有限個の球面調和関数の和になることを示しました．以上から Hilbert 空間としての直交直和<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>を得ます．</p>
 \[\boxed{L^2(S,d\sigma)=\widehat{\bigoplus}_{n=0}^{\infty}\mathcal H_n}.\]
 <p>これで，先に構成した固有関数がすべてであることもわかります．実際，滑らかな固有関数を各 $Y_{na}$ と内積にとると，自分と同じ固有値に属する係数だけが残ります．そのような次数がなければ，完全性から元の関数は零です．</p>
 <h3>球面上の Fourier 展開</h3>
 <p>$n$ 次成分への直交射影を $\Pi_n$ と書けば，任意の $f\in L^2(S)$ に対して</p>
 \[\Pi_n f=\sum_{a=1}^{h_n}Y_{na}\langle Y_{na},f\rangle,\qquad f=\sum_{n=0}^\infty\Pi_n f,\]
 \[\|f\|_2^2=\sum_{n=0}^\infty\sum_{a=1}^{h_n}|\langle Y_{na},f\rangle|^2.\]
-<p>最後の式は Parseval の等式です．展開の収束は $\|f-\sum_{n=0}^N\Pi_n f\|_2\to0$ という意味です．この段階で各点の値が復元できるとはいえません<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．</p><h3>三次元と四次元の回転代数</h3>
+<p>最後の式は Parseval の等式です<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．展開の収束は $\|f-\sum_{n=0}^N\Pi_n f\|_2\to0$ という意味です．この段階で各点の値が復元できるとはいえません<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup>．</p><h3>三次元と四次元の回転代数</h3>
 <p>$D=3$ では $\boldsymbol L=(J_{23},J_{31},J_{12})$ と置くと $-\Delta_{S^2}=\boldsymbol L^2$ です．$L_3$ の固有値 $m=-n,\ldots,n$ で基底を区別でき，$h_n=2n+1$ と一致します．</p>
 <p>$D=4$ ではさらに $\boldsymbol M=(J_{14},J_{24},J_{34})$ を使います．$[L_i,L_j]=i\varepsilon_{ijk}L_k$，$[L_i,M_j]=i\varepsilon_{ijk}M_k$，$[M_i,M_j]=i\varepsilon_{ijk}L_k$ から，</p>
 \[\boldsymbol A=\tfrac12(\boldsymbol L+\boldsymbol M),\qquad \boldsymbol B=\tfrac12(\boldsymbol L-\boldsymbol M)\]
 <p>は互いに可換な二組の角運動量になります．軌道角運動量では $\boldsymbol L\cdot\boldsymbol M=0$ なので，$\boldsymbol A^2=\boldsymbol B^2$ です．共通のスピンを $j$ とすると，</p>
 \[-\Delta_{S^3}=2(\boldsymbol A^2+\boldsymbol B^2),\qquad 4j(j+1)=n(n+2).\]
-<p>従って $j=n/2$ です．二つの磁気量子数の組は $(2j+1)^2=(n+1)^2=h_n$ 個あり，一つの既約表現で空間全体を尽くします．<a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>で扱う Wigner の $D$ 行列も，この二つの添字をもちます<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．</p></section><section id="ch5"><h2><span>第5章</span>Gegenbauer 多項式と帯球関数</h2><p>球面上の一点 $\eta$ を北極に選びます．この点を動かさない回転で不変な $Y\in\mathcal H_n$ を，$\eta$ を極とする<strong>帯球関数</strong>と呼びます．地球儀でいえば，同じ緯度の円周に沿って値が一定の関数です．</p>
+<p>従って $j=n/2$ です．二つの磁気量子数の組<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup>は $(2j+1)^2=(n+1)^2=h_n$ 個あり，一つの既約表現で空間全体を尽くします．<a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>で扱う Wigner の $D$ 行列も，この二つの添字をもちます<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup>．</p></section><section id="ch5"><h2><span>第5章</span>Gegenbauer 多項式と帯球関数</h2><p>球面上の一点 $\eta$ を北極に選びます．この点を動かさない回転で不変な $Y\in\mathcal H_n$ を，$\eta$ を極とする<strong>帯球関数</strong>と呼びます．地球儀でいえば，同じ緯度の円周に沿って値が一定の関数です．</p>
 <h3>固定部分群と一変数への帰着</h3>
-<p>$SO(D)$ は球面に推移的に作用します．$\eta$ を固定する部分群は直交補空間 $\eta^\perp$ の回転群 $SO(D-1)$ であり，$S^{D-1}\simeq SO(D)/SO(D-1)$ です<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．</p><p>$t=\omega\cdot\eta$ を固定すると，$|t|&lt;1$ で $\omega=t\eta+\sqrt{1-t^2}\,\xi$ と書けます．$\xi$ は $\eta^\perp$ 内の単位ベクトルです．$D\ge3$ なら固定部分群はこれらの $\xi$ を互いに移せます．従って $Y(\omega)=y(t)$ です．しかも $y$ は次数 $n$ 以下の多項式です．実際，$\xi$ と $-\xi$ で元の同次多項式の値を平均すれば，平方根の奇数乗がすべて消えます．</p>
+<p>$SO(D)$ は球面に推移的に作用します．$\eta$ を固定する部分群は直交補空間 $\eta^\perp$ の回転群 $SO(D-1)$ であり，$S^{D-1}\simeq SO(D)/SO(D-1)$ です<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup>．</p><p>$t=\omega\cdot\eta$ を固定すると，$|t|&lt;1$ で $\omega=t\eta+\sqrt{1-t^2}\,\xi$ と書けます．$\xi$ は $\eta^\perp$ 内の単位ベクトルです．$D\ge3$ なら固定部分群はこれらの $\xi$ を互いに移せます<sup><a id="note-ref18" href="#note18" role="doc-noteref">注18</a></sup>．従って $Y(\omega)=y(t)$ です．しかも $y$ は次数 $n$ 以下の多項式です．実際，$\xi$ と $-\xi$ で元の同次多項式の値を平均すれば，平方根の奇数乗がすべて消えます．</p>
 <p>$\eta=e_D$ とすれば $t=\cos\theta$ です．$\partial_\theta y=-\sin\theta\,y'$，$\partial_\theta^2y=(1-t^2)y''-ty'$ より，第2章の漸化式は</p>
 \[(1-t^2)y''-(D-1)ty'+n(n+D-2)y=0\]
-<p>となります．$\lambda=(D-2)/2$ と置くと，これが <strong>Gegenbauer 方程式</strong>です．</p>
+<p>となります．$\lambda=(D-2)/2$ と置くと，これが <strong>Gegenbauer 方程式</strong>です<sup><a id="note-ref19" href="#note19" role="doc-noteref">注19</a></sup>．</p>
 <h3>母関数から多項式解を構成する</h3>
-<p>$-1\le t\le1$，$|z|&lt;1$ に対し，次の母関数で Gegenbauer 多項式を定義します<a class="cite" id="c1" href="#r1">[1]</a>．</p>\[F(t,z)=(1-2tz+z^2)^{-\lambda}=\sum_{n=0}^\infty C_n^\lambda(t)z^n.\]
+<p>$-1\le t\le1$，$|z|&lt;1$ に対し，次の母関数で Gegenbauer 多項式を定義します<sup><a id="note-ref20" href="#note20" role="doc-noteref">注20</a></sup><a class="cite" id="c1" href="#r1">[1]</a>．</p>\[F(t,z)=(1-2tz+z^2)^{-\lambda}=\sum_{n=0}^\infty C_n^\lambda(t)z^n.\]
 <p>$(1-2tz+z^2)F_z=2\lambda(t-z)F$ の係数を比較すると，$C_0^\lambda=1$，$C_1^\lambda=2\lambda t$ から</p>
 \[(n+1)C_{n+1}^\lambda=2(n+\lambda)tC_n^\lambda-(n+2\lambda-1)C_{n-1}^\lambda\quad(n\ge1)\]
 <p>と順に計算できます．特に次数はちょうど $n$ です．次に $N=z\partial_z$ と置き，$q=1-2tz+z^2$ と略記します．</p>
 \[F_t=2\lambda zq^{-\lambda-1},\quad F_{tt}=4\lambda(\lambda+1)z^2q^{-\lambda-2},\quad NF=2\lambda z(t-z)q^{-\lambda-1}.\]
 <p>これらを代入し，$(1-t^2)+(t-z)^2=q$ を使うと</p>
 \[(1-t^2)F_{tt}-(2\lambda+1)tF_t+N(N+2\lambda)F=0.\]
-<p>$Nz^n=nz^n$ ですから，各係数が先ほどの方程式を満たします<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．</p><h3>極での規格化と直交性</h3>
-<p>多項式解の最高次数を $m$ とすると，最高次の係数から $m(m+2\lambda)=n(n+2\lambda)$，従って $m=n$ です．独立な多項式解が二つあれば最高次を消してより低次の解が作れるため，解は定数倍を除いて一意です．逆に $C_n^\lambda(\omega\cdot\eta)$ は球面全体で滑らかな固有関数なので，第4章から $\mathcal H_n$ に属します．</p>
+<p>$Nz^n=nz^n$ ですから，各係数が先ほどの方程式を満たします<sup><a id="note-ref21" href="#note21" role="doc-noteref">注21</a></sup>．</p><h3>極での規格化と直交性</h3>
+<p>多項式解の最高次数を $m$ とすると<sup><a id="note-ref22" href="#note22" role="doc-noteref">注22</a></sup>，最高次の係数から $m(m+2\lambda)=n(n+2\lambda)$，従って $m=n$ です．独立な多項式解が二つあれば最高次を消してより低次の解が作れるため，解は定数倍を除いて一意です．逆に $C_n^\lambda(\omega\cdot\eta)$ は球面全体で滑らかな固有関数なので，第4章から $\mathcal H_n$ に属します．</p>
 <p>$t=1$ では母関数が $(1-z)^{-2\lambda}$ になるので，</p>
 \[C_n^\lambda(1)=\binom{n+D-3}{n},\qquad Z_n(t)=\frac{C_n^\lambda(t)}{C_n^\lambda(1)}.\]
 <p>これで極で値が $1$ の帯球関数が決まりました．$Z_0=1$，$Z_1=t$，$Z_2=(Dt^2-1)/(D-1)$ です．また，面積要素を $t$ で書き直すと</p>
 \[\int_S g(\omega\cdot\eta)\,d\sigma(\omega)=A_{D-2}\int_{-1}^1g(t)(1-t^2)^{\lambda-1/2}\,dt.\]
-<p>異なる次数の帯球関数は直交するので，Gegenbauer 多項式の直交測度もこれでわかります．</p>
+<p>異なる次数の帯球関数は直交するので，Gegenbauer 多項式の直交測度もこれでわかります<sup><a id="note-ref23" href="#note23" role="doc-noteref">注23</a></sup>．</p>
 <h3>一般の角度方向の分離解</h3>
 <p>極のまわりに変化する成分も同じ方法で求まります．$S^{D-2}$ 上の $k$ 次球面調和関数を $V_k(\xi)$ とし，$Y=u(\theta)V_k(\xi)$ と置くと，</p>
 \[u''+(D-2)\cot\theta\,u'+\left[n(n+D-2)-\frac{k(k+D-3)}{\sin^2\theta}\right]u=0.\]
-<p>$u=(\sin\theta)^k v(t)$ と置くと，分母をもつ項が消え，</p>
+<p>$u=(\sin\theta)^k v(t)$ と置くと，分母をもつ項が消え<sup><a id="note-ref24" href="#note24" role="doc-noteref">注24</a></sup>，</p>
 \[(1-t^2)v''-(2k+D-1)tv'+(n-k)(n+k+D-2)v=0.\]
 <p>従って $0\le k\le n$ について</p>
 \[Y=(\sin\theta)^k C_{n-k}^{\lambda+k}(\cos\theta)V_k(\xi)\]
-<p>を得ます．最初の因子と $V_k$ の積は横方向の座標の同次多項式なので，極でも滑らかです．$k=0$ が帯球関数にあたります<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．</p></section><section id="ch6"><h2><span>第6章</span>再生核と加法定理，Poisson 核と Newton 核</h2><p>第4章の射影公式に内積の定義を戻し，有限和を積分の中に入れます．すると</p>
+<p>を得ます．最初の因子と $V_k$ の積は横方向の座標の同次多項式なので，極でも滑らかです．$k=0$ が帯球関数にあたります<sup><a id="note-ref25" href="#note25" role="doc-noteref">注25</a></sup>．</p></section><section id="ch6"><h2><span>第6章</span>再生核と加法定理，Poisson 核と Newton 核</h2><p>第4章の射影公式に内積の定義を戻し，有限和を積分の中に入れます．すると</p>
 \[(\Pi_n f)(\omega)=\int_S K_n(\omega,\eta)f(\eta)\,d\sigma(\eta),\qquad K_n(\omega,\eta)=\sum_{a=1}^{h_n}Y_{na}(\omega)\overline{Y_{na}(\eta)}.\]
-<p>特に $Y\in\mathcal H_n$ なら $\Pi_nY=Y$ です．つまり $Y(\omega)=\langle K_n(\cdot,\omega),Y\rangle$ です．この意味で $K_n$ を $\mathcal H_n$ の<strong>再生核</strong>と呼びます<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．</p><h3>基底の和を一つの多項式にまとめる</h3>
+<p>特に $Y\in\mathcal H_n$ なら $\Pi_nY=Y$ です．つまり $Y(\omega)=\langle K_n(\cdot,\omega),Y\rangle$ です．この意味で $K_n$ を $\mathcal H_n$ の<strong>再生核</strong>と呼びます<sup><a id="note-ref26" href="#note26" role="doc-noteref">注26</a></sup>．</p><h3>基底の和を一つの多項式にまとめる</h3>
 <p>基底をユニタリ行列で取り替えても，和の中で行列とその随伴が打ち消し合います．回転した基底も正規直交基底ですから，$K_n(Q\omega,Q\eta)=K_n(\omega,\eta)$ です．$\eta$ を固定する回転だけを考えると，第一変数について帯球関数になっています．従って</p>
 \[K_n(\omega,\eta)=K_n(\eta,\eta)Z_n(\omega\cdot\eta).\]
-<p>球面上の任意の二点を回転で移し合えるので，対角値は一定です．さらに</p>
+<p>球面上の任意の二点を回転で移し合えるので，対角値は一定です<sup><a id="note-ref27" href="#note27" role="doc-noteref">注27</a></sup>．さらに</p>
 \[\int_S K_n(\eta,\eta)\,d\sigma(\eta)=\sum_{a=1}^{h_n}\|Y_{na}\|_2^2=h_n.\]
 <p>従って対角値は $h_n/A_{D-1}$ です．第3章の次元と第5章の $C_n^\lambda(1)$ を代入すれば，球面調和関数の<strong>加法定理</strong>が得られます<a class="cite" id="c2" href="#r2">[2]</a>．</p>\[\boxed{K_n(\omega,\eta)=\frac{h_n}{A_{D-1}}Z_n(t)=\frac{n+\lambda}{\lambda A_{D-1}}C_n^\lambda(t)},\qquad t=\omega\cdot\eta.\]
 <p>たとえば $K_0=1/A_{D-1}$ は球面平均を取り出します．また $K_1=Dt/A_{D-1}$ なので，$\int_S\eta_i\eta_j\,d\sigma=\delta_{ij}A_{D-1}/D$ を使うと，確かに一次関数 $\eta_j$ から $\omega_j$ が戻ります．</p>
 <div class="scroll"><table><thead><tr><th>球面</th><th>$-\Delta_S$ の固有値</th><th>次元</th><th>再生核 $K_n$</th></tr></thead><tbody><tr><th>$S^2$</th><td>$n(n+1)$</td><td>$2n+1$</td><td>$\displaystyle\frac{2n+1}{4\pi}P_n(t)$</td></tr><tr><th>$S^3$</th><td>$n(n+2)$</td><td>$(n+1)^2$</td><td>$\displaystyle\frac{n+1}{2\pi^2}U_n(t)$</td></tr></tbody></table></div>
-<p>ここで $P_n=C_n^{1/2}$ は Legendre 多項式，$U_n=C_n^1$ は第二種 Chebyshev 多項式です．$\gamma$ を二点のなす角とすると，$U_n(\cos\gamma)=\sin((n+1)\gamma)/\sin\gamma$ です．両端では連続な極限をとります．</p>
+<p>ここで $P_n=C_n^{1/2}$ は Legendre 多項式，$U_n=C_n^1$ は第二種 Chebyshev 多項式です．$\gamma$ を二点のなす角とすると，$U_n(\cos\gamma)=\sin((n+1)\gamma)/\sin\gamma$ です．両端では連続な極限をとります<sup><a id="note-ref28" href="#note28" role="doc-noteref">注28</a></sup>．</p>
 <h3>全次数の和と Poisson 核</h3>
-<p>次数を $N$ までに限れば $\sum_{n=0}^N K_n$ がその直交直和の再生核です．しかし対角値は $\sum_{n=0}^N h_n/A_{D-1}$ となり発散します．実際，$L^2$ の元は一点の値を変えても同じ元であり，点評価そのものが定まりません<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．</p><p>そこで第1章の球内で正則な動径解 $r^n$ を掛けます．$0\le r&lt;1$ で，加法定理と母関数から</p>
+<p>次数を $N$ までに限れば $\sum_{n=0}^N K_n$ がその直交直和の再生核です．しかし対角値は $\sum_{n=0}^N h_n/A_{D-1}$ となり発散します．実際，$L^2$ の元は一点の値を変えても同じ元であり，点評価そのものが定まりません<sup><a id="note-ref29" href="#note29" role="doc-noteref">注29</a></sup>．</p><p>そこで第1章の球内で正則な動径解 $r^n$ を掛けます．$0\le r&lt;1$ で，加法定理と母関数から</p>
 \[\begin{aligned}P_r(\omega,\eta)&=\sum_{n=0}^\infty r^n K_n(\omega,\eta)\\&=\frac1{A_{D-1}}\left(1+\frac r\lambda\partial_r\right)F(t,r)\\&=\boxed{\frac{1-r^2}{A_{D-1}|r\omega-\eta|^D}}.\end{aligned}\]
-<p>これが単位球の Poisson 核です．$|K_n(\omega,\eta)|\le h_n/A_{D-1}$ は基底の和に Cauchy–Schwarz を使えば従います．$h_n$ は多項式程度にしか増えないので，$r\le\rho&lt;1$ で級数は絶対一様収束し，積分と交換できます<a class="cite" id="c3" href="#r3">[3]</a>．</p>\[u(r\omega)=\int_S P_r(\omega,\eta)f(\eta)\,d\sigma(\eta)=\sum_{n=0}^\infty r^n(\Pi_n f)(\omega).\]
-<p>各項は調和多項式で，球内のコンパクト集合上一様に収束するため，平均値の性質から $u$ も調和関数です．境界に近づけると Parseval の等式により</p>
+<p>これが単位球の Poisson 核です．$|K_n(\omega,\eta)|\le h_n/A_{D-1}$ は基底の和に Cauchy–Schwarz を使えば従います．$h_n$ は多項式程度にしか増えないので，$r\le\rho&lt;1$ で級数は絶対一様収束<sup><a id="note-ref30" href="#note30" role="doc-noteref">注30</a></sup>し，積分と交換できます<a class="cite" id="c3" href="#r3">[3]</a>．</p>\[u(r\omega)=\int_S P_r(\omega,\eta)f(\eta)\,d\sigma(\eta)=\sum_{n=0}^\infty r^n(\Pi_n f)(\omega).\]
+<p>各項は調和多項式で，球内のコンパクト集合上一様に収束するため，平均値の性質<sup><a id="note-ref31" href="#note31" role="doc-noteref">注31</a></sup>から $u$ も調和関数です．境界に近づけると Parseval の等式により</p>
 \[\|u(r\,\cdot)-f\|_2^2=\sum_{n=0}^\infty(1-r^n)^2\|\Pi_n f\|_2^2\longrightarrow0\qquad(r\uparrow1).\]
-<p>各項は零に近づき，総和可能な $\|\Pi_n f\|_2^2$ で抑えられるためです．連続な境界値なら，一様収束も得られます<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup>．</p><h3>Newton 核が各次数に掛ける係数</h3>
+<p>各項は零に近づき，総和可能な $\|\Pi_n f\|_2^2$ で抑えられるためです．連続な境界値なら，一様収束も得られます<sup><a id="note-ref32" href="#note32" role="doc-noteref">注32</a></sup>．</p><h3>Newton 核が各次数に掛ける係数</h3>
 <p>最後に，母関数を微分せずに使うと何が得られるかを調べます．$\mathbb R^D$ で $-\Delta G=\delta_0$ を満たす基本解は</p>
 \[G(x)=\frac{|x|^{2-D}}{(D-2)A_{D-1}}.\]
-<p>これは第1章の $n=0$ の外部解です．半径 $\varepsilon$ の球面で $-\partial_rG$ を積分すると $1$ になるように係数を決めました<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup>．</p><p>$|r\omega-\eta|^2=1-2rt+r^2$ なので，母関数と加法定理から</p>
+<p>これは第1章の $n=0$ の外部解です．半径 $\varepsilon$ の球面で $-\partial_rG$ を積分すると $1$ になるように係数を決めました<sup><a id="note-ref33" href="#note33" role="doc-noteref">注33</a></sup>．</p><p>$|r\omega-\eta|^2=1-2rt+r^2$ なので，母関数と加法定理から</p>
 \[G(r\omega-\eta)=\frac{F(t,r)}{(D-2)A_{D-1}}=\sum_{n=0}^\infty\frac{r^n}{2n+D-2}K_n(\omega,\eta).\]
-<p>$r\uparrow1$ で対角に特異性が現れます．二点の角距離を $\gamma$ とすると $|\omega-\eta|=2\sin(\gamma/2)$ です．極の近くで核は $\gamma^{2-D}$ 程度，面積要素は $\gamma^{D-2}d\gamma\,d\sigma_{D-2}$ 程度なので，積は局所可積分です．さらに $r\ge1/2$ なら $|r\omega-\eta|^2\ge|\omega-\eta|^2/2$ です．従って各球面調和関数に対しては優収束定理で極限を積分の中に入れられます．</p>
+<p>$r\uparrow1$ で対角に特異性が現れます．二点の角距離を $\gamma$ とすると $|\omega-\eta|=2\sin(\gamma/2)$ です．極の近くで核は $\gamma^{2-D}$ 程度，面積要素は $\gamma^{D-2}d\gamma\,d\sigma_{D-2}$ 程度なので，積は局所可積分です<sup><a id="note-ref34" href="#note34" role="doc-noteref">注34</a></sup>．さらに $r\ge1/2$ なら $|r\omega-\eta|^2\ge|\omega-\eta|^2/2$ です．従って各球面調和関数に対しては優収束定理<sup><a id="note-ref35" href="#note35" role="doc-noteref">注35</a></sup>で極限を積分の中に入れられます．</p>
 \[\boxed{\int_S G(\omega-\eta)Y_{na}(\eta)\,d\sigma(\eta)=\frac{Y_{na}(\omega)}{2n+D-2}}.\]
 <p>一般の $f\in L^2(S)$ についても，有限和から連続に延長すると</p>
 \[Tf=\int_S G(\,\cdot-\eta)f(\eta)\,d\sigma(\eta)=\sum_{n=0}^\infty\frac{\Pi_n f}{2n+D-2}\quad\text{in }L^2(S).\]
-<p>この等式を有限和から一般の関数へ移すには，左辺の積分作用素が有界であることを使います<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup>．</p><aside><strong>四次元での確認．</strong> $S^3$ では $G(\omega-\eta)=1/(4\pi^2|\omega-\eta|^2)$ です．従って $|\omega-\eta|^{-2}$ を核とする積分作用素の固有値は $2\pi^2/(n+1)$ になります．これが冒頭の Fock の積分方程式に現れる係数です．同じ次数の $(n+1)^2$ 個の状態には，すべて同じ係数が掛かります．</aside>
+<p>この等式を有限和から一般の関数へ移すには，左辺の積分作用素が有界であることを使います<sup><a id="note-ref36" href="#note36" role="doc-noteref">注36</a></sup>．</p><aside><strong>四次元での確認．</strong> $S^3$ では $G(\omega-\eta)=1/(4\pi^2|\omega-\eta|^2)$ です．従って $|\omega-\eta|^{-2}$ を核とする積分作用素の固有値は $2\pi^2/(n+1)$ になります．これが冒頭の Fock の積分方程式に現れる係数です．同じ次数の $(n+1)^2$ 個の状態には，すべて同じ係数が掛かります．</aside>
 <p>球面上の一つの次数を取り出すときは $K_n$，球内へ調和的に延長するときは $P_r$ を使います．一方，球面上に分布した源が作る Newton ポテンシャルを球面上で測ると，高い次数ほど小さな係数が掛かります．三つの積分公式の違いは，動径解と加法定理をどのように組み合わせたかに現れています．</p>
-</section><section id="notes"><h2>脚注</h2><ol><li id="note1"><strong>面積の規格化．</strong> $e^{-|x|^2}$ を直交座標と球極座標で積分すると $\pi^{D/2}=A_{D-1}\Gamma(D/2)/2$ です．確率測度 $d\sigma/A_{D-1}$ を使う場合，第6章の射影核は $A_{D-1}$ 倍になります． <a href="#note-ref1" aria-label="本文に戻る">↩</a></li>
-<li id="note2"><strong>座標の特異点．</strong> 極は球面の境界ではありません．たとえば $\xi_1$ 単独では極で値が決まりませんが，$\sin\theta\,\xi_1=\omega_1$ は極を含めて滑らかです．分離した常微分方程式についても，球面上に戻したときの正則性を課します． <a href="#note-ref2" aria-label="本文に戻る">↩</a></li>
-<li id="note3"><strong>Casimir 演算子．</strong> ここでは $\hbar=1$ としています．各 $J_{ij}$ は $r$ を変えない方向の微分なので，球面から外への関数の延長によらず作用します．二乗和は座標軸の取り方によらず，各生成子と可換です． <a href="#note-ref3" aria-label="本文に戻る">↩</a></li>
-<li id="note4"><strong>Fischer 内積．</strong> $\beta!=\prod_i\beta_i!$ です．ここでの直交性は多項式の係数で定めた内積に関するものです．次章で用いる球面上の積分による直交性は，別途 Green の公式から示します． <a href="#note-ref4" aria-label="本文に戻る">↩</a></li>
-<li id="note5"><strong>Stone–Weierstrass の定理．</strong> コンパクト Hausdorff 空間上の複素連続関数の部分代数が，本文の三条件を満たすとき，一様ノルムでの閉包は連続関数全体です．近似に使う多項式は同次である必要がありません．次数ごとにまとめてから第3章の分解を使います． <a href="#note-ref5" aria-label="本文に戻る">↩</a></li>
-<li id="note6"><strong>作用素の定義域．</strong> $-\Delta_S$ の自己共役な実現は $\sum_n\mu_n^2\|\Pi_n f\|_2^2&lt;\infty$ を満たす $f\in L^2$ に対して $\sum_n\mu_n\Pi_n f$ と作用します．実数列による対角作用素なので自己共役です．有限和で打ち切れば関数と作用素の像がともに $L^2$ で近似でき，滑らかな関数上の演算子の閉包に一致します． <a href="#note-ref6" aria-label="本文に戻る">↩</a></li>
-<li id="note7"><strong>二つのスピンが等しくなる理由．</strong> $J_{23}J_{14}+J_{31}J_{24}+J_{12}J_{34}$ を展開すると，各積の添字はすべて異なるため微分が係数に作用する項はなく，二階微分の項も対ごとに相殺します．一般の $\mathfrak{so}(4)$ 表現では二つのスピンは独立です．群としては $SU(2)\times SU(2)$ が $SO(4)$ の二重被覆です． <a href="#note-ref7" aria-label="本文に戻る">↩</a></li>
-<li id="note8"><strong>推移性と固定部分群．</strong> 二つの単位ベクトルをそれぞれ向きのそろった正規直交基底の第一ベクトルに選ぶと，基底を移し合う回転が得られます．同じ点に $\eta$ を移す回転は右から固定部分群を掛けた分だけ異なります．これが商空間表示の意味です． <a href="#note-ref8" aria-label="本文に戻る">↩</a></li>
-<li id="note9"><strong>係数比較．</strong> $t=\cos\theta$ とすると $q=(1-ze^{i\theta})(1-ze^{-i\theta})$ です．原点で $F=1$ となる枝は単位円板内で正則です．任意の $0&lt;\rho&lt;1$ に対して，より大きい半径の円周で Cauchy の評価を使えば，$|z|\le\rho$ で必要な微分級数は $t\in[-1,1]$ に関しても一様収束します． <a href="#note-ref9" aria-label="本文に戻る">↩</a></li>
-<li id="note10"><strong>解の個数．</strong> 周囲の次元を添えて $h_k^{(d)}$ と書くと，第3章の二項係数の差を足して $\sum_{k=0}^n h_k^{(D-1)}=h_n^{(D)}$ です．$S^1$ では定数が一つ，$k>0$ では $e^{\pm ik\phi}$ の二つです．異なる $k$ は $\xi$ の積分で直交するため，これですべての独立な解がそろいます． <a href="#note-ref10" aria-label="本文に戻る">↩</a></li>
-<li id="note11"><strong>点評価．</strong> $\mathcal H_n$ の各元は一意な滑らかな代表をもちます．Cauchy–Schwarz の不等式から $|Y(\omega)|\le\sqrt{K_n(\omega,\omega)}\,\|Y\|_2$ です．$Y=K_n(\cdot,\omega)$ で等号となるので，この定数が点評価の作用素ノルムです． <a href="#note-ref11" aria-label="本文に戻る">↩</a></li>
-<li id="note12"><strong>恒等作用素の核．</strong> 滑らかな関数に限定しても，$L^2$ ノルムだけでは点評価を抑えられません．有限和の核を第二変数で固定してノルムで割ると，ノルムは $1$ で極での値は対角値の平方根になります．形式的な $\sum_n K_n$ は分布としての対角デルタ核です． <a href="#note-ref12" aria-label="本文に戻る">↩</a></li>
-<li id="note13"><strong>連続関数の場合．</strong> 定数関数を入れると $\int_S P_r\,d\sigma=1$ です．$P_r\ge0$ なので，$|\omega-\eta|&lt;\delta$ での誤差は $f$ の一様連続性で抑えられます．残りの部分では $|r\omega-\eta|^2=(1-r)^2+r|\omega-\eta|^2$ が零から離れ，核が一様に零へ近づきます． <a href="#note-ref13" aria-label="本文に戻る">↩</a></li>
-<li id="note14"><strong>基本解と Green 関数．</strong> 原点以外では $\Delta G=0$ です．原点の小球を除いて試験関数と部分積分すると，流束の項が試験関数の原点での値に収束し，$G$ と試験関数の法線微分の積の積分は $O(\varepsilon)$ で消えます．球内で境界値を零とする Green 関数を求めるには，さらに境界条件に合わせた調和関数を加えます． <a href="#note-ref14" aria-label="本文に戻る">↩</a></li>
-<li id="note15"><strong>積分作用素の有界性．</strong> 定数関数の場合から核の各行の積分は $c=1/(D-2)$ で，対称性により各列でも同じです．非負の核を重みとする Cauchy–Schwarz の不等式から $|Tf|^2\le c\,T(|f|^2)$ です．両辺の積分と Tonelli の定理により $\|Tf\|_2\le c\|f\|_2$ が従い，積分はほとんど至る所で存在します． <a href="#note-ref15" aria-label="本文に戻る">↩</a></li>
-</ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.12.E4">§18.12, Eq. (18.12.4)</a>（母関数），<a href="https://dlmf.nist.gov/18.8">§18.8</a>（微分方程式）． <a href="#c1" aria-label="本文に戻る">↩</a></li>
+</section><section id="notes"><h2>脚注</h2><ol><li id="note1"><strong>計量と体積要素．</strong> 局所座標 $u^a$ を一つだけ動かしたときの接ベクトルを $e_a=\partial_a\omega$ とすると，$h_{ab}=e_a\cdot e_b$ です．これらのベクトルが張る微小な平行多面体の体積は，内積を並べた行列の行列式の平方根に比例します．半径を $r$ にすると接ベクトルがそれぞれ $r$ 倍になるので，角度方向だけで $r^{D-1}$ が現れます． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2"><strong>面積の規格化．</strong> $e^{-|x|^2}$ を直交座標と球極座標で積分すると $\pi^{D/2}=A_{D-1}\Gamma(D/2)/2$ です．確率測度 $d\sigma/A_{D-1}$ を使う場合，第6章の射影核は $A_{D-1}$ 倍になります． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
+<li id="note3"><strong>曲線座標での発散．</strong> ベクトル場 $X$ の発散は，微小領域から外へ出る正味の流束を体積で割った極限です．座標体積に対する実際の体積の比を $J=\sqrt{|g|}$ とすると，$\operatorname{div}X=J^{-1}\partial_i(JX^i)$ です．勾配の成分 $X^i=g^{ij}\partial_j f$ を入れると本文の式になります．特に動径方向では，同じ強さの流れでも半径とともに流束を測る面積が増えます． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
+<li id="note4"><strong>Euler 型方程式．</strong> $r>0$ で $\tau=\log r$，$v(\tau)=R(e^\tau)$ と置くと，$rR'=v'$，$r^2R''=v''-v'$ です．従って $v''+(D-2)v'-\mu v=0$ という定数係数の方程式になります．指数関数 $e^{s\tau}$ を試すことが，元の変数で $r^s$ を試す理由です．第2章の $\mu\ge0$ と $D\ge3$ から二根は異なり，二つのべき関数が一般解を張ります． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li>
+<li id="note5"><strong>座標の特異点．</strong> 極は球面の境界ではありません．たとえば $\xi_1$ 単独では極で値が決まりませんが，$\sin\theta\,\xi_1=\omega_1$ は極を含めて滑らかです．分離した常微分方程式についても，球面上に戻したときの正則性を課します． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li>
+<li id="note6"><strong>Green の第一公式．</strong> 球面に沿った勾配を $\nabla_S$ と書きます．接ベクトル場 $\overline f\,\nabla_S g$ の発散は $\overline{\nabla_S f}\cdot\nabla_S g+\overline f\,\Delta_Sg$ です．閉じた球面では発散の積分が零なので，第二項を移せば本文の公式になります．$\mu=0$ なら勾配がいたるところで零となり，球面は連結ですから固有関数は定数です． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li>
+<li id="note7"><strong>回転群のユニタリ表現．</strong> 群の積を線形作用素の積に移す対応を表現と呼びます．引数に逆行列を入れると $U_Q U_R f(\omega)=f(R^{-1}Q^{-1}\omega)=U_{QR}f(\omega)$ となります．面積が回転で変わらないため，変数変換により $\langle U_Qf,U_Qg\rangle=\langle f,g\rangle$ です．このように内積を保つ全単射をユニタリ作用素と呼びます． <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li>
+<li id="note8"><strong>Casimir 演算子．</strong> ここでは $\hbar=1$ としています．各 $J_{ij}$ は $r$ を変えない方向の微分なので，球面から外への関数の延長によらず作用します．二乗和は座標軸の取り方によらず，各生成子と可換です． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li>
+<li id="note9"><strong>Fischer 内積．</strong> $\beta!=\prod_i\beta_i!$ です．ここでの直交性は多項式の係数で定めた内積に関するものです．次章で用いる球面上の積分による直交性は，別途 Green の公式から示します． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li>
+<li id="note10"><strong>Stone–Weierstrass の定理．</strong> コンパクト Hausdorff 空間 $X$ 上の複素数値連続関数全体を $C(X,\mathbb C)$ とします．その部分代数 $\mathcal A$ が次の三条件を満たすとします．<ol><li><strong>定数関数を含む．</strong> 任意の $c\in\mathbb C$ に対し，$x\mapsto c$ が $\mathcal A$ に属します．</li><li><strong>複素共役で閉じている．</strong> $f\in\mathcal A$ ならば，$x\mapsto\overline{f(x)}$ も $\mathcal A$ に属します．</li><li><strong>異なる二点を分離する．</strong> 任意の $x,y\in X$ について，$x\ne y$ ならば $f(x)\ne f(y)$ となる $f\in\mathcal A$ が存在します．</li></ol>このとき，任意の $g\in C(X,\mathbb C)$ と $\varepsilon>0$ に対し，$\sup_{x\in X}|g(x)-f(x)|&lt;\varepsilon$ となる $f\in\mathcal A$ が存在します．これを $\mathcal A$ は一様ノルムに関して稠密であるといいます．<p>単位球面 $S^{D-1}$ に制限した複素係数多項式の全体を $\mathcal A$ とすると，定数も多項式であり，係数を複素共役にすれば関数の複素共役が得られます．また，異なる二点は少なくとも一つの座標が異なるので，その座標関数で二点を分離できます．従って球面上の連続関数は多項式で一様に近似できます．この多項式は同次である必要がなく，次数ごとに分けてから第3章の分解を使えます．</p> <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li>
+<li id="note11"><strong>稠密性と平均二乗近似．</strong> 任意の $f\in L^2$ と $\varepsilon>0$ に対して $\|f-g\|_2&lt;\varepsilon$ となる連続関数 $g$ が存在するという意味です．たとえば半球の指示関数は，赤道を挟む細い帯の中だけで $0$ から $1$ へ連続的に変化させれば，誤差の二乗積分を帯の面積以下にできます．一般の可測集合でも面積測度の正則性により，内側の閉集合と外側の開集合の面積差を任意に小さくでき，同様の近似を単関数に適用できます． <a href="#note-ref11" aria-label="注11の本文に戻る">↩</a></li>
+<li id="note12"><strong>完全系と直交直和．</strong> ここでの完全性は，すべての $Y_{na}$ に直交する $L^2$ 関数が零に限られることです．直和記号の上の帽子は，有限和のほかに $\sum_n\|f_n\|_2^2&lt;\infty$ を満たす $f_n\in\mathcal H_n$ の無限和も含めることを表します．直交性から部分和の差のノルムの二乗はその区間の二乗ノルムの和です．従って部分和は Cauchy 列となり，$L^2$ の完備性から極限をもちます． <a href="#note-ref12" aria-label="注12の本文に戻る">↩</a></li>
+<li id="note13"><strong>直交射影と Parseval の等式．</strong> $S_N f=\sum_{n=0}^N\Pi_n f$ と置くと，誤差 $f-S_Nf$ は次数 $N$ 以下のどの球面調和関数にも直交します．従って同じ範囲の任意の有限和 $p$ に対して $\|f-p\|_2^2=\|f-S_Nf\|_2^2+\|S_Nf-p\|_2^2$ です．これが部分和による最良近似の性質です．$p=0$ として完全性により誤差を零に近づけると，本文の等式が得られます． <a href="#note-ref13" aria-label="注13の本文に戻る">↩</a></li>
+<li id="note14"><strong>作用素の定義域．</strong> $-\Delta_S$ の自己共役な実現は $\sum_n\mu_n^2\|\Pi_n f\|_2^2&lt;\infty$ を満たす $f\in L^2$ に対して $\sum_n\mu_n\Pi_n f$ と作用します．実数列による対角作用素なので自己共役です．有限和で打ち切れば関数と作用素の像がともに $L^2$ で近似でき，滑らかな関数上の演算子の閉包に一致します． <a href="#note-ref14" aria-label="注14の本文に戻る">↩</a></li>
+<li id="note15"><strong>角運動量と既約表現．</strong> すべての回転で保たれる部分空間が零空間と全空間だけのとき，表現は既約です．角運動量 $\boldsymbol A$ のスピン $j$ の既約表現では，$A_\pm=A_1\pm iA_2$ が $A_3$ の固有値を一つずつ上下させます．$\|A_\pm|j,m\rangle\|^2=(j\mp m)(j\pm m+1)$ なので，$m=-j,\ldots,j$ の両端で止まります．$\boldsymbol B$ の作用はこれと可換で，二つの添字を独立に動かせます． <a href="#note-ref15" aria-label="注15の本文に戻る">↩</a></li>
+<li id="note16"><strong>二つのスピンが等しくなる理由．</strong> $J_{23}J_{14}+J_{31}J_{24}+J_{12}J_{34}$ を展開すると，各積の添字はすべて異なるため微分が係数に作用する項はなく，二階微分の項も対ごとに相殺します．一般の $\mathfrak{so}(4)$ 表現では二つのスピンは独立です．群としては $SU(2)\times SU(2)$ が $SO(4)$ の二重被覆です． <a href="#note-ref16" aria-label="注16の本文に戻る">↩</a></li>
+<li id="note17"><strong>推移性と固定部分群．</strong> 二つの単位ベクトルをそれぞれ向きのそろった正規直交基底の第一ベクトルに選ぶと，基底を移し合う回転が得られます．同じ点に $\eta$ を移す回転は右から固定部分群を掛けた分だけ異なります．これが商空間表示の意味です． <a href="#note-ref17" aria-label="注17の本文に戻る">↩</a></li>
+<li id="note18"><strong>固定ベクトルと帯球関数．</strong> 点 $\eta$ を固定する群を $K$ とします．$K$ の各回転で関数全体が変わらないという条件は，表現空間では $U_QY=Y$ が全 $Q\in K$ について成り立つことです．$\eta$ が北極の $S^2$ では，経度 $\phi$ をいくらずらしても不変なので，$e^{im\phi}$ のうち $m=0$ だけが残ります．この章の多項式解の一意性は，一般次元でも各 $\mathcal H_n$ の $K$ 固定部分空間が一次元であることを示します． <a href="#note-ref18" aria-label="注18の本文に戻る">↩</a></li>
+<li id="note19"><strong>正則特異点と極の滑らかさ．</strong> 標準形 $y''+p(t)y'+q(t)y=0$ で $(t-a)p(t)$ と $(t-a)^2q(t)$ が $a$ で正則になる特異点を正則特異点と呼びます．ここでは $a=\pm1$ が該当します．$t=1$ で $y=(1-t)^\rho$ を代入して最低次を比べると $\rho(2\rho+D-3)=0$ です．$D>3$ の第二の指数は負で，$D=3$ の重根では第二解に対数が現れます．球面上の滑らかな関数には，この発散する枝を含められません． <a href="#note-ref19" aria-label="注19の本文に戻る">↩</a></li>
+<li id="note20"><strong>母関数と規格化．</strong> 補助変数 $z$ の Taylor 係数に関数列を並べたものが，ここでの母関数です．例えば $C_2^\lambda(t)=\tfrac12\partial_z^2F(t,0)=2\lambda(\lambda+1)t^2-\lambda$ です．微分方程式だけでは決まらない定数倍がこの定義で決まります．極で $1$ となる帯球関数を得るには，さらに $C_2^\lambda(1)=\lambda(2\lambda+1)$ で割ります． <a href="#note-ref20" aria-label="注20の本文に戻る">↩</a></li>
+<li id="note21"><strong>係数比較．</strong> $t=\cos\theta$ とすると $q=(1-ze^{i\theta})(1-ze^{-i\theta})$ です．原点で $F=1$ となる枝は単位円板内で正則です．任意の $0&lt;\rho&lt;1$ に対して，より大きい半径の円周で Cauchy の評価を使えば，$|z|\le\rho$ で必要な微分級数は $t\in[-1,1]$ に関しても一様収束します． <a href="#note-ref21" aria-label="注21の本文に戻る">↩</a></li>
+<li id="note22"><strong>Gauss の超幾何方程式．</strong> $x=(1-t)/2$ と置くと方程式は $x(1-x)y_{xx}+[c-(a+b+1)x]y_x-aby=0$ となり，$a=-n$，$b=n+2\lambda$，$c=\lambda+1/2$ です．$x=0$ で値が $1$ の正則解は $\sum_{j=0}^n (a)_j(b)_j x^j/[(c)_j j!]$ です．ここで $(a)_0=1$，$(a)_j=a(a+1)\cdots(a+j-1)$ です．$(-n)_{n+1}=0$ で級数が止まるため，この解は後で定義する $Z_n(t)$ と一致します． <a href="#note-ref22" aria-label="注22の本文に戻る">↩</a></li>
+<li id="note23"><strong>Sturm–Liouville 形．</strong> $w=(1-t^2)^{\lambda-1/2}$，$p=(1-t^2)w$ と置くと，方程式は $-(py')'=n(n+2\lambda)wy$ と書けます．異なる次数の式に互いの解を掛けて引き，区間を積分すると，左辺は端点での $p(y_m'y_n-y_n'y_m)$ の差になります．多項式とその導関数は有界で，$p$ は両端で零です．従って重み $w$ に関する直交性が微分方程式からも得られます． <a href="#note-ref23" aria-label="注23の本文に戻る">↩</a></li>
+<li id="note24"><strong>極付近での指数．</strong> $\theta=0$ の近くでは $\sin\theta\sim\theta$，$\cot\theta\sim1/\theta$ です．$u\sim\theta^\rho$ として最も低い次数を比べると $(\rho-k)(\rho+k+D-3)=0$ を得ます．滑らかな枝の指数 $k$ を両極で同時に取り出すため，$(\sin\theta)^k$ をくくります．残る $v$ の方程式では，Gegenbauer 多項式の次数が $n-k$ に下がり，母数が $\lambda+k$ に増えます． <a href="#note-ref24" aria-label="注24の本文に戻る">↩</a></li>
+<li id="note25"><strong>解の個数．</strong> 周囲の次元を添えて $h_k^{(d)}$ と書くと，第3章の二項係数の差を足して $\sum_{k=0}^n h_k^{(D-1)}=h_n^{(D)}$ です．$S^1$ では定数が一つ，$k>0$ では $e^{\pm ik\phi}$ の二つです．異なる $k$ は $\xi$ の積分で直交するため，これですべての独立な解がそろいます． <a href="#note-ref25" aria-label="注25の本文に戻る">↩</a></li>
+<li id="note26"><strong>点評価．</strong> $\mathcal H_n$ の各元は一意な滑らかな代表をもちます．Cauchy–Schwarz の不等式から $|Y(\omega)|\le\sqrt{K_n(\omega,\omega)}\,\|Y\|_2$ です．$Y=K_n(\cdot,\omega)$ で等号となるので，この定数が点評価の作用素ノルムです． <a href="#note-ref26" aria-label="注26の本文に戻る">↩</a></li>
+<li id="note27"><strong>回転対称性と既約性．</strong> 実は帯球関数の一意性から $\mathcal H_n$ の既約性も示せます．回転で保たれる部分空間 $W$ の正規直交基底で同じ核の和を作ると，やはり同時回転で不変です．従ってその核は $K_n$ の定数倍で，$W$ への直交射影は $\mathcal H_n$ 上で $cI$ となります．射影を二度行っても同じなので $c^2=c$，すなわち $W$ は零空間か全空間です． <a href="#note-ref27" aria-label="注27の本文に戻る">↩</a></li>
+<li id="note28"><strong>Legendre 多項式と第二種 Chebyshev 多項式．</strong> $\lambda=1/2$ では重みが $1$ で，極での値も $P_n(1)=1$ です．$\lambda=1$ では重みが $\sqrt{1-t^2}$ です．$t=\cos\gamma$ とすると，この重みと $dt$ から生じる $\sin^2\gamma$ が，二つの $U_n$ の積の分母を消します．従って直交性は区間 $(0,\pi)$ における正弦関数の直交性に帰着します．端点の値は $U_n(1)=n+1$，$U_n(-1)=(-1)^n(n+1)$ です． <a href="#note-ref28" aria-label="注28の本文に戻る">↩</a></li>
+<li id="note29"><strong>恒等作用素の核．</strong> 滑らかな関数に限定しても，$L^2$ ノルムだけでは点評価を抑えられません．有限和の核を第二変数で固定してノルムで割ると，ノルムは $1$ で極での値は対角値の平方根になります．形式的な $\sum_n K_n$ は分布としての対角デルタ核です． <a href="#note-ref29" aria-label="注29の本文に戻る">↩</a></li>
+<li id="note30"><strong>Weierstrass の優級数判定法．</strong> 各項の絶対値を変数によらない $M_n$ で抑え，$\sum_n M_n$ が収束すれば，関数級数の残りの和も全域で同じ尾和により抑えられます．ここでは $M_n=\rho^nh_n/A_{D-1}$ です．$\rho&lt;1$ の指数減衰が $h_n$ の増大に勝ちます．境界 $\rho=1$ ではこの評価が使えないので，境界値への収束は別に調べます． <a href="#note-ref30" aria-label="注30の本文に戻る">↩</a></li>
+<li id="note31"><strong>調和関数の平均値の性質．</strong> 調和関数の一点での値は，その点を中心とし閉球が定義域に収まる任意の球面上での平均に等しくなります．逆に，連続関数が各点で十分小さいすべての半径についてこの等式を満たせば調和関数です．本文では固定した小球面上で一様収束するため，有限和の平均値の等式が極限にも引き継がれます．二階微分と極限を直接交換する必要はありません． <a href="#note-ref31" aria-label="注31の本文に戻る">↩</a></li>
+<li id="note32"><strong>連続関数の場合．</strong> 定数関数を入れると $\int_S P_r\,d\sigma=1$ です．$P_r\ge0$ なので，$|\omega-\eta|&lt;\delta$ での誤差は $f$ の一様連続性で抑えられます．残りの部分では $|r\omega-\eta|^2=(1-r)^2+r|\omega-\eta|^2$ が零から離れ，核が一様に零へ近づきます． <a href="#note-ref32" aria-label="注32の本文に戻る">↩</a></li>
+<li id="note33"><strong>基本解と Green 関数．</strong> 原点以外では $\Delta G=0$ です．原点の小球を除いて試験関数と部分積分すると，流束の項が試験関数の原点での値に収束し，$G$ と試験関数の法線微分の積の積分は $O(\varepsilon)$ で消えます．球内で境界値を零とする Green 関数を求めるには，さらに境界条件に合わせた調和関数を加えます． <a href="#note-ref33" aria-label="注33の本文に戻る">↩</a></li>
+<li id="note34"><strong>局所可積分と球面の次元．</strong> 各点の十分小さい近傍で絶対値の積分が有限になることをいいます．球面の次元は $D-1$ ですから，距離の逆べき $|\omega-\eta|^{-\alpha}$ を対角付近で積分すると，収束の判定は $\int_0^\varepsilon\gamma^{D-2-\alpha}\,d\gamma$ に帰着します．条件は $\alpha&lt;D-1$ です．Newton 核では $\alpha=D-2$ なので条件を満たしますが，指数を一つ増やすと対数発散します． <a href="#note-ref34" aria-label="注34の本文に戻る">↩</a></li>
+<li id="note35"><strong>優収束定理と優関数．</strong> ほとんど至る所で収束する関数列の絶対値が，共通の可積分関数で抑えられれば，極限と積分を交換できます．ここでは $r\ge1/2$ のとき $2^{(D-2)/2}\|Y_{na}\|_\infty G(\omega-\eta)$ がその上界です．対角の一点は面積零なので除けます．先ほどの Poisson 積分の二乗誤差にも，数え上げ測度に関して同じ定理を使っています． <a href="#note-ref35" aria-label="注35の本文に戻る">↩</a></li>
+<li id="note36"><strong>積分作用素の有界性．</strong> 定数関数の場合から核の各行の積分は $c=1/(D-2)$ で，対称性により各列でも同じです．非負の核を重みとする Cauchy–Schwarz の不等式から $|Tf|^2\le c\,T(|f|^2)$ です．両辺の積分と Tonelli の定理により $\|Tf\|_2\le c\|f\|_2$ が従い，積分はほとんど至る所で存在します． <a href="#note-ref36" aria-label="注36の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.12.E4">§18.12, Eq. (18.12.4)</a>（母関数），<a href="https://dlmf.nist.gov/18.8">§18.8</a>（微分方程式）． <a href="#c1" aria-label="本文に戻る">↩</a></li>
 <li id="r2">F. Dai and Y. Xu, <a href="https://arxiv.org/abs/1304.2585">Spherical Harmonics</a>, arXiv:1304.2585 (2013)．同次多項式の分解，球面の再生核，加法定理，回転群の表現を扱っています． <a href="#c2" aria-label="本文に戻る">↩</a></li>
 <li id="r3">S. Axler, P. Bourdon and W. Ramey, <a href="https://www.axler.net/HFT.html"><i>Harmonic Function Theory</i></a>, 2nd ed., Springer, 2001, Chapters 1, 5, 6（球内の Dirichlet 問題，球面調和関数，Poisson 積分）． <a href="#c3" aria-label="本文に戻る">↩</a></li>
-</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月30日</dt><dd>球面調和解析に関する原稿を統合し，HTML 版を作成しました．完全性の証明を補い，再生核と Newton 核の関係を整理しました．</dd><dt>2016年5月16日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>球面上の積分と収束，回転群の表現，Gegenbauer 方程式の特異点と多項式解について脚注を補いました．</dd><dt>2026年12月30日</dt><dd>球面調和解析に関する原稿を統合し，HTML 版を作成しました．完全性の証明を補い，再生核と Newton 核の関係を整理しました．</dd><dt>2016年5月16日</dt><dd>初稿を執筆しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
 (()=>{
 const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
 const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
