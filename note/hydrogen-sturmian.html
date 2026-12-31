@@ -1,0 +1,237 @@
+<!doctype html>
+<!--
+  Document: hydrogen-sturmian
+  Revision: 20261231-05
+  Editor: adhara_mathphys
+-->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>運動量表示の水素様原子と Coulomb Sturmian 関数 —— Szmytkowski の解法と Fock の解法の比較 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.eq-anchor{display:flow-root;scroll-margin-top:1.5rem}.eq-anchor:target{background:#fff0bf;box-shadow:inset 3px 0 var(--accent)}
+th,td{border-bottom:1px solid var(--line);padding:.55em;min-width:6em;vertical-align:top}th{color:var(--accent)}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>運動量表示の水素様原子と Coulomb Sturmian 関数</h1><p class="subtitle">—— Szmytkowski の解法と Fock の解法の比較</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2026-12-31">2026年12月31日</time>　｜　最終更新日　2026年12月31日</div><p class="meta" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が選んだ論文と既稿をもとに，生成AIを用いて本文の執筆，数式の整理，脚注の作成，数値計算プログラムとグラフの作成， HTML の整形を行いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>三次元の水素原子では，$2s$ と $2p$ は異なる動径方程式を満たしながら，同じエネルギーをもちます．運動量の方向を先に分離してしまうと，この一致は計算のどこに現れるでしょうか．</p><p>Szmytkowski の論文<a class="cite" id="c1" href="#r1">[1]</a>に沿って，積分核の展開係数から束縛状態を求めます．<a href="#ch6">第6章</a>で Fock の解法と照合します．対数関数の Fourier 級数に馴染みのある方は，<a href="#appA">付録A</a>から読むこともできます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　Sturmian 問題</a><a href="#ch2">2　角度分離</a><a href="#ch3">3　対称核</a><a href="#ch4">4　Ossicini の展開</a><a href="#ch5">5　束縛状態</a><a href="#ch6">6　Fock との比較</a><a href="#appA">A　正弦級数</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">結合定数を固有値とする Sturmian 問題</a></li><li><a href="#ch2">運動量の方向を分離する</a></li><li><a href="#ch3">対称な積分核とその固有値</a></li><li><a href="#ch4">Ossicini の展開と動径量子数</a></li><li><a href="#ch5">束縛状態のエネルギーと波動関数</a></li><li><a href="#ch6">Fock の解法との対応と縮重度</a></li><li><a href="#appA">付録A　三次元の s 波と Fourier 正弦級数</a></li><li><a href="#notes">脚注</a></li><li><a href="#refs">引用文献</a></li><li><a href="#history">更新履歴</a></li></ol></nav><section id="ch1"><h2><span>第1章</span>結合定数を固有値とする Sturmian 問題</h2>
+<p>核を固定し，電子の質量を $m_e$ とします．原論文の $N$ を前稿に合わせて $D$ と書き，$D\ge3$ とします．スピンを除き，$x=|\boldsymbol x|$ に対して</p>
+$$H_\lambda=-\frac{\hbar^2}{2m_e}\Delta-\frac{\lambda\kappa}{x},\qquad \kappa>0$$
+<p>を考えます<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．通常は $\lambda=1$ を固定し，束縛状態が存在する $E$ を探します．ここでは先に $E\lt 0$ を一つ指定し，そのエネルギーを実現する引力の強さをすべて求めます<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p>
+<p><a href="https://adharam.github.io/note/hydrogen-fourier.html#ch5">Fourier 変換を扱った前稿</a><a class="cite" id="c3" href="#r3">[3]</a> の規約で，$p=|\boldsymbol p|$，$q=\sqrt{-2m_eE}$，$b=m_e\kappa/\hbar$ とおきます．いずれも運動量の次元をもち，$q$ は <a href="https://adharam.github.io/note/hydrogen-fock.html#ch1">Fock 稿</a>の $p_0$，$b$ は原論文の $Zq_B$ です．運動量表示の波動関数を $\Sigma$ とすると，原論文の式（3.5）は</p>
+$$(p^2+q^2)\Sigma(\boldsymbol p)=\lambda b\frac{\Gamma((D-1)/2)}{\pi^{(D+1)/2}}\int_{\mathbb R^D}\frac{\Sigma(\boldsymbol p')}{|\boldsymbol p-\boldsymbol p'|^{D-1}}\,d^D p'.$$
+<p>右辺の核は対角上で発散しますが，近傍の積分は有限です<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p>
+<aside>各 $q$ に対して $\lambda_j(q)$ が求まれば，$\lambda_j(q)=1$ を解き，$E=-q^2/(2m_e)$ とすればよいわけです．</aside></section>
+<section id="ch2"><h2><span>第2章</span>運動量の方向を分離する</h2>
+<p>$\boldsymbol p=p\omega$ と書きます．<a href="https://adharam.github.io/note/hyperspherical-harmonics.html">超球面の球面調和解析</a><a class="cite" id="c4" href="#r4">[4]</a> で扱った $S^{D-1}$ 上の正規直交基底を使い，</p>
+$$\Sigma(\boldsymbol p)=F_\ell(p)Y_{\ell\eta}(\omega)$$
+<p>とおきます．$\eta$ は同じ次数の基底を区別します．核の角度依存性は $t=\omega\cdot\omega'$ だけで，</p>
+$$|\boldsymbol p-\boldsymbol p'|^2=2pp'(z-t),\qquad z=\frac{p^2+p'^2}{2pp'}.$$
+<p>そこで $\beta=(D-2)/2$ とおくと，加法定理により，角度積分で $Y_{\ell\eta}(\omega)$ に掛かる係数は</p>
+$$\frac{|S^{D-2}|(2pp')^{-\beta-1/2}}{C_\ell^\beta(1)} \int_{-1}^1\frac{(1-t^2)^{\beta-1/2}C_\ell^\beta(t)}{(z-t)^{\beta+1/2}}\,dt$$
+<p>です<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p>
+<p>Cohl の公式<a class="cite" id="c5" href="#r5">[5]</a> の特殊な場合（原論文の式（3.13））によれば，積分記号以下の値は $z>1$ で</p>
+$$2^{\beta+1/2}C_\ell^\beta(1)Q_{\ell+\beta-1/2}(z)$$
+<p>です．ここで $Q_\nu$ は第二種 Legendre 関数です<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．$|S^{D-2}|=2\pi^{(D-1)/2}/\Gamma((D-1)/2)$ を代入し，$s=(D-1)/2$ と略記すると，</p>
+$$(p^2+q^2)p^sF_\ell(p)=\lambda\frac{2b}{\pi}\int_0^\infty Q_{\ell+s-1}(z)\,p'^sF_\ell(p')\,dp'.$$
+<p>三次元の $\ell=0$ では $Q_0(z)=\tfrac12\log((z+1)/(z-1))=\log((p+p')/|p-p'|)$ です．角度を積分した後にも，$p=p'$ に積分可能な対数特異性が残ります．</p></section>
+<section id="ch3"><h2><span>第3章</span>対称な積分核とその固有値</h2>
+<p>$A=p^2+q^2$，$A'=p'^2+q^2$ と略記します．左辺を $\sqrt A$ で割り，右辺の未知関数には $\sqrt{A'}$ を掛けて同じ因子で割ります．すると $f(p)=\sqrt A\,p^sF_\ell(p)$ について</p>
+$$f(p)=\lambda\int_0^\infty M_\ell(p,p')f(p')\,dp',\qquad M_\ell(p,p')=\frac{2b}{\pi}\frac{Q_{\ell+s-1}(z)}{\sqrt{AA'}}$$
+<p>を得ます．これが原論文の式（3.17）です．$p,p'$ の交換で変わらない実対称核になりました<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．</p>
+<p>いま $dp$ に関する正規直交基底 $u_j$ によって</p>
+$$M_\ell(p,p')=\sum_{j=0}^\infty \mu_j u_j(p)\overline{u_j(p')}$$
+<p>と書けたとします．右辺に $u_k(p')$ を掛けて積分すると，$j=k$ の項だけが残ります．従って $f=u_k$ が解になる条件は $1=\lambda\mu_k$ です．</p>
+<aside>積分作用素の固有値は $\mu_k$，引力の強さを表す固有値はその逆数です．次章では，核を二つの変数の積に展開し，その係数を読み取ります．</aside></section>
+<section id="ch4"><h2><span>第4章</span>Ossicini の展開と動径量子数</h2>
+<p>半直線を有限区間に移すため，</p>
+$$p=q\tan\frac{\alpha}{2},\qquad w=\cos\alpha=\frac{q^2-p^2}{q^2+p^2},\qquad 0\lt \alpha\lt \pi$$
+<p>とおきます．$\sin\alpha=2qp/A$，$dp/d\alpha=A/(2q)$ です．原論文の式（3.29）の $\xi$ がこの $w$ です．以下では直交性が見やすいよう，原論文の計算を角度 $\alpha$ で書き直します．</p>
+$$g(\alpha)=\sqrt{\frac{A}{2q}}f(p),\qquad z=\frac{1-\cos\alpha\cos\alpha'}{\sin\alpha\sin\alpha'}.$$
+<p>この変換で $\int|g|^2d\alpha=\int|f|^2dp$ となり，核の分母も消えます<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．$a=\ell+s$ と書けば</p>
+$$g(\alpha)=\lambda\frac{b}{\pi q}\int_0^\pi Q_{a-1}(z)g(\alpha')\,d\alpha'.$$
+<p>ここで $v_j(\alpha)=(\sin\alpha)^a C_j^a(\cos\alpha)$ とおきます．Ossicini の公式<a class="cite" id="c6" href="#r6">[6]</a> は，この変数では次の形になります（原論文の式（3.28））．</p>
+$$Q_{a-1}(z)=2^{2a-1}\Gamma(a)^2\sum_{j=0}^\infty \frac{j!}{\Gamma(j+2a)}v_j(\alpha)v_j(\alpha').$$
+<p>左辺の二変数は $z$ の中で混ざっています．右辺では各項が $\alpha$ の関数と $\alpha'$ の関数に分かれ，同じ次数 $j$ が対になっています<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．</p>
+<p>$w=\cos\alpha$ とすると $\sin^{2a}\alpha\,d\alpha=-(1-w^2)^{a-1/2}dw$ です．従って Gegenbauer 多項式の直交関係から</p>
+$$\int_0^\pi v_i v_j\,d\alpha=H_j\delta_{ij},\qquad H_j=\frac{\pi\Gamma(j+2a)}{2^{2a-1}j!(j+a)\Gamma(a)^2}.$$
+<p>$u_j=v_j/\sqrt{H_j}$ で展開を書き直します．各項に $H_j$ が一つ掛かるため，階乗も Gamma 関数も消え，</p>
+$$\boxed{\frac{b}{\pi q}Q_{a-1}(z)=\sum_{j=0}^\infty \frac{b}{q(j+a)}u_j(\alpha)u_j(\alpha')}$$
+<p>となります<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．$j$ は区間内部の零点の数です．これを動径量子数 $n_r$ と呼べば，</p>
+$$\boxed{\lambda_{n_r\ell}(q)=\frac{q}{b}\left(n_r+\ell+\frac{D-1}{2}\right)}.$$</section>
+<section id="ch5"><h2><span>第5章</span>束縛状態のエネルギーと波動関数</h2>
+<p>主量子数を $n=n_r+\ell+1$ と定め，$\lambda=1$ とおきます．</p>
+$$q_n=\frac{b}{n+(D-3)/2},\qquad E_n=-\frac{m_e\kappa^2}{2\hbar^2\left(n+(D-3)/2\right)^2}.$$
+<p>波動関数も変換を逆にたどれば求まります．$g=u_{n_r}$ とすると $F_\ell=\sqrt{2q}\,u_{n_r}/(Ap^s)$ です．従って角度部分を戻した Sturmian 関数は</p>
+$$\Sigma_{n\ell\eta}(q,\boldsymbol p)= \frac{\sqrt{2q}(2q)^a}{\sqrt{H_{n_r}}}\frac{p^\ell}{(p^2+q^2)^{a+1}} C_{n_r}^a(w)Y_{\ell\eta}(\omega).$$
+<p>ここまでの規格化は $\int A|\Sigma|^2d^Dp=1$ です．通常の確率の規格化にはもう一段の計算を要します．$1/A=(1+\cos\alpha)/(2q^2)$ を用いると，</p>
+$$\int|\Sigma|^2d^Dp=\frac{1}{2q^2}\int_0^\pi(1+\cos\alpha)|u_{n_r}(\alpha)|^2d\alpha=\frac1{2q^2}.$$
+<p>実際，$\alpha\mapsto\pi-\alpha$ で $u_{n_r}$ は $(-1)^{n_r}$ 倍され，余弦だけが符号を変えます．従って規格化された束縛状態は位相を除いて</p>
+$$\boxed{\widetilde\psi_{n\ell\eta}(\boldsymbol p)=\sqrt2\,q_n\,\Sigma_{n\ell\eta}(q_n,\boldsymbol p)}$$
+<p>です<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．</p></section>
+<section id="ch6"><h2><span>第6章</span>Fock の解法との対応と縮重度</h2>
+<p><a href="https://adharam.github.io/note/hydrogen-fock.html#ch5">Fock 稿の第5章</a><a class="cite" id="c2" href="#r2">[2]</a> では，まず $\boldsymbol p$ を $S^D$ の点 $(\sin\alpha\,\omega,\cos\alpha)$ に写し，次数 $k$ の再生核で積分作用素を分解しました．今回は先に $S^{D-1}$ で $\ell$ を固定しました．両者の結果を同じ基底で比べます．</p>
+<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>手順</th><th>Fock の解法</th><th>Szmytkowski の解法</th></tr></thead><tbody><tr><th>最初の操作</th><td>立体射影で $S^D$ へ移る</td><td>$S^{D-1}$ で方向を分離する</td></tr><tr><th>展開する核</th><td>超球面上の Newton 核</td><td>半直線上の $Q_{\ell+s-1}$ を含む核</td></tr><tr><th>先に定まる次数</th><td>全体の次数 $k$</td><td>角運動量 $\ell$</td></tr><tr><th>基底の指定</th><td>$k$ の中で $\ell,\eta$ を選ぶ</td><td>$\ell,\eta$ ごとに $n_r$ を求める</td></tr></tbody></table></div>
+<p>実際，$p=A\sin\alpha/(2q)$ を第5章の式に戻すと，</p>
+$$A^{(D+1)/2}\Sigma_{n\ell\eta}\ \propto\ (\sin\alpha)^\ell C_{n_r}^{\ell+(D-1)/2}(\cos\alpha)Y_{\ell\eta}(\omega).$$
+<p>右辺は $S^D$ 上の次数 $k=n_r+\ell$ の球面調和関数です<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．前稿の作用素 $K$ の固有値は $1/(2k+D-1)$ でした．方程式に掛かる係数まで含めると</p>
+$$\frac{2b}{q}\frac1{2k+D-1}=\frac{b}{q(n_r+\ell+s)}.$$
+<p>これは第4章の枠内の係数そのものです．Fock の方程式でも $q$ を固定し $b$ を $\lambda b$ とすれば，同じ Sturmian 問題になります．</p>
+<aside>両者の違いは，どの段階で角度を分離するかにあります．Ossicini の展開は，Fock の積分作用素を一つの角運動量 $\ell$ に制限したときのスペクトル分解として読めます．</aside>
+<p>$k$ を固定すると $\ell=0,\ldots,k$ の各々に $n_r=k-\ell$ が一つずつ対応します．従って縮重度は</p>
+$$\sum_{\ell=0}^k\dim\mathcal H_\ell(S^{D-1})=\dim\mathcal H_k(S^D) =\frac{(2k+D-1)(k+D-2)!}{k!(D-1)!}.$$
+<p>三次元の $n=2$ なら $k=1$ です．$(n_r,\ell)=(1,0)$ は $w$ に比例する一つの $2s$ 状態，$(0,1)$ は $\sin\alpha\,\omega_i$ に比例する三つの実 $2p$ 状態を与えます．別々の動径積分方程式から得た四つの解が，立体射影の後には四つの座標関数として並びます．</p><h3>数値実験　同じ準位を二つの積分核から求める</h3>
+<p>三次元で $q=b$ と固定し，積分作用素の固有値 $\mu=1/\lambda$ を比較します．横軸は主量子数 $n$ です．まず角運動量を変えてみてください．Fock 側では同じ次数のままですが，動径側では核も固有関数も変わります．それでも計算値は同じ $1/n$ に近づくでしょうか．</p>
+<figure id="compare" style="margin:1em 0;border:1px solid var(--line);padding:1em;border-radius:8px">
+<style>#compare{font:15px/1.7 system-ui,sans-serif}#compare label{display:inline-block;margin:4px 12px 4px 0}#compare select{font:inherit;color:var(--ink);background:white;padding:4px;border:1px solid #789597;border-radius:4px}#compare svg{display:block;width:100%;touch-action:pan-y}#compare output{display:block;background:var(--sand);padding:.7em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#compare figcaption{font-size:.93em;margin-top:.7em}</style>
+<label>角運動量 ℓ <select id="cmpL"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>分割数 M <select id="cmpM"><option>8</option><option>16</option><option selected>32</option><option>64</option><option>128</option><option>256</option><option>512</option></select></label>
+<label>表示 <select id="cmpV"><option>固有値 μ</option><option>絶対誤差（対数目盛）</option></select></label>
+<label>主量子数 n <select id="cmpN"></select></label>
+<div><b style="color:#006a70">○ Fock</b>　<b style="color:#ae481c">× Szmytkowski</b>　<span id="cmpKey">灰色破線　厳密値</span></div>
+<svg id="cmpPlot" role="img" aria-label="主量子数ごとの積分作用素の固有値の比較"></svg>
+<output id="cmpOut" aria-live="polite"></output>
+<figcaption>図1　各点は積分の数値評価です．線は点を結んだもので，整数以外の準位を表しません．グラフをクリックまたはタップすると下欄の準位が変わります．</figcaption>
+<noscript>グラフの計算には JavaScript を有効にしてください．</noscript></figure>
+<details><summary>図の操作説明と結果の読み方</summary>
+<p>分割数を 8 から順に増やし，「絶対誤差」に切り替えると，二つの求積法の違いが見えます．記号が重なるときは緑の円の中に橙の十字が入ります．$\ell$ を選ぶと，許される $n\ge\ell+1$ だけを表示します．例えば $n=4$ で $\ell=0,1,2,3$ と変えると，$n_r=3,2,1,0$ の順に異なる動径関数を調べられます．</p>
+<p>誤差はそれぞれの計算値と $1/n$ との差の絶対値です．対数軸ではゼロを表示できないので $10^{-15}$ 以下を下端にまとめます．下欄には丸めて表示する前の計算値から求めた差を示します．</p></details>
+<details open><summary>二つの積分の導出と数値計算の条件</summary>
+<p><strong>Fock 側．</strong>$S^3$ 上の観測点を極とし，そこからの角距離を $\theta$ とします．極で 1 となる次数 $n-1$ の帯球関数は $C_{n-1}^1(\cos\theta)/n$ です．前稿の $K$ の核 $1/(4\pi^2|\xi-\xi'|^2)$ に対して，$|\xi-\xi'|^2=2(1-\cos\theta)$，方向積分後の面積要素は $4\pi\sin^2\theta\,d\theta$ です．$2K$ を極で評価すると</p>
+$$\mu_{\rm F}=\frac{1}{\pi n}\int_0^\pi(1+\cos\theta)\frac{\sin(n\theta)}{\sin\theta}\,d\theta.$$
+<p>区間を $M$ 等分して中点則を使います．被積分関数は最高周波数 $n$ の有限余弦和なので，$n\lt 2M$ では丸め誤差を除いて正確に積分できます．従ってこの図の緑の系列はほぼ初めから厳密値に重なります．</p>
+<p><strong>Szmytkowski 側．</strong>計算では $C_j=C_j^{\ell+1}(x)$ と略し，$C_0=1$，$C_1=2(\ell+1)x$ から $j C_j=2(j+\ell)xC_{j-1}-(j+2\ell)C_{j-2}$（$j\ge2$）で順に求めます．第4章の $v=v_{n-\ell-1}$ を使い，積分作用素を作用させた値を元の関数値で割ります．節を避けるため，$(0,\pi)$ を 256 等分した各中点のうち $|v|$ が最大になる点を $\alpha_*$ とします．</p>
+$$\mu_{\rm S}=\frac{1}{\pi v(\alpha_*)}\int_0^\pi Q_\ell\left(\frac{1-\cos\alpha_*\cos t}{\sin\alpha_*\sin t}\right)v(t)\,dt.$$
+<p>積分を $\alpha_*$ で左右に分け，各端点 $e=0,\pi$ に向かって $t=\alpha_*+(e-\alpha_*)u^2$ と変数変換します．$0&lt;u&lt;1$ の各側で $M$ 点の中点則を使い，重み $2|e-\alpha_*|u$ を掛けます．対数特異点に近いほど密に標本点を置く計算です．$Q_\ell$ は $Q_0$ と $Q_1=zQ_0-1$ から三項漸化式で求めます．</p>
+<aside>既知の固有関数を二つの核に代入して，固有値を独立に数値積分で求めています．未知の固有関数を行列の対角化で探す計算ではありません．一方は $M$ 点，他方は $2M$ 点を使うため，この図から解法一般の計算効率の優劣は判断できません．</aside></details><script>
+(()=>{
+const el=id=>document.getElementById('cmp'+id),L=el('L'),M=el('M'),N=el('N'),V=el('V'),svg=el('Plot'),{sin,cos,PI,abs,log}=Math;
+let rows=[],left,width;
+function calc(n,l,m){
+ let f=0,s=0,a=0,best=0;
+ for(let i=0;i<m;i++){let t=PI*(i+.5)/m;f+=(1+cos(t))*sin(n*t)/sin(t)}
+ f/=m*n;
+ function v(t){
+ let x=cos(t),p=0,c=1;
+ for(let j=1;j<=n-l-1;j++) [p,c]=[c,(2*(j+l)*x*c-(j+2*l)*p)/j];
+ return sin(t)**(l+1)*c
+ }
+ for(let i=0;i<256;i++){let t=PI*(i+.5)/256;if(abs(v(t))>abs(best)){a=t;best=v(t)}}
+ for(let e of [0,PI])for(let i=0;i<m;i++){
+ let u=(i+.5)/m,d=(e-a)*u*u,t=a+d,z=1+2*sin(d/2)**2/(sin(a)*sin(t));
+ let q=log(sin((a+t)/2)/abs(sin(d/2))),p=1;
+ if(l){[p,q]=[q,z*q-1];for(let j=2;j<=l;j++) [p,q]=[q,((2*j-1)*z*q-(j-1)*p)/j]}
+ s+=2*abs(e-a)*u*q*v(t)
+ }
+ return {n,f,s:s/(PI*m*best),r:1/n}
+}
+function compute(){
+ let old=+N.value||4; rows=[];N.innerHTML='';
+ for(let n=+L.value+1;n<=12;n++){rows.push(calc(n,+L.value,+M.value));N.add(new Option(n,n))}
+ N.value=Math.max(old,+L.value+1);draw()
+}
+function draw(){
+ let err=V.selectedIndex,W=Math.max(310,svg.clientWidth),H=275;
+ left=err?52:39;width=W-left-18;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ let x=i=>left+i*width/(rows.length-1),max=1/(+L.value+1)*1.1;
+ let y=v=>235-210*(err?(Math.log10(Math.max(v,1e-15))+15)/16:v/max);
+ let html='<g font-size="12" fill="#182d41" text-anchor="middle">';
+ for(let i=0;i<=5;i++){
+ let t=err?10**(-3*i):max*i/5,h=y(t);
+ html+='<path stroke="#d7e2e1" d="M'+left+' '+h+'H'+(W-18)+'"/><text text-anchor="end" x="'+(left-6)+'" y="'+(h+4)+'">'+(err?'1e'+(-3*i):t.toFixed(2))+'</text>'
+ }
+ rows.forEach(({n},i)=>{let X=x(i);if(n==N.value)html+='<rect x="'+(X-9)+'" y="10" width="18" height="249" fill="#006a7015"/>';html+='<text x="'+X+'" y="254">'+n+'</text>'});
+ html+='<text x="'+(left+width/2)+'" y="272">主量子数 n</text>';
+ for(let k of err?['f','s']:['r','f','s']){
+ let color={r:'#657383',f:'#006a70',s:'#ae481c'}[k],pts=rows.map((r,i)=>[x(i),y(err?abs(r[k]-r.r):r[k])]);
+ html+='<g fill="none" stroke="'+color+'" stroke-width="1.8"><polyline '+(k==='r'?'stroke-dasharray="4 4"':'')+' points="'+pts.join(' ')+'"/>';
+ for(let [X,Y] of pts)html+=k==='r'?'':k==='f'?'<circle cx="'+X+'" cy="'+Y+'" r="6" fill="white"/>':'<path d="M'+X+' '+Y+'m-4 -4l8 8m0 -8l-8 8"/>';
+ html+='</g>'
+ }
+ svg.innerHTML=html+'</g>';el('Key').textContent=err?'':'灰色破線　厳密値';
+ let {n,f,s,r}=rows.find(t=>t.n==N.value),exp=x=>abs(x).toExponential(3);
+ el('Out').innerHTML='<b>n = '+n+'　ℓ = '+L.value+'　nᵣ = '+(n-L.value-1)+'</b><br>厳密値　'+r.toFixed(12)+'<br>Fock　'+f.toFixed(12)+'　誤差 '+exp(f-r)+'<br>Szmytkowski　'+s.toFixed(12)+'　誤差 '+exp(s-r)+'<br>両計算の差の絶対値　'+exp(f-s)
+}
+svg.onclick=e=>{let rect=svg.getBoundingClientRect();N.selectedIndex=Math.min(rows.length-1,Math.max(0,Math.round(((e.clientX-rect.left)*svg.viewBox.baseVal.width/rect.width-left)/width*(rows.length-1))));draw()};
+L.onchange=M.onchange=compute;N.onchange=V.onchange=draw;compute();window.addEventListener('resize',draw)
+})();
+</script></section>
+<section id="appA"><h2><span>付録A</span>三次元の s 波と Fourier 正弦級数</h2>
+<p>$D=3,\ell=0$ なら $a=1$ です．$C_j^1(\cos\alpha)=\sin((j+1)\alpha)/\sin\alpha$ なので $v_j=\sin((j+1)\alpha)$ です．この場合には Ossicini の展開を初等的に確かめられます．</p>
+$$Q_0(z)=\log\frac{\sin((\alpha+\alpha')/2)}{|\sin((\alpha-\alpha')/2)|}.$$
+<p>$-\log(2|\sin(t/2)|)=\sum_{m=1}^\infty\cos(mt)/m$ に $t=\alpha-\alpha'$ と $t=\alpha+\alpha'$ を入れ，差を取れば<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>，</p>
+$$Q_0(z)=2\sum_{m=1}^\infty\frac{\sin(m\alpha)\sin(m\alpha')}{m}.$$
+<p>正弦関数のノルムの二乗は $\pi/2$ ですから，$b/(\pi q)$ を掛けた核の固有値は $b/(qm)$ です．$m=n_r+1$ とすれば第4章と一致します．三次元の $s$ 波では，主量子数は区間 $(0,\pi)$ 上の正弦波の番号として現れるのです．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>次元とポテンシャル．</strong>半径 $x$ の球面の面積は $x^{D-1}$ に比例します．点電荷の電場の流束を一定とすれば，電場は $x^{1-D}$，ポテンシャルは $D>2$ で $x^{2-D}$ に比例します．本稿では全次元で $-1/x$ 型を選びます．これが Gauss の法則による形と一致するのは三次元です．この選択で Laplace–Runge–Lenz ベクトルの保存と，異なる角運動量にまたがる縮重が保たれます． <a href="#note-ref1">↩</a></li>
+<li id="note2"><strong>Sturmian 問題．</strong>$A u=\lambda B u$ の形の一般化固有値問題です．ここでは $A=T-E$，$T$ は運動エネルギー，$B=\kappa/x$ です．異なる $\lambda$ に対応する二式の内積を取り，引き算すると $(\lambda_i-\lambda_j)\langle u_j,Bu_i\rangle=0$ となります．従って位置表示では $1/x$ が直交性の重みになります． <a href="#note-ref2">↩</a></li>
+<li id="note3"><strong>局所可積分性．</strong>$\rho=|\boldsymbol p-\boldsymbol p'|$ とすると体積要素は $\rho^{D-1}d\rho\,d\Omega$ です．半径 $\varepsilon$ の球内で核を積分すれば $|S^{D-1}|\varepsilon$ になります．無限遠での収束は別の問題です．$1/x$ 自体の Fourier 変換は緩増加超関数の意味で扱えます． <a href="#note-ref3">↩</a></li>
+<li id="note4"><strong>加法定理と角度積分．</strong>次数 $\ell$ の空間の次元を $d_\ell$ とすると，再生核は $\sum_\eta Y_{\ell\eta}(\omega)\overline{Y_{\ell\eta}(\omega')}=(d_\ell/|S^{D-1}|)C_\ell^\beta(t)/C_\ell^\beta(1)$ です．回転不変な核をこの空間に射影し，$\omega$ を極に取ると，面積要素は $(1-t^2)^{(D-3)/2}dt\,d\Omega_{D-2}$ です．これが Funk–Hecke 公式による角度積分と同じ計算です． <a href="#note-ref4">↩</a></li>
+<li id="note5"><strong>第二種 Legendre 関数．</strong>$(1-z^2)y''-2zy'+\nu(\nu+1)y=0$ の解のうち，本稿では $z>1$ で実数値を取り，無限遠で $z^{-\nu-1}$ に比例して減衰する標準解を用います．整数次数なら $Q_\ell(z)=\tfrac12\int_{-1}^1 P_\ell(t)/(z-t)\,dt$ です．三次元では $\beta=1/2$ なので，本文の公式はこの積分表示に戻ります． <a href="#note-ref5">↩</a></li>
+<li id="note6"><strong>Fredholm 積分方程式．</strong>積分区間が未知関数を評価する点に依存せず，未知関数が積分の内外に現れるので第二種，独立な外力項がないので斉次と呼びます．実対称性だけから離散スペクトルは従いません．ここでは後で固定した $\ell$ に対し固有値の二乗和が有限になることまで分かります． <a href="#note-ref6">↩</a></li>
+<li id="note7"><strong>変数変換と積分核．</strong>$J=dp/d\alpha$ とし，$g=\sqrt J f$ を代入すると新しい核は $\sqrt{J(\alpha)}M_\ell(p,p')\sqrt{J(\alpha')}$ です．二つの平方根はそれぞれ左辺の変換と右辺の積分測度から生じます． <a href="#note-ref7">↩</a></li>
+<li id="note8"><strong>Poisson 型展開．</strong>原論文の式（3.27）では各項に $h^{j+a}$ が付き，左辺の引数は $(1-2hww'+h^2)/(2h\sqrt{1-w^2}\sqrt{1-w'^2})$ です．$0\lt h\lt 1$ から $h\uparrow1$ とすれば対角外で本文の式になります．対角上で有限な値を主張する式ではありません．原典の定数の訂正についても同論文第6頁を参照してください． <a href="#note-ref8">↩</a></li>
+<li id="note9"><strong>完全性と収束．</strong>$P(w)\mapsto(\sin\alpha)^a P(\cos\alpha)$ は重み $(1-w^2)^{a-1/2}dw$ の空間から $L^2(0,\pi)$ へのユニタリ写像です．有限区間上のこの重みに対し連続関数は稠密で，連続関数は多項式で一様近似できます．従って全次数の $u_j$ は完全です．また $\sum_j(j+a)^{-2}\lt \infty$ なので核の展開は二変数の二乗平均で収束します． <a href="#note-ref9">↩</a></li>
+<li id="note10"><strong>二つの完全性の区別．</strong>共通の $q$ を固定した $\sqrt{p^2+q^2}\,\Sigma_{n\ell\eta}$ は動径基底と角度基底の完全性により $L^2(\mathbb R^D)$ の完全正規直交系です．一方，物理的な束縛状態では $q_n$ が準位ごとに異なります．固定した Hamiltonian のスペクトル分解には正エネルギーの散乱状態も必要です． <a href="#note-ref10">↩</a></li>
+<li id="note11"><strong>角度の測度．</strong>$S^D$ の面積要素は $\sin^{D-1}\alpha\,d\alpha\,d\Omega_{D-1}$ です．この重みの平方根 $\sin^s\alpha$ を球面調和関数の極角部分に掛けると，第4章の $v_j$ に現れた指数 $\ell+s$ になります． <a href="#note-ref11">↩</a></li>
+<li id="note12"><strong>対数の Fourier 級数．</strong>$0\lt r\lt 1$ で $-\log(1-re^{it})=\sum_{m\ge1}r^me^{imt}/m$ の実部を取ります．$r\uparrow1$ とし，$|1-e^{it}|=2|\sin(t/2)|$ を使います．$t$ が $2\pi$ の整数倍なら発散するため，核については対角外で計算します． <a href="#note-ref12">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">R. Szmytkowski, <a href="https://arxiv.org/pdf/1111.1661">Solution of the momentum-space Schrödinger equation for bound states of the N-dimensional Coulomb problem (revisited)</a>, arXiv:1111.1661v2 (2011)，第3，4節． <a href="#c1">↩</a></li><li id="r2">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fock.html">水素様原子の Schrödinger 方程式と Fock の解法</a>．V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Z. Phys. 98 (1935), 145–154． <a href="#c2">↩</a></li><li id="r3">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-fourier.html">水素様原子の Schrödinger 方程式の Fourier 変換</a>． <a href="#c3">↩</a></li><li id="r4">adhara_mathphys，<a href="https://adharam.github.io/note/hyperspherical-harmonics.html">単位超球面上の球面調和解析</a>． <a href="#c4">↩</a></li><li id="r5">H. S. Cohl, <a href="https://arxiv.org/abs/1105.2735">arXiv:1105.2735</a> (2011)．文献 [1] の式（3.12）–（3.14）を参照． <a href="#c5">↩</a></li><li id="r6">A. Ossicini, Boll. Un. Mat. Ital. 7 (1952), 315，式（11）．本稿では <a href="https://arxiv.org/pdf/1111.1661#page=6">文献 [1] の訂正版</a>を使用しました． <a href="#c6">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2026年12月31日</dt><dd>図1の Gegenbauer 多項式の漸化式を訂正しました．動径量子数が 2 以上の計算値に影響します．</dd><dt>2026年12月31日</dt><dd>複数行の数式と脚注の不等式の表示を修正しました．</dd><dt>2026年12月31日</dt><dd>初稿を執筆しました．同日，第6章に二つの積分核を比較する数値実験を追加しました．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2026 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
