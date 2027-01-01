@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- Revision: 20270101-02 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Ossicini の展開と第二種 Legendre 関数 —— 対数の正弦級数から超球面調和関数へ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Ossicini の展開と第二種 Legendre 関数</h1><p class="subtitle">—— 対数の正弦級数から超球面調和関数へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2027-01-01">2027年1月1日</time>　｜　<a href="#history">更新履歴</a></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>主題の選定は adhara_mathphys によります．文献調査，執筆，数式の導出と図の作成に生成AIを用いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>二つの正数 $p,p'$ が一つの対数の中に入っています．</p>
+$$\log\frac{p+p'}{|p-p'|}.$$
+<p>これを $p$ だけの関数と $p'$ だけの関数の積の和に分けることはできるでしょうか．この問いを出発点に，水素原子の動径量子数が積分核の中から現れる過程を追います．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　第二種 Legendre 関数と対数</a><a href="#ch2">2　半直線を角度に変える</a><a href="#ch3">3　正弦関数から陪 Gegenbauer 関数へ</a><a href="#ch4">4　Ossicini の展開を導く</a><a href="#ch5">5　積分作用素の固有値</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">第二種 Legendre 関数と対数</a></li><li><a href="#ch2">半直線を角度に変える</a></li><li><a href="#ch3">正弦関数から陪 Gegenbauer 関数へ</a></li><li><a href="#ch4">Ossicini の展開を導く</a></li><li><a href="#ch5">積分作用素の固有値</a></li><li><a href="#notes">脚注</a></li><li><a href="#refs">引用文献</a></li><li><a href="#history">更新履歴</a></li></ol></nav><section id="ch1"><h2><span>第1章</span>第二種 Legendre 関数と対数</h2><p>$z=(p^2+p'^2)/(2pp')$ とおきます．$p\ne p'$ なら $z>1$ です．この区間で Legendre 方程式</p>
+$$[(z^2-1)y']'=\nu(\nu+1)y$$
+<p>の二つの解を区別します．$\nu\ge0$ のとき，$z=1$ で正則かつ値 1 の解を $P_\nu$，無限遠で零に近づき，$z=1$ で $-\tfrac12\log(z-1)+O(1)$ となる解を $Q_\nu$ とします<a class="cite" id="c1" href="#r1">[1]</a>．次数が整数でも第二解は多項式になりません<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p>
+<p>特に $\nu=0$ では $(z^2-1)y'=-1$ を積分して</p>
+$$Q_0(z)=\frac12\log\frac{z+1}{z-1}=\log\frac{p+p'}{|p-p'|}.$$
+<p>$\nu=1$ なら $Q_1=zQ_0-1$ です．どちらも $p=p'$ に近づくと対数的に発散します．一方，$p/p'\to\infty$ では $Q_0\sim2p'/p$，$Q_1\sim4p'^2/(3p^2)$ と速さが違います．<a href="cohl.html#ch1">第一種と第二種の比較図</a>でこの違いを確かめられます．</p></section>
+<section id="ch2"><h2><span>第2章</span>半直線を角度に変える</h2><p>任意の尺度 $q>0$ を選び，$p=q\tan(\alpha/2)$，$p'=q\tan(\alpha'/2)$ とします．両角は $0$ と $\pi$ の間です．加法定理から</p>
+$$z=\frac{1-\cos\alpha\cos\alpha'}{\sin\alpha\sin\alpha'},\quad
+Q_0(z)=\log\frac{\sin[(\alpha+\alpha')/2]}{|\sin[(\alpha-\alpha')/2]|}.$$
+<p>$-\log(2|\sin(u/2)|)=\sum_{k\ge1}\cos(ku)/k$ を二度使います<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．角の差に対応する級数から和に対応する級数を引くと，</p>
+$$\boxed{Q_0(z)=2\sum_{k=1}^\infty\frac{\sin(k\alpha)\sin(k\alpha')}{k}}.\tag{1}$$
+<p>右辺の各項は有限です．それでは，左辺の無限大はどこにあるのでしょうか．</p>
+<figure style="margin:2em 0"><label>項数　<input type="range" min="1" max="100" value="12"> <output></output></label>
+<svg viewBox="0 0 620 300" style="width:100%;display:block" role="img" aria-label="項数を変えたときの二曲線"></svg><figcaption>図1　緑は $Q_0$，赤は正弦級数の部分和です．横軸は $\alpha/\pi$，$\alpha'=\pi/2$ に固定しました．</figcaption><details><summary>図の操作と読み方</summary><p>項数を増やすと中央の山が高くなります．偶数番目の項は消えるため，1項増やしても変わらない場合があります．中央の一点で緑の曲線は発散し，描画範囲を超えます．</p></details></figure>
+<script>(()=>{const f=document.currentScript.previousElementSibling,r=f.querySelector('input'),svg=f.querySelector('svg'),o=true;
+function draw(){let n=+r.value;f.querySelector('output').value=n;let h='<defs><clipPath id="box"><rect x="68" y="12" width="520" height="240"/></clipPath></defs>',a='',b='';
+for(let i=0;i<=6;i++){let y=12+i*40;h+='<path stroke="#cddcdc" d="M68 '+y+'h520"/><text x="58" y="'+(y+5)+'" text-anchor="end">'+(o?(6-i)*.75:'10^'+(3-i*1.5))+'</text>'}
+for(let i=0;i<=4;i++)h+='<text y="278" x="'+(68+130*i)+'" text-anchor="middle">'+(o?i/4:1+i*.5)+'</text>';
+for(let i=0;i<=1600;i++){let t=i/1600,x=68+520*t,u,v;
+if(o){let w=Math.PI*t;u=i===800?10:Math.log(Math.abs(1/Math.tan((w-Math.PI/2)/2)));v=0;for(let k=1;k<=n;k+=2)v+=2*Math.sin(k*w)*Math.sin(k*Math.PI/2)/k}
+else{let z=1+Math.max(.001,2*t),q=.5*Math.log((z+1)/(z-1)),p=1;u=q;v=p;if(n){u=z*q-1;v=z;for(let k=1;k<n;k++){let l=((2*k+1)*z*u-k*q)/(k+1),m=((2*k+1)*z*v-k*p)/(k+1);q=u;p=v;u=l;v=m}}}
+let Y=d=>o?252-240*d/4.5:12+(3-Math.log10(d))*240/9;
+a+=(i?'L':'M')+x+' '+Y(u);b+=(i?'L':'M')+x+' '+Y(v)}
+svg.innerHTML=h+'<g clip-path="url(#box)" fill="none" stroke-width="2.3"><path stroke="#006a70" d="'+a+'"/><path stroke="#ba5031" stroke-dasharray="6 3" d="'+b+'"/></g>'}r.oninput=draw;draw()})();</script>
+<p>中央では第 $N$ 部分和が $2\sum_{k\le N,\ k\ {\rm odd}}1/k$ となり，$\log N+O(1)$ で増え続けます．対角線を外すと正負の打ち消しが働きます．点ごとの発散と積分可能性は両立します<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p>
+<h3>山の近くで収束が遅くなる理由</h3>
+<p>$u$ が $2\pi$ の整数倍でなければ，等比数列の和から
+$$\left|\sum_{k=m}^n e^{iku}\right|\le\frac{2}{|1-e^{iu}|}=\frac1{|\sin(u/2)|}.$$
+$A_n=\sum_{k=m}^n e^{iku}$ とおき，$e^{iku}=A_k-A_{k-1}$ を代入して和を取り直すと，
+$$\sum_{k=m}^n\frac{e^{iku}}k=\frac{A_n}n+\sum_{k=m}^{n-1}A_k\left(\frac1k-\frac1{k+1}\right).$$
+右辺の絶対値は $1/(m|\sin(u/2)|)$ 以下です．この部分和変換が Dirichlet の判定法の中身です．</p>
+<p>$d=\alpha-\alpha'$，$s_+=\alpha+\alpha'$ と書きます．式 (1) の第 $N$ 部分和を $S_N$ とすると，積和公式と上の評価から，$d\ne0$ で
+$$|Q_0-S_N|\le\frac1{N+1}\left(\frac1{|\sin(d/2)|}+\frac1{\sin(s_+/2)}\right).$$
+角度差を半分にすると，第一項の上界は小さな角度差ではほぼ二倍になります．図の中央付近で同じ精度を保証するには，それだけ多くの項が必要です．実際，有限和は有界ですが $Q_0$ は中央にいくらでも近づけばいくらでも大きくなるので，中央の一点だけを除いても区間全体では一様収束しません．</p>
+</section>
+<section id="ch3"><h2><span>第3章</span>正弦関数から陪 Gegenbauer 関数へ</h2><p>式 (1) の $k$ を $j+1$ と書きます．等比級数を使うと</p>
+$$\sum_{j\ge0}\frac{\sin((j+1)\alpha)}{\sin\alpha}r^j
+=\frac1{1-2r\cos\alpha+r^2}.$$
+<p>従って正弦関数は $\sin\alpha$ と一つの多項式の積です．右辺の分母のべきを変えると，より一般の次数に必要な多項式が得られます．</p>
+<h3>Gegenbauer 多項式の最初の三項</h3>
+<p>$\lambda>0$ とし，$|r|\lt1$ で $(1-2xr+r^2)^{-\lambda}$ を $r$ について展開した係数を $C_n^\lambda(x)$ とします．二項展開すると，</p>
+$$C_0^\lambda=1,\quad C_1^\lambda=2\lambda x,\quad
+ C_2^\lambda=2\lambda(\lambda+1)x^2-\lambda.$$
+<p>$\lambda=1/2$ では Legendre 多項式，$\lambda=1$ では第二種 Chebyshev 多項式 $U_n$ になります．この「第二種」は Legendre 方程式の第二解とは別の分類です．母関数を微分して係数を比べると，$y=C_n^\lambda$ は</p>
+$$(1-x^2)y''-(2\lambda+1)xy'+n(n+2\lambda)y=0$$
+<p>を満たします．$(1-x^2)^{\lambda-1/2}$ を掛けると微分項は $[(1-x^2)^{\lambda+1/2}y']'$ です．異なる二つの次数の式に相手の多項式を掛けて引き，$-1$ から $1$ まで積分すると境界項が消えます．これがこの重みでの直交性です（<a href="https://dlmf.nist.gov/18.3">DLMF §18.3</a>）．</p>
+<h3>陪 Gegenbauer 関数と角運動量</h3>
+<p>球面上で極角以外の変数を先に分離すると，もう一つの整数 $m$ が現れます．陪関数の記号には流儀があるので，ここでは $0\le m\le n$ として次の規約を使います．</p>
+$$\begin{aligned}
+G_{nm}^{\lambda}(x)&=(-1)^m(1-x^2)^{m/2}\frac{d^m}{dx^m}C_n^\lambda(x)\\
+&=(-2)^m(\lambda)_m(1-x^2)^{m/2}C_{n-m}^{\lambda+m}(x).
+\end{aligned}$$
+<p>二行目は母関数を $x$ で $m$ 回微分すれば得られます．$(\lambda)_m$ は $\lambda$ から始まる連続する $m$ 個の因子の積です．$m=0$ では元の多項式，$\lambda=1/2$ では符号 $(-1)^m$ を含む区間上の陪 Legendre 関数です．例えば $G_{21}^{1/2}=-3x\sqrt{1-x^2}$ です．</p>
+<p>元の微分方程式を $m$ 回微分し，根号因子を含めて書き直すと，$G=G_{nm}^{\lambda}$ は</p>
+$$(1-x^2)G''-(2\lambda+1)xG'
++\left[n(n+2\lambda)-\frac{m(m+2\lambda-1)}{1-x^2}\right]G=0.$$
+<p>$x=\cos\alpha$，$\lambda=(D-1)/2$ とすれば，$S^D$ の極角方程式です．分母の $\sin^2\alpha$ は緯度球の半径の二乗で，分子 $m(m+D-2)$ は $S^{D-1}$ の負の Laplacian の固有値です．従って $m$ は一つ低い次元での調和関数の次数を表します．詳しくは<a href="https://adharam.github.io/note/hyperspherical-harmonics.html">超球面調和関数の記事</a>を参照してください．</p>
+<h3>球面の測度を取り込む</h3>
+<p>$s=(D-1)/2$，$m=\ell$，$n=j+\ell$ とします．$G_{j+\ell,\ell}^s(\cos\alpha)$ の二乗は球面上で $\sin^{2s}\alpha\,d\alpha$ を使って積分します．この重みの平方根を関数に掛け，定数倍を除くと</p>
+$$v_j(\alpha)=(\sin\alpha)^a C_j^a(\cos\alpha),\qquad a=s+\ell.$$
+<p>指数 $a$ のうち $\ell$ は陪関数から，$s$ は測度から来ました．三次元で $\ell=0$ なら $a=1$ で，$v_j=\sin((j+1)\alpha)$ に戻ります．</p></section>
+<section id="ch4"><h2><span>第4章</span>Ossicini の展開を導く</h2><p>$a\ge1$ とし，二つの角は異なるものとします．Ossicini の展開<a class="cite" id="c2" href="#r2">[2]</a> を Szmytkowski の訂正<a class="cite" id="c3" href="#r3">[3]</a> に従って書くと<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>，</p>
+$$\boxed{Q_{a-1}(z)=2^{2a-1}\Gamma(a)^2
+\sum_{j=0}^\infty\frac{j!}{\Gamma(j+2a)}v_j(\alpha)v_j(\alpha')}. \tag{2}$$
+<p>$a=1$ なら $j!/\Gamma(j+2)=1/(j+1)$ なので (1) と一致します．次は母関数から係数を導きます．</p>
+<h3>二つの角を一つにまとめる</h3>
+<p>$A=\cos\alpha\cos\alpha'$，$B=\sin\alpha\sin\alpha'$，$X=A+Bt$ と書きます．$-1\le t\le1$ を重み $(1-t^2)^{a-1}$ で平均し，平均を $\langle\cdot\rangle$ とします．規格化定数は $c_a=\Gamma(a+1/2)/[\sqrt\pi\Gamma(a)]$ です．Gegenbauer の積公式<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup> によれば</p>
+$$\langle C_j^a(X)\rangle=
+\frac{C_j^a(\cos\alpha)C_j^a(\cos\alpha')}{C_j^a(1)}.$$
+<h3>母関数の和と平均を交換する</h3>
+<p>まず $0\lt r\lt1$ を固定します．$X=\cos\theta$ と書くと，母関数は $(1-re^{i\theta})^{-a}(1-re^{-i\theta})^{-a}$ です．両因子を二項展開し，積の $r^j$ の係数に三角不等式を使うと，位相をすべて 1 とした場合が上界になります．従って
+$$|C_j^a(X)|\le C_j^a(1),\qquad
+\sum_{j\ge0}r^j C_j^a(1)=(1-r)^{-2a}.$$
+この上界は $t$ に依存しません．絶対一様収束により，積公式の両辺を $r^j$ 倍して足したとき，左辺では平均の中で和を取れます．</p>
+<h3>平均の中で $r$ を 1 に近づける</h3>
+<p>先ほどの上界は $r\uparrow1$ で発散します．そこで和を取った後の分母に注目します．$1/2\le r\lt1$ なら
+$$1-2rX+r^2=(1-r)^2+2r(1-X)\ge 1-\cos d\gt0.$$
+二つの角を固定すれば，母関数は定数 $(1-\cos d)^{-a}$ で抑えられます．平均に使う測度の全質量は 1 ですから，優収束定理により積分の中で極限を取れます．$1-X=B(z-t)$ より，平均の極限は</p>
+$$\frac{c_a}{(2B)^a}\int_{-1}^1\frac{(1-t^2)^{a-1}}{(z-t)^a}\,dt
+=\frac{c_a}{B^a}Q_{a-1}(z)$$
+<p>になります．最後の等号は<a href="cohl.html#ch3">Cohl の公式</a>で多項式を定数にした場合です．従って右辺の級数に $B^a/c_a$ を掛ければよく，</p>
+$$\frac{1}{c_a C_j^a(1)}
+=\frac{\sqrt\pi\Gamma(a)}{\Gamma(a+1/2)}
+\frac{\Gamma(2a)j!}{\Gamma(j+2a)}
+=2^{2a-1}\Gamma(a)^2\frac{j!}{\Gamma(j+2a)}.$$
+<h3>Abel 極限から通常の部分和へ</h3>
+<p>式 (2) の右辺の第 $j$ 項を $b_j$ とします．ここまでに示したのは
+$$\lim_{r\uparrow1}\sum_{j=0}^\infty r^j b_j=Q_{a-1}(z)$$
+です．このように高次の項を減衰させてから取る極限を Abel 極限といいます．例えば $\sum_{j\ge0}(-1)^jr^j=1/(1+r)$ は極限 $1/2$ をもちますが，$r=1$ での部分和は 1 と 0 を往復します．式 (2) についても通常の収束を別に示す必要があります．</p>
+<p>$0\lt\delta\lt\pi/2$ を固定し，両角を $[\delta,\pi-\delta]$ に取ります．この範囲で一様な Gegenbauer の漸近式<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>と，Stirling の公式から得られる $\Gamma(j+1)/\Gamma(j+2a)=j^{1-2a}(1+O(j^{-1}))$ を組み合わせます．二つの $v_j$ の主項を掛けると $j$ の指数は $1-2a+2(a-1)=-1$ です．余弦の積を和に直すと
+$$b_j=\frac{\cos((j+a)d)+\cos((j+a)s_+-a\pi)}{j}+O_\delta(j^{-2}).$$
+ここで $a$ は固定しています．剰余の絶対値の和は収束します．二つの余弦には第2章の評価がそのまま使えます．位相に定数を加えても複素指数関数の絶対値は変わらないからです．$d\ne0$ かつ $0\lt s_+\lt2\pi$ なので両級数は収束します．さらに $|d|\ge\eta\gt0$ なら残りの和は一様に $O_{\delta,\eta}(N^{-1})$ です．</p>
+<p>最後に $K_N=\sum_{j=0}^N b_j\to L$ とすると，
+$$\sum_{j\ge0}r^j b_j-L=(1-r)\sum_{N\ge0}r^N(K_N-L).$$
+十分先では $|K_N-L|\lt\varepsilon$ なので，その部分の寄与は高々 $\varepsilon$ です．残る有限個の項は因子 $1-r$ により消えます．従って $L$ は先に求めた Abel 極限に等しく，式 (2) が通常の級数としても成立します．</p>
+<h3>対角線上で残る調和級数</h3>
+<p>$\alpha=\alpha'$ とすると第一の余弦だけが常に 1 になります．第二の余弦の振動数は $2\alpha\in(0,2\pi)$ なので，
+$$K_N(\alpha,\alpha)=\sum_{j=1}^N\frac1j+O(1)=\log N+O(1).$$
+図1の中央で見えた現象は，どの $a\ge1$ でも，どの内点でも起こります．一方，核自体は固定した内点に $\alpha'$ が近づくと $z-1=(1-\cos d)/B$ より $Q_{a-1}(z)=-\log|d|+O(1)$ です．</p></section>
+<section id="ch5"><h2><span>第5章</span>積分作用素の固有値</h2><p>積分核を $Q_{a-1}(z)$，積分測度を $d\alpha'$ とする作用素を $T_a$ とします．$x=\cos\alpha$ による変数変換と Gegenbauer 多項式の直交関係から</p>
+$$\int_0^\pi v_i v_j\,d\alpha
+=\frac{\pi\Gamma(j+2a)}{2^{2a-1}j!(j+a)\Gamma(a)^2}\delta_{ij}.$$
+<h3>対角線を含む正方形での二乗平均収束</h3>
+<p>固有値を計算するとき，積分変数 $\alpha'$ は必ず対角線を通ります．そこで誤差の二乗を正方形 $I^2$（$I=(0,\pi)$）全体で積分します．$h_j=\int_I v_j^2\,d\alpha$，$e_j=v_j/\sqrt{h_j}$ とおくと，式 (2) の係数に $h_j$ を掛けたものは $\lambda_j=\pi/(j+a)$ です．従って
+$$K_N(\alpha,\alpha')=\sum_{j=0}^N\lambda_j e_j(\alpha)e_j(\alpha').$$
+二変数の積同士の内積は一変数の内積の二乗 $\delta_{ij}^2$ です．この直交性から $M\gt N$ に対して
+$$\|K_M-K_N\|_{L^2(I^2)}^2=\pi^2\sum_{j=N+1}^M\frac1{(j+a)^2}\le\frac{\pi^2}{N+a}.$$
+最後は減少関数 $(x+a)^{-2}$ の $N$ から無限大までの積分と比較しました．従って完備性により $L^2(I^2)$ で極限が存在します．この極限が元の核と一致することを確かめるため，ほとんど至る所で収束する部分列を取ります<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．第4章で対角線以外の全点で極限を求めてあり，対角線の面積は零です．従って極限は $K=Q_{a-1}(z)$ であり，端点付近も含めて $\|K-K_N\|_2\le\pi/\sqrt{N+a}$ です．</p>
+<h3>有限和を積分してから極限を取る</h3>
+<p>$K_N$ を核とする作用素を $T_{a,N}$ とします．任意の $f\in L^2(I)$ について，まず $\alpha'$ の積分に Cauchy–Schwarz の不等式を使います．</p>
+$$|(T_a-T_{a,N})f(\alpha)|^2
+\le\|f\|_2^2\int_I|K(\alpha,\alpha')-K_N(\alpha,\alpha')|^2\,d\alpha'.$$
+<p>さらに $\alpha$ で積分すれば $\|(T_a-T_{a,N})f\|_2\le\pi\|f\|_2/\sqrt{N+a}$ です．これで有限和の計算を極限に移せます．特に $f=v_j$ なら $N\ge j$ で直交性により第 $j$ 項だけが残ります．従って $L^2(I)$ で</p>
+$$T_av_j=\frac{\pi}{j+a}v_j.$$
+<p>例えば $a=2$ の最初の二つは $\sin^2\alpha$ と $4\sin^2\alpha\cos\alpha$ で，固有値は $\pi/2$ と $\pi/3$ です．同じ核 $Q_1$ から異なる固有値が得られました．</p>
+<aside>水素原子では $j$ が動径量子数です．$j+a=j+\ell+(D-1)/2$ なので，$j$ を一つ減らし $\ell$ を一つ増やしても固有値は変わりません．三次元ではこの和が主量子数です．<a href="https://adharam.github.io/note/hydrogen-sturmian.html#ch4">Sturmian 解法の第4章</a>では，ここから束縛状態のエネルギーを求めます．</aside></section>
+<section id="notes"><h2>脚注</h2><ol><li id="note1"><b>区間と規約．</b>ここでは $z>1$ 上の実数値の第二種 Legendre 関数を使います．整数次数なら $Q_\ell(z)=\tfrac12\int_{-1}^1P_\ell(t)/(z-t)\,dt$ です．$(-1,1)$ 上の Ferrers 関数とは区別します． <a href="#note-ref1">↩</a></li><li id="note2"><b>対数の Fourier 級数．</b>$0\lt r\lt1$ で $-\log(1-re^{iu})$ を展開し実部を取ります．$u\notin2\pi\mathbb Z$ なら余弦の部分和は有界なので Dirichlet の判定法で収束し，Abel の定理で極限値を同定できます． <a href="#note-ref2">↩</a></li><li id="note3"><b>対数特異性．</b>$\int_0^\epsilon|\log x|dx=\epsilon(1-\log\epsilon)$（$0\lt\epsilon\lt1$）で，二乗も可積分です．角度の内部では $z-1=[1-\cos(\alpha-\alpha^{\prime})]/B$ が角度差の二乗に比例します． <a href="#note-ref3">↩</a></li><li id="note4"><b>原式の訂正．</b>Szmytkowski が式 (3.27) の直後で指摘した通り，Ossicini の式 (11) の左辺の $\Gamma(\lambda)$ を $\Gamma(\lambda)^2$ とします．本文では $\lambda=a$ です．$a=1,2$ では誤植が見えませんが，$a=3$ では $\Gamma(3)=2$ とその二乗 4 は異なります． <a href="#note-ref4">↩</a></li><li id="note5"><b>積公式の理由．</b>$x=\cos\alpha$ とし，$F=C_j^a(A+Bt)$ とします．連鎖律で $[(1-x^2)\partial_x^2-(2a+1)x\partial_x+j(j+2a)]F=-(1-t^2)^{1-a}\partial_t[(1-t^2)^a\partial_t F]/(1-x^2)$ です．平均すると右辺は消えます．奇数次の $t$ も消えるので平均は $x$ の多項式解です．$x=1$ での値から比例定数が決まります． <a href="#note-ref5">↩</a></li><li id="note6"><b>通常収束．</b>端点から離れた閉区間では一様に <a href="https://dlmf.nist.gov/18.15.E10">Gegenbauer の漸近式</a>より $v_j(\alpha)=2^{1-a}j^{a-1}\cos((j+a)\alpha-a\pi/2)/\Gamma(a)+O(j^{a-2})$ です．(2) の一般項は角の和と差を振動数とする余弦をそれぞれ $j$ で割った項と $O(j^{-2})$ の和になります．対角線を除けば Dirichlet の判定法が使えます． <a href="#note-ref6">↩</a></li><li id="note7"><b>二乗平均極限の同定．</b>$K_N\to H$ が $L^2$ で成り立つとき，$\|K_{N_k}-H\|_2^2\le 2^{-k}$ となる部分列を選べます．非負項の和と積分を交換すると $\int_{I^2}\sum_k|K_{N_k}-H|^2\le1$ です．従ってほとんど至る所でこの級数は有限で，各項は零に近づきます．そこで元の列にも点ごとの極限があれば，それは $H$ に一致します． <a href="#note-ref7">↩</a></li></ol></section>
+<section id="refs"><h2>引用文献</h2><ol><li id="r1"><a href="https://dlmf.nist.gov/14.3">NIST DLMF §14.3</a>（定義），<a href="https://dlmf.nist.gov/14.8">§14.8</a>（端点での挙動），<a href="https://dlmf.nist.gov/14.12">§14.12</a>（積分表示）． <a href="#c1">↩</a></li><li id="r2">A. Ossicini, <i>Funzione generatrice dei prodotti di due polinomi ultrasferici</i>, Boll. Un. Mat. Ital. <b>7</b> (1952), 315，式 (11)．書誌と訂正は文献 [3] によります． <a href="#c2">↩</a></li><li id="r3"><a href="https://arxiv.org/pdf/1111.1661">R. Szmytkowski, <i>Solution of the momentum-space Schrödinger equation for bound states of the N-dimensional Coulomb problem (revisited)</i></a> (2011)，§3． 式 (3.27)–(3.28)． <a href="#c3">↩</a></li></ol></section>
+<section id="history"><h2>更新履歴</h2><dl><dt>2027年1月1日</dt><dd>初稿を執筆しました．</dd><dt>2027年1月1日（第2版）</dt><dd>第2・4・5章に部分和の誤差，Abel 極限，二乗平均収束と項別積分の根拠を加えました．</dd></dl></section>
+</main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>

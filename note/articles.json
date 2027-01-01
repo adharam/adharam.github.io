@@ -622,6 +622,15 @@
         "3"
       ],
       "html": "./note/cohl.html"
+    },
+    {
+      "id": "n62",
+      "title": "Ossicini の展開と第二種 Legendre 関数 —— 対数の正弦級数から超球面調和関数へ",
+      "categories": [
+        "2",
+        "3"
+      ],
+      "html": "./note/ossicini.html"
     }
   ]
 }
