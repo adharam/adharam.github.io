@@ -613,6 +613,15 @@
         "3"
       ],
       "html": "./note/neumann-kdv.html"
+    },
+    {
+      "id": "n61",
+      "title": "Cohl の積分公式と第二種 Legendre 関数 —— Coulomb 核の角度を積分する",
+      "categories": [
+        "2",
+        "3"
+      ],
+      "html": "./note/cohl.html"
     }
   ]
 }

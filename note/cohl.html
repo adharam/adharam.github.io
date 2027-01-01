@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- Revision: 20270101-03 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Cohl の積分公式と第二種 Legendre 関数 —— Coulomb 核の角度を積分する | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Cohl の積分公式と第二種 Legendre 関数</h1><p class="subtitle">—— Coulomb 核の角度を積分する</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2027-01-01">2027年1月1日</time><br>公開日　<time datetime="2027-01-01">2027年1月1日</time>　｜　最終更新日　<time datetime="2027-01-01">2027年1月1日</time>　｜　<a href="#history">更新履歴</a></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>主題の選定は adhara_mathphys によります．文献調査，執筆，数式の導出と図の作成に生成AIを用いました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>水素原子を運動量表示で解くと，三次元では次の積分に出会います．</p>
+$$\int_{-1}^1\frac{dt}{z-t}=\log\frac{z+1}{z-1},\qquad z>1.$$
+<p>右辺の半分には $Q_0(z)$ という名前があります．分子に $t$ を入れると $Q_1$ が，$(3t^2-1)/2$ を入れると $Q_2$ が現れます．この規則を第2章で確かめ，<a href="#ch4">第4章</a>で任意の次元の Coulomb 核に通用する形へ拡張します．鍵は，角度の変数 $t$ に関する微分を，積分後に残る変数 $z$ の微分に読み替えることです．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　同じ方程式の二つの解</a><a href="#ch2">2　Legendre 多項式から第二種へ</a><a href="#ch3">3　Gegenbauer 多項式と直交性</a><a href="#ch4">4　式 (1) の導出</a><a href="#ch5">5　運動量空間での角度分離</a><a href="#notes">脚注</a><a href="#refs">引用文献</a><a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">同じ方程式の二つの解</a></li><li><a href="#ch2">Legendre 多項式から第二種へ</a></li><li><a href="#ch3">Gegenbauer 多項式と直交性</a></li><li><a href="#ch4">Cohl の公式の導出</a></li><li><a href="#ch5">運動量空間での角度分離</a></li><li><a href="#notes">脚注</a></li><li><a href="#refs">引用文献</a></li><li><a href="#history">更新履歴</a></li></ol></nav><section id="ch1"><h2><span>第1章</span>同じ方程式の二つの解</h2><p>Legendre の微分方程式を実軸上の $z>1$ で考えます．本稿では次数 $\nu\ge0$，位数は零です<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>．</p>
+$$\frac{d}{dz}\left[(z^2-1)y'\right]=\nu(\nu+1)y.$$
+<p>$\nu=0$ なら一度積分して $(z^2-1)y'=$ 定数です．定数解を $P_0=1$ とし，もう一つは定数を $-1$ と選び，無限遠で零になるように積分します．</p>
+$$Q_0(z)=\int_z^\infty\frac{ds}{s^2-1}=\frac12\log\frac{z+1}{z-1}.$$
+<p>一般に $z=1$ で正則かつ値が 1 の解が第一種 $P_\nu$ です．第二種 $Q_\nu$ には，無限遠で次のように減衰する実解を採ります<a class="cite" id="c1" href="#r1">[1]</a>．</p>
+$$Q_\nu(z)\sim\frac{\sqrt{\pi}\,\Gamma(\nu+1)}{2^{\nu+1}\Gamma(\nu+3/2)}z^{-\nu-1}.$$
+<p>代わりに $z=1$ では $Q_\nu(z)=\tfrac12\log[2/(z-1)]+O(1)$ と発散します．なぜ対数なのでしょうか．$y=P_\nu u$ とおいて微分方程式に戻すと，$[(z^2-1)P_\nu^2 u']'=0$ です．$P_\nu(1)=1$ なので $u'$ は $1/(z-1)$ に比例する項をもちます<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p>
+<h3>低次の式とグラフ</h3>
+$$Q_1=zQ_0-1,\qquad Q_2=\tfrac12(3z^2-1)Q_0-\tfrac32z.$$
+<p>$Q_1$ の $-1$ は重要です．$Q_0=1/z+1/(3z^3)+\cdots$ を代入すると定数項が消え，$Q_1\sim1/(3z^2)$ が残ります．</p>
+<figure style="margin:2em 0"><label>次数 ℓ　<input type="range" min="0" max="4" value="1"> <output></output></label>
+<svg viewBox="0 0 620 300" style="width:100%;display:block" role="img" aria-label="次数 ℓを変えたときの二曲線"></svg><figcaption>図1　緑は $Q_\ell(z)$，赤は $P_\ell(z)$ です．横軸は $z$，縦軸は対数目盛です．</figcaption><details><summary>図の操作と読み方</summary><p>次数を上げると，右端で二つの解の大きさが何桁も離れます．左端の特異点を避け，1.001 から描きます．値は初等式と三項漸化式で計算しています．</p></details></figure>
+<script>(()=>{const f=document.currentScript.previousElementSibling,r=f.querySelector('input'),svg=f.querySelector('svg'),o=false;
+function draw(){let n=+r.value;f.querySelector('output').value=n;let h='<defs><clipPath id="box"><rect x="68" y="12" width="520" height="240"/></clipPath></defs>',a='',b='';
+for(let i=0;i<=6;i++){let y=12+i*40;h+='<path stroke="#cddcdc" d="M68 '+y+'h520"/><text x="58" y="'+(y+5)+'" text-anchor="end">'+(o?(6-i)*.75:'10^'+(3-i*1.5))+'</text>'}
+for(let i=0;i<=4;i++)h+='<text y="278" x="'+(68+130*i)+'" text-anchor="middle">'+(o?i/4:1+i*.5)+'</text>';
+for(let i=0;i<=1600;i++){let t=i/1600,x=68+520*t,u,v;
+if(o){let w=Math.PI*t;u=i===800?10:Math.log(Math.abs(1/Math.tan((w-Math.PI/2)/2)));v=0;for(let k=1;k<=n;k+=2)v+=2*Math.sin(k*w)*Math.sin(k*Math.PI/2)/k}
+else{let z=1+Math.max(.001,2*t),q=.5*Math.log((z+1)/(z-1)),p=1;u=q;v=p;if(n){u=z*q-1;v=z;for(let k=1;k<n;k++){let l=((2*k+1)*z*u-k*q)/(k+1),m=((2*k+1)*z*v-k*p)/(k+1);q=u;p=v;u=l;v=m}}}
+let Y=d=>o?252-240*d/4.5:12+(3-Math.log10(d))*240/9;
+a+=(i?'L':'M')+x+' '+Y(u);b+=(i?'L':'M')+x+' '+Y(v)}
+svg.innerHTML=h+'<g clip-path="url(#box)" fill="none" stroke-width="2.3"><path stroke="#006a70" d="'+a+'"/><path stroke="#ba5031" stroke-dasharray="6 3" d="'+b+'"/></g>'}r.oninput=draw;draw()})();</script></section>
+<section id="ch2"><h2><span>第2章</span>Legendre 多項式から第二種へ</h2><p>非負整数 $\ell$ に対して</p>
+$$F_\ell(z)=\frac12\int_{-1}^1\frac{P_\ell(t)}{z-t}\,dt$$
+<p>とおきます．分母が零にならないので積分の中で微分できます．$L_x=\partial_x[(x^2-1)\partial_x]$ と書くと，直接計算で</p>
+$$L_z\frac1{z-t}=\frac{2(zt-1)}{(z-t)^3}=L_t\frac1{z-t}.$$
+<p>右辺を二度部分積分すると，端点で $t^2-1=0$ ですから，$L_t$ はそのまま $P_\ell$ に移ります．従って $L_z F_\ell=\ell(\ell+1)F_\ell$ です．</p>
+<p>さらに分子を $1+[P_\ell(t)-1]$ に分けると，後半の積分は $z\downarrow1$ でも有限です．従って対数の係数は $Q_0$ と同じです．無限遠で $F_\ell$ は零になり，残り得る正則解 $P_\ell$ は零になりません．これで <strong>$F_\ell=Q_\ell$</strong> がわかりました<a class="cite" id="c2" href="#r2">[2]</a><sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．</p>
+<p>例えば $t/(z-t)=z/(z-t)-1$ から，先ほどの $Q_1$ が直ちに出ます．逆に $t$ の関数として直交展開すれば，</p>
+$$\frac1{z-t}=\sum_{\ell=0}^\infty(2\ell+1)Q_\ell(z)P_\ell(t).$$
+<p>第一種が角度を表す基底，第二種がその展開係数です．</p></section>
+<section id="ch3"><h2><span>第3章</span>Gegenbauer 多項式と直交性</h2><p>$\beta>0$，$s=\beta+1/2$ とします．母関数 $(1-2tr+r^2)^{-\beta}=\sum_{\ell\ge0} C_\ell^\beta(t)r^\ell$ で Gegenbauer 多項式を定めます<a class="cite" id="c3" href="#r3">[3]</a>（$|r|\lt1$）．$\beta=1/2$ で $P_\ell$ に戻ります．ここでは<a href="#ch4">式 (1) の導出</a>に使う直交性を整理します．</p>
+<h3>Gegenbauer 多項式の最初の三項</h3>
+<p>$\lambda>0$ とし，$|r|\lt1$ で $(1-2xr+r^2)^{-\lambda}$ を $r$ について展開した係数を $C_n^\lambda(x)$ とします．二項展開すると，</p>
+$$C_0^\lambda=1,\quad C_1^\lambda=2\lambda x,\quad
+ C_2^\lambda=2\lambda(\lambda+1)x^2-\lambda.$$
+<p>$\lambda=1/2$ では Legendre 多項式，$\lambda=1$ では第二種 Chebyshev 多項式 $U_n$ になります．この「第二種」は Legendre 方程式の第二解とは別の分類です．母関数を微分して係数を比べると，$y=C_n^\lambda$ は</p>
+$$(1-x^2)y''-(2\lambda+1)xy'+n(n+2\lambda)y=0$$
+<p>を満たします．$(1-x^2)^{\lambda-1/2}$ を掛けると微分項は $[(1-x^2)^{\lambda+1/2}y']'$ です．異なる二つの次数の式に相手の多項式を掛けて引き，$-1$ から $1$ まで積分すると境界項が消えます．これがこの重みでの直交性です（<a href="https://dlmf.nist.gov/18.3">DLMF §18.3</a>）．</p>
+<p>以下では $\lambda=\beta>0$，$s=\beta+1/2$ と書き，$w(t)=(1-t^2)^{s-1}$ とおきます．次章で使うのは，微分作用素とその固有値，および端点の値です．</p>
+$$\begin{aligned}
+\mathcal D_t u&=\frac1{w(t)}\frac{d}{dt}\left[(1-t^2)^s u'\right]
+=(1-t^2)u''-2st u',\\
+\mathcal D_t C_\ell^\beta&=-\ell(\ell+2s-1)C_\ell^\beta,\qquad
+C_\ell^\beta(1)=\frac{(2\beta)_\ell}{\ell!}.
+\end{aligned}$$
+<p>最後の値は母関数で $x=1$ とし，$(1-r)^{-2\beta}$ の係数を読めば得られます<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p>
+<details><summary>補足　陪 Gegenbauer 関数と角運動量</summary><h3>陪 Gegenbauer 関数と角運動量</h3>
+<p>球面上で極角以外の変数を先に分離すると，もう一つの整数 $m$ が現れます．陪関数の記号には流儀があるので，ここでは $0\le m\le n$ として次の規約を使います．</p>
+$$\begin{aligned}
+G_{nm}^{\lambda}(x)&=(-1)^m(1-x^2)^{m/2}\frac{d^m}{dx^m}C_n^\lambda(x)\\
+&=(-2)^m(\lambda)_m(1-x^2)^{m/2}C_{n-m}^{\lambda+m}(x).
+\end{aligned}$$
+<p>二行目は母関数を $x$ で $m$ 回微分すれば得られます．$(\lambda)_m$ は $\lambda$ から始まる連続する $m$ 個の因子の積です．$m=0$ では元の多項式，$\lambda=1/2$ では符号 $(-1)^m$ を含む区間上の陪 Legendre 関数です．例えば $G_{21}^{1/2}=-3x\sqrt{1-x^2}$ です．</p>
+<p>元の微分方程式を $m$ 回微分し，根号因子を含めて書き直すと，$G=G_{nm}^{\lambda}$ は</p>
+$$(1-x^2)G''-(2\lambda+1)xG'
++\left[n(n+2\lambda)-\frac{m(m+2\lambda-1)}{1-x^2}\right]G=0.$$
+<p>$x=\cos\alpha$，$\lambda=(D-1)/2$ とすれば，$S^D$ の極角方程式です．分母の $\sin^2\alpha$ は緯度球の半径の二乗で，分子 $m(m+D-2)$ は $S^{D-1}$ の負の Laplacian の固有値です．従って $m$ は一つ低い次元での調和関数の次数を表します．詳しくは<a href="https://adharam.github.io/note/hyperspherical-harmonics.html">超球面調和関数の記事</a>を参照してください．</p>
+</details></section>
+<section id="ch4"><h2><span>第4章</span>Cohl の公式の導出</h2>
+<p>第2章では，分母が $z-t$ のときに角度積分が Legendre 方程式を満たすことを示しました．分母が $(z-t)^s$ になると，微分を移す際に一つ余分な項が生じます．その項が $Q$ の次数を変えます．</p>
+<p>$z>1$，$\beta>0$，$s=\beta+1/2$，$\ell=0,1,\ldots$ とします．今回導くのは，Cohl の一般公式<a class="cite" id="c4" href="#r4">[4]</a> のうち，水素原子で使う次の等式です<a class="cite" id="c5" href="#r5">[5]</a>．</p>
+$$\boxed{\int_{-1}^1\frac{(1-t^2)^{s-1}C_\ell^\beta(t)}{(z-t)^s}\,dt
+=2^s C_\ell^\beta(1)Q_{\ell+s-1}(z)}\tag{1}$$
+<p>分母の指数と重みの指数がちょうど 1 だけ違います．一般の分母の指数では位数が零とは限らず，第二種 Legendre 陪関数が現れます．</p>
+
+<p>左辺を $I_\ell(z)$ と呼びます．以下では，まずこの積分だけから微分方程式を求めます．次に無限遠での減衰の速さから解を選び，最後にその先頭係数を比較します．</p>
+<h3>1．核の二つの変数を微分する</h3>
+<p>$K=(z-t)^{-s}$ とおきます．$K_z=-s(z-t)^{-s-1}$，$K_t=-K_z$，$K_{zz}=K_{tt}=s(s+1)(z-t)^{-s-2}$ です．第2章の $L_z=\partial_z[(z^2-1)\partial_z]$ と第3章の $\mathcal D_t$ を作用させると，</p>
+$$\begin{aligned}
+L_zK&=\frac{s(s+1)(z^2-1)}{(z-t)^{s+2}}-\frac{2sz}{(z-t)^{s+1}},\\
+\mathcal D_tK&=\frac{s(s+1)(1-t^2)}{(z-t)^{s+2}}-\frac{2s^2t}{(z-t)^{s+1}}.
+\end{aligned}$$
+<p>足し合わせれば $z^2-t^2=(z-t)(z+t)$ が現れ，</p>
+$$\begin{aligned}
+(L_z+\mathcal D_t)K
+&=\frac{s[(s+1)(z+t)-2z-2st]}{(z-t)^{s+1}}\\
+&=s(s-1)K.
+\end{aligned}$$
+<p>$s=1$ なら右辺が消え，$\mathcal D_t=-L_t$ です．これが第2章で使った恒等式です．</p>
+<h3>2．角度積分が満たす方程式を求める</h3>
+<p>$C=C_\ell^\beta(t)$ と略記します．$z>1$ の各点の近くでは $z-t$ は一様に正の下限をもち，重み $w$ は可積分なので，積分の中で二度微分できます．</p>
+$$L_z I_\ell=s(s-1)I_\ell-\int_{-1}^1 wC\,\mathcal D_tK\,dt.$$
+<p>右辺の積分で微分を $K$ から $C$ に移します．二度の部分積分による境界項は</p>
+$$\int_{-1}^1 w(C\,\mathcal D_tK-K\,\mathcal D_tC)\,dt
+=\left[(1-t^2)^s(CK_t-C'K)\right]_{-1}^1=0$$
+<p>です．括弧内は有界で，$s>0$ だからです．$\mathcal D_tC=-\ell(\ell+2s-1)C$ を代入すると，</p>
+$$\begin{aligned}
+L_z I_\ell&=[s(s-1)+\ell(\ell+2s-1)]I_\ell\\
+&=(\ell+s-1)(\ell+s)I_\ell .
+\end{aligned}$$
+<aside>ここで初めて次数 $\nu=\ell+s-1$ が決まりました．積分は $L_z I_\ell=\nu(\nu+1)I_\ell$ を満たします．まだ第一種と第二種のどちらが現れるかは決まっていません．</aside>
+<h3>3．無限遠で最初に残る項を探す</h3>
+<p>$z>1$ では二項級数が $-1\le t\le1$ で一様に収束します．項別積分すると，</p>
+$$I_\ell(z)=z^{-s}\sum_{k=0}^\infty\frac{(s)_k}{k!\,z^k}M_k,\qquad
+M_k=\int_{-1}^1 w(t)C_\ell^\beta(t)t^k\,dt.$$
+<p>$k\lt\ell$ なら $t^k$ は次数 $0$ から $k$ までの Gegenbauer 多項式の線形結合です．直交性から $M_k=0$ です．例えば $\ell=2$ では定数項と一次の項が消えます．従って</p>
+$$I_\ell(z)=z^{-\nu-1}\left[\frac{(s)_\ell}{\ell!}M_\ell+O(z^{-1})\right].$$
+<p>Legendre 方程式に $y\sim z^\rho$ を入れると $\rho(\rho+1)=\nu(\nu+1)$ となり，二つの指数は $\nu$ と $-\nu-1$ です．$\nu>-1/2$ なので，いま得たのは速く減衰する側です．特に $-1/2\lt\nu\lt0$ では両解とも零に近づくため，速さまで調べたことが効きます．</p>
+<p>この速さの解は定数倍を除いて一つです．実際，$Q_\nu$ から階数低下法で作った独立解は，十分大きい $z_0$ を選ぶと</p>
+$$Q_\nu(z)\int_{z_0}^z\frac{du}{(u^2-1)Q_\nu(u)^2}$$
+<p>です．第1章の漸近式から被積分関数は定数倍の $u^{2\nu}$ に漸近し，全体は定数倍の $z^\nu$ に漸近します．従って $I_\ell=A_\ell Q_\nu$ と書けます．</p>
+<h3>4．最初のモーメントから比例定数を決める</h3>
+<p>残る計算は $M_\ell$ 一つです．$R(t)=(1-t^2)^{\ell+s-1}$ とおき，次の Rodrigues の公式<a class="cite" id="c3b" href="#r3">[3]</a>を使います．</p>
+$$w(t)C_\ell^\beta(t)=
+\frac{(-1)^\ell C_\ell^\beta(1)}{2^\ell(s)_\ell}R^{(\ell)}(t).$$
+<details><summary>この Rodrigues の公式を直交性から導く</summary>
+<p>$R=(1-t)^{\ell+s-1}(1+t)^{\ell+s-1}$ を積の微分法で $\ell$ 回微分し，$w$ で割ります．第一因子を $k$ 回微分した項には $(1-t)^{\ell-k}(1+t)^k$ が残るので，商は高々 $\ell$ 次の多項式です．低次の多項式との重み付き内積は，$\ell$ 回部分積分して微分を相手に移すと零です．従って商は $C_\ell^\beta$ に比例します．$t=1$ では $k=\ell$ の項だけが残り，値は $(-1)^\ell 2^\ell(s)_\ell$ です．これで係数も決まります．</p></details>
+<p>$M_\ell$ に代入して $\ell$ 回部分積分します．$R$ の $\ell-1$ 階までの導関数は両端で零になり，$(d/dt)^\ell t^\ell=\ell!$ です．二つの $(-1)^\ell$ が打ち消し合い，</p>
+$$\begin{aligned}
+M_\ell&=\frac{C_\ell^\beta(1)\ell!}{2^\ell(s)_\ell}
+\int_{-1}^1(1-t^2)^\nu\,dt\\
+&=\frac{C_\ell^\beta(1)\ell!}{2^\ell(s)_\ell}
+B(1/2,\nu+1).
+\end{aligned}$$
+<p>この Beta 積分<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>は，第1章で定めた $Q_\nu$ の規格化にも現れます．同じべきの係数を並べてみましょう．</p>
+$$\begin{aligned}
+\lim_{z\to\infty}z^{\nu+1}I_\ell(z)
+&=2^{-\ell}C_\ell^\beta(1)B(1/2,\nu+1),\\
+\lim_{z\to\infty}z^{\nu+1}Q_\nu(z)
+&=2^{-\nu-1}B(1/2,\nu+1).
+\end{aligned}$$
+<p>上の式を下の式で割れば $A_\ell=2^{\nu+1-\ell}C_\ell^\beta(1)=2^s C_\ell^\beta(1)$ です．従って</p>
+$$\boxed{I_\ell(z)=2^s C_\ell^\beta(1)\,Q_{\ell+s-1}(z)}$$
+<p>となり，式 (1) が得られました．$s=1$ では $C_\ell^{1/2}(1)=1$ なので $I_\ell=2Q_\ell$ となり，第2章の結果に戻ります．</p>
+<h3>半整数次数での確認</h3>
+<p>四次元の最低次では $\beta=1$，$s=3/2$，$\ell=0$ です．左辺の主要項は半円の面積から $(\pi/2)z^{-3/2}$ です．右辺は $2^{3/2}Q_{1/2}(z)$ で，第1章の式から $Q_{1/2}(z)\sim\pi z^{-3/2}/2^{5/2}$ です．整数次数の例では見えなかった $2^{3/2}$ も確かめられます．</p></section>
+<section id="ch5"><h2><span>第5章</span>運動量空間での角度分離</h2><p>$D\ge3$，$\beta=(D-2)/2$ とします．二つの運動量の大きさを $p,p'>0$，方向余弦を $t$ とすると，$p\ne p'$ で</p>
+$$|\boldsymbol p-\boldsymbol p'|^{1-D}=(2pp')^{-s}(z-t)^{-s},\qquad z=\frac{p^2+p'^2}{2pp'}.$$
+<p>球面調和関数 $Y_\ell$ にこの核を作用させます．Funk–Hecke の公式<a class="cite" id="c7" href="#r7">[7]</a><sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup> によれば，$Y_\ell$ に掛かる係数は (1) の左辺に $|S^{D-2}|/[(2pp')^s C_\ell^\beta(1)]$ を掛けたものです．従って</p>
+$$\int_{S^{D-1}}\frac{Y_\ell(\omega')\,d\omega'}{|p\omega-p'\omega'|^{D-1}}
+=\frac{|S^{D-2}|}{(pp')^s}Q_{\ell+(D-3)/2}(z)Y_\ell(\omega).$$
+<p>三次元なら $Q_\ell$，四次元なら $Q_{\ell+1/2}$ です．$z-1=(p-p')^2/(2pp')$ なので，対角線には対数特異性が残ります．例えば $Q_0=\log[(p+p')/|p-p'|]$ です．</p>
+<aside>方向の積分は終わりました．残る二つの大きさ $p,p'$ を別々の関数に分けるのが，次稿の<a href="ossicini.html">Ossicini の展開</a>です．水素原子の方程式全体は<a href="https://adharam.github.io/note/hydrogen-sturmian.html#ch2">Sturmian 解法の第2章</a>を参照してください．</aside></section>
+<section id="notes"><h2>脚注</h2><ol><li id="note1"><b>次数と位数．</b>$Q_\nu^\mu$ の下添字が次数，上添字が位数です．ここでは $\mu=0$ です．区間 $(-1,1)$ 上の Ferrers 関数や，別規格化の Olver の $\boldsymbol Q_\nu$ と区別します． <a href="#note-ref1">↩</a></li><li id="note2"><b>重根と対数．</b>$z=1+x$ とおき $y=x^\rho$ を代入すると最低次の係数は $2\rho^2$ です．指数は重根 0 で，本文の階数低下法から第二解に対数が現れることを直接確認できます． <a href="#note-ref2">↩</a></li><li id="note3"><b>Neumann の積分表示．</b>分子の多項式を Cauchy 核で積分する表示です．DLMF の式 (14.12.13) は Olver の記号を使います<a class="cite" id="c2b" href="#r2">[2]</a>．式 (14.3.10) で位数を零とすると $\boldsymbol{Q}_\ell(z)=Q_\ell(z)/\Gamma(\ell+1)=Q_\ell(z)/\ell!$ です．従って同資料の積分表示の両辺に $\ell!$ を掛けると，本文の係数 $1/2$ が得られます．$1/(z-t)$ を $1/z$ で展開すると，直交性により $t^k$ の $k\lt\ell$ の項が消え，減衰が速くなる理由もわかります． <a href="#note-ref3">↩</a></li><li id="note4"><b>上昇階乗．</b>$(s)_\ell=\Gamma(s+\ell)/\Gamma(s)$，$(s)_0=1$ です．$C_\ell^\beta(1)=(2\beta)_\ell/\ell!$ です．部分積分の境界項には最低でも端点からの距離の $s$ 乗が残ります． <a href="#note-ref4">↩</a></li><li id="note5"><b>Beta 積分と適用範囲．</b>実数 $a,b>0$ について Euler の Beta 積分<a class="cite" id="c6" href="#r6">[6]</a> は $B(a,b)=\int_0^1 u^{a-1}(1-u)^{b-1}\,du=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ です．本文の積分では偶関数であることを使って正の半区間に移し，$u=t^2$ とおくと $\int_{-1}^1(1-t^2)^\nu dt=B(1/2,\nu+1)=\sqrt\pi\Gamma(\nu+1)/\Gamma(\nu+3/2)$ です．第4章では $-1/2\lt\nu\lt0$ にも同じ正規化を使います．この範囲では無限遠で速く減衰する方を選びます． <a href="#note-ref5">↩</a></li><li id="note6"><b>Funk–Hecke の公式．</b>内積だけに依存する球面上の核は各次数の球面調和関数にスカラーとして作用します．極を $\omega$ に選ぶと帯球関数は $C_\ell^\beta(t)/C_\ell^\beta(1)$，面積要素は $(1-t^2)^{(D-3)/2}dt\,d\Omega_{D-2}$ です． Dai–Xu の定理 2.9<a class="cite" id="c7b" href="#r7">[7]</a> の $d,n$ は本文の $D,\ell$ に，$\omega_{d-1}$ は単位球面の面積 $|S^{D-2}|$ に対応します．ここでは面積測度を全体の面積で割っていません． <a href="#note-ref6">↩</a></li></ol></section>
+<section id="refs"><h2>引用文献</h2><ol><li id="r1"><a href="https://dlmf.nist.gov/14.3">NIST DLMF §14.3</a>（定義），<a href="https://dlmf.nist.gov/14.8">§14.8</a>（端点での挙動），<a href="https://dlmf.nist.gov/14.12">§14.12</a>（積分表示）． <a href="#c1">↩</a></li><li id="r2">NIST Digital Library of Mathematical Functions（DLMF），<a href="https://dlmf.nist.gov/14.12#E13">式 (14.12.13)</a>（Neumann の積分表示），<a href="https://dlmf.nist.gov/14.3#E10">式 (14.3.10)</a>（Olver の規格化）． <a href="#c2">↩第2章</a> <a href="#c2b">↩注3</a></li><li id="r3">NIST DLMF，<a href="https://dlmf.nist.gov/18.12#E4">式 (18.12.4)</a>（Gegenbauer 多項式の母関数），<a href="https://dlmf.nist.gov/18.3#T1">表 18.3.1</a>（重みと直交性），<a href="https://dlmf.nist.gov/18.5#E5">式 (18.5.5)</a> および <a href="https://dlmf.nist.gov/18.5#T1">表 18.5.1</a>（Rodrigues の公式）． <a href="#c3">↩第3章</a> <a href="#c3b">↩第4章</a></li><li id="r4">H. S. Cohl, <a href="https://arxiv.org/abs/1105.2735">arXiv:1105.2735</a> (2011)，Gegenbauer 展開． <a href="#c4">↩</a></li><li id="r5"><a href="https://arxiv.org/pdf/1111.1661">R. Szmytkowski, <i>Solution of the momentum-space Schrödinger equation for bound states of the N-dimensional Coulomb problem (revisited)</i></a> (2011)，§3． 式 (3.12)–(3.14)． <a href="#c5">↩</a></li><li id="r6">NIST DLMF，<a href="https://dlmf.nist.gov/5.12#E1">式 (5.12.1)</a>（Euler の Beta 積分）． <a href="#c6">↩注5</a></li><li id="r7">F. Dai and Y. Xu, <a href="https://arxiv.org/pdf/1304.2585#page=9"><i>Spherical Harmonics</i></a>, arXiv:1304.2585 (2013)，p. 9，定理 2.9，式 (2.11)（Funk–Hecke の公式）． <a href="#c7">↩第5章</a> <a href="#c7b">↩注6</a></li></ol></section>
+<section id="history"><h2>更新履歴</h2><dl><dt>2027年1月1日</dt><dd>HTML 版を公開しました．各公式の出典と，第二種 Legendre 関数の規格化に関する注記を加えました．</dd><dt>2027年1月1日</dt><dd>式 (1) の導出を独立した章とし，微分方程式の導出，解の選択，規格化の計算を加えました．</dd><dt>2027年1月1日</dt><dd>初稿を執筆しました．</dd></dl></section>
+</main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
