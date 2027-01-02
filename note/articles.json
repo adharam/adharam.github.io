@@ -315,12 +315,12 @@
     },
     {
       "id": "n30",
-      "title": "非相対論的水素原子における力学的対称代数",
+      "title": "非相対論的水素原子の三種類の力学的対称性 —— それを統括する SO(4,1)，SO(4,2) 構造",
       "categories": [
         "1",
         "4"
       ],
-      "pdf": "https://adharam.github.io/pdf/%E9%9D%9E%E7%9B%B8%E5%AF%BE%E8%AB%96%E7%9A%84%E6%B0%B4%E7%B4%A0%E5%8E%9F%E5%AD%90%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%8A%9B%E5%AD%A6%E7%9A%84%E5%AF%BE%E7%A7%B0%E4%BB%A3%E6%95%B0.pdf"
+      "html": "./note/hydrogen-so42-geometric.html"
     },
     {
       "id": "n31",

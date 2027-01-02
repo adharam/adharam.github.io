@@ -1,0 +1,227 @@
+<!doctype html>
+<!--
+  Document: hydrogen-so42-geometric
+  Revision: 20270102-02
+  Editor: adhara_mathphys
+-->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>非相対論的水素原子の三種類の力学的対称性とそれを統括する SO(4,1)，SO(4,2) 構造 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}details{margin:1.4em 0;padding:.7em 1em;background:var(--sand);border-left:3px solid var(--accent)}summary,button{cursor:pointer;color:var(--accent);font-weight:bold}button{padding:.5em 1em;background:transparent;border:1px solid;border-radius:4px}.scroll{overflow:auto;margin:1em 0}figure{margin:2em 0}figcaption,caption{font-size:.9rem;text-align:left;color:var(--accent);white-space:normal}svg{display:block;width:100%;max-width:660px;margin:auto}mjx-container[display]{overflow-x:auto;overflow-y:hidden;padding:.35em 0}@media print{button{display:none}.scroll{overflow:visible}table{white-space:normal;font-size:8pt}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>非相対論的水素原子の三種類の力学的対称性</h1><p class="subtitle">—— それを統括する SO(4,1)，SO(4,2) 構造</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2027年1月2日<br>公開日　<time datetime="2027-01-02">2027年1月2日</time>　｜　最終更新日　2027年1月2日</div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿では Wulfman の『Dynamical Symmetry』を主な参考文献とし，本文の執筆，数式の検討，図の作成，HTML 化に生成AIを利用しました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>水素原子の $2s$ 状態を回転しても，$2p$ 状態には移りません．球対称な波動関数は，どの向きから眺めても同じだからです．それでも両者のエネルギーは等しく，両者を結ぶ保存量があります．これが Laplace–Runge–Lenz ベクトルです．</p>
+<p>では，$2s$ と $3s$ を結ぶには，どの演算子を加えればよいでしょうか．この二つの問いを，運動量空間の幾何と，動径方程式に現れる三つの演算子から考えます．途中で，電離の閾値を境に切り替わる三種類の対称性が，一つの式に収まります．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　保存量</a><a href="#ch2">2　三分類</a><a href="#ch3">3　共形変換</a><a href="#ch4">4　so(4,1)</a><a href="#ch5">5　動径方向</a><a href="#ch6">6　so(4,2)</a><a href="#ch7">7　生成子一覧</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">量子 Laplace–Runge–Lenz ベクトルと保存則</a></li><li><a href="#ch2">エネルギーを固定して得られる三つの Lie 代数</a></li><li><a href="#ch3">運動量空間の共形変換と十個の生成子</a></li><li><a href="#ch4">三つの対称性を so(4,1) に埋め込む</a></li><li><a href="#ch5">動径方程式に現れる su(1,1)</a></li><li><a href="#ch6">混合交換子から so(4,2) を構成する</a></li><li><a href="#ch7">十五個の生成子とその役割</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><button id="toggle">途中計算をすべて開く</button><section id="ch1"><h2><span>第1章</span>量子 Laplace–Runge–Lenz ベクトルと保存則</h2>
+<p>Wulfman の『Dynamical Symmetry』 <a id="c1a" href="#r1">[1]</a> に沿って，まず物理的な保存量を作ります．長さの単位を $a$，運動量の単位を $\hbar/a$，エネルギーの単位を $\hbar^2/(\mu a^2)$ とします．換算質量を $\mu$，ポテンシャルを $-\kappa/r_{\rm phys}$ とすれば，無次元の結合定数は $g=\mu a\kappa/\hbar^2$ です．以下，$r=|\boldsymbol x|$，$p_i=-i\partial_{x_i}$ と書きます．<sup><a role="doc-noteref" id="note-ref1" href="#n1">注1</a></sup></p>
+\[H=\tfrac12 p^2-g/r,\quad L_{ij}=x_ip_j-x_jp_i=\epsilon_{ijk}L_k.\]
+<p>古典論の $\boldsymbol p\times\boldsymbol L$ を量子化すると，積の順序が問題になります．随伴を取ると $-\boldsymbol L\times\boldsymbol p$ なので，Pauli の方法 <a id="c2" href="#r2">[2]</a> では両者の平均を使います．</p>
+\[\boxed{\boldsymbol M=\tfrac12(\boldsymbol p\times\boldsymbol L-\boldsymbol L\times\boldsymbol p)-g\,\boldsymbol x/r.}\]
+<details><summary>積の順序をそろえる</summary>
+<p>$[L_j,p_k]=i\epsilon_{jkl}p_l$ より，$\boldsymbol L\times\boldsymbol p=-\boldsymbol p\times\boldsymbol L+2i\boldsymbol p$ です．一方，$S=\boldsymbol x\cdot\boldsymbol p$ と置くと</p>
+\[\begin{aligned}(\boldsymbol p\times\boldsymbol L)_i&=p_jx_ip_j-p_jx_jp_i\\&=x_ip^2-ip_i-(S-3i)p_i.\end{aligned}\]
+<p>従って $M_i=x_ip^2-(S-i)p_i-gx_i/r$ です．古典式の順序を素朴に固定すると，最後まで残る $ip_i$ を落としてしまいます．</p>
+</details>
+<p>角運動量は $\boldsymbol x,\boldsymbol p$ を同時に回転し，$H$ は回転で変わりません．従って $[H,L_i]=0$ です．さらに次の関係が成立します．</p>
+\[\begin{aligned}[H,M_i]&=0,\\ [L_i,L_j]&=i\epsilon_{ijk}L_k,\qquad [L_i,M_j]=i\epsilon_{ijk}M_k,\\ [M_i,M_j]&=-2iH L_{ij}.\end{aligned}\tag{1}\]
+<p>最後の行に $H$ が残ります．$H$ がどの生成子とも可換であっても，$HL_{ij}$ は一般に $L_{ij}$ の定数倍ではありません．もう一度 $M_k$ と交換すれば $HM_l$ が現れます．ここでエネルギーを固定する意味が生まれます．</p>
+<details><summary>保存則と最後の交換子を同じ補助演算子で計算する</summary>
+<p>$D=S-i,\ K_i=x_ip^2-2Dp_i$ と書けば $M_i=K_i/2+x_iH$ です．$[D,p_i]=ip_i$ と $[D,r]=-ir$ を使うと</p>
+\[\begin{aligned}[K_i,p^2]&=2ip_ip^2-4ip^2p_i=-2ip_ip^2,\\
+[K_i,r]&=x_i(-2iS/r-2/r)+2iD(x_i/r)+2irp_i=2irp_i.\end{aligned}\]
+<p>ここで $S/r$ はこの行に限り $r^{-1}S$ を表します．$[D,x_i/r]=0$ なので最初の二項が消えます．従って $[K_i,rp^2]=0$．$rH=rp^2/2-g$ に用いると</p>
+\[0=[K_i,rH]=2irp_iH+r[K_i,H].\]
+<p>これより $[H,M_i]=ip_iH-ip_iH=0$ です．次に第3章で示す $[K_i,K_j]=0$ と $[x_i,K_j]=-2i(L_{ij}+\delta_{ij}D)$ を使います．</p>
+\[\begin{aligned}[M_i,x_j]-[M_j,x_i]&=-2iL_{ij}-iL_{ij},\\
+[x_iH,x_jH]&=-iL_{ij}H,\\
+0&=[M_i-x_iH,M_j-x_jH]\\
+&=[M_i,M_j]+3iL_{ij}H-iL_{ij}H.\end{aligned}\]
+<p>このように，$H$ を右端まで移動する際の項も必要です．</p>
+</details>
+</section><section id="ch2"><h2><span>第2章</span>エネルギーを固定して得られる三つの Lie 代数</h2>
+<p>$H\psi=E\psi$ なら，$H(M_i\psi)=E(M_i\psi)$ です．従ってこの解空間で式 (1) の $H$ を $E$ に置けます．<sup><a role="doc-noteref" id="note-ref2" href="#n2">注2</a></sup> もう一歩進んで，$M_i$ 自身の中にある $H$ を右端に出してみます．</p>
+\[\begin{aligned}M_i&=x_i(p^2/2-g/r)+\tfrac12 x_ip^2-Dp_i,\\
+G_i(E)&=\tfrac12 K_i+E x_i,\\
+\boxed{M_i-G_i(E)}&=\boxed{x_i(H-E)}.\end{aligned}\tag{2}\]
+<p>この $G_i(E)$ を<strong>幾何学的 Laplace–Runge–Lenz ベクトル</strong>と呼びます．Fock の球面表示 <a id="c3" href="#r3">[3]</a> と Pauli の方法を結ぶ Bargmann の議論 <a id="c4" href="#r4">[4]</a> に関係します．$G_i(E)$ には Coulomb の強さ $g$ が出てきません．$E$ を任意の実数としても定義でき，$M_i$ と作用が一致するのは式 (2) の右辺が消えるときです．</p>
+<details><summary>内積の重みと幾何学的ベクトルの対称化</summary>
+<p>まず，通常の測度 $d^3x$ に関する内積で，$x_ip^2-2Sp_i$ とその形式的随伴の平均を取ります．$S=\boldsymbol x\cdot\boldsymbol p$ に対して $S^\dagger=S-3i$ ですから，</p>
+\[\tfrac12\{x_ip^2-2Sp_i+(x_ip^2-2Sp_i)^\dagger\}=x_ip^2-2Sp_i+3ip_i.\]
+<p>本稿の $K_i$ の補正は $2ip_i$ です．従って通常の対称化による幾何学的ベクトルは $G_i(E)+ip_i/2$ で，そのまま式 (2) に入れることはできません．本稿では第5章の重み $d^3x/r$ に合わせます．$K_i^\dagger=K_i+2ip_i$ と $[K_i,r]=2irp_i$ より，重みつき随伴は $rK_i^\dagger r^{-1}=K_i$ です．同様に $rD^\dagger r^{-1}=D$ です．</p>
+</details>
+<p>$E\ne0$ なら $N_i=G_i(E)/\sqrt{2|E|}$，$E=0$ なら $N_i=G_i(0)$ とします．$[L_i,N_j]=i\epsilon_{ijk}N_k$ は共通です．残る交換子だけを比較しましょう．</p>
+<div class="scroll"><table><caption>表1　共通の三回転に加わる三成分．</caption><tr><th>エネルギー</th><th>状態</th><th>$[N_i,N_j]$</th><th>実 Lie 代数</th></tr><tr><td>$E&lt;0$</td><td>束縛</td><td>$+iL_{ij}$</td><td>$\mathfrak{so}(4)$</td></tr><tr><td>$E=0$</td><td>電離の閾値</td><td>$0$</td><td>$\mathfrak{iso}(3)$</td></tr><tr><td>$E>0$</td><td>散乱</td><td>$-iL_{ij}$</td><td>$\mathfrak{so}(3,1)$</td></tr></table></div>
+<p>負の場合は $J_i^\pm=(L_i\pm N_i)/2$ と置くと，$[J_i^\pm,J_j^\pm]=i\epsilon_{ijk}J_k^\pm$，$[J_i^+,J_j^-]=0$ です．これが $\mathfrak{so}(4)$ の二組の回転です．零では $N_i$ が可換な三次元のイデアルをなし，回転がそれをベクトルとして動かします．正では $N_i$ 同士の交換子に負号が付き，Lorentz ブーストと同じ関係になります．<sup><a role="doc-noteref" id="note-ref3" href="#n3">注3</a></sup></p>
+<p>束縛状態と散乱状態の群論的な扱いについては，Bander と Itzykson の二部作の第I部 <a id="c5" href="#r5">[5]</a> と第II部 <a id="c6" href="#r6">[6]</a> をそれぞれ参照してください．</p>
+<h3>具体例　$2s$ から $2p$ へ</h3>
+<p>球対称な関数 $f(r)$ では $\boldsymbol Lf=0$ なので，$M_zf=-(z/r)(f'+gf)$ です．規格化を省いて $f=(2-gr)e^{-gr/2}$ を代入すると，</p>
+\[M_z f=\tfrac12 g^2 z e^{-gr/2}.\]
+<p>右辺は $2p$ の $m=0$ 成分です．一方 $1s$ の $e^{-gr}$ では零になります．同じ六生成子の交換関係を満たしても，個々の準位での表現の大きさは違います．</p>
+</section><section id="ch3"><h2><span>第3章</span>運動量空間の共形変換と十個の生成子</h2>
+<p>$E_1\ne E_2$ の二通りの式 (2) を引き算します．</p>
+\[x_i=\frac{G_i(E_1)-G_i(E_2)}{E_1-E_2},\qquad K_i=2G_i(E_1)-2E_1x_i.\]
+<p>二つの値だけで，すでに二種類のベクトルを取り出せました．この操作は共通の関数空間上で行います．異なる固有空間に制限した行列を直接引くわけではありません．</p>
+<h3>運動量空間で角度を保つ変換</h3>
+<p>Fourier 変換の核を $e^{-i\boldsymbol p\cdot\boldsymbol x}$ とすれば $x_i=i\partial_{p_i}$ です．位置が運動量空間の並進を生成します．変換 $\boldsymbol p\mapsto F(\boldsymbol p)$ が共形であるとは，Jacobi 行列が</p>
+\[(DF)^{\mathsf T}DF=\Omega(\boldsymbol p)^2 I,\qquad \Omega>0\]
+<p>を満たすことです．一点から出る二つの微小ベクトルは同じ倍率で伸びるので，内積を長さの積で割った角度の余弦は変わりません．Wulfman の議論 <a id="c1b" href="#r1">[1]</a> に沿い，反転 $I(\boldsymbol p)=\boldsymbol p/p^2$ を使います．</p>
+\[\boldsymbol p\xrightarrow{I}\frac{\boldsymbol p}{p^2}\xrightarrow{+\boldsymbol b}\frac{\boldsymbol p}{p^2}+\boldsymbol b\xrightarrow{I}\frac{\boldsymbol p+\boldsymbol b p^2}{1+2\boldsymbol b\cdot\boldsymbol p+b^2p^2}.\]
+<p>これが特殊共形変換です．$\boldsymbol b$ の一次まで取ると $\delta\boldsymbol p=p^2\boldsymbol b-2(\boldsymbol b\cdot\boldsymbol p)\boldsymbol p$ です．<sup><a role="doc-noteref" id="note-ref4" href="#n4">注4</a></sup></p>
+<div class="scroll"><table><caption>表2　運動量空間の共形変換．微分部分を i で割って点の変位を読む．</caption><tr><th>変換</th><th>生成子</th><th>微小変位</th><th>個数</th></tr><tr><td>回転（$i&lt;j$）</td><td>$L_{ij}$</td><td>$\theta(p_j\boldsymbol e_i-p_i\boldsymbol e_j)$</td><td>3</td></tr><tr><td>並進</td><td>$x_i$</td><td>$\boldsymbol a$</td><td>3</td></tr><tr><td>拡大縮小</td><td>$D$</td><td>$\lambda\boldsymbol p$</td><td>1</td></tr><tr><td>特殊共形変換</td><td>$K_i$</td><td>$p^2\boldsymbol b-2(\boldsymbol b\cdot\boldsymbol p)\boldsymbol p$</td><td>3</td></tr></table></div>
+<details><summary>反転の微分と，波動関数に掛かる項</summary>
+<p>$\boldsymbol n=\boldsymbol p/|\boldsymbol p|$ とすれば $DI=p^{-2}(1-2\boldsymbol n\boldsymbol n^{\mathsf T})$ です．括弧内は $\boldsymbol n$ 方向だけを反転する直交行列です．従って二度の反転と並進の合成も，定義される点で共形です．</p>
+<p>$T=\boldsymbol p\cdot\nabla_p$ とすると $S=i(T+3)$ なので，</p>
+\[D=i(T+2),\quad K_i=i(p^2\partial_{p_i}-2p_iT-4p_i).\]
+<p>実際に $x_ip^2$ から $2ip_i$，$-2Dp_i$ から $-6ip_i$ が生じます．最後の $-4ip_i$ は関数の重みに由来し，点の移動を読む際には微分部分だけを使います．</p>
+</details>
+<details><summary>十個で閉じることを確かめる</summary>
+<p>$\delta_{ij}$ は Kronecker のデルタとします．$[x_i,D]=ix_i$ を使うと</p>
+\[\begin{aligned}[x_i,K_j]&=2ix_jp_i-2ix_ip_j-2i\delta_{ij}D,\\
+[D,x_i]&=-ix_i,\qquad [D,K_i]=iK_i.\end{aligned}\]
+<p>$K_i$ 同士については $V_i=p^2\partial_{p_i}-2p_iT$ とおきます．$V_i p_j=p^2\delta_{ij}-2p_ip_j$ は対称で，$V_i p^2=-2p_ip^2$ です．従って</p>
+\[V_iV_j p_k=-2p^2(p_i\delta_{jk}+p_j\delta_{ik}+p_k\delta_{ij})+8p_ip_jp_k.\]
+<p>$i,j$ の交換で変わらないため $[V_i,V_j]=0$．掛け算の項も $V_i p_j-V_j p_i=0$ で消えます．従って $[K_i,K_j]=0$ です．回転に対して $D$ はスカラー，$x_i,K_i$ はベクトルですから，これで全組を尽くしました．</p>
+</details>
+<p>特に $[x_i,K_i]=-2iD$（和を取らない）です．回転三個と二組のベクトル六個に，拡大縮小が一個加わります．</p>
+</section><section id="ch4"><h2><span>第4章</span>三つの対称性を so(4,1) に埋め込む</h2>
+<p>十個という数だけでは代数の種類は決まりません．二つのベクトルの差と和を取って，交換子の符号を調べます．</p>
+\[A_i=(K_i-x_i)/2,\qquad B_i=(K_i+x_i)/2.\]
+\[\begin{aligned}[A_i,A_j]&=iL_{ij},&[B_i,B_j]&=-iL_{ij},\\
+[A_i,B_j]&=i\delta_{ij}D,&[D,A_i]&=iB_i,\quad [D,B_i]=iA_i.\end{aligned}\]
+<p>$J_{ij}=L_{ij},\ J_{i4}=A_i,\ J_{i5}=B_i,\ J_{45}=D$ と置き，$J_{ba}=-J_{ab}$ とします．このとき $\eta=\mathrm{diag}(1,1,1,1,-1)$ に対し，</p>
+\[\boxed{[J_{ab},J_{cd}]=i(\eta_{ac}J_{bd}-\eta_{ad}J_{bc}-\eta_{bc}J_{ad}+\eta_{bd}J_{ac})}.\tag{3}\]
+<p>これは五次元の二次形式 $y_1^2+\cdots+y_4^2-y_5^2$ を保つ変換の Lie 代数 $\mathfrak{so}(4,1)$ です．<sup><a role="doc-noteref" id="note-ref5" href="#n5">注5</a></sup> 例えば $[J_{i5},J_{j5}]=i\eta_{55}J_{ij}$ の負号は，第五軸の符号そのものです．</p>
+<h3>三つの代数を分ける一本の軸</h3>
+<p>$x_i=B_i-A_i$ を戻せば，</p>
+\[G_i(E)=(\tfrac12-E)J_{i4}+(\tfrac12+E)J_{i5}.\]
+<p>第4，5軸の平面で係数ベクトルの長さの二乗を計算すると，</p>
+\[(\tfrac12-E)^2-(\tfrac12+E)^2=-2E.\]
+<p>これがそのまま $[G_i(E),G_j(E)]=-2iE L_{ij}$ の係数です．$E=-1/2$ では第4軸，$E=1/2$ では第5軸，$E=0$ では長さの二乗が零の方向を選びます．三つの代数が同じ回転を共有することも，この書き方から読み取れます．</p>
+<details><summary>零エネルギーで並進に相当するもの</summary>
+<p>$G_i(0)=K_i/2$ です．運動量空間でそのまま並進を生成する $x_i$ とは違います．しかし反転で挟むと並進になるため，三成分は互いに可換で，回転と合わせると $\mathfrak{so}(3)\ltimes\mathbb R^3$ を作ります．また $E\to0$ では規格化した $N_i$ が特異になるので，極限は $G_i(E)$ のまま取ります．</p>
+</details>
+</section><section id="ch5"><h2><span>第5章</span>動径方程式に現れる su(1,1)</h2>
+<p>力学的群とスペクトル生成代数の関係<sup><a role="doc-noteref" id="note-ref6" href="#n6">注6</a></sup>については Bohm らの編著 <a id="c7" href="#r7">[7]</a>，力学的対称性の一般論については Wulfman の著書 <a id="c1c" href="#r1">[1]</a> が参考になります．Kepler 問題に即して古典軌道の正則化から量子化までをたどるには，Cordani の著書 <a id="c8" href="#r8">[8]</a> を参照してください．</p>
+<p>ここまでで，エネルギーの符号を変えるとどの部分代数が選ばれるかが分かりました．次は角運動量を固定し，動径方向に節を一つ増やす操作を考えます．Schrödinger 方程式に左から $2r$ を掛けましょう．</p>
+\[(V-2EU)\psi=2g\psi,\qquad U=r,\quad V=rp^2.\]
+<p>この形では，内積に $d^3x/r$ を使うと $V$ の先頭の $r$ が消え，部分積分で対称性が分かります．<sup><a role="doc-noteref" id="note-ref7" href="#n7">注7</a></sup> さらに</p>
+\[[U,V]=2iD,\quad [D,U]=-iU,\quad [D,V]=iV.\]
+<p>ここで現れた $D$ は，第3章で並進と特殊共形変換を交換したときの演算子です．</p>
+\[T_0=(V+U)/2,\qquad T_1=(V-U)/2,\qquad T_2=D.\]
+<p>すると $[T_0,T_1]=iT_2,\ [T_2,T_0]=iT_1,\ [T_1,T_2]=-iT_0$．これが $\mathfrak{su}(1,1)\simeq\mathfrak{so}(2,1)$ です．</p>
+<details><summary>動径関数の取り替えと Casimir 演算子</summary>
+<p>$\psi=R(r)Y_l^m$ とおくと重みつき動径測度は $r\,dr$ です．$f=\sqrt r R$ に移れば $dr$ となり，</p>
+\[\begin{aligned}\sqrt r\,V R&=-r^{3/2}\left(R''+\frac2rR'-\frac{l(l+1)}{r^2}R\right)\\
+&=-rf''-f'+\frac{(l+1/2)^2}{r}f,\\
+\sqrt r\,D R&=-i(rf'+f/2).\end{aligned}\]
+<p>従って $\tfrac12(UV+VU)f=-r^2f''-2rf'+[(l+1/2)^2-1/2]f$，$D^2f=-r^2f''-2rf'-f/4$ です．引き算により</p>
+\[T_0^2-T_1^2-T_2^2=l(l+1).\]
+<p>正離散系列の指標 $k$ は $k(k-1)=l(l+1)$ より $k=l+1$ です．</p>
+</details>
+<h3>等間隔になる量と，ならない量</h3>
+<p>$T_\pm=T_1\pm iT_2$ と置くと $[T_0,T_\pm]=\pm T_\pm$ です．実際，$R_0=r^l e^{-r}$ は $T_-R_0=0$，$T_0R_0=(l+1)R_0$ を満たします．従って $T_+$ を $n_r$ 回作用させると固有値は $n=l+1+n_r$ です．</p>
+<p>束縛状態ごとに $a=\hbar/\sqrt{-2\mu E_{\rm phys}}$ を選べば $E=-1/2$ となり，方程式は $T_0\psi=g\psi$ です．$g=n$ を単位の定義に戻せば</p>
+\[E_{\rm phys}=-\frac{\mu\kappa^2}{2\hbar^2 n^2}.\]
+<p>例えば $l=0$ で $T_+$ は $n=2$ を $3$ に移します．物理的な $2s$ と $3s$ を結ぶには，各々の尺度 $a_n=n\hbar^2/(\mu\kappa)$ に戻す操作も要ります．固定尺度での昇降は結合定数を固有値にした Sturmian 問題のものです．</p>
+<p>一方，尺度を固定したままなら，</p>
+\[\tfrac12(V-2EU)=(\tfrac12-E)T_0+(\tfrac12+E)T_1.\]
+<p>第4章とまったく同じ二つの係数が現れました．この三分類を直交多項式まで追ったのが <a href="https://adharam.github.io/note/hydrogen-meixner.html">水素原子の数理に潜む三分類</a> <a id="c9" href="#r9">[9]</a> です．</p>
+</section><section id="ch6"><h2><span>第6章</span>混合交換子から so(4,2) を構成する</h2>
+<p>共形変換の十個に動径方向の三個を加え，重複する $D$ を引くと十二個です．ところが $V$ と $x_i$ を交換すると，角運動量でも動径演算子でもない三成分が生まれます．</p>
+\[[x_i,V]=r[x_i,p^2]=2irp_i,\qquad \boxed{W_i=rp_i}.\]
+<figure><svg viewBox="0 0 540 415" role="img" aria-label="三つの六次元代数から共形代数を生成し，動径代数と合わせて十五次元に閉じる"><g stroke="#537474" stroke-width="2" fill="none"><path d="M90 71V91H450V71 M270 71V140 M270 207V250 M270 314V350"/><path d="M263 131l7 9 7-9M263 241l7 9 7-9M263 341l7 9 7-9"/></g><rect x="7.0" y="6" width="166" height="65" rx="7" fill="#edf4f1" stroke="#638e88"/><g text-anchor="middle" fill="#163e42"><text x="90" y="31" font-size="20" font-weight="bold">E &lt; 0</text><text x="90" y="55" font-size="16">so(4)　6個</text></g><rect x="187.0" y="6" width="166" height="65" rx="7" fill="#edf4f1" stroke="#638e88"/><g text-anchor="middle" fill="#163e42"><text x="270" y="31" font-size="20" font-weight="bold">E = 0</text><text x="270" y="55" font-size="16">iso(3)　6個</text></g><rect x="367.0" y="6" width="166" height="65" rx="7" fill="#edf4f1" stroke="#638e88"/><g text-anchor="middle" fill="#163e42"><text x="450" y="31" font-size="20" font-weight="bold">E > 0</text><text x="450" y="55" font-size="16">so(3,1)　6個</text></g><rect x="75.0" y="141" width="390" height="66" rx="7" fill="#edf4f1" stroke="#638e88"/><g text-anchor="middle" fill="#163e42"><text x="270" y="166" font-size="20" font-weight="bold">so(4,1)　10個</text><text x="270" y="190" font-size="16">回転 3 ＋ 並進 3 ＋ 特殊共形 3 ＋ 伸縮 1</text></g><rect x="75.0" y="250" width="390" height="64" rx="7" fill="#edf4f1" stroke="#638e88"/><g text-anchor="middle" fill="#163e42"><text x="270" y="275" font-size="20" font-weight="bold">動径の su(1,1) を加える</text><text x="270" y="299" font-size="16">D が共通なので 10 ＋ 3 − 1 ＝ 12 個</text></g><rect x="75.0" y="350" width="390" height="62" rx="7" fill="#225557" stroke="#638e88"/><g text-anchor="middle" fill="white"><text x="270" y="375" font-size="20" font-weight="bold">so(4,2)　15個</text><text x="270" y="399" font-size="16">交換子から W₁，W₂，W₃ が加わる</text></g><text x="285" y="119" font-size="15" fill="currentColor">共通の関数空間で生成</text></svg><figcaption>図1　上段の三者は回転を共有します．矢印は，示した演算子とその交換子を順に加える操作です．十二個の段階ではまだ閉じていません．</figcaption></figure>
+<details><summary>新しい三成分との交換子をすべて調べる</summary>
+<p>$[p_i,r]=-ix_i/r$ を用いれば，</p>
+\[\begin{aligned}[W_i,W_j]&=-ix_ip_j+ix_jp_i=-iL_{ij},\\
+[x_i,W_j]&=i\delta_{ij}U,\quad [U,W_i]=ix_i,\\
+[V,W_i]&=r[p^2,r]p_i+r[r,p_i]p^2\\
+&=-2iDp_i+ix_ip^2=iK_i.\end{aligned}\]
+<p>第1章の $[K_i,r]=2iW_i$ と $[K_i,p_j]=i\delta_{ij}p^2-2ip_ip_j$ から</p>
+\[[K_i,W_j]=2irp_ip_j+r(i\delta_{ij}p^2-2ip_ip_j)=i\delta_{ij}V.\]
+<p>$[D,W_i]=0$ は $r$ と $p_i$ の次数の相殺です．回転については $[L_i,W_j]=i\epsilon_{ijk}W_k$．残る混合交換子は $[K_i,V]=[x_i,U]=0$ と $[K_i,U]=2iW_i,\ [x_i,V]=2iW_i$ です．これ以上新しい演算子は現れません．</p>
+</details>
+<p>第六軸を加えて $J_{i6}=W_i,\ J_{46}=T_1,\ J_{56}=T_0$ とします．すると</p>
+\[\begin{aligned}[A_i,W_j]&=i\delta_{ij}T_1,&[B_i,W_j]&=i\delta_{ij}T_0,\\
+[W_i,W_j]&=-iL_{ij},&[T_1,T_0]&=-iD.\end{aligned}\]
+<p>最後の二式はいずれも $\eta_{66}=-1$ を要求します．こうして式 (3) が $\eta=\mathrm{diag}(1,1,1,1,-1,-1)$ に拡張されます．これが $\mathfrak{so}(4,2)$ です．</p>
+<aside>第4，5，6軸だけを残すと，$J_{45},J_{46},J_{56}$ が動径方向の代数になります．また $[J_{56},J_{i4}]=0$ なので，$T_0$ の固有値を保つ回転は $L_{ij},A_i$ です．第5章で束縛状態に選んだ $E=-1/2$ に対して，確かに $G_i(-1/2)=A_i$ です．</aside>
+</section><section id="ch7"><h2><span>第7章</span>十五個の生成子とその役割</h2>
+<p>すべてを位置と運動量で書き下します．表中の $D=\sum_{j=1}^3 x_jp_j-i$ は必ず $p_i$ の左に置きます．$p^2=\sum_jp_j^2$ です．</p>
+<div class="scroll"><table><caption>表3　六軸から二軸を選ぶ全15通り．</caption><tr><th>番号</th><th>生成子</th><th>具体形</th><th>役割</th></tr><tr><td>1</td><td>$J_{12}$</td><td>$x_1p_2-x_2p_1$</td><td>1–2 平面の回転</td></tr><tr><td>2</td><td>$J_{13}$</td><td>$x_1p_3-x_3p_1$</td><td>1–3 平面の回転</td></tr><tr><td>3</td><td>$J_{23}$</td><td>$x_2p_3-x_3p_2$</td><td>2–3 平面の回転</td></tr><tr><td>4</td><td>$J_{14}$</td><td>$\tfrac12(x_1p^2-2Dp_1-x_1)$</td><td>束縛型の回転</td></tr><tr><td>5</td><td>$J_{24}$</td><td>$\tfrac12(x_2p^2-2Dp_2-x_2)$</td><td>束縛型の回転</td></tr><tr><td>6</td><td>$J_{34}$</td><td>$\tfrac12(x_3p^2-2Dp_3-x_3)$</td><td>束縛型の回転</td></tr><tr><td>7</td><td>$J_{15}$</td><td>$\tfrac12(x_1p^2-2Dp_1+x_1)$</td><td>散乱型のブースト</td></tr><tr><td>8</td><td>$J_{25}$</td><td>$\tfrac12(x_2p^2-2Dp_2+x_2)$</td><td>散乱型のブースト</td></tr><tr><td>9</td><td>$J_{35}$</td><td>$\tfrac12(x_3p^2-2Dp_3+x_3)$</td><td>散乱型のブースト</td></tr><tr><td>10</td><td>$J_{16}$</td><td>$rp_1$</td><td>混合交換子</td></tr><tr><td>11</td><td>$J_{26}$</td><td>$rp_2$</td><td>混合交換子</td></tr><tr><td>12</td><td>$J_{36}$</td><td>$rp_3$</td><td>混合交換子</td></tr><tr><td>13</td><td>$J_{45}$</td><td>$x_1p_1+x_2p_2+x_3p_3-i$</td><td>拡大縮小</td></tr><tr><td>14</td><td>$J_{46}$</td><td>$\tfrac12(rp^2-r)$</td><td>動径の非コンパクト生成子</td></tr><tr><td>15</td><td>$J_{56}$</td><td>$\tfrac12(rp^2+r)$</td><td>動径のコンパクト生成子</td></tr></table></div>
+<p>十五個の線形独立性も確認できます．最高次の二階微分の係数を比べると，$K_i$ の主記号 $x_i\xi^2-2(\boldsymbol x\cdot\boldsymbol\xi)\xi_i$ は $\boldsymbol x$ について奇，$V$ の $r\xi^2$ は偶です．前者は $\boldsymbol x$ を $\boldsymbol\xi$ に垂直な平面について反転し，$\xi^2$ 倍したものですから，固定した $\boldsymbol\xi\ne0$ でも三成分は独立です．<sup><a role="doc-noteref" id="note-ref8" href="#n8">注8</a></sup></p>
+<p>残る一階部分では $W_i$ の係数が偶，回転と $D$ の係数が奇です．回転の反対称行列と拡大縮小の単位行列も独立です．最後に掛け算の $x_i$ と $r$ が奇偶で分かれます．</p>
+<p>冒頭の二つの問いに戻ると，$2s$ と $2p$ を結ぶのは第4軸を含む回転，尺度をそろえた $2s$ と $3s$ を結ぶのは $J_{46}+iJ_{45}$ です．前者は $J_{56}$ の固有値を保ち，後者は一つ上げます．同じ十五個の表から，縮退と準位の列をそれぞれ読み取ることができます．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="n1">演算子の計算は原点を除いた空間の滑らかなコンパクト台の関数上で行います．繰り返す空間添字は原則として 1 から 3 まで和を取ります．$[A,B]=AB-BA$ とし，実線形空間での Lie 括弧は $[A,B]/i$ です． <a href="#note-ref1">↩</a></li><li id="n2">散乱状態は通常の二乗可積分な固有関数ではありません．正のエネルギーでは一般化固有関数，零では閾値の微分方程式の解について述べています．束縛状態でも，実際の固有値以外には非零の正規化可能な解はありません． <a href="#note-ref2">↩</a></li><li id="n3">イデアルとは代数の任意の元との括弧が再びその部分空間に入るものです．ブーストは正負の符号の異なる二軸を混ぜ，差の二乗形式を保つ双曲回転です． <a href="#note-ref3">↩</a></li><li id="n4">反転は原点と無限遠点を入れ替えます．特殊共形変換の分母は $\boldsymbol b\ne0$ で $\boldsymbol p=-\boldsymbol b/b^2$ のとき消えます．一点コンパクト化して無限遠点を加えると，この点の像も扱えます． <a href="#note-ref4">↩</a></li><li id="n5">本稿で同定するのは Lie 代数です．群の連結成分や被覆群の区別は局所的な交換関係からは決まりません．共形群の幾何については <a href="https://adharam.github.io/note/conformal-light-cone.html">共形変換と光円錐に関する記事</a>も参照してください． <a href="#note-ref5">↩</a></li><li id="n6"><strong>力学的対称性とスペクトル生成をめぐる四つの用語</strong>　水素原子で $2s$ と $2p$ を結ぶ操作と，$2s$ と $3s$ を結ぶ操作を比べます．前者は主量子数 $n$ を保ち，後者は $n$ を変えます．用語の範囲は文献によって異なるので，本稿での使い分けを記します．
+<p><strong>力学的対称性（dynamical symmetry）</strong>　本稿の表題では，運動の法則に由来し，同じエネルギーの解どうしを結ぶ対称性を指します．例えば空間回転だけでは変わらない $l$ を，Coulomb 相互作用に特有の保存量 $M_z$ は変えることができます．第2章の $2s$ から $2p$ への計算がその例です．広義には準位をまたぐ代数構造まで含めてこう呼ぶこともあります．</p>
+<p><strong>スペクトル生成代数（spectrum generating algebra）</strong>　異なる固有値に属する状態を結ぶ演算子を含む代数です．何の固有値を変えるかが肝心です．第5章では $[T_0,T_\pm]=\pm T_\pm$ なので，$T_+$ は $l,m$ を保って $T_0$ の固有値 $n$ を一つ上げます．固定尺度では結合定数の固有値が変わり，準位ごとの尺度を戻すと物理的な $2s$ と $3s$ が対応します．</p>
+<p><strong>力学的群（dynamical group）</strong>　状態の間の関係を群の表現で記述するときに使う語で，力学群とも呼びます．スペクトル生成の文脈では，生成子の交換関係に着目すれば「代数」，それらを指数写像で有限変換に移して作用させれば「群」です．例えば $T_0,T_1,T_2$ が張る $\mathfrak{su}(1,1)$ に対応する群が $SU(1,1)$ です．昇降演算子 $T_+$ 自体と，群の元が表す有限変換とは区別します．</p>
+<p><strong>非不変群（noninvariance group）</strong>　どの量を保存しないかに着目した呼び方です．例えば $SO(4,2)$ は $T_0$ の各固有空間を保つ $SO(4)$ を含みますが，群全体では一つの固有空間にとどまりません．すべての生成子が $T_0$ と非可換という意味ではありません．Maclay <a id="c10" href="#r10">[10]</a> は，この性質と異なる準位を結ぶ働きに着目し，同じ群を <i>noninvariance group</i> とも <i>spectrum generating group</i>（スペクトル生成群）とも呼んでいます． <a href="#note-ref6">↩</a></p></li><li id="n7">重みつき内積は $\int\overline{\phi}\psi\,d^3x/r$ です．物理的な確率の規格化には通常の $d^3x$ を使います．形式的な対称性だけから自己共役性までは結論できません． <a href="#note-ref7">↩</a></li><li id="n8">主記号は最高階の微分部分で $-i\partial_j$ を実変数 $\xi_j$ に置き換えたものです．演算子の恒等式があれば最高階の係数はすべて消えます．ここでの独立性は定数係数の線形独立性です． <a href="#note-ref8">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">C. E. Wulfman, <i>Dynamical Symmetry</i>, World Scientific (2010). <a href="#c1a">↩ 第1章</a>　<a href="#c1b">↩ 第3章</a>　<a href="#c1c">↩ 第5章</a></li><li id="r2">W. Pauli, <i>Z. Phys.</i> <b>36</b>, 336 (1926)．<a href="https://adharam.github.io/note/hydrogen-pauli.html">解説</a> <a href="#c2">↩</a></li><li id="r3">V. Fock, <i>Z. Phys.</i> <b>98</b>, 145 (1935)．<a href="https://adharam.github.io/note/hydrogen-fock.html">解説</a> <a href="#c3">↩</a></li><li id="r4">V. Bargmann, <i>Z. Phys.</i> <b>99</b>, 576 (1936)． <a href="#c4">↩</a></li><li id="r5">M. Bander and C. Itzykson, Group Theory and the Hydrogen Atom (I), <i>Reviews of Modern Physics</i> <b>38</b> (2), 330 (1966). <a href="https://escholarship.org/content/qt42q1m0t7/qt42q1m0t7_noSplash_1e993b4757b903425f57e4f44c2ef3b9.pdf?t=q160f5">PDF</a> <a href="#c5">↩</a></li><li id="r6">M. Bander and C. Itzykson, Group Theory and the Hydrogen Atom (II), <i>Reviews of Modern Physics</i> <b>38</b> (2), 346 (1966). <a href="https://escholarship.org/content/qt4ns2m34s/qt4ns2m34s.pdf">PDF</a> <a href="#c6">↩</a></li><li id="r7">A. Bohm, Y. Ne’eman and A. O. Barut (eds.), <i>Dynamical Groups and Spectrum Generating Algebras</i>, World Scientific (1989). <a href="#c7">↩</a></li><li id="r8">B. Cordani, <i>The Kepler Problem: Group Theoretical Aspects, Regularization and Quantization, with Application to the Study of Perturbations</i>, Vol. 29, Birkhäuser (2012). <a href="#c8">↩</a></li><li id="r9">adhara_mathphys，<a href="https://adharam.github.io/note/hydrogen-meixner.html">水素原子の数理に潜む三分類 —— 円錐曲線から SU(1,1) の表現論，そして直交多項式へ</a>，第3，4章． <a href="#c9">↩</a></li><li id="r10">G. J. Maclay, <a href="https://doi.org/10.3390/sym12081323">Dynamical Symmetries of the H Atom, One of the Most Important Tools of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts</a>, <i>Symmetry</i> <b>12</b>, 1323 (2020), §§6–7. <a href="#c10">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2027年1月2日</dt><dd>初稿を公開しました．保存量と共形変換の解説では Wulfman の著書を引用し，第2章では内積の重みによって対称化の結果がどう変わるかを補足しました．</dd></dl></section><script>
+const btn=document.getElementById('toggle'),ds=[...document.querySelectorAll('details')];
+function sync(){btn.textContent=ds.every(d=>d.open)?'途中計算をすべて閉じる':'途中計算をすべて開く'}
+btn.onclick=()=>{let v=!ds.every(d=>d.open);ds.forEach(d=>d.open=v);sync()};ds.forEach(d=>d.ontoggle=sync);
+let saved;window.onbeforeprint=()=>{saved=ds.map(d=>d.open);ds.forEach(d=>d.open=true)};window.onafterprint=()=>ds.forEach((d,i)=>d.open=saved[i]);
+</script></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
