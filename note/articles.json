@@ -640,6 +640,15 @@
         "3"
       ],
       "html": "./note/kepler-moser.html"
+    },
+    {
+      "id": "n65",
+      "title": "Kepler 問題の作用角変数 —— 古典軌道から量子数へ",
+      "categories": [
+        "2",
+        "3"
+      ],
+      "html": "./note/kepler-action-angle.html"
     }
   ]
 }

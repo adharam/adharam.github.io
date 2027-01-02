@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- Revision: 20270102-06 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Kepler 問題の作用角変数 —— 古典軌道から量子数へ | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+
+
+
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}.wide{overflow-x:auto}#refs li{overflow-wrap:anywhere}figure label{display:inline-block}figure input{max-width:42vw}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Kepler 問題の作用角変数</h1><p class="subtitle">—— 古典軌道から量子数へ</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2027-01-02">2027年1月2日</time><br>公開日　<time datetime="2027-01-02">2027年1月2日</time>　｜　最終更新日　<time datetime="2027-01-02">2027年1月2日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>adhara_mathphys が用意した章構成案をもとに，本文の執筆，文献の調査，数式の検討，図とプログラムの作成，HTML の整形に生成AIを使用しました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>同じ長半径<sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup>をもつ二つの楕円を考えます．一方はほとんど円で，他方は細長い楕円です．形は違うのに，質点は同じ時間で一周します．細長い楕円の方が角運動量は小さくなりますが，その分だけ何かが増えているのでしょうか．</p>
+<p>増えているのは，動径方向の往復運動に割り当てられる<strong>作用</strong>です．二つの作用の和を一定に保つ操作を，水素原子の $3s,3p,3d$ にも見つけてみましょう．</p>
+<p>最後に，この数え方を別の座標系に移すとき，どこまで同じ規則で数え続けられるかを考えます．<a href="https://adharam.github.io/note/hydrogen-monodromy.html">量子数は一意か —— 四座標と量子モノドロミー</a> の準備となる話題です．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　作用変数</a><a href="#ch2">2　不変トーラス</a><a href="#ch3">3　動径作用</a><a href="#ch4">4　Delaunay 変数</a><a href="#ch5">5　閉軌道</a><a href="#ch6">6　共鳴</a><a href="#ch7">7　旧量子論</a><a href="#ch8">8　EBK 量子化</a><a href="#ch9">9　Langer 補正</a><a href="#ch10">10　モノドロミー</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">一次元周期運動と作用変数</a></li><li><a href="#ch2">Liouville–Arnold の定理と不変トーラス</a></li><li><a href="#ch3">Kepler 問題の動径作用積分</a></li><li><a href="#ch4">Delaunay 変数を構成する三つの作用と三つの角</a></li><li><a href="#ch5">軌道が閉じる理由</a></li><li><a href="#ch6">超可積分性と振動数の共鳴</a></li><li><a href="#ch7">Bohr–Sommerfeld 量子化</a></li><li><a href="#ch8">EBK 量子化と Maslov 指数</a></li><li><a href="#ch9">動径方程式と Langer 補正</a></li><li><a href="#ch10">量子モノドロミーへの接続</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>一次元周期運動と作用変数</h2><p>ばね振り子を途中で止めて，位置 $q$ と運動量 $p$ を記録します．この二つを座標として運動の状態を表す平面を<strong>相平面</strong>と呼びます<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．止める時刻を変えて点を打つと，エネルギー $E$ ごとに一つの楕円が描けます．</p>
+\[ H=\frac{p^2}{2\mu}+\frac12\mu\omega^2q^2=E. \]
+<p>横と縦の半径は $\sqrt{2E/(\mu\omega^2)}$ と $\sqrt{2\mu E}$ です．面積を $2\pi$ で割ると</p>
+\[ J=\frac1{2\pi}\oint p\,dq=\frac{E}{\omega} \]
+<p>となります．この $J$ を作用変数と呼びます<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．上半分では $p>0$ で右へ，下半分では $p&lt;0$ で左へ進むため，どちらも積分に正の寄与をします．<a class="cite" id="cite1" href="#r1">[1]</a></p>
+<h3>面積の増え方から周期を読む</h3>
+<p>一般に $H=p^2/(2\mu)+V(q)$ とし，左右の折り返し点を $q_-,q_+$ とします．往路だけを使えば</p>
+\[ J(E)=\frac1\pi\int_{q_-}^{q_+}\sqrt{2\mu(E-V(q))}\,dq . \]
+<p>端点では被積分関数が零です．そこで $E$ で微分し，往路の速さ $\dot q=p/\mu$ を使うと</p>
+\[ \frac{dJ}{dE}=\frac1\pi\int_{q_-}^{q_+}\frac{\mu}{p}\,dq=\frac{T}{2\pi},\qquad \frac{dE}{dJ}=\frac{2\pi}{T}. \]
+<p>右辺の $T$ は一往復の時間です<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．一往復のどこまで進んだかを，一周期で $2\pi$ だけ一様に増える角 $w$ で表します．これが<strong>角変数</strong>です．基準の時刻を $t_0$ とすれば $w=2\pi(t-t_0)/T$ で，$2\pi$ だけ違う値は同じ状態を表します．</p><p>どの楕円上にいるかを決める $J$ と，その楕円上のどこにいるかを決める $w$ を合わせて<strong>作用角変数</strong>と呼びます．上の微分公式から，この $w$ は $\dot w=dE/dJ$ を満たします．例えば先ほどのばね振り子なら，</p>
+\[ q=\sqrt{\frac{2J}{\mu\omega}}\sin w,\qquad p=\sqrt{2\mu\omega J}\cos w . \]
+<p>位置の変化が遅い折り返し点でも，$w$ は同じ速さで進みます．</p></section><section id="ch2"><h2><span>第2章</span>Liouville–Arnold の定理と不変トーラス</h2><p>ばね振り子を二つ用意し，それぞれのエネルギーを正の値に固定しましょう．一方の位相（振動の一周期のうち，どこまで進んだかを示す角）を決めても，もう一方の位相は自由です．可能な初期条件の全体は二つの円の直積 $S^1\times S^1$，すなわち二次元トーラスです<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．二つのエネルギーは保存されるので，どの点から出発しても運動はこのトーラスの上にとどまります．この意味で<strong>不変トーラス</strong>と呼びます．</p>
+<p>$d$ 自由度の系<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>に $F_1=H,F_2,\ldots,F_d$ があり，すべての組で $\{F_i,F_j\}=0$ とします<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．このように $d$ 自由度に対して，互いに対合する独立な保存量が $H$ を含めて $d$ 個そろうことを<strong>Liouville 可積分性</strong>といいます．</p><p>全ての保存量の値を指定した集合 $F_i=c_i$ を共通等位集合と呼びます．そのうち，ひとつながりでコンパクトな部分（コンパクトな連結成分）を一つ選びます．その全ての点で $dF_i$ が独立なら，その成分は $\mathbb T^d$ です．その近傍では，位置と運動量と同じ形の Hamilton 方程式に従う座標（正準座標）として，次の作用角変数が取れます<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．ここで $\omega_i$ は角振動数です．これが Liouville–Arnold の定理です<a class="cite" id="cite2" href="#r2">[2]</a>．</p>
+\[ H=H(\boldsymbol J),\quad \dot J_i=0,\quad \dot w_i=\frac{\partial H}{\partial J_i}=\omega_i,\quad w_i\bmod 2\pi . \]
+<h3>どの道に沿って一周するか</h3>
+<p>二つの振り子で，片方の位相だけを一周させる道を二本取ります．実際には両方が動きますから，この道を質点がたどる必要はありません．この二本のように，トーラスの独立な巻き方を表す基準の閉曲線を<strong>基本周期</strong>と呼びます．ここでいう周期は，一往復に要する時間 $T$ とは区別します．一般に $d$ 本の基本周期 $\gamma_i$ を選び，</p>
+\[ J_i=\frac1{2\pi}\oint_{\gamma_i}\sum_{k=1}^d p_k\,dq_k \]
+<p>とします<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．実際の運動は角の空間の直線 $\boldsymbol w(0)+\boldsymbol\omega t$ です．二つの振動数の比が無理数なら，この直線はトーラス上で閉じません．</p></section><section id="ch3"><h2><span>第3章</span>Kepler 問題の動径作用積分</h2><p>質量 $m_1,m_2$ の二体の位置の差を $\boldsymbol r$ とします．重心の運動を除いたとき，相対運動をする一粒子の質量に相当する量 $m_1m_2/(m_1+m_2)$ を換算質量と呼びます．この換算質量を $\mu$，引力の強さを $\kappa>0$ とします．角運動量 $\boldsymbol L=\boldsymbol r\times\boldsymbol p$<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup> は保存され，運動はこれに垂直な平面内で起こります．$L=|\boldsymbol L|$ として</p>
+\[ E=\frac{p_r^2}{2\mu}+\frac{L^2}{2\mu r^2}-\frac{\kappa}{r}&lt;0,\qquad p_r=\mu\dot r . \]
+<p>ここで $r=|\boldsymbol r|$ は力の中心からの距離（動径），$p_r$ はその増減を表す運動量です．以下，まず円と中心に落ち込む衝突軌道を除きます．$a=-\kappa/(2E)$，$\Lambda=\sqrt{\mu\kappa a}$，$e=\sqrt{1-L^2/\Lambda^2}$ と置くと，$p_r=0$ の二根は $r_\pm=a(1\pm e)$ です<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．距離が最小となる点を<strong>近点</strong>，最大となる点を<strong>遠点</strong>と呼びます．近点から遠点に向かう往路では</p>
+\[ p_r=\frac{\Lambda}{a r}\sqrt{(r_+-r)(r-r_-)} . \]
+<h3>平方根を外す</h3>
+<p>$r=a(1-e\cos u)$ と置くと，近点から遠点までは $0\le u\le\pi$ です．根号は $ae\sin u$，微分は $dr=ae\sin u\,du$ になります．従って</p>
+\[ J_r=\frac1\pi\int_{r_-}^{r_+}p_r\,dr=\frac{\Lambda}{\pi}\int_0^\pi\frac{e^2\sin^2u}{1-e\cos u}\,du . \]
+<p>分子を分母で割っておきます．</p>
+\[ \frac{e^2\sin^2u}{1-e\cos u}=1+e\cos u-\frac{1-e^2}{1-e\cos u}. \]
+<p>中央の項の積分は零で，最後の項には $\int_0^\pi du/(1-e\cos u)=\pi/\sqrt{1-e^2}$ を使えます<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．これで</p>
+\[ J_r=\Lambda(1-\sqrt{1-e^2})=\kappa\sqrt{\frac{\mu}{-2E}}-L . \]
+<p>$E$ について解き直した式が，本稿の出発点です<a class="cite" id="cite3" href="#r3">[3]</a>．</p>
+\[ \boxed{H=-\frac{\mu\kappa^2}{2(J_r+L)^2}}. \tag{1} \]
+<p>円に近づけると $J_r\to0$ です．逆に同じ $a$ のまま楕円を細長くすると，失った $L$ と同じ量だけ $J_r$ が増えます．</p>
+<figure style="margin:2em 0;padding:1em;background:var(--sand)">
+<label>離心率 e　<input id="ecc" type="range" min="0" max="95" value="60"> <output id="ev"></output></label><br>
+<label>経過時間 t/T　<input id="phase" type="range" min="0" max="1000" value="250"> <output id="tv"></output></label>
+<svg viewBox="0 0 360 254" style="width:100%;max-width:540px;display:block;margin:auto" role="img" aria-label="楕円上の質点と，動径作用と角運動量の配分">
+<path d="M10 111H350" stroke="#bbc7ca"/><ellipse id="orbit" cx="180" cy="111" rx="95" ry="76" fill="none" stroke="#006a70" stroke-width="2"/>
+<line id="ray" y1="111" stroke="#9a4b26"/><circle id="focus" cy="111" r="4" fill="#182d41"/><circle id="bodydot" r="5" fill="#b54a21"/>
+<rect x="20" y="219" width="320" height="12" fill="#006a70"/><rect id="jr" x="20" y="219" height="12" fill="#b54a21"/>
+<text id="jv" x="20" y="249" font-size="14" fill="#963e1e"></text><text id="lv" x="340" y="249" text-anchor="end" font-size="14" fill="#006a70"></text></svg>
+<figcaption>図1　長半径を固定した楕円．黒点が力の中心，赤褐色の点が質点です．下の帯全体を Λ とし，赤褐色で動径作用，青緑で角運動量を示します．時間は近点通過から測ります．第5章の Kepler 方程式を使っています．</figcaption></figure>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), set=(id,k,v)=>el(id).setAttribute(k,v);
+function draw(){
+const e=el('ecc').value/100,t=el('phase').value/1000,l=Math.sqrt(1-e*e),m=2*Math.PI*t;
+let a=0,b=2*Math.PI;
+for(let i=0;i<48;i++){const v=(a+b)/2;if(v-e*Math.sin(v)<m)a=v;else b=v}
+const u=(a+b)/2,x=180+95*Math.cos(u),y=111-95*l*Math.sin(u),f=180+95*e;
+set('focus','cx',f);set('orbit','ry',95*l);set('bodydot','cx',x);set('bodydot','cy',y);
+set('ray','x1',f);set('ray','x2',x);set('ray','y2',y);set('jr','width',320*(1-l));
+el('ev').textContent=e.toFixed(2);el('tv').textContent=t.toFixed(3);
+el('jv').textContent='Jᵣ / Λ = '+(1-l).toFixed(3);el('lv').textContent='L / Λ = '+l.toFixed(3);
+}
+for(const id of ['ecc','phase'])el(id).addEventListener('input',draw);draw();
+})();
+</script>
+</section><section id="ch4"><h2><span>第4章</span>Delaunay 変数を構成する三つの作用と三つの角</h2><p><strong>Delaunay 変数</strong>とは，Kepler 問題で質点の位置と運動量の六成分 $(x,y,z,p_x,p_y,p_z)$ の代わりに使う，<strong>三つの作用と三つの角を合わせた六つの正準変数</strong>です<a class="cite" id="cite4" href="#r4">[4]</a>．本稿では，次のように一つの角と一つの作用を対にして書きます．</p>
+\[ \boxed{\underbrace{(M,\Lambda)}_{\text{第1の対}},\qquad \underbrace{(g,G)}_{\text{第2の対}},\qquad \underbrace{(h,Z)}_{\text{第3の対}}} \]
+<p>この六つの数から，空間に楕円を一つ描き，その上のどこに質点がいるかを指定できます．まず三つの作用 $\Lambda,G,Z$ から，楕円の大きさ，細長さ，軌道面の傾きを順に求めます．次に二つの角 $h,g$ で軌道面と楕円の向きを定め，最後に角 $M$ で質点の位置を指定します．</p>
+<h3>球座標の作用から三つの作用を作る</h3>
+<p>三次元では，軌道面の向きも初期条件の一部です．球座標 $(r,\theta,\phi)$<sup><a id="note-ref13" href="#note13" role="doc-noteref">注13</a></sup> の極軸を固定し，$Z=L_z$ と書きます．</p>
+\[ p_\phi=Z,\qquad p_\theta^2=L^2-\frac{Z^2}{\sin^2\theta}. \]
+<p>$\phi$ が増える向きに周期を取って $J_\phi=Z$ とします．$0&lt;|Z|&lt;L$ で，$\sin\theta_-=|Z|/L$，$\theta_+=\pi-\theta_-$ とすると，</p>
+\[ J_\theta=\frac1\pi\int_{\theta_-}^{\theta_+}\sqrt{L^2-Z^2/\sin^2\theta}\,d\theta . \]
+<p>$Z$ を固定して $L$ で微分すれば，$x=\cos\theta$，$b=\sqrt{1-Z^2/L^2}$ により</p>
+\[ \frac{\partial J_\theta}{\partial L}=\frac1\pi\int_{-b}^b\frac{dx}{\sqrt{b^2-x^2}}=1 . \]
+<p>$L=|Z|$ では積分区間がつぶれます．従って $J_\theta=L-|Z|$，三つの作用の間には</p>
+\[ \Lambda=J_r+J_\theta+|J_\phi|,\qquad G=L=J_\theta+|J_\phi|,\qquad Z=J_\phi \]
+<p>という関係があります<sup><a id="note-ref14" href="#note14" role="doc-noteref">注14</a></sup>．</p>
+<h3>楕円のどこにいて，どちらを向いているか</h3>
+<p>基準面を $xy$ 平面とし，軌道面の傾き $i$ を，$z$ 軸の正方向と角運動量ベクトルのなす角で測ります．質点が基準面を $z&lt;0$ の側から $z&gt;0$ の側へ通過する点が<strong>昇交点</strong>です．力の中心から昇交点へ向かう半直線を，軌道面内で角を測る起点にします．</p>
+<div class="wide"><table><thead><tr><th>作用</th><th>作用から分かること</th><th>対になる角</th><th>角の測り方</th></tr></thead><tbody>
+<tr><td>$\Lambda=\sqrt{\mu\kappa a}$</td><td>長半径 $a=\Lambda^2/(\mu\kappa)$</td><td>平均近点角 $M$</td><td>近点通過からの時間を一周期で $2\pi$ に換算</td></tr>
+<tr><td>$G=L$</td><td>離心率 $e=\sqrt{1-(G/\Lambda)^2}$</td><td>近点引数 $g$</td><td>軌道面内で昇交点の方向から近点の方向まで，運動の向きに測る</td></tr>
+<tr><td>$Z=L_z$</td><td>軌道傾斜角 $i=\arccos(Z/G)$</td><td>昇交点黄経 $h$</td><td>基準面内で $x$ 軸の正方向から昇交点の方向まで，$+z$ 側から見て反時計回りに測る</td></tr>
+</tbody></table></div>
+<p>例えば，三つの作用と $h,g$ を固定して $M$ だけを変えると，同じ楕円上で質点の位置だけが変わります．図1で離心率を固定し，経過時間のつまみを動かす操作です．一方，$g$ だけを変えると，軌道面を保ったまま，力の中心のまわりに面内で楕円と質点が一緒に回ります．</p>
+<h3>角と作用が「共役」であることの意味</h3>
+<p>位置 $q$ と運動量 $p$ の組を使うと，Hamilton 方程式は $\dot q=\partial H/\partial p$，$\dot p=-\partial H/\partial q$ です．変数を取り替えてもこの形を保つ組を<strong>正準共役な対</strong>と呼びます．例えば $(M,\Lambda)$ では，$M$ が位置，$\Lambda$ が運動量の役割を担い，</p>
+\[ \dot M=\frac{\partial H}{\partial\Lambda},\qquad \dot\Lambda=-\frac{\partial H}{\partial M} \]
+<p>となります．残りの二組も同様です．第1章の $(w,J)$ と同じ関係が，ここでは三組あります．</p>
+<p>では，この三組が確かに正準共役であることを計算で確かめましょう．分離した Hamilton–Jacobi の特性関数を，近点と昇交点を角の基準に取って書きます<sup><a id="note-ref15" href="#note15" role="doc-noteref">注15</a></sup>．</p>
+\[ W=\int_{r_-}^r p_r\,dr+\int_{\pi/2}^\theta p_\theta\,d\theta+Z\phi . \]
+<p>$\partial_E p_r=\mu/p_r$ なので，近点通過時刻を $\tau$ とすると $\partial_\Lambda W=(dE/d\Lambda)(t-\tau)=M$ です．また $\partial_G p_r=-G/(r^2p_r)$ ですから，動径部分の $G$ 微分は $-\int G\,dt/(\mu r^2)=-f$，すなわち近点から実際に回った角の負号付きです．</p>
+<p>一方，角度部分の $G$ 微分は $\int G\,d\theta/p_\theta=\int G\,dt/(\mu r^2)$ です．こちらの出発点は昇交点なので $g+f$ です．足すと $\partial_G W=g$ が残ります．同様に $\partial_Z p_\theta=-Z/(p_\theta\sin^2\theta)$ から $\partial_Z W=\phi-(\phi-h)=h$ です<sup><a id="note-ref16" href="#note16" role="doc-noteref">注16</a></sup>．</p></section><section id="ch5"><h2><span>第5章</span>軌道が閉じる理由</h2><p>式 (1) を Delaunay 変数で書くと $H=-\mu\kappa^2/(2\Lambda^2)$ です．Hamilton 方程式は</p>
+\[ \dot M=\frac{\mu\kappa^2}{\Lambda^3}=\sqrt{\frac{\kappa}{\mu a^3}}=:\Omega,\qquad \dot g=\dot h=0 . \]
+<p>近点も軌道面も動かず，$M$ が $2\pi$ 増えれば位置と速度がともに戻ります．$T=2\pi/\Omega$ から $T^2=4\pi^2\mu a^3/\kappa$，すなわち Kepler の第三法則も得られます．</p>
+<p>第3章の $u$ を一周に延長すると，$dt=\mu\,dr/p_r=(1-e\cos u)du/\Omega$ です．従って</p>
+\[ M=\Omega(t-\tau)=u-e\sin u . \]
+<p>同じ時間間隔で動くのは平均近点角です．図1で周期の $1/4$まで時間を進めると，$e>0$ では $u$ が既に $\pi/2$ を越えています<sup><a id="note-ref17" href="#note17" role="doc-noteref">注17</a></sup>．</p>
+<h3>一往復の間に回る角</h3>
+<p>同じ結果を，Delaunay 変数を経ずに確かめましょう．軌道面内で動径が一往復する間に回る角を $\Delta f$ とすると，</p>
+\[ \left.\frac{\partial J_r}{\partial L}\right|_E=-\frac1\pi\int_{r_-}^{r_+}\frac{L}{r^2p_r}\,dr=-\frac{\Delta f}{2\pi}. \]
+<p>ところが $J_r=\Lambda(E)-L$ なので左辺は $-1$ です．一往復でちょうど一回転します．一般の中心力ではこの微分が $-1$ とは限らず，次の近点が別の方向に来ることがあります<sup><a id="note-ref18" href="#note18" role="doc-noteref">注18</a></sup>．</p></section><section id="ch6"><h2><span>第6章</span>超可積分性と振動数の共鳴</h2><p>三つの角振動数に，少なくとも一つの成分が零でない整数ベクトル $\boldsymbol k=(k_r,k_\theta,k_\phi)$ を使って $\boldsymbol k\cdot\boldsymbol\omega=0$ という関係が成り立つと，$\boldsymbol k\cdot\boldsymbol w$ は時間変化しません．このような関係を共鳴といいます．球座標の作用で $\sigma=\operatorname{sgn}Z$ と書けば</p>
+\[ (\omega_r,\omega_\theta,\omega_\phi)=\Omega(1,1,\sigma). \]
+<p>従って $w_\theta-w_r$ と $w_\phi-\sigma w_\theta$ がともに一定です．第4章の変換を使うと</p>
+\[ J_r\,dw_r+J_\theta\,dw_\theta+Z\,dw_\phi=\Lambda\,dw_r+G\,d(w_\theta-w_r)+Z\,d(w_\phi-\sigma w_\theta). \]
+<p>角の原点をそろえれば，保存される二つの角は $g,h$ です．つまり $(1,1,\sigma)$ と $(1,0,0)$ は同じ運動を違う基本周期で見たものです．</p>
+<h3>保存される向きをベクトルで表す</h3>
+<p>軌道面の法線は $\boldsymbol L$，近点方向は Laplace–Runge–Lenz ベクトル $\boldsymbol A$ で与えられます．</p>
+\[ \boldsymbol A=\boldsymbol p\times\boldsymbol L-\mu\kappa\frac{\boldsymbol r}{r},\quad \boldsymbol L\cdot\boldsymbol A=0,\quad A^2=\mu^2\kappa^2+2\mu H L^2 . \]
+<p>$\boldsymbol A$ と $\boldsymbol r/r$ の内積は $L^2/r-\mu\kappa$ なので，$r$ が最小のとき両者が同じ向きになります<sup><a id="note-ref19" href="#note19" role="doc-noteref">注19</a></sup>．</p>
+<p>$H,\boldsymbol L,\boldsymbol A$ の七成分には上の二条件があります．一般の楕円では，長半径と離心率，軌道面の向き二つ，面内の近点方向一つを独立に選べるので，独立な保存量は五つです．第2章で運動をトーラス上に限定するのに必要だった三つを超えて，独立な保存量がある系を<strong>超可積分系</strong>と呼びます．六次元の相空間で，独立な条件を一つ課すたびに自由に動ける次元が一つ減ります．運動に沿って少なくとも一次元は残るので，この系は三自由度で上限 $2\times3-1$ に達する<strong>最大超可積分系</strong>です<a class="cite" id="cite5" href="#r5">[5]</a>．</p>
+<p>$H,L^2,L_z$ だけを固定した三次元トーラスには，近点や昇交点の違う楕円が含まれます．残り二つの向きまで指定すれば一本の周期軌道が残ります．保存量の独立性と対合の違いは <a href="https://adharam.github.io/note/superintegrability.html">超可積分系とは何か</a> でも扱いました<sup><a id="note-ref20" href="#note20" role="doc-noteref">注20</a></sup>．</p></section><section id="ch7"><h2><span>第7章</span>Bohr–Sommerfeld 量子化</h2><p>古典的には，同じ $a$ のまま $L$ を連続的に変えられました．連続的に選べた作用のうち，どの値を量子状態に対応させるかを決めるのが，ここでいう<strong>量子化</strong>です．$N_i$ を整数，$h$ を Planck 定数，$\hbar=h/(2\pi)$ として，各基本周期について</p>
+\[ \oint_{\gamma_i}\boldsymbol p\cdot d\boldsymbol q=N_i h,\qquad J_i=N_i\hbar \]
+<p>という条件を課してみます．旧量子論の量子条件です<a class="cite" id="cite6" href="#r6">[6]</a><a class="cite" id="cite7" href="#r7">[7]</a>．軌道面で $L=k\hbar$，$J_r=N_r\hbar$ と取れば</p>
+\[ E=-\frac{\mu\kappa^2}{2\hbar^2(N_r+k)^2}. \]
+<p>例えば $N_r+k=3$ なら $(N_r,k)=(0,3),(1,2),(2,1)$ が同じエネルギーです<sup><a id="note-ref21" href="#note21" role="doc-noteref">注21</a></sup>．ここでは中心衝突を除いて $k\ge1$ としました．最初は円で，最後が最も細長い楕円です．</p>
+<p>ところが，波動力学で $n=3$ に許される角運動量量子数は $\ell=0,1,2$ です．しかも $\hat L^2$ の固有値<sup><a id="note-ref22" href="#note22" role="doc-noteref">注22</a></sup>は $\hbar^2\ell(\ell+1)$ です．エネルギーが合っても $k$ を $\ell$ と同一視できません<sup><a id="note-ref23" href="#note23" role="doc-noteref">注23</a></sup>．</p></section><section id="ch8"><h2><span>第8章</span>EBK 量子化と Maslov 指数</h2><p>波が一周して同じ位相に戻るという考えから，量子条件を見直します．古典力学で求めた運動量を使って量子力学の波の振る舞いを近似する方法を，ここでは<strong>半古典近似</strong>と呼びます．波を $B e^{i\varphi}$ と書くと，$\varphi$ が位相です．古典的に運動できる区間で，波が進むにつれて位相は $\int\boldsymbol p\cdot d\boldsymbol q/\hbar$ だけ進みます．一方，滑らかな転回点で反射するたびに位相に $-\pi/2$ の寄与が入ります<sup><a id="note-ref24" href="#note24" role="doc-noteref">注24</a></sup>．</p>
+<p>一周で生じる位相補正を $-\pi\nu_i/2$ と書いたとき，その整数 $\nu_i$ が<strong>Maslov 指数</strong>です．ここで扱う往復運動では，滑らかな転回点を一つ通るごとに $1$ を数えます．作用による位相の進みとこの補正を足して $2\pi$ の整数倍になるように作用を選ぶのが，<strong>EBK 量子化</strong>です．Einstein–Brillouin–Keller（EBK）量子化では<a class="cite" id="cite8" href="#r8">[8]</a><a class="cite" id="cite9" href="#r9">[9]</a><a class="cite" id="cite10" href="#r10">[10]</a></p>
+\[ \frac{2\pi J_i}{\hbar}-\frac{\pi\nu_i}{2}=2\pi n_i,\qquad \boxed{J_i=\hbar\left(n_i+\frac{\nu_i}{4}\right)} . \]
+<p>第1章のばね振り子では左右二つの転回点があり，$J=E/\omega=(n+1/2)\hbar$ となります．Kepler 問題ではどの周期に転回点があるでしょうか．</p>
+<div class="wide"><table><thead><tr><th>周期</th><th>折り返し</th><th>$\nu_i$</th><th>作用</th></tr></thead><tbody><tr><td>動径</td><td>近点と遠点</td><td>2</td><td>$(n_r+1/2)\hbar$</td></tr><tr><td>極角</td><td>北側と南側</td><td>2</td><td>$(n_\theta+1/2)\hbar$</td></tr><tr><td>方位角</td><td>なし</td><td>0</td><td>$m\hbar$</td></tr></tbody></table></div>
+<p>$n_r,n_\theta$ は非負整数，$m$ は整数です<sup><a id="note-ref25" href="#note25" role="doc-noteref">注25</a></sup>．$\ell=n_\theta+|m|$ と置けば</p>
+\[ L=J_\theta+|Z|=(\ell+\tfrac12)\hbar,\qquad J_r+L=(n_r+\ell+1)\hbar . \]
+<p>動径方向の節の数<sup><a id="note-ref26" href="#note26" role="doc-noteref">注26</a></sup>を表す $n_r$ と，角運動量の大きさを指定する $\ell$ に，半分ずつの補正を加えます．この和が，水素原子のエネルギー準位を指定する<strong>主量子数</strong> $n$ です．</p>
+\[ n=n_r+\ell+1,\qquad E_n=-\frac{\mu\kappa^2}{2\hbar^2 n^2}. \tag{2} \]
+<h3>九つの状態を数える</h3>
+<div class="wide"><table><thead><tr><th>状態</th><th>$n_r$</th><th>$\ell$</th><th>$(J_r,L)/\hbar$</th><th>個数</th></tr></thead><tbody><tr><td>3s</td><td>2</td><td>0</td><td>$(5/2,1/2)$</td><td>1</td></tr><tr><td>3p</td><td>1</td><td>1</td><td>$(3/2,3/2)$</td><td>3</td></tr><tr><td>3d</td><td>0</td><td>2</td><td>$(1/2,5/2)$</td><td>5</td></tr></tbody></table></div>
+<p>同じエネルギーをもつ一次独立な状態<sup><a id="note-ref27" href="#note27" role="doc-noteref">注27</a></sup>が複数あることを<strong>縮重</strong>といい，その最大個数を<strong>縮重度</strong>と呼びます．表の $s,p,d$ はそれぞれ $\ell=0,1,2$ を表します．例えば $3p$ では，$\hat L_z$ の固有値 $m\hbar$ を指定する磁気量子数 $m$ が $-1,0,1$ の三通りあります．</p><p>表を一段下がると $J_r$ は $\hbar$ 減り，$L$ は $\hbar$ 増えます．古典論で振動数の差を零にした方向に，量子論ではエネルギーを変えずに一歩進めます．さらに各 $\ell$ には $m=-\ell,\ldots,\ell$ があるので，スピンを除く縮重度は</p>
+\[ \sum_{\ell=0}^{n-1}(2\ell+1)=n^2 . \]
+<p>$m$ に関する縮重は回転対称性から分かります．異なる $\ell$ にまたがる縮重には，量子版の Laplace–Runge–Lenz ベクトルが関わります<a class="cite" id="cite11" href="#r11">[11]</a>．古典軌道が閉じるという事実だけから，量子系の厳密な縮重が証明されたわけではありません．次章で式 (2) を波動方程式と照合します．</p></section><section id="ch9"><h2><span>第9章</span>動径方程式と Langer 補正</h2><p>角運動量の二乗とその $z$ 成分を同時に指定したときの角度部分の波動関数を，<strong>球面調和関数</strong> $Y_\ell^m(\theta,\phi)$ と呼びます．これを使って $\Psi=R(r)Y_\ell^m$ と分離すると，$\hat L^2$ の固有値は厳密に $\hbar^2\ell(\ell+1)$ です<sup><a id="note-ref28" href="#note28" role="doc-noteref">注28</a></sup>．$U=rR$ は</p>
+\[ U''(r)+\left[\frac{2\mu}{\hbar^2}\left(E+\frac{\kappa}{r}\right)-\frac{\ell(\ell+1)}{r^2}\right]U(r)=0 . \]
+<p>この角運動量をそのまま第3章の $L$ に入れ，動径だけに半整数補正<sup><a id="note-ref29" href="#note29" role="doc-noteref">注29</a></sup>を施すと，式 (2) の $n$ に当たる量が $n_r+1/2+\sqrt{\ell(\ell+1)}$ になります．どこに違いが生じたのでしょうか．</p>
+<h3>原点を無限遠に移す</h3>
+<p>$r=r_0e^x$，$U(r)=e^{x/2}v(x)$ と置きます．$r_0$ は任意の正の長さです．$d/dr=r^{-1}d/dx$ より</p>
+\[ r^2 U''(r)=(\partial_x^2-\partial_x)(e^{x/2}v)=e^{x/2}(v''-v/4). \]
+<p>従って厳密に</p>
+\[ v''+\left[\frac{2\mu}{\hbar^2}(Er^2+\kappa r)-(\ell+\tfrac12)^2\right]v=0 . \]
+<p>ここで初めて WKB 近似を用います<sup><a id="note-ref30" href="#note30" role="doc-noteref">注30</a></sup>．この近似で使う動径積分を求めましょう<a class="cite" id="cite12" href="#r12">[12]</a><a class="cite" id="cite13" href="#r13">[13]</a>．$x$ に共役な運動量を $P_x$ とすれば，許容領域で</p>
+\[ P_x\,dx=\sqrt{2\mu(E+\kappa/r)-\frac{\hbar^2(\ell+1/2)^2}{r^2}}\,dr . \]
+<p>この積分を使う処方が Langer 補正です<sup><a id="note-ref31" href="#note31" role="doc-noteref">注31</a></sup>．角度の EBK 条件で既に $L=(\ell+1/2)\hbar$ を使ったときは，さらに $1/4$ を足しません．また $s$ 状態の $\hat L^2$ の固有値はあくまで零です．</p>
+<h3>厳密解からの確認</h3>
+<p>$\alpha=\sqrt{-2\mu E}/\hbar$，$\rho=2\alpha r$，$\eta=\mu\kappa/(\hbar^2\alpha)$ とし，元の方程式に $U=\rho^{\ell+1}e^{-\rho/2}F$ を代入します<a class="cite" id="cite14" href="#r14">[14]</a>．</p>
+\[ \rho F''+(2\ell+2-\rho)F'+(\eta-\ell-1)F=0 . \]
+<p>原点で正則な級数<sup><a id="note-ref32" href="#note32" role="doc-noteref">注32</a></sup> $F=\sum_{j\ge0}c_j\rho^j$ では</p>
+\[ c_{j+1}=\frac{j+\ell+1-\eta}{(j+1)(j+2\ell+2)}c_j . \]
+<p>波動関数の絶対値の二乗を全空間で積分して $1$ にそろえる操作を規格化と呼びます．そのためには動径部分の積分 $\int_0^\infty |U(r)|^2\,dr$ が有限でなければなりません．この条件を満たすには，分子が $j=n_r$ で零となり，級数がそこで止まる必要があります<sup><a id="note-ref33" href="#note33" role="doc-noteref">注33</a></sup>．従って $\eta=n_r+\ell+1$，つまり式 (2) が厳密に得られます．この一致は波動関数まで半古典近似で厳密になることを意味しません．</p></section><section id="ch10"><h2><span>第10章</span>量子モノドロミーへの接続</h2><p>第2章で「その近傍で」と書いたことに戻りましょう．一枚のトーラスで選んだ基本周期を，隣のトーラスへ少しずつ移します．閉じた経路をたどって最初のトーラスへ帰ったとき，最初と同じ道の組に戻るでしょうか．</p>
+<h3>二種類の選択を区別する</h3>
+<p>まず，同じ水素原子でも何を同時に測るかを選べます<sup><a id="note-ref34" href="#note34" role="doc-noteref">注34</a></sup>．以下は原子単位系<sup><a id="note-ref35" href="#note35" role="doc-noteref">注35</a></sup>で $\mu=\kappa=\hbar=1$ とし，<strong>ここから $a$ は二焦点間距離の半分</strong>とします．式 (2) のエネルギーに対応する長半径は $-1/(2E)=n^2$ です．</p>
+<div class="wide"><table><thead><tr><th>座標</th><th>$H$ と組にする量</th><th>特徴</th></tr></thead><tbody><tr><td>球</td><td>$L_z,L^2$</td><td>$n=n_r+\ell+1$</td></tr><tr><td><a href="https://adharam.github.io/note/hydrogen-parabolic.html">放物線</a></td><td>$L_z,A_z$</td><td>$n=n_1+n_2+|m|+1$</td></tr><tr><td><a href="https://adharam.github.io/note/hydrogen-spheroidal.html">偏長回転楕円体</a></td><td>$L_z,G_a=L^2+2aA_z$</td><td>焦点間距離に依存</td></tr><tr><td>球面円錐</td><td>$L^2,\sum_i b_iL_i^2$</td><td>角運動量の二次式を対角化</td></tr></tbody></table></div>
+<p>表では演算子の帽子を省きました<sup><a id="note-ref36" href="#note36" role="doc-noteref">注36</a></sup>．例えば $n=3,m=0$ の放物線座標では $(n_1,n_2)=(2,0),(1,1),(0,2)$ です．球座標の $3s,3p_0,3d_0$ と同じ三次元空間の別の基底です．</p>
+<p>次に，測る量を一組に固定します．それでも，局所的な作用の組を全域にわたって矛盾なく選べるとは限りません．保存量の値を少しずつ変えて一周したとき，基本周期の組がどのように変わって戻るかを表すのが<strong>古典モノドロミー</strong>です．一周後に元と異なる組が戻れば，その経路を含む領域全体に共通の基本周期を選ぶことはできません<a class="cite" id="cite15" href="#r15">[15]</a><a class="cite" id="cite16" href="#r16">[16]</a>．</p>
+<h3>出発点に戻ったときの「右隣」</h3>
+<p>周期の組を整数行列 $B$ で取り替えると，積分の線形性から $\boldsymbol J'=B\boldsymbol J$ です．一周の後で，例えば</p>
+\[ \gamma_1'=\gamma_1,\qquad\gamma_2'=\gamma_2+\gamma_1 \]
+<p>となれば，二本目に余分な一巻きが残ります<sup><a id="note-ref37" href="#note37" role="doc-noteref">注37</a></sup>．EBK 条件では，近くの状態の作用の差は局所的に $\hbar$ の整数倍です．エネルギーを固定し，$\hat L_z$ と $\hat G_a$ の同時固有値の組を平面上に点として打ちます．この点の集まりが，固定したエネルギーでの<strong>同時スペクトル</strong>です．</p><p>点が局所的に格子状に並ぶところで，一点から「右隣」と「上隣」へ進む二つの矢印を選びます．これらを二辺とする小さな平行四辺形が，続編でいう<strong>基本胞</strong>（格子の枠）です．隣り合う枠が滑らかにつながるように選びながら一周し，出発点で二つの矢印がどう変わったかを調べます．この変化に現れるのが<strong>量子モノドロミー</strong>です．</p>
+<p>Dullin と Waalkens が調べた回転楕円体の場合，$0&lt;a&lt;n^2$ では，固定エネルギーでの古典的な $(L_z,G_a)$ の像の内部に孤立臨界値 $(0,2a)$ があります<a class="cite" id="cite17" href="#r17">[17]</a>．その周囲を回ると，格子の一方向がもう一方向に一段ずれます<sup><a id="note-ref38" href="#note38" role="doc-noteref">注38</a></sup>．</p>
+<a href="https://adharam.github.io/note/hydrogen-monodromy.html">続編の図2</a> で，左下の点 $(m,j)=(4,9)$ とその右隣 $(5,8)$ に注目してください．一周後，左下は同じ点ですが，右隣は $(5,9)$ です．各列を下から数える番号 $j$ は一周後も使えます．変わったのは，隣の列でどの点を「一歩先」とみなすかです．
+<p>ここで，図2の「一周」と第5章で考えた「一周」を比べてみましょう．質点が Kepler 楕円を一周するとき，保存量の値は変わらず，質点の運動を表す点は一枚のトーラス上で出発点に戻ります．一方，図2で格子の枠を運ぶ操作は，古典力学では，保存量の値を変えながら異なるトーラスの間で基本周期の組を運ぶことに対応します．個々の軌道が閉じていても，保存量の値が一周して元に戻ったときに，基本周期の組まで元に戻るとは限りません．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>長半径と離心率．</strong> 楕円の最も長い直径の半分が長半径 $a$ です．中心から焦点までの距離を $c$ とすると，離心率は $e=c/a$ です．焦点に力の中心を置くと，最も近い点までの距離は $a-c$，最も遠い点までは $a+c$ です．従って，両距離の平均が $a$ になります． <a href="#note-ref1" aria-label="注1の本文に戻る">↩</a></li>
+<li id="note2"><strong>相平面と実際の軌道．</strong> ばね振り子の質点は直線上を往復します．相平面では同じ位置でも右に進むときと左に進むときで運動量の符号が違うので，往路と復路が別の曲線になります．位置と運動量をまとめて表す空間を一般に相空間と呼びます． <a href="#note-ref2" aria-label="注2の本文に戻る">↩</a></li>
+<li id="note3"><strong>作用の単位．</strong> 運動量と長さの積は，エネルギーと時間の積と同じ次元です．古い文献には $\oint p\,dq$ 自体を作用と呼ぶものもあります．一周を $2\pi$ と数える本稿では量子化の単位は $\hbar=h/(2\pi)$ です． <a href="#note-ref3" aria-label="注3の本文に戻る">↩</a></li>
+<li id="note4"><strong>動く端点．</strong> 単純な転回点では $V'(q_\pm)\ne0$ なので，$p$ は端点までの距離の平方根に比例します．微分後の発散は $\int_0^\epsilon x^{-1/2}dx=2\sqrt\epsilon$ の型で積分できます．二重根や周期が発散する境界にはこの議論をそのまま使えません． <a href="#note-ref4" aria-label="注4の本文に戻る">↩</a></li>
+<li id="note5"><strong>直積．</strong> 二つの集合から一つずつ要素を選んでできる組の全体です．各振り子の位相は一周すると元に戻るので，一つの円 $S^1$ 上の点で表せます．二つの位相 $(w_1,w_2)$ は，一辺 $2\pi$ の正方形で左右の辺どうし，上下の辺どうしを同一視した面上の点に対応します． <a href="#note-ref5" aria-label="注5の本文に戻る">↩</a></li>
+<li id="note6"><strong>自由度と保存量．</strong> 配置を指定するのに必要な独立な座標の数が自由度です．三次元空間の一粒子なら $d=3$ で，運動量も含めると相空間は六次元です．運動に沿って値が変わらない量を保存量といい，初期条件を変えればその値も変わり得ます． <a href="#note-ref6" aria-label="注6の本文に戻る">↩</a></li>
+<li id="note7"><strong>対合と独立性．</strong> Poisson 括弧は $\{F,G\}=\sum_k(F_{q_k}G_{p_k}-F_{p_k}G_{q_k})$ です．零なら $G$ の生む流れに沿って $F$ は一定です．一方，独立とは微分 $dF_i$ が一次独立なことです．例えば $H,H^2$ は対合しますが独立ではありません． <a href="#note-ref7" aria-label="注7の本文に戻る">↩</a></li>
+<li id="note8"><strong>連結成分，コンパクト性，正則性．</strong> 同じ保存量の値に対応する集合が離れた幾つかの部分に分かれるとき，ひとつながりの各部分が連結成分です．有限次元 Euclid 空間では，閉じていて有界な集合がコンパクトです．直線上の自由粒子では運動量を固定しても位置が無限に広がるため，この条件を満たしません．また，保存量の微分が一次独立であることをここでは正則性と呼びます．このとき独立な条件が $d$ 個あり，共通等位集合の次元は $2d-d=d$ です． <a href="#note-ref8" aria-label="注8の本文に戻る">↩</a></li>
+<li id="note9"><strong>基本周期．</strong> 正方形の向かい合う辺を貼り合わせるとトーラスになります．横一周と縦一周を基準に取れば，斜め一周は $(1,1)$ です．基本周期は整数係数で全ての巻き数を表せる組で，横二周と縦一周では横一周を表せません． <a href="#note-ref9" aria-label="注9の本文に戻る">↩</a></li>
+<li id="note10"><strong>角運動量と中心力．</strong> 角運動量の大きさは，中心からの距離 $r$ と，動径に垂直な運動量の大きさの積です．中心と質点を結ぶ直線に沿う力を中心力と呼びます．このとき $\dot{\boldsymbol L}=\boldsymbol r\times\boldsymbol F=0$ なので，軌道面の向きが保たれます． <a href="#note-ref10" aria-label="注10の本文に戻る">↩</a></li>
+<li id="note11"><strong>楕円の軌道要素．</strong> 軌道面内の近点からの角を $f$ とすると，$s=1/r$ は $s''(f)+s=\mu\kappa/L^2$ を満たします．従って $r=L^2/[\mu\kappa(1+e\cos f)]$ です．両端の距離の和が $2a$，差が $2ae$ なので，$a$ は長半径，$e$ は離心率です． <a href="#note-ref11" aria-label="注11の本文に戻る">↩</a></li>
+<li id="note12"><strong>半角の置換．</strong> $t=\tan(u/2)$ なら $\cos u=(1-t^2)/(1+t^2)$，$du=2dt/(1+t^2)$ です．積分は $\int_0^\infty 2dt/[(1-e)+(1+e)t^2]$ となり，$t=\sqrt{(1-e)/(1+e)}\,y$ で逆正接の積分に帰着します． <a href="#note-ref12" aria-label="注12の本文に戻る">↩</a></li>
+<li id="note13"><strong>極角と方位角．</strong> 極角 $\theta$ は正の $z$ 軸から測る角，方位角 $\phi$ は位置を $xy$ 平面に投影して正の $x$ 軸から測る角です．$p_\theta=\mu r^2\dot\theta$，$p_\phi=\mu r^2\sin^2\theta\,\dot\phi$ はそれぞれの角に共役な運動量です．$z$ 軸上では投影が原点に重なり，方位角を一意に指定できません． <a href="#note-ref13" aria-label="注13の本文に戻る">↩</a></li>
+<li id="note14"><strong>符号をもつ作用．</strong> 方位角の積分を常に $\phi=0$ から $2\pi$ まで取るので，逆向きに回る軌道では $J_\phi&lt;0$ です．$|Z|$ の微分は $Z=0$ で切り替わります．極を横切る場合は球座標の取り方に注意し，作用の値は左右からの極限で読めます． <a href="#note-ref14" aria-label="注14の本文に戻る">↩</a></li>
+<li id="note15"><strong>Hamilton–Jacobi の特性関数．</strong> 座標 $q_i$ で偏微分すると運動量 $p_i$ が得られる関数 $W$ で，$H(q,\partial W/\partial q)=E$ を満たします．例えば動径部分 $\int_{r_-}^r p_r\,dr$ は，上端 $r$ で微分すると $p_r$ に戻ります．一方，作用 $J_i$ で微分すると，対応する角 $w_i$ が得られます．この二つの関係をまとめると $dW=\sum_i(p_i\,dq_i+w_i\,dJ_i)$ です．両辺をさらに外微分すると，二階の混合偏微分が順序によらないため左辺は零となり，$\sum_i dp_i\wedge dq_i=\sum_i dJ_i\wedge dw_i$ が残ります．$\wedge$ は順序を入れ替えると符号が変わる積で，この等式は位置と運動量が作る向き付き面積の形式が保たれることを表します． <a href="#note-ref15" aria-label="注15の本文に戻る">↩</a></li>
+<li id="note16"><strong>角の退化．</strong> 円には特別な近点がなく，軌道面が基準面と一致すれば昇交点も選べません．どちらも運動自体は滑らかです．$L=0$ の場合には中心衝突が起き，衝突を越えて運動を追うには，時間や座標を取り替えて運動方程式の発散を取り除く操作（正則化）が必要です． <a href="#note-ref16" aria-label="注16の本文に戻る">↩</a></li>
+<li id="note17"><strong>三つの角．</strong> 焦点を原点に置いた楕円は $(x,y)=a(\cos u-e,\sqrt{1-e^2}\sin u)$ です．$u$ を離心近点角と呼び，焦点から見た偏角 $f$ を真近点角と呼びます．$\cos f=(\cos u-e)/(1-e\cos u)$ です．$M,u,f$ は円の極限で一致します． <a href="#note-ref17" aria-label="注17の本文に戻る">↩</a></li>
+<li id="note18"><strong>近点移動．</strong> 一往復ごとに近点方向は $\Delta f-2\pi$ だけずれます．$\Delta f/(2\pi)=p/q$ が既約な有理数なら $q$ 往復で閉じます．一つの閉軌道の存在と，ある範囲の束縛軌道が全て閉じることには大きな違いがあります． <a href="#note-ref18" aria-label="注18の本文に戻る">↩</a></li>
+<li id="note19"><strong>保存の確認．</strong> $\dot{\boldsymbol p}=-\kappa\boldsymbol r/r^3$ と三重積の公式から $\dot{\boldsymbol p}\times\boldsymbol L=\kappa[\boldsymbol p/r-\boldsymbol r(\boldsymbol r\cdot\boldsymbol p)/r^3]=\mu\kappa\,d(\boldsymbol r/r)/dt$ です．これで $\dot{\boldsymbol A}=0$ が分かります． <a href="#note-ref19" aria-label="注19の本文に戻る">↩</a></li>
+<li id="note20"><strong>局所と大域．</strong> 整数関係が一枚のトーラス上だけで成り立っても，その近傍全体で使える保存量は得られません．また角自体は $2\pi$ の多価性をもちます．Kepler 問題ではベクトルの成分を使って，衝突点を除く相空間に一価の保存量を書けます． <a href="#note-ref20" aria-label="注20の本文に戻る">↩</a></li>
+<li id="note21"><strong>量子数と旧量子論．</strong> 量子条件を満たす状態を区別するための数を量子数と呼びます．旧量子論では古典軌道のうち条件を満たすものを選びました．ここで $N_r$ と $k$ は，それぞれ動径作用と角運動量を $\hbar$ 単位で数えた整数です． <a href="#note-ref21" aria-label="注21の本文に戻る">↩</a></li>
+<li id="note22"><strong>演算子と固有値．</strong> 波動関数に作用する規則を演算子と呼び，帽子を付けて表します．零でない波動関数 $\psi$ に対し $\hat Q\psi=q\psi$ が成り立つとき，$\psi$ は固有関数，数 $q$ は固有値です．例えば $\hat L_z=-i\hbar\,\partial/\partial\phi$ を $e^{im\phi}$ に作用させると，元の関数の $m\hbar$ 倍になります． <a href="#note-ref22" aria-label="注22の本文に戻る">↩</a></li>
+<li id="note23"><strong>旧量子論の範囲．</strong> ここでは非相対論的な平面運動の作用に限って旧量子条件を試しています．Sommerfeld の相対論的微細構造や歴史的な空間量子化の規則は含めていません．また式中の Planck 定数 $h$ と第4章の昇交点黄経は別の量です． <a href="#note-ref23" aria-label="注23の本文に戻る">↩</a></li>
+<li id="note24"><strong>転回点の位相．</strong> 運動エネルギー $E-V(q)$ が正の側が古典的許容領域，負の側が禁制領域です．境目の単純な転回点で $V$ を一次式に近似し，禁制側を正とする無次元座標 $x$ に移ると，Airy 方程式 $\frac{d^2y}{dx^2}-xy=0$ が現れます．禁制側で減衰する解は許容側で $\sin(\int_q^{q_+}p\,dq/\hbar+\pi/4)/\sqrt p$ に比例します．これを進行波と反射波に分けると反射係数に $e^{-i\pi/2}$ が現れます．硬い壁の反射とは条件が異なります． <a href="#note-ref24" aria-label="注24の本文に戻る">↩</a></li>
+<li id="note25"><strong>Maslov 指数と極軸．</strong> 一般の指数はトーラスを運動量を忘れて位置だけの空間へ写したときに生じる特異性を，向きも含めて数えます．表は分離した通常の往復運動の場合です．$m=0$ では極軸が座標特異点になるので，極に普通の転回点があるとはいえません．ここでは $Z\to0$ の極限を取り，角度方程式の正則解とも照合します． <a href="#note-ref25" aria-label="注25の本文に戻る">↩</a></li>
+<li id="note26"><strong>動径の節．</strong> 動径波動関数 $R(r)$ が $0&lt;r&lt;\infty$ で零になる半径を数えます．その半径ではどの方向でも波動関数が零になるので，節面は球面です．例えば $3s$ には二つ，$3p$ には一つ，$3d$ にはありません．角度部分が零になる面はこの数に含めません． <a href="#note-ref26" aria-label="注26の本文に戻る">↩</a></li>
+<li id="note27"><strong>一次独立と基底．</strong> どの状態も，残りの状態を定数倍して足し合わせるだけでは作れないとき，それらは一次独立です．例えば $\psi_1,\psi_2$ に $\psi_1+\psi_2$ を加えても独立な状態は増えません．ある空間の全ての状態を組み立てられる一次独立な組を，その空間の基底と呼びます． <a href="#note-ref27" aria-label="注27の本文に戻る">↩</a></li>
+<li id="note28"><strong>角度方程式の整数．</strong> 方位角の周期性から $e^{im\phi}$ の $m$ は整数です．$x=\cos\theta$ と置いた極角方程式の両端で正則な解は，$(1-x^2)^{|m|/2}$ に次数 $\ell-|m|$ の多項式を掛けたものです．区間 $(-1,1)$ の零点数が $n_\theta=\ell-|m|$ に当たります． <a href="#note-ref28" aria-label="注28の本文に戻る">↩</a></li>
+<li id="note29"><strong>半整数補正．</strong> 作用の量子条件 $J=n\hbar$ を $J=(n+1/2)\hbar$ とする，この $+1/2$ を指します．滑らかな二つの転回点の間を一往復すると，反射による位相のずれは $2\times(-\pi/2)=-\pi$ です．波が元の位相に戻る条件は $2\pi J/\hbar-\pi=2\pi n$ なので，作用には $\hbar/2$ が加わります．<a href="#ch8">第8章</a>では動径と極角の往復にそれぞれこの補正が入り，折り返しのない方位角には入りません．本文の「動径だけ」とは，$J_r=(n_r+1/2)\hbar$ とし，角運動量にはひとまず $L=\hbar\sqrt{\ell(\ell+1)}$ を使う計算です．角度の半整数補正と<a href="#note31">Langer 補正</a>は同じ有効角運動量を与えますが，動径の半整数補正は別に必要です． <a href="#note-ref29" aria-label="注29の本文に戻る">↩</a></li>
+<li id="note30"><strong>WKB 近似．</strong> Wentzel，Kramers，Brillouin の名に由来します．$v''+P_x^2v/\hbar^2=0$ に $v=B e^{iS/\hbar}$ を入れると，最低次で $(S')^2=P_x^2$，次の次数で $(B^2 S')'=0$ です．位相は作用積分から決まり，振幅は $|P_x|^{-1/2}$ に比例するため，転回点付近では許容側の振動解と禁制側の減衰解を結び付ける関係式（接続公式）が要ります． <a href="#note-ref30" aria-label="注30の本文に戻る">↩</a></li>
+<li id="note31"><strong>Langer 補正．</strong> 三次元の動径方程式に WKB 近似を用いる際，遠心項の係数 $\ell(\ell+1)$ を $(\ell+1/2)^2=\ell(\ell+1)+1/4$ に置き換えて作用を計算する処方です．半直線 $r&gt;0$ の端にある原点を，対数座標 $x=\log(r/r_0)$ で $-\infty$ に移すと，波動関数の変換に伴う微分から $1/4$ が生じます．例えば $\ell=0$ でも作用積分には $1/4$ が入りますが，角運動量の二乗の厳密な固有値は零のままです．角度の EBK 量子化で既に $L=(\ell+1/2)\hbar$ とした場合も，同じ補正を二度加えないようにします．<a href="#r12">Langer の原論文</a>も参照してください．<br><strong>原点での検算．</strong> $x\to-\infty$ で $v''-(\ell+1/2)^2v\simeq0$ です．減衰解を戻すと $U\propto e^{(\ell+1)x}\propto r^{\ell+1}$ となり，$\ell=0$ でも $U(0)=0$ を再現します．元の $\ell=0$ の動径方程式には遠心障壁がなく，原点を単純な転回点とみなせません． <a href="#note-ref31" aria-label="注31の本文に戻る">↩</a></li>
+<li id="note32"><strong>原点での正則性．</strong> ここでは $F$ が $\rho=0$ の近くで負のべきや対数を含まず，収束するべき級数で表せることです．$F(0)$ が有限なら，取り出しておいた因子から $U$ は原点で少なくとも $\rho^{\ell+1}$ の速さで零に近づきます． <a href="#note-ref32" aria-label="注32の本文に戻る">↩</a></li>
+<li id="note33"><strong>級数が止まる理由．</strong> 本文の係数の漸化式で $c_0=1$ と選んだ級数に付いた名前が，合流型超幾何関数 $\,{}_1F_1(a;b;\rho)$ で，$a=\ell+1-\eta$，$b=2\ell+2$ です．$\Gamma$ は正の整数で $\Gamma(n)=(n-1)!$ となる Gamma 関数です．正の実軸で増大項は $\Gamma(b)e^\rho\rho^{a-b}/\Gamma(a)$ です．$1/\Gamma(a)$ が零になる非正整数 $a=-n_r$ に限って，この項が消えます．<a href="https://dlmf.nist.gov/13.7">DLMF §13.7</a> 参照． <a href="#note-ref33" aria-label="注33の本文に戻る">↩</a></li>
+<li id="note34"><strong>同時固有状態と対角化．</strong> 例えば同じ $\psi$ が $\hat H\psi=E\psi$，$\hat L_z\psi=m\hbar\psi$，$\hat L^2\psi=\ell(\ell+1)\hbar^2\psi$ を満たすとき，三つの量の値が同時に定まります．このような共通の固有状態を基底に選ぶと，三つの演算子の行列は対角成分以外が零になります．これが同時対角化です． <a href="#note-ref34" aria-label="注34の本文に戻る">↩</a></li>
+<li id="note35"><strong>この章の単位．</strong> ここでは長さの単位を $\hbar^2/(\mu\kappa)$，エネルギーの単位を $\mu\kappa^2/\hbar^2$，作用の単位を $\hbar$ とします．式 (2) は $E_n=-1/(2n^2)$ となります．通常の水素原子で核を固定した場合，長さの単位は Bohr 半径です． <a href="#note-ref35" aria-label="注35の本文に戻る">↩</a></li>
+<li id="note36"><strong>表の規約．</strong> 量子版では $\boldsymbol p\times\boldsymbol L$ を $(\hat{\boldsymbol p}\times\hat{\boldsymbol L}-\hat{\boldsymbol L}\times\hat{\boldsymbol p})/2$ に置き換えます．$G_a$ は続編の軸を使います．軸を逆に取れば $A_z$ の符号が変わります．球面円錐座標の $b_i$ は相異なる実定数です． <a href="#note-ref36" aria-label="注36の本文に戻る">↩</a></li>
+<li id="note37"><strong>整数行列．</strong> 行きも帰りも整数で周期を書き直せるので $\det B=\pm1$ です．角は $B^{-{\mathsf T}}$ で変換されます．周期，作用座標，格子の基底のどれを列に並べるか，また周回方向によって，表示する行列は転置や逆行列に変わります． <a href="#note-ref37" aria-label="注37の本文に戻る">↩</a></li>
+<li id="note38"><strong>臨界値と量子の点．</strong> エネルギー面上で $L_z,G_a$ の微分が独立でなくなる点の像を臨界値といいます．近くに他の臨界値がないものが孤立臨界値です．この例の孤立臨界値の上ではトーラスの一つの周期がつぶれます．臨界値そのものが同時固有値である必要はありません．有限の $n$ では格子が粗く，ずれを見分けにくい場合もあります． <a href="#note-ref38" aria-label="注38の本文に戻る">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">H. Goldstein, C. Poole &amp; J. Safko，<i>Classical Mechanics</i>，3rd ed.，Addison Wesley (2002)，Ch. 10．Hamilton–Jacobi 理論と作用角変数． <a href="#cite1" aria-label="文献1の引用箇所へ">↩</a></li>
+<li id="r2">V. I. Arnold，<i>Mathematical Methods of Classical Mechanics</i>，2nd ed.，Springer (1989)，§§49–50．可積分系と作用角座標． <a href="https://doi.org/10.1007/978-1-4757-2063-1">DOI</a> <a href="#cite2" aria-label="文献2の引用箇所へ">↩</a></li>
+<li id="r3">L. D. Landau &amp; E. M. Lifshitz，<i>Mechanics</i>，3rd ed.，Pergamon (1976)．Kepler 運動と縮退系． <a href="#cite3" aria-label="文献3の引用箇所へ">↩</a></li>
+<li id="r4">D. E. Chang &amp; J. E. Marsden，Geometric Derivation of the Delaunay Variables and Geometric Phases，<i>Celest. Mech. Dyn. Astron.</i> <b>86</b>，185–208 (2003)． <a href="https://doi.org/10.1023/A:1024174702036">DOI</a> <a href="#cite4" aria-label="文献4の引用箇所へ">↩</a></li>
+<li id="r5">W. Miller Jr., S. Post &amp; P. Winternitz，Classical and Quantum Superintegrability with Applications，<i>J. Phys. A</i> <b>46</b>，423001 (2013)． <a href="https://arxiv.org/abs/1309.2694">本文</a> <a href="#cite5" aria-label="文献5の引用箇所へ">↩</a></li>
+<li id="r6">N. Bohr，On the Constitution of Atoms and Molecules，<i>Philos. Mag.</i> <b>26</b>，1–25 (1913)．円軌道に対する量子条件の背景． <a href="https://doi.org/10.1080/14786441308634955">DOI</a> <a href="#cite6" aria-label="文献6の引用箇所へ">↩</a></li>
+<li id="r7">A. Sommerfeld，Zur Quantentheorie der Spektrallinien，<i>Ann. Phys.</i> <b>51</b>，1–94 (1916)．楕円軌道の量子化． <a href="https://doi.org/10.1002/andp.19163561702">DOI</a> <a href="#cite7" aria-label="文献7の引用箇所へ">↩</a></li>
+<li id="r8">A. Einstein，Zum Quantensatz von Sommerfeld und Epstein，<i>Verh. Dtsch. Phys. Ges.</i> <b>19</b>，82–92 (1917)．閉曲線に沿う量子条件．歴史的解説は A. D. Stone，Einstein’s Unknown Insight and the Problem of Quantizing Chaos (2005)． <a href="https://doi.org/10.1063/1.2062917">DOI</a> <a href="#cite8" aria-label="文献8の引用箇所へ">↩</a></li>
+<li id="r9">J. B. Keller，Corrected Bohr–Sommerfeld Quantum Conditions for Nonseparable Systems，<i>Ann. Phys.</i> <b>4</b>，180–188 (1958)． <a href="https://doi.org/10.1016/0003-4916(58)90032-0">DOI</a> <a href="#cite9" aria-label="文献9の引用箇所へ">↩</a></li>
+<li id="r10">M. Brack &amp; R. K. Bhaduri，<i>Semiclassical Physics</i>，Westview Press (2003)．トーラス量子化と位相補正． <a href="#cite10" aria-label="文献10の引用箇所へ">↩</a></li>
+<li id="r11">W. Pauli，Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik，<i>Z. Phys.</i> <b>36</b>，336–363 (1926)．保存量による水素原子の代数的解法． <a href="https://doi.org/10.1007/BF01450175">DOI</a> <a href="#cite11" aria-label="文献11の引用箇所へ">↩</a></li>
+<li id="r12">R. E. Langer，On the Connection Formulas and the Solutions of the Wave Equation，<i>Phys. Rev.</i> <b>51</b>，669–676 (1937)． <a href="https://doi.org/10.1103/PhysRev.51.669">DOI</a> <a href="#cite12" aria-label="文献12の引用箇所へ">↩</a></li>
+<li id="r13">M. V. Berry &amp; K. E. Mount，Semiclassical Approximations in Wave Mechanics，<i>Rep. Prog. Phys.</i> <b>35</b>，315–397 (1972)．接続公式と動径問題． <a href="https://doi.org/10.1088/0034-4885/35/1/306">DOI</a> <a href="#cite13" aria-label="文献13の引用箇所へ">↩</a></li>
+<li id="r14">L. D. Landau &amp; E. M. Lifshitz，<i>Quantum Mechanics: Non-Relativistic Theory</i>，3rd ed.，Pergamon (1977)．Coulomb 場の束縛状態． <a href="#cite14" aria-label="文献14の引用箇所へ">↩</a></li>
+<li id="r15">J. J. Duistermaat，On Global Action-Angle Coordinates，<i>Commun. Pure Appl. Math.</i> <b>33</b>，687–706 (1980)． <a href="https://doi.org/10.1002/cpa.3160330602">DOI</a> <a href="#cite15" aria-label="文献15の引用箇所へ">↩</a></li>
+<li id="r16">S. Vũ Ngọc，Quantum monodromy in integrable systems，<i>Commun. Math. Phys.</i> <b>203</b>，465–479 (1999)． <a href="https://perso.univ-rennes1.fr/san.vu-ngoc/articles/monodq-CMP.pdf">本文</a> <a href="#cite16" aria-label="文献16の引用箇所へ">↩</a></li>
+<li id="r17">H. R. Dullin &amp; H. Waalkens，Defect in the Joint Spectrum of Hydrogen due to Monodromy，<i>Phys. Rev. Lett.</i> <b>120</b>，020507 (2018)．<a href="https://arxiv.org/abs/1612.00823">著者稿</a>． <a href="https://doi.org/10.1103/PhysRevLett.120.020507">DOI</a> <a href="#cite17" aria-label="文献17の引用箇所へ">↩</a></li>
+</ol></section><section id="history"><h2>更新履歴</h2><dl><dt><time datetime="2027-01-02">2027年1月2日</time></dt><dd>初稿作成・公開．Delaunay 変数の六成分と軌道との対応を明記し，各章に専門用語の定義と具体例を補足．半整数補正と Langer 補正の脚注を整備．第10章末の囲みを本文に統合．古典力学・量子力学の用語と脚注中の数学用語を補足．</dd></dl></section></main><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
+
