@@ -631,6 +631,15 @@
         "3"
       ],
       "html": "./note/hydrogen-two-center.html"
+    },
+    {
+      "id": "n64",
+      "title": "Kepler 問題の正則化 —— Moser 写像と Fock の立体射影",
+      "categories": [
+        "2",
+        "3"
+      ],
+      "html": "./note/kepler-moser.html"
     }
   ]
 }

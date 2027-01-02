@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- Revision: 20270102-06 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>Kepler 問題の正則化 —— Moser 写像と Fock の立体射影 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}#demo{margin:1em auto;padding:12px;border:1px solid var(--line);font:15px/1.8 system-ui;scroll-margin-top:6em;font-variant-numeric:tabular-nums}.panels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:var(--accent);font-weight:600}.panels div{min-width:0}.panels canvas{width:100%;display:block}.ctrl{margin:1em 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#demo button,#demo select{background:white;color:var(--accent);font:inherit;border:1px solid var(--accent);padding:4px 9px;border-radius:4px;cursor:pointer}#demo #go{background:var(--accent);color:white}#demo>label{display:grid;grid-template-columns:8em 1fr 4em;gap:6px}#demo input{min-width:0;accent-color:var(--accent)}#stat{background:var(--sand);padding:.5em;margin:.8em 0}#demo summary{cursor:pointer;color:var(--accent)}@media(max-width:600px){#demo{font-size:13px;padding:5px}.panels{font-size:11px}.panels div{white-space:nowrap}}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Kepler 問題の正則化</h1><p class="subtitle">—— Moser 写像と Fock の立体射影</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2027-01-02">2027年1月2日</time><br>公開日　<time datetime="2027-01-02">2027年1月2日</time>　｜　最終更新日　<time datetime="2027-01-02">2027年1月2日</time></div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>本稿の基本的な骨格は，adhara_mathphys が用意しました．本文の執筆，数式の検討，図とプログラムの作成，HTML の整形に生成AIを使用しました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>惑星を追いながら，その速度を矢印で描き，矢印の根元をいつも同じ場所に置いてみます．惑星が細長い楕円を一周する間に，矢印の先端はきれいな円を一周します．さらにこの円を球面へ移すと，楕円がどれほど細長くても，球の中心を通る平面で切った円になります．</p>
+<p><strong>なぜ Coulomb 問題を解こうとすると，何度も四次元空間や三次元球面が現れるのでしょうか．</strong>古典力学でこの大円を作る写像を計算すると，水素原子の束縛状態を求めるために Fock が使った式がそのまま現れます．まずは<a href="#demo">三つの図</a>で，ひとつの運動を追ってみましょう．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　連動図</a><a href="#ch2">2　運動量円</a><a href="#ch3">3　立体射影</a><a href="#ch4">4　Moser</a><a href="#ch5">5　四次元回転</a><a href="#ch6">6　Fock と KS</a><a href="#ch7">7　Ligon–Schaaf</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#ch1">楕円と二つの円を同時に追う</a></li><li><a href="#ch2">Kepler 楕円から Hamilton の hodograph へ</a></li><li><a href="#ch3">運動量円が大円になる条件</a></li><li><a href="#ch4">位相空間の変換と衝突の正則化</a></li><li><a href="#ch5">大円の平面と六つの保存量</a></li><li><a href="#ch6">同じ立体射影と，もう一つの四次元</a></li><li><a href="#ch7">負エネルギー領域全体を一度に写す</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>楕円と二つの円を同時に追う</h2>
+<p>質量と引力の強さをともに $1$ とし，位置を $\mathbf q$，運動量を $\mathbf p$，$r=|\mathbf q|$ と書きます．この単位では速度と運動量は一致します．</p>
+$$H=\frac{|\mathbf p|^2}{2}-\frac1r=E<0.$$
+<p>図では長半径 $a=1$，エネルギー $E=-1/2$ に固定しました．橙色の三点は，同じ瞬間の位置，運動量，そして運動量を球面に移した点です．</p>
+<figure id="demo"><div class="panels"><div>① 配位空間<canvas></canvas><output></output></div><div>② 運動量空間<canvas></canvas><output></output></div><div>③ 球面の断面<canvas></canvas><output></output></div></div>
+<div class="ctrl"><button id="go">再生</button> <button id="peri">近日点</button> <button id="apo">遠日点</button> <select id="clock" aria-label="再生の基準"><option>物理時間</option><option>大円の弧長</option></select> <label><input id="ls" type="checkbox" checked><span style="color:#712599;font-weight:bold">◎ 紫の輪</span>（補正後の点）</label><sup><a id="note-ref1" href="#note1" role="doc-noteref">注1</a></sup></div>
+<label>離心率 e <input id="ecc" type="range" min="0" max=".98" value=".6" step=".01"><output id="ev"></output></label>
+<label>離心近点角 u <input id="ang" type="range" min="0" max="360" step=".1" value="54"><output id="uv"></output></label>
+<label>球の視点 <input id="view" type="range" min="-180" max="180" value="28"><output id="vv"></output></label>
+<figcaption id="stat"></figcaption><details><summary>図の操作と記号の意味</summary><p><strong>再生の基準を切り替える</strong><br>「遠日点」ボタンの隣のメニューで「物理時間」または「大円の弧長」を選び，「再生」を押します．再生中に切り替えると，その位置から続けて動きます．同じ軌道をたどりながら，何を一定の割合で進めるかが変わります．</p>
+<ul><li><strong>物理時間</strong>　「経過時間」の数値が一定の割合で増え，紫の輪が球面上の大円を等速で進みます．橙色の点は近日点の近くで速く，遠日点の近くで遅くなります．</li>
+<li><strong>大円の弧長</strong>　「大円の弧長」の数値が一定の割合で増え，橙色の点が球面上の大円を等速で進みます．このとき「経過時間」の数値は近日点の近くでゆっくり，遠日点の近くで速く増えます．</li></ul>
+<p><strong>比べてみる</strong><br>離心率を 0.8 にし，「近日点」を押してから再生します．途中でメニューを切り替え，図の下の二つの百分率のうち，どちらが一定のペースで増えるかを見てください．「経過時間」は一周期を，「大円の弧長」は大円一周の長さをそれぞれ 100 % としています．</p>
+<p><strong>図の記号とスライダー</strong><br>再生中でも角度を動かせます．左の金色は焦点，中央の十字は円の中心，矢印の根元は運動量の原点です．中央は円全体が収まるよう倍率を調整します．右の灰色は赤道，S は南極，紫の輪は第7章の Ligon–Schaaf 写像による点です．「紫の輪」のチェックで表示を切り替えられます．近日点と遠日点では橙色の点を紫の輪が囲みます．離心率が零のときは一周を通じて両者が重なります．衝突に近づく様子を見るには，離心率を最大にして近日点を選びます．</p></details></figure>
+<p>離心率を $0.8$ にして「近日点」から「物理時間」で再生してみてください．最初の図で質点が焦点の近くを通り過ぎる間に，中央の矢印は大きく向きを変えます．今度は「大円の弧長」に切り替えると，右図の点が球面上を一定の速さで進みます<sup><a id="note-ref2" href="#note2" role="doc-noteref">注2</a></sup>．</p>
+<aside>右図の球面は $S^2$ です．三次元の運動量のうち，軌道面に垂直な成分はいつも零です．そこで $S^3\subset\mathbb R^4$ のうち $u_3=0$ という断面だけを取り出しました．</aside>
+</section><section id="ch2"><h2><span>第2章</span>Kepler 楕円から Hamilton の hodograph へ</h2>
+<p>近日点の方向を $x$ 軸の正方向とし，反時計回りに運動させます．離心率を $0\le e<1$，$b=\sqrt{1-e^2}$ と置きます．長半径を一般の $a$ に戻すと，焦点を原点とする楕円は，離心近点角 $u$ を使って</p>
+$$\mathbf q=a(\cos u-e,b\sin u),\qquad r=a(1-e\cos u)$$
+<p>と書けます<sup><a id="note-ref3" href="#note3" role="doc-noteref">注3</a></sup>．ここで時間を決めるのが面積速度一定の法則です．角運動量の大きさを $\ell$ とすると，</p>
+$$\ell=x\dot y-y\dot x=a^2 b(1-e\cos u)\dot u.$$
+<p>近日点と遠日点では半径方向の速度が零です．二つの半径 $a(1\mp e)$ を $Er^2+r-\ell^2/2=0$ の根として，根の和と積を取ると $E=-1/(2a)$，$\ell=\sqrt a\,b$ です．したがって，近日点を $t=0$ として</p>
+$$\frac{dt}{du}=a^{3/2}(1-e\cos u)=\sqrt a\,r,\qquad
+\boxed{\frac{t}{a^{3/2}}=u-e\sin u}.$$
+<p>これが Kepler 方程式です．$\mathbf q$ の $u$ 微分を $dt/du$ で割り，$k=\sqrt{-2E}=1/\sqrt a$ と置くと，</p>
+$$\mathbf p=\frac{k}{1-e\cos u}(-\sin u,b\cos u).$$
+<h3>円の中心はどこにあるか</h3>
+<p>第二成分から $ke/b$ を引くと，分子に $\cos u-e$ が現れます．</p>
+$$p_y-\frac{ke}{b}=\frac{k(\cos u-e)}{b(1-e\cos u)},\qquad
+\boxed{p_x^2+\left(p_y-\frac{ke}{b}\right)^2=\frac{k^2}{b^2}}.$$
+<p>最後に使ったのは，先ほど $r$ を求めたときと同じ恒等式 $(\cos u-e)^2+b^2\sin^2u=(1-e\cos u)^2$ です．速度ベクトルの先端が描く曲線を Hamilton の <strong>hodograph</strong>（速度示端線）と呼びます<sup><a id="note-ref4" href="#note4" role="doc-noteref">注4</a></sup>．</p>
+<p>円の半径を $R$，原点から中心までの距離を $c$ とすると，離心率を変えても <strong>$R^2-c^2=k^2$</strong> です．この差がエネルギーだけで決まることが，大円への手掛かりです．</p>
+</section><section id="ch3"><h2><span>第3章</span>運動量円が大円になる条件</h2>
+<p>運動量を $k$ で測り，$\mathbf P=\mathbf p/k$ と置きます．南極 $S=(\mathbf0,-1)$ と赤道面上の $(\mathbf P,0)$ を結ぶ直線をたどり，単位球面とのもう一つの交点 $U=(\mathbf v,w)$ を求めます．</p>
+$$U=S+\lambda(\mathbf P,1),\qquad
+\lambda^2|\mathbf P|^2+(\lambda-1)^2=1.$$
+<p>零でない根を選べば，既存の<a href="https://adharam.github.io/note/hydrogen-fock.html">Fock による解法</a>と同じ立体射影の逆写像になります．</p>
+$$\boxed{\mathbf v=\frac{2k\mathbf p}{|\mathbf p|^2+k^2},\qquad
+w=\frac{k^2-|\mathbf p|^2}{k^2+|\mathbf p|^2}},\qquad
+\mathbf P=\frac{\mathbf v}{1+w}.$$
+<p>一般の円 $|\mathbf P-\mathbf C|^2=\rho^2$ に逆の式を代入します．$|\mathbf P|^2=(1-w)/(1+w)$ ですから，</p>
+$$1-w-2\mathbf C\cdot\mathbf v+(|\mathbf C|^2-\rho^2)(1+w)=0.$$
+<p>この平面が原点を通る条件は $\rho^2-|\mathbf C|^2=1$ です．ちょうど前章の $R^2-c^2=k^2$ を $k^2$ で割った式です．実際，$\mathbf C=(0,e/b)$ とすれば平面は $bw+ev_y=0$ になります<sup><a id="note-ref5" href="#note5" role="doc-noteref">注5</a></sup>．</p>
+<h3>大円の角度を読み取る</h3>
+<p>エネルギー式から $|\mathbf p|^2+k^2=2/r$ なので，$\mathbf v=kr\mathbf p$，$w=k^2r-1$ です．第2章の式を入れると分母がすべて消えます．</p>
+$$\boxed{U=(-\sin u,b\cos u,0,-e\cos u)}.$$
+<p>$\sin u$ と $\cos u$ の係数は直交する二つの単位ベクトルです．従って $|dU/du|=1$．<strong>楕円を描くために補助円に導入した角度が，球面上ではそのまま大円の弧長になる</strong>のです．</p>
+<aside>$e=0.8$ のとき，$u=\pi/2$ までに経過する時間は一周期の $(\pi/2-0.8)/(2\pi)\simeq12.3\%$ です．大円をすでに四分の一周しているとき，物理時間ではまだ八分の一周分ほどしか経っていません．</aside>
+<h3>Milnor の幾何学的な見方</h3>
+<p>John Milnor の “On the Geometry of the Kepler Problem” <a class="cite" id="c1" href="#r1">[1]</a> を手掛かりに，速度空間の側で長さの測り方を変えてみましょう．立体射影の式を微分し，$d\mathbf v$ と $dw$ の二乗を足すと，$\mathbf p\cdot d\mathbf p$ を含む項が消えて</p>
+$$ds^2=|dU|^2=\frac{4k^2|d\mathbf p|^2}{(|\mathbf p|^2+k^2)^2}.$$
+<p>従って，この計量で測ると，同じ負エネルギーに属するすべての速度示端線が測地線になります．さらに Newton 方程式 $|\dot{\mathbf p}|=1/r^2$ を使えば，</p>
+$$\frac{ds}{dt}=kr|\dot{\mathbf p}|=\frac{k}{r}.$$
+<p>楕円を解かなくても，力の大きさと立体射影の倍率だけから，大円を一定の速さで進むための時計が得られました．</p>
+</section><section id="ch4"><h2><span>第4章</span>位相空間の変換と衝突の正則化</h2>
+<p>大円上の一点だけを指定しても，進む方向はわかりません．Moser の正則化 <a class="cite" id="c2" href="#r2">[2]</a> では，位置 $\mathbf q$ の情報を，球面の点 $U$ に付随する運動量 $Y$ に移します．これによって，個々の楕円をあらかじめ求める必要がなくなります．</p>
+<h3>位置と運動量を交換する</h3>
+<p>ここでは $k>0$ を定数として，$\mathbf P=\mathbf p/k$ を新しい座標，$\mathbf Q=-k\mathbf q$ をその共役運動量にします．負号の理由は</p>
+$$\mathbf Q\cdot d\mathbf P=-\mathbf q\cdot d\mathbf p
+=\mathbf p\cdot d\mathbf q-d(\mathbf q\cdot\mathbf p)$$
+<p>にあります．両辺の外微分が一致するので，これは正準変換です<sup><a id="note-ref6" href="#note6" role="doc-noteref">注6</a></sup>．次に，$U=F(\mathbf P)$ を第3章の逆立体射影とし，</p>
+$$Y\cdot dU=\mathbf Q\cdot d\mathbf P,\qquad U\cdot Y=0$$
+<p>を満たす $Y$ を取ります．これを余接持ち上げといいます<sup><a id="note-ref7" href="#note7" role="doc-noteref">注7</a></sup>．$dF$ が長さを $2/(1+|\mathbf P|^2)$ 倍するので，運動量の長さは逆の倍率で変わります．</p>
+$$G=|Y|=\frac{1+|\mathbf P|^2}{2}|\mathbf Q|
+=\frac{r}{2k}(|\mathbf p|^2+k^2).$$
+<h3>同じ軌道を別の時計でたどる</h3>
+<p>ここまでの変換はエネルギー面の外でも定義されています．そこで次の恒等式を微分してから $H=E=-k^2/2$ に制限します．</p>
+$$G-\frac1k=\frac r k(H-E),\qquad
+dG\big|_{H=E}=\frac r k\,dH\big|_{H=E}.$$
+<p>従って Hamilton ベクトル場も $X_G=(r/k)X_H$ です<sup><a id="note-ref8" href="#note8" role="doc-noteref">注8</a></sup>．一方，球面上で $G=|Y|$ の流れは</p>
+$$\frac{dU}{ds}=\frac{Y}{|Y|},\qquad
+\frac{dY}{ds}=-|Y|U.$$
+<p>第一式は運動量微分，第二式は球面に垂直な拘束力で，その係数は $U\cdot Y=0$ を微分すると決まります．従って $U''=-U$，かつ $dt/ds=r/k$ です．第3章の結果を，固定エネルギー面上でどの軌道にも共通する変換から再現できました．</p>
+<h3>南極で失われていたもの</h3>
+<p>角運動量が零なら，質点は一直線上を落下して原点に達します．$r\to0$ で $|\mathbf p|\to\infty$ ですが，$U\to S$，$|Y|=1/k$ です．元のエネルギー面に欠けているのは，南極を基点とする長さ $1/k$ の余接ベクトルの全体，すなわち一つの $S^2$ です．これを補うと，大円の方程式は衝突を越えて一意に続きます．</p>
+<p>たとえば $e\to1$ の極限で $u=0$ の前後を調べると，</p>
+$$r=a(1-\cos u)\sim au^2/2,\qquad
+t=a^{3/2}(u-\sin u)\sim a^{3/2}u^3/6.$$
+<p>元の時間では $r\sim(9/2)^{1/3}|t|^{2/3}$ で速さが発散します．一方，$U=(-\sin u,0,0,-\cos u)$ は南極を滑らかに通ります．これがここでいう<strong>正則化</strong>です．</p>
+</section><section id="ch5"><h2><span>第5章</span>大円の平面と六つの保存量</h2>
+<p><a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>で保存される四次元角運動量 $J_{ij}=U_iY_j-U_jY_i$ を，元の変数に戻してみます．$D=\mathbf q\cdot\mathbf p$ と書き，$\mathbf P=\mathbf v/(1+w)$ を微分して $\mathbf Q$ と内積を取り，法線成分を引くと，エネルギー面上で</p>
+$$Y=\left(-\frac{\mathbf q}{kr}+\frac Dk\mathbf p,\ D\right).$$
+<p>実際に $U=(kr\mathbf p,k^2r-1)$ と組み合わせると，最初の三成分同士では $D$ を含む項が相殺されます．第四成分との組では，$|\mathbf p|^2=2/r-k^2$ を使って</p>
+$$\begin{aligned}
+J_{ij}&=q_ip_j-q_jp_i\quad(1\le i,j\le3),\\
+kJ_{i4}&=Dp_i+(k^2-1/r)q_i\\
+&=-\left(\mathbf p\times\mathbf L-\frac{\mathbf q}{r}\right)_i.
+\end{aligned}$$
+<p>右辺の括弧は <strong>Laplace–Runge–Lenz ベクトル</strong> $\mathbf A$ です．近日点の向きを記録する量が，第四軸を含む平面の回転に対応しています<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．</p>
+<p><a href="https://adharam.github.io/note/conformal-light-cone.html">共形幾何と光円錐</a>の言葉でも立体射影を確認できます．$(2\mathbf P,1-|\mathbf P|^2,1+|\mathbf P|^2)$ は符号 $(+,+,+,+,-)$ の非零の光的ベクトルです．最後の成分を $1$ に規格化すれば $(U,1)$ です．<a href="https://adharam.github.io/note/hydrogen-so42-geometric.html">水素原子と $SO(4,2)$</a> へ進む前に，ここで得た $SO(4)$ は一つの負エネルギー面を保つ回転群であることを押さえておきましょう．</p>
+</section><section id="ch6"><h2><span>第6章</span>同じ立体射影と，もう一つの四次元</h2>
+<h3>Fock の積分方程式</h3>
+<p>ここでは $\hbar=1$ とします．<a href="https://adharam.github.io/note/hydrogen-fourier.html">水素原子の運動量表示</a>で得た式を，$B(\mathbf p)=(|\mathbf p|^2+k^2)/(2k)$ と書き直します．</p>
+$$kB(\mathbf p)\widetilde\psi(\mathbf p)=\frac1{2\pi^2}
+\int_{\mathbb R^3}\frac{\widetilde\psi(\mathbf p')}{|\mathbf p-\mathbf p'|^2}\,d^3p'.$$
+<p>Fock <a class="cite" id="c3" href="#r3">[3]</a> の計算では，第3章の計量の倍率 $1/B$ が体積要素に三回現れます．さらに二点の距離にも，同じ因子が両端に一つずつ現れます．</p>
+$$d\Omega'=B'^{-3}d^3p',\qquad
+|U-U'|^2=\frac{|\mathbf p-\mathbf p'|^2}{BB'}.$$
+<p>右辺の積分に残る因子は $B'^3/(BB')=B'^2/B$ です．両辺に $B$ を掛けて $\Phi(U)=B^2\widetilde\psi(\mathbf p)$ と置けば，</p>
+$$\boxed{k\Phi(U)=\frac1{2\pi^2}\int_{S^3}
+\frac{\Phi(U')}{|U-U'|^2}\,d\Omega'}.$$
+<p>核は $|U-U'|^2=2(1-U\cdot U')$ だけに依存します．従って球面全体を回転しても方程式は変わりません．次数 $N$ の超球面調和関数に対する右辺の固有値は $1/(N+1)$ なので，$E=-1/[2(N+1)^2]$ です<sup><a id="note-ref10" href="#note10" role="doc-noteref">注10</a></sup>．</p>
+<aside>古典では $G=rB$ が一定になり，量子では $B^2\widetilde\psi$ が球面上の固有関数になります．同じ倍率 $B$ の使い道を比べると，二つの計算がどこで分かれるかが見えます．Fock の波動関数は球面全体に定義され，一本の大円をたどるわけではありません．</aside>
+<h3>KS 変換の余分な一方向</h3>
+<p><a href="https://adharam.github.io/note/hydrogen-ks-bound.html">Kustaanheimo–Stiefel（KS）変換</a> <a class="cite" id="c4" href="#r4">[4]</a> では，二つの複素数 $z_1,z_2$ から</p>
+$$q_1+iq_2=2z_1\bar z_2,\quad q_3=|z_1|^2-|z_2|^2,\quad r=|z_1|^2+|z_2|^2$$
+<p>を作ります．共通位相を変えても位置は同じです．半径を固定すると，ここに現れる $S^3$ は位置の方向 $S^2$ の各点に円を一つずつ載せた Hopf 写像の全空間です．古典では共通位相の共役運動量を零にし，位相の違いを同一視します<sup><a id="note-ref11" href="#note11" role="doc-noteref">注11</a></sup>．</p>
+$$r(H-E)=\frac{|P_z|^2}{8}+\frac{k^2}{2}|z|^2-1.$$
+<p>左辺は Moser の計算でも使った式です．右辺には四次元等方調和振動子が現れます．</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>比較する点</th><th>Moser</th><th>KS</th><th>Fock</th></tr></thead><tbody>
+<tr><th>主な対象</th><td>古典力学</td><td>古典・量子力学</td><td>量子力学</td></tr>
+<tr><th>出発点</th><td>位相空間</td><td>配位空間を中心とする変換</td><td>運動量空間</td></tr>
+<tr><th>移る先</th><td>球面上の測地流</td><td>四次元調和振動子と拘束</td><td>球面上の積分方程式</td></tr>
+<tr><th>主な数学</th><td>シンプレクティック幾何</td><td>Hopf 写像・縮約</td><td>調和解析</td></tr></tbody></table></div>
+</section><section id="ch7"><h2><span>第7章</span>負エネルギー領域全体を一度に写す</h2>
+<p>第4章で $k$ を定数としたところに戻ります．各点で $k=\sqrt{-2H}$ と選び直すだけで，負エネルギー領域全体の正準変換になるでしょうか．Ligon と Schaaf <a class="cite" id="c5" href="#r5">[5]</a> の写像を，Heckman と de Laat <a class="cite" id="c6" href="#r6">[6]</a> に沿って，大円上の角度の補正として導きます．Meng <a class="cite" id="c7" href="#r7">[7]</a> もこの正則化写像の構成を再検討しています．</p>
+<h3>エネルギーを動かしたときに残る項</h3>
+<p>$I=1/k$，$V=Y/I$ と置きます．$U,V$ は正規直交対です．今度は $\mathbf P=I\mathbf p$ を微分すると，</p>
+$$IV\cdot dU=-\frac{\mathbf q}{I}\cdot d(I\mathbf p)
+=-\mathbf q\cdot d\mathbf p-\frac{D}{I}dI.$$
+<p>余分な項を消すため，大円の平面内で二本のベクトルを同時に回します．</p>
+$$X=U\cos\alpha+V\sin\alpha,\quad
+Z=I(-U\sin\alpha+V\cos\alpha).$$
+<p>直交関係を使うと $Z\cdot dX=IV\cdot dU+I\,d\alpha$．そこで $\alpha=-D/I$ と選べば，</p>
+$$I\,d\alpha=-dD+\frac{D}{I}dI,\qquad
+Z\cdot dX=\mathbf p\cdot d\mathbf q-2\,dD.$$
+<p>これで外微分が一致します．しかも $|Z|=I$ から，変換後の Hamiltonian は</p>
+$$\mathcal H(X,Z)=-\frac1{2|Z|^2}$$
+<p>です．これを Delaunay Hamiltonian といいます．その流れは単位速さの測地流の $I^{-3}$ 倍で，元の物理時間をそのまま使えます<sup><a id="note-ref12" href="#note12" role="doc-noteref">注12</a></sup>．</p>
+<h3>角度の補正は Kepler 方程式そのもの</h3>
+<p>第2章の楕円に戻ると $D=\mathbf q\cdot\mathbf p=\sqrt a\,e\sin u$，$I=\sqrt a$ です．従って新しい点 $X$ の大円上の角度は，近日点から測って</p>
+$$\boxed{u+\alpha=u-e\sin u=\frac{t}{a^{3/2}}}.$$
+<p>Moser の点 $U$ は離心近点角で進み，Ligon–Schaaf の点 $X$ は平均近点角（周期を $T$ とすると $2\pi t/T$）で進みます．二つの点が最も離れる $u=\pi/2$ では，その角度差はちょうど $e$ ラジアンです．<a href="#demo">冒頭の図</a>で「紫の輪」にチェックを入れ，橙色の点と見比べて確かめてください．</p>
+<h3>Moser 写像と Ligon–Schaaf 写像の比較</h3>
+<p>同じ楕円軌道に対して，二つの写像が描く大円は同じです．違いは，ある時刻の惑星に大円上のどの点を対応させるかにあります．</p>
+<div class="scroll" role="region" aria-label="Moser 写像と Ligon–Schaaf 写像の比較" tabindex="0"><table><thead><tr><th scope="col">比較する点</th><th scope="col">Moser</th><th scope="col">Ligon–Schaaf</th></tr></thead><tbody><tr><th scope="row">正則化の対象</th><td>一つのエネルギー面 $H=E&lt;0$</td><td>負エネルギー領域 $H&lt;0$ 全体</td></tr>
+<tr><th scope="row">正則化後の空間</th><td>$T^*S^3$ のうち $\lVert Y\rVert=1/\sqrt{-2E}$ の部分</td><td>$T^*S^3$ から零切断を除いた空間</td></tr>
+<tr><th scope="row">図で追う点</th><td>橙色の点 $U$</td><td>紫の輪 $X$</td></tr>
+<tr><th scope="row">近日点からの角度</th><td>離心近点角 $u$</td><td>平均近点角 $u-e\sin u$</td></tr>
+<tr><th scope="row">等速で進むための変数</th><td>大円の弧長 $s$（$ds/dt=k/r$）</td><td>物理時間 $t$</td></tr>
+<tr><th scope="row">物理時間での角速度</th><td>$k/r$（距離に依存）</td><td>$a^{-3/2}$（軌道ごとに一定）</td></tr>
+<tr><th scope="row">流れを生成する関数</th><td>$G=\lVert Y\rVert$（弧長 $s$ で進む）</td><td>$\mathcal H=-1/(2\lVert Z\rVert^2)$（時間 $t$ で進む）</td></tr>
+</tbody></table></div>
+<p>表の「正則化後の空間」は，どちらも南極上の衝突に対応する点を補ったものです．Ligon–Schaaf 写像では，軌道ごとに異なる周期 $T=2\pi a^{3/2}$ も，$|Z|=\sqrt a$ を通じて一つの Hamiltonian に組み込まれています．</p>
+<p>最初の問いに戻りましょう．Moser と Fock では，負エネルギーが決める尺度で三次元運動量を測ると，Coulomb 問題に現れる二次式が $S^3$ の立体射影の分母になります．KS では，三次元の位置を四つの実数の二次式で表すと，半径が四次元の長さの二乗になります．古典の Moser 写像と KS 変換が出会うのは，衝突で発散する $1/r$ を取り除くために $H-E$ に $r$ を掛けたところです．</p></section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>なぜ大円上の位置を補正するのか．</strong>球面上を自由に運動する質点は，大円を一定の速さで進みます．ところが，惑星の運動量を球面に移した橙色の点は，大円を描いても，近日点の近くでは速く，遠日点の近くではゆっくり進みます．そこで，軌道の形に加えて，<strong>時間の経過とともに点がどう進むか</strong>まで，球面上の自由運動と対応させたいと考えます．
+<p>図で「大円の弧長」を選ぶと，橙色の点は球面上を等速で進みます．そのかわり，図の下に表示した「経過時間」の進み方が場所によって変わります．これでは，惑星の時計で一時間たったときに大円をどれだけ進むかを知るには，そのつど二つの時計を換算する必要があります．</p>
+<p>今度は「物理時間」を選び，紫の輪を追ってください．惑星の時計をそのまま使い，近日点を出発してから一周期の四分の一が過ぎれば大円を四分の一周，半分が過ぎれば半周するように，同じ大円上に点を取り直したものが紫の輪です．こうすれば，<strong>経過時間を一周期で割るだけで，大円を何周したかがわかります</strong>．</p>
+<p>各時刻に，橙色の点から紫の輪の位置まで大円に沿って角度をずらすことを，ここでは「補正」と呼びます．惑星の運動そのものは変わりません．<a href="#ch7">第7章</a>では，この角度をその瞬間の位置と運動量から求め，エネルギーの異なる軌道にも共通して使える変換を導きます． <a href="#note-ref1">↩</a></p></li><li id="note2"><strong>球面の見え方．</strong>右図は球を斜めから見た正射影です．奥側は破線です．球面上で等速でも，紙面に投影した点の速さは変わります．視点を回しても球面上の軌道や時刻は変わりません． <a href="#note-ref2">↩</a></li>
+<li id="note3"><strong>離心近点角．</strong>楕円の中心を中心とする半径 $a$ の円を描き，その円周上の点の縦座標だけを $b$ 倍します．このとき円の中心から測る角が $u$ です．焦点から質点を見た角（真近点角）とは一般に異なります．円軌道では出発点を任意に選びます． <a href="#note-ref3">↩</a></li>
+<li id="note4"><strong>円の中心と保存量．</strong>$\mathbf L=\mathbf q\times\mathbf p$，$\mathbf A=\mathbf p\times\mathbf L-\mathbf q/r$ とすると，$\mathbf p=(\mathbf L\times\mathbf A)/\ell^2+(\mathbf L\times\mathbf q)/(\ell^2r)$ です．第一項は一定，第二項の長さは $1/\ell$ です．$\mathbf A=(e,0,0)$ なので第一項が円の中心になります． <a href="#note-ref4">↩</a></li>
+<li id="note5"><strong>大円と測地線．</strong>単位球面と原点を通る二次元線形部分空間との交わりを大円といいます．単位速さの大円は $U''=-U$ を満たし，加速度の接成分が零です．これは球面の計量に関する測地線方程式です． <a href="#note-ref5">↩</a></li>
+<li id="note6"><strong>正準変換．</strong>位相空間の二形式 $\omega=\sum_i dq_i\wedge dp_i$ を保つ変換です．標準一形式 $\theta=\sum_i p_i\,dq_i$ について $\omega=-d\theta$ なので，$\theta$ が関数の全微分だけ変わっても $\omega$ は変わりません． <a href="#note-ref6">↩</a></li>
+<li id="note7"><strong>余接束．</strong>各点 $U$ で接ベクトルを実数に写す線形汎関数が余接ベクトルです．それらを全点にわたって集めた空間が $T^*S^3$ です．球面の計量で余接ベクトルを接ベクトル $Y$ と同一視すると，作用は内積で書けます．座標変換の微分の逆転置で運動量を変換すれば，この作用が保たれます． <a href="#note-ref7">↩</a></li>
+<li id="note8"><strong>微分を取る順序．</strong>ここでの等式はエネルギー面上の各点で，周囲の位相空間の任意の方向に微分したものです．先に面上の定数に置き換えると両辺とも零になり，ベクトル場の倍率を読み取れません．$\iota_{X_H}\omega=dH$ を使っています． <a href="#note-ref8">↩</a></li>
+<li id="note9"><strong>符号と独立性．</strong>第四座標を反転すると $J_{i4}$ の符号も反転します．$\mathbf L\cdot\mathbf A=0$ と $|\mathbf L|^2+|\mathbf A|^2/k^2=1/k^2$ があるので，固定エネルギーで六成分が独立なわけではありません．大円の向き付き平面には四つの自由度があり，そこに軌道上の位相が一つ加わります． <a href="#note-ref9">↩</a></li>
+<li id="note10"><strong>球面上の固有値．</strong>$0<z<1$ として $(1-2zx+z^2)^{-1}=\sum_{N\ge0}z^N C_N^{(1)}(x)$ を使います．$S^3$ の次数 $N$ の直交射影核は $(N+1)C_N^{(1)}(U\cdot U')/(2\pi^2)$ です．従って固有値は $z^N/(N+1)$．$z\uparrow1$ では分母が $(1-z)^2+z|U-U'|^2$ で，逆二乗の特異性は三次元で局所可積分です．詳しくは<a href="https://adharam.github.io/note/hydrogen-fock.html">Fock の解法</a>を参照してください． <a href="#note-ref10">↩</a></li>
+<li id="note11"><strong>縮約と振動子．</strong>実四成分で書いた $z$ の共役運動量を $P_z$ とします．KS 写像の微分 $J$ は $JJ^{\mathsf T}=4rI_3$ を満たし，位相方向を消します．$P_z=J^{\mathsf T}\mathbf p$ とすれば $|P_z|^2=4r|\mathbf p|^2$ です．拘束を課して円作用で割るため，位相空間は $8-1-1=6$ 次元に戻ります．量子論では共通位相に依存しない関数を選びます． <a href="#note-ref11">↩</a></li>
+<li id="note12"><strong>写像の行き先．</strong>この規約で衝突を除いた $H<0$ の像は $T^*S^3$ から零切断 $Z=0$ と南極上のファイバーを除いた部分です．逆に $W=Z/I$ として $V=X\sin\alpha+W\cos\alpha$，$\alpha=-V_4$ を解きます．$f(\alpha)=\alpha+X_4\sin\alpha+W_4\cos\alpha$ は $f'=1+U_4\ge0$ で，零点は一意です．そこで $U_4=-1$ なら $V_4=0$，$\alpha=0$，$X=S$ となります．従って $X\ne S$ では滑らかに逆変換できます．南極上の非零の余接ベクトルを補うと流れが完備になります． <a href="#note-ref12">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">J. Milnor, <a href="https://doi.org/10.1080/00029890.1983.11971232">On the Geometry of the Kepler Problem</a>, Amer. Math. Monthly 90 (1983), 353–365. <a href="#c1">↩</a></li>
+<li id="r2">J. Moser, <a href="https://doi.org/10.1002/cpa.3160230406">Regularization of Kepler’s problem and the averaging method on a manifold</a>, Comm. Pure Appl. Math. 23 (1970), 609–636. <a href="#c2">↩</a></li>
+<li id="r3">V. Fock, <a href="https://doi.org/10.1007/BF01336904">Zur Theorie des Wasserstoffatoms</a>, Z. Phys. 98 (1935), 145–154. <a href="#c3">↩</a></li>
+<li id="r4">P. Kustaanheimo and E. Stiefel, <a href="https://doi.org/10.1515/crll.1965.218.204">Perturbation theory of Kepler motion based on spinor regularization</a>, J. Reine Angew. Math. 218 (1965), 204–219. <a href="#c4">↩</a></li>
+<li id="r5">T. Ligon and M. Schaaf, <a href="https://doi.org/10.1016/0034-4877(76)90061-6">On the global symmetry of the classical Kepler problem</a>, Rep. Math. Phys. 9 (1976), 281–300. <a href="#c5">↩</a></li>
+<li id="r6">G. Heckman and T. de Laat, <a href="https://doi.org/10.4310/JSG.2012.v10.n3.a5">On the regularization of the Kepler problem</a>, J. Symplectic Geom. 10 (2012), 463–473. <a href="#c6">↩</a></li>
+<li id="r7">Guowu Meng, <a href="https://doi.org/10.1063/5.0163676">Ligon–Schaaf regularization map revisited</a>, J. Math. Phys. 64, no. 12 (2023), 122902. <a href="#c7">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2027年1月2日</dt><dd>第5章のリンク切れを修正し，連動図で紫の輪を初期表示にしました．「補正」の意味と，物理時間を保つ動機を脚注に加えました．再生の基準を切り替える操作と，二つの百分率の読み方を追記し，第7章に二つの写像の比較表を加えました．</dd><dt>2027年1月2日</dt><dd>初稿を執筆し，三つの連動図を含む HTML 版を公開しました．</dd></dl></section></main><script>(()=>{
+const $=id=>document.getElementById(id),{cos,sin,sqrt,PI}=Math,T=2*PI,deg=PI/180,can=[...document.querySelectorAll('#demo canvas')],ink='#20394c',teal='#007477',orange='#d95323',grey='#a0b3bb';
+let u=54*deg,run=false,last=0;
+function draw(dt=0){
+let e=+$('ecc').value,b=sqrt(1-e*e),h=+$('view').value*deg;
+if(dt){
+let m=(u-e*sin(u)+dt)%T;
+if($('clock').selectedIndex)u=(u+dt)%T;
+else{let l=0,r=T;for(let i=0;i<46;i++){let x=(l+r)/2;if(x-e*sin(x)<m)l=x;else r=x}u=(l+r)/2}
+}
+let c=cos(u),s=sin(u),r=1-e*c,m=u-e*s;
+$('ang').value=u/deg;$('uv').value=(u/deg).toFixed(1)+'°';$('ev').value=e.toFixed(2);$('vv').value=$('view').value+'°';
+$('stat').textContent='経過時間 '+(100*m/T).toFixed(1)+' %　｜　大円の弧長 '+(100*u/T).toFixed(1)+' %　｜　角度差 '+(e*s/deg).toFixed(1)+'°';
+can.forEach((el,i)=>{
+el.width=720;el.height=660;let g=el.getContext('2d');g.scale(3,3);g.translate(120,110);
+function line(a,b,col=grey,w=1,d=[]){g.beginPath();g.setLineDash(d);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=col;g.lineWidth=w;g.stroke();g.setLineDash([])}
+function dot(p,col,R=5,fill=true){g.beginPath();g.arc(p[0],p[1],R,0,T);g.fillStyle=col;if(fill)g.fill();g.strokeStyle=fill?'white':col;g.lineWidth=col==='white'?6:col==='#712599'?3.5:2;g.stroke()}
+function txt(p,t){g.font='13px serif';g.fillStyle=ink;g.fillText(t,...p)}
+let o=el.nextElementSibling;
+if(i<2){
+let f=i?[0,92*e]:[92*e,0],p=i?[-92*b*s/r,-92*(c-e)/r]:[92*c,-92*b*s];
+line([-108,f[1]],[108,f[1]]);line([f[0],-103],[f[0],103]);txt([105,f[1]-5],i?'pₓ':'x');txt([f[0]+4,-96],i?'pᵧ':'y');
+g.beginPath();g.ellipse(0,0,92,i?92:92*b,0,0,T);g.strokeStyle=teal;g.lineWidth=2;g.stroke();
+line(f,p,ink,1.6);dot(f,i?ink:'#c28a19',4);
+if(i){line([-5,0],[5,0],ink);line([0,-5],[0,5],ink);let a=Math.atan2(p[1]-f[1],p[0]-f[0]);for(let j of [-.4,.4])line(p,[p[0]-12*cos(a+j),p[1]-12*sin(a+j)],ink,2)}
+dot(p,orange);o.value=i?'|p| = '+sqrt((1+e*c)/r).toFixed(3):'r = '+r.toFixed(3);
+}else{
+function proj(x,y,z){let d=x*sin(h)+y*cos(h);return [89*(x*cos(h)-y*sin(h)),89*(.38*d-sqrt(1-.38**2)*z),.38*z+sqrt(1-.38**2)*d]}
+let pos=t=>proj(-sin(t),b*cos(t),-e*cos(t)),S=proj(0,0,-1);
+let grad=g.createRadialGradient(-34,-46,6,0,0,95);grad.addColorStop(0,'#fff');grad.addColorStop(1,'#d2e6e5');dot([0,0],grad,89);dot([0,0],grey,89,false);
+for(let j=0;j<2;j++){let fun=j?pos:t=>proj(cos(t),sin(t),0);for(let n=0;n<240;n++){let p=fun(n*T/240);if(p[2]>=0||n%5<3)line(p,fun((n+1)*T/240),j?teal:grey,j?2.3:1)}}
+dot(S,ink,3);txt([6,S[1]+15],'S');dot(pos(u),orange);if($('ls').checked){dot(pos(m),'white',10,false);dot(pos(m),'#712599',10,false)}o.value='w = '+(-e*c).toFixed(3);
+}
+})
+}
+function frame(t){if(!run)return;draw(last?Math.min(80,t-last)*T/16000:0);last=t;req=requestAnimationFrame(frame)}
+let req;
+$('go').onclick=()=>{run=!run;$('go').textContent=run?'停止':'再生';last=0;if(run)req=requestAnimationFrame(frame);else cancelAnimationFrame(req)};
+for(let id of ['ecc','view','ls','ang'])$(id).oninput=()=>{if(id==='ang')u=+$('ang').value*deg;draw()};
+for(let id of ['peri','apo'])$(id).onclick=()=>{if(run)$('go').onclick();u=id==='peri'?0:PI;draw()};
+draw();
+})();</script><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
+
