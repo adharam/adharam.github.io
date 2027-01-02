@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Revision: 20270102-06 -->
+<!-- Revision: 20270102-08 -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="adhara_mathphys">
 <title>Kepler 問題の正則化 —— Moser 写像と Fock の立体射影 | adhara_mathphys</title>
@@ -126,6 +126,7 @@ $$\frac{dU}{ds}=\frac{Y}{|Y|},\qquad
 $$r=a(1-\cos u)\sim au^2/2,\qquad
 t=a^{3/2}(u-\sin u)\sim a^{3/2}u^3/6.$$
 <p>元の時間では $r\sim(9/2)^{1/3}|t|^{2/3}$ で速さが発散します．一方，$U=(-\sin u,0,0,-\cos u)$ は南極を滑らかに通ります．これがここでいう<strong>正則化</strong>です．</p>
+<p>正準変換と Hamilton の運動方程式の関係を基礎から学ぶには，Moser と Zehnder の教科書 <a class="cite" id="c8" href="#r8">[8]</a> が参考になります．</p>
 </section><section id="ch5"><h2><span>第5章</span>大円の平面と六つの保存量</h2>
 <p><a href="https://adharam.github.io/note/free-particle-sphere.html">球面上の自由粒子</a>で保存される四次元角運動量 $J_{ij}=U_iY_j-U_jY_i$ を，元の変数に戻してみます．$D=\mathbf q\cdot\mathbf p$ と書き，$\mathbf P=\mathbf v/(1+w)$ を微分して $\mathbf Q$ と内積を取り，法線成分を引くと，エネルギー面上で</p>
 $$Y=\left(-\frac{\mathbf q}{kr}+\frac Dk\mathbf p,\ D\right).$$
@@ -137,6 +138,7 @@ kJ_{i4}&=Dp_i+(k^2-1/r)q_i\\
 \end{aligned}$$
 <p>右辺の括弧は <strong>Laplace–Runge–Lenz ベクトル</strong> $\mathbf A$ です．近日点の向きを記録する量が，第四軸を含む平面の回転に対応しています<sup><a id="note-ref9" href="#note9" role="doc-noteref">注9</a></sup>．</p>
 <p><a href="https://adharam.github.io/note/conformal-light-cone.html">共形幾何と光円錐</a>の言葉でも立体射影を確認できます．$(2\mathbf P,1-|\mathbf P|^2,1+|\mathbf P|^2)$ は符号 $(+,+,+,+,-)$ の非零の光的ベクトルです．最後の成分を $1$ に規格化すれば $(U,1)$ です．<a href="https://adharam.github.io/note/hydrogen-so42-geometric.html">水素原子と $SO(4,2)$</a> へ進む前に，ここで得た $SO(4)$ は一つの負エネルギー面を保つ回転群であることを押さえておきましょう．</p>
+<p>Kepler 問題の四次元回転対称性が，量子力学では水素原子のエネルギー準位の縮退にどう現れるかについては，Guillemin と Sternberg の講義録 <a class="cite" id="c9" href="#r9">[9]</a> が参考になります．</p>
 </section><section id="ch6"><h2><span>第6章</span>同じ立体射影と，もう一つの四次元</h2>
 <h3>Fock の積分方程式</h3>
 <p>ここでは $\hbar=1$ とします．<a href="https://adharam.github.io/note/hydrogen-fourier.html">水素原子の運動量表示</a>で得た式を，$B(\mathbf p)=(|\mathbf p|^2+k^2)/(2k)$ と書き直します．</p>
@@ -161,6 +163,7 @@ $$r(H-E)=\frac{|P_z|^2}{8}+\frac{k^2}{2}|z|^2-1.$$
 <tr><th>出発点</th><td>位相空間</td><td>配位空間を中心とする変換</td><td>運動量空間</td></tr>
 <tr><th>移る先</th><td>球面上の測地流</td><td>四次元調和振動子と拘束</td><td>球面上の積分方程式</td></tr>
 <tr><th>主な数学</th><td>シンプレクティック幾何</td><td>Hopf 写像・縮約</td><td>調和解析</td></tr></tbody></table></div>
+<p>運動量の立体射影と KS 変換を，正則化と対称性の両面からさらに調べるには，Cordani の専門書 <a class="cite" id="c10" href="#r10">[10]</a> が参考になります．特に，Moser の方法を扱う第5章第1節 “Moser Method” と，スピノルを用いる第7章 “Spinorial Regularization” を読み比べると，二つの方法で四次元空間が果たす役割の違いを追うことができます．</p>
 </section><section id="ch7"><h2><span>第7章</span>負エネルギー領域全体を一度に写す</h2>
 <p>第4章で $k$ を定数としたところに戻ります．各点で $k=\sqrt{-2H}$ と選び直すだけで，負エネルギー領域全体の正準変換になるでしょうか．Ligon と Schaaf <a class="cite" id="c5" href="#r5">[5]</a> の写像を，Heckman と de Laat <a class="cite" id="c6" href="#r6">[6]</a> に沿って，大円上の角度の補正として導きます．Meng <a class="cite" id="c7" href="#r7">[7]</a> もこの正則化写像の構成を再検討しています．</p>
 <h3>エネルギーを動かしたときに残る項</h3>
@@ -210,7 +213,9 @@ $$\boxed{u+\alpha=u-e\sin u=\frac{t}{a^{3/2}}}.$$
 <li id="r4">P. Kustaanheimo and E. Stiefel, <a href="https://doi.org/10.1515/crll.1965.218.204">Perturbation theory of Kepler motion based on spinor regularization</a>, J. Reine Angew. Math. 218 (1965), 204–219. <a href="#c4">↩</a></li>
 <li id="r5">T. Ligon and M. Schaaf, <a href="https://doi.org/10.1016/0034-4877(76)90061-6">On the global symmetry of the classical Kepler problem</a>, Rep. Math. Phys. 9 (1976), 281–300. <a href="#c5">↩</a></li>
 <li id="r6">G. Heckman and T. de Laat, <a href="https://doi.org/10.4310/JSG.2012.v10.n3.a5">On the regularization of the Kepler problem</a>, J. Symplectic Geom. 10 (2012), 463–473. <a href="#c6">↩</a></li>
-<li id="r7">Guowu Meng, <a href="https://doi.org/10.1063/5.0163676">Ligon–Schaaf regularization map revisited</a>, J. Math. Phys. 64, no. 12 (2023), 122902. <a href="#c7">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2027年1月2日</dt><dd>第5章のリンク切れを修正し，連動図で紫の輪を初期表示にしました．「補正」の意味と，物理時間を保つ動機を脚注に加えました．再生の基準を切り替える操作と，二つの百分率の読み方を追記し，第7章に二つの写像の比較表を加えました．</dd><dt>2027年1月2日</dt><dd>初稿を執筆し，三つの連動図を含む HTML 版を公開しました．</dd></dl></section></main><script>(()=>{
+<li id="r7">Guowu Meng, <a href="https://doi.org/10.1063/5.0163676">Ligon–Schaaf regularization map revisited</a>, J. Math. Phys. 64, no. 12 (2023), 122902. <a href="#c7">↩</a></li></ol><h3>参考文献</h3><ol start="8">
+<li id="r8">Jürgen Moser and Eduard Zehnder, <a href="https://books.google.com/books?id=IJVJngEACAAJ"><i>Notes on Dynamical Systems</i></a>, Courant Lecture Notes in Mathematics, vol. 12, Courant Institute of Mathematical Sciences and American Mathematical Society, 2005. <a href="#c8">↩</a></li>
+<li id="r9">Victor Guillemin and Shlomo Sternberg, <a href="https://books.google.com/books?id=bt6VAwAAQBAJ"><i>Variations on a Theme by Kepler</i></a>, American Mathematical Society Colloquium Publications, vol. 42, American Mathematical Society, 1990. <a href="#c9">↩</a></li><li id="r10">Bruno Cordani, <a href="https://doi.org/10.1007/978-3-0348-8051-0"><i>The Kepler Problem: Group Theoretical Aspects, Regularization and Quantization, with Application to the Study of Perturbations</i></a>, Birkhäuser, Basel, 2003, §5.1 and Chap. 7. <a href="#c10">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2027年1月2日</dt><dd>第5章のリンク切れを修正し，連動図で紫の輪を初期表示にしました．「補正」の意味と，物理時間を保つ動機を脚注に加えました．再生の基準を切り替える操作と，二つの百分率の読み方を追記し，第7章に二つの写像の比較表を加えました．第4章から第6章に参考文献を追加しました．</dd><dt>2027年1月2日</dt><dd>初稿を執筆し，三つの連動図を含む HTML 版を公開しました．</dd></dl></section></main><script>(()=>{
 const $=id=>document.getElementById(id),{cos,sin,sqrt,PI}=Math,T=2*PI,deg=PI/180,can=[...document.querySelectorAll('#demo canvas')],ink='#20394c',teal='#007477',orange='#d95323',grey='#a0b3bb';
 let u=54*deg,run=false,last=0;
 function draw(dt=0){
