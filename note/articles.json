@@ -631,6 +631,15 @@
         "3"
       ],
       "html": "./note/ossicini.html"
+    },
+    {
+      "id": "n63",
+      "title": "一中心から二中心へ —— 水素分子イオンと合流型 Heun 方程式",
+      "categories": [
+        "2",
+        "3"
+      ],
+      "html": "./note/hydrogen-two-center.html"
     }
   ]
 }

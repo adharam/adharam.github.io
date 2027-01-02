@@ -1,0 +1,278 @@
+<!doctype html>
+<!--
+  Document: hydrogen-two-center
+  Revision: 20270102-01
+  Editor: adhara_mathphys
+-->
+  <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<title>一中心から二中心へ —— 水素分子イオンと合流型 Heun 方程式 | adhara_mathphys</title><!-- Revision: 20270102-03 -->
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}#lab{margin:2em 0;border:1px solid var(--line);padding:clamp(8px,2vw,20px);font: .94rem/1.8 system-ui;color:var(--ink)}#lab label{display:grid;grid-template-columns:7em 1fr 3em;align-items:center;gap:.6em}#lab input{width:100%;min-width:0;accent-color:var(--accent)}button{background:white;border:1px solid var(--accent);padding:.55em .8em;color:var(--accent);cursor:pointer;margin:0 .4em .6em 0;border-radius:4px}button:hover{background:var(--accent);color:white}#values{background:var(--sand);padding:.65em;margin:.65em auto;font-weight:600}canvas{display:block;width:100%;margin:.6em 0}#plot,summary{cursor:pointer}summary{color:var(--accent);font-weight:bold}details{margin:1em 0;padding:.75em;border-top:1px solid var(--line)}#scale,figcaption{font-size:.84rem}#scale:before{display:block;content:"";height:7px;background:linear-gradient(90deg,#0f2239,#15576a,#239a97,#add7a3,#ffde7e,#fff9e1)}#values,output{font-variant-numeric:tabular-nums}#lab{scroll-margin-top:6rem}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>一中心から二中心へ</h1><p class="subtitle">—— 水素分子イオンと合流型 Heun 方程式</p><div class="meta">著者　adhara_mathphys　｜　初稿日　<time datetime="2027-01-02">2027年1月2日</time>　｜　公開日　<time datetime="2027-01-02">2027年1月2日</time></div><p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>原稿の作成，数式の検討，数値計算プログラムと図の作成に生成AIを利用しています．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p><p>水素原子のそばに，何も置いていない点を一つ選びます．陽子とその点を焦点にして座標を作ると，電子の波動関数は合流型 Heun 方程式の解を使って書けました．では，空いていた焦点にもう一つ陽子を置くと，計算のどこが変わるでしょうか．</p>
+<p><a href="https://adharam.github.io/note/hydrogen-spheroidal.html">前稿の式 (4)</a> に戻って，二本の方程式を見比べます．<strong>同じ合流型 Heun 方程式が現れるのに，なぜ一中心ではエネルギーを紙の上で求められるのでしょうか．</strong>　<a href="#key">第3章の結論へ</a>　　<a href="#lab">図から試す</a>場合は，まず第二の核電荷だけをゼロにしてみてください．</p>
+</header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　二つの焦点</a><a href="#ch2">2　変数分離</a><a href="#ch3">3　一中心の解</a><a href="#ch4">4　接続問題</a><a href="#ch5">5　数値実験</a><a href="#ch6">6　核運動</a><a href="#ch7">付録A　特異点の合流</a><a href="#ch8">付録B　研究史</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">空いていた焦点に核電荷を置く</a></li><li><a href="#ch2">二本の合流型 Heun 方程式と一つの分離定数</a></li><li><a href="#ch3">最高次の一項から水素原子の準位を取り出す</a></li><li><a href="#ch4">二中心で多項式の条件が分かれるところ</a></li><li><a href="#ch5">核間距離と電子雲を同時に動かす</a></li><li><a href="#ch6">固定核の曲線から三体の波動関数へ</a></li><li><a href="#ch7">付録A　特異点の合流と方程式の分類</a></li><li><a href="#ch8">付録B　二中心 Coulomb 問題の歴史</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><section id="ch1"><h2><span>第1章</span>空いていた焦点に核電荷を置く</h2><p>電子一個と二つの原子核を考えます．原子単位系<sup><a id="note-ref1" role="doc-noteref" href="#note1">注1</a></sup>で核を $z=0,R$ に固定し，電子からそれぞれの核までの距離を $r_1,r_2$ とします．電子のエネルギーを $E$ と書くと，</p>
+\[H\psi=E\psi,\qquad H=-\tfrac12\Delta-\frac{Z_1}{r_1}-\frac{Z_2}{r_2}.\tag{1}\]
+<p>$Z_1=Z_2=1$ が水素分子イオン $\mathrm H_2^+$ です．$Z_2=0$ なら $R$ は座標の選び方にすぎません．両方が正なら，核を動かす仕事を考える際には核同士の反発を戻して，</p>
+\[U(R)=E(R)+\frac{Z_1Z_2}{R}\tag{2}\]
+<p>を比較します．固定した $R$ では右辺第二項は定数なので，波動関数には影響しません．しかし $R$ による微分には寄与します．結合距離を読むのは $U$ の極小からです．</p>
+<h3>距離の和と差を使う理由</h3>
+\[a=R/2,\quad \xi=\frac{r_1+r_2}{R}\ge1,\quad \eta=\frac{r_1-r_2}{R}\in[-1,1].\]
+<p>核間の線分では $\xi=1$，二核の垂直二等分面では $\eta=0$ です．$r_1=a(\xi+\eta),\ r_2=a(\xi-\eta)$ なので，</p>
+\[2a^2(\xi^2-\eta^2)\left(\frac{Z_1}{r_1}+\frac{Z_2}{r_2}\right)
+=\underbrace{R(Z_1+Z_2)}_{A}\xi-\underbrace{R(Z_1-Z_2)}_{B}\eta.\tag{3}\]
+<p>電子が遠くへ行くと二核の電荷の和が効きます．一方，核を取り換えると $B$ と $\eta$ の符号が同時に反転します．この二つの性質がすでに式 (3) に見えています．</p>
+</section><section id="ch2"><h2><span>第2章</span>二本の合流型 Heun 方程式と一つの分離定数</h2><p>核間軸まわりの角を $\phi$ とします．偏長回転楕円体座標<sup><a id="note-ref2" role="doc-noteref" href="#note2">注2</a></sup>の尺度因子<sup><a id="note-ref3" role="doc-noteref" href="#note3">注3</a></sup>を使うと，</p>
+\[a^2(\xi^2-\eta^2)\Delta=
+\partial_\xi(\xi^2-1)\partial_\xi+\partial_\eta(1-\eta^2)\partial_\eta+
+\left(\frac1{\xi^2-1}+\frac1{1-\eta^2}\right)\partial_\phi^2.\]
+<p>$\psi=X(\xi)Y(\eta)e^{im\phi}$，$m\in\mathbb Z$ と置き，束縛状態について $p=a\sqrt{-2E}>0$ とします．エネルギー項を $-p^2(\xi^2-1)-p^2(1-\eta^2)$ と分け，前稿の $c=2p$ に合わせて</p>
+\[L_C=\frac d{dw}(1-w^2)\frac d{dw}-\frac{m^2}{1-w^2}-Cw-p^2(1-w^2)\]
+<p>と定めます．式 (1) に $2a^2(\xi^2-\eta^2)$ を掛けて整理すると $-Y L_A X+X L_B Y=0$ です．$XY$ で割った両辺は独立の変数だけに依存します．従って，</p>
+\[\boxed{L_A X=\lambda X,\qquad L_B Y=\lambda Y.}\tag{4}\]
+<p>ここで「同じ」を二通りに読み分ける必要があります．二中心でも方程式の<strong>型</strong>は同じです．$Z_2=0$ ではさらに $A=B$ なので，独立変数の名前をそろえると<strong>係数まで一致</strong>します．</p>
+<h3>標準形への変換</h3>
+<p>$s=|m|$ として，軸上の正則な枝<sup><a id="note-ref4" role="doc-noteref" href="#note4">注4</a></sup>と無限遠の減衰を先に取り出します．</p>
+\[F(w)=|1-w^2|^{s/2}e^{-pw}P(w).\]
+<p>前因子の対数微分は $-sw/(1-w^2)-p$ です．$L_CF=\lambda F$ に代入すると $m^2$ を含む極と $p^2$ の項が消え，</p>
+\[\begin{aligned}
+0={}&(1-w^2)P''-[2p(1-w^2)+2(s+1)w]P'\\
+&+\{[2p(s+1)-C]w-s(s+1)-\lambda\}P .
+\end{aligned}\tag{5}\]
+<p>$z=(1+w)/2$ と置き，$D=2p(s+1)-C$ と略記すれば，$y(z)=P(2z-1)$ は</p>
+\[y''+\left(-4p+\frac{s+1}{z}+\frac{s+1}{z-1}\right)y'
++\frac{-2Dz+D+s(s+1)+\lambda}{z(z-1)}y=0.\tag{6}\]
+<p>これが合流型 Heun 方程式です<a class="cite" id="c0" href="#r1">[1]</a><a class="cite" id="book" href="#r2">[2]</a>．$0,1$ は確定特異点，$\infty$ は不確定特異点です．$\lambda$ を動かしても有限特異点の指数は変わりません．しかし，一端で選んだ解が他端でどの枝につながるかは変わります<sup><a id="note-ref5" role="doc-noteref" href="#note5">注5</a></sup>．</p>
+</section><section id="ch3"><h2><span>第3章</span>最高次の一項から水素原子の準位を取り出す</h2><p>式 (5) の左辺に $w^k$ を入れると，</p>
+\[\begin{aligned}
+&[2p(k+s+1)-C]w^{k+1}\\
+&\quad-[(k+s)(k+s+1)+\lambda]w^k-2pk w^{k-1}+k(k-1)w^{k-2}.
+\end{aligned}\]
+<p>次数 $N$ の多項式解があれば，$w^{N+1}$ は他の項から出ません．従って</p>
+\[C=2p(N+s+1).\tag{7}\]
+<p>逆にこの条件のもとで，次数 $N$ 以下の多項式全体が作用素で保たれます．あとは $N+1$ 次元の行列で $\lambda$ を決めればよいのです<sup><a id="note-ref6" role="doc-noteref" href="#note6">注6</a></sup>．一中心なら $C=RZ_1$ を両方に使えるので，</p>
+\[n=N+s+1,\qquad \sqrt{-2E}=Z_1/n,\qquad
+\boxed{E_n=-\frac{Z_1^2}{2n^2}}.\tag{8}\]
+<p>同じ固有多項式を二つの区間で使えば，角度側の両端と動径側の始点で正則で，動径側の無限遠で減衰します．指数因子の積も $e^{-p(\xi+\eta)}=e^{-Z_1r_1/n}$ です．ここで任意に選んだ $R$ が消えました．</p>
+<aside id="key" style="scroll-margin-top:6rem;font:inherit"><strong style="color:var(--accent);font-size:1.12em">なぜ一中心では紙の上で解けるのか</strong>
+<p>鍵は，<strong>一つの多項式を二つの区間で使えること</strong>です．$Z_2=0$ なら $A=B=RZ_1$．したがって，動径側と角度側で最高次の項を消す条件は，次の一式にそろいます．</p>
+\[RZ_1=2p(N+|m|+1)=R\sqrt{-2E}\,n.\]
+<p>ここで $R$ を消すだけで，<strong>分離定数 $\lambda$ を求める前に $E_n$ が決まります．</strong> 残った有限行列も二つの区間で共通です．そこから一組の $\lambda$ と多項式を選べば，前因子を戻すだけで両方の境界条件が満たされます．</p>
+<p>ところが，空いていた焦点に陽子を置くと，$A=2R$，$B=0$ です．動径側の最高次を消しても，角度側には何が残るでしょうか．次章ではこの一項を調べます．</p></aside>
+<h3>二次元の行列で見る縮退</h3>
+<p>$n=2,m=0$ では $N=1$ です．基底 $1,w$ の順に像を列に並べると，</p>
+\[\begin{pmatrix}0&-2p\\-2p&-2\end{pmatrix}\binom{a_0}{a_1}
+=\lambda\binom{a_0}{a_1},\qquad \lambda=-1\pm\sqrt{1+4p^2}.\]
+<p>$R\to0$ では $\lambda\to0,-2$ となり，$2s,2p$ の角運動量に対応します．$R$ を動かすと基底が混ざっても $E$ は同じです．一般にも $m$ ごとに $n-|m|$ 個を数えると $n+2\sum_{j=1}^{n-1}(n-j)=n^2$．スピンを除いた水素原子の縮退度を回収できます．</p>
+</section><section id="ch4"><h2><span>第4章</span>二中心で多項式の条件が分かれるところ</h2><p>水素分子イオンでは $A=2R$，$B=0$ です．角度側で式 (7) を課すと $0=2p(N+s+1)$ となり，正の $p$ では成立しません．角度側の指数を $e^{+p\eta}$ に取り換えても同じ矛盾が残ります．</p>
+<aside><strong>対称なのに解きにくい理由</strong>　同核なら $\eta\mapsto-\eta$ に関する偶奇が使えます．ところが，水素原子で役立ったのは $\xi$ と $\eta$ の方程式の一致でした．核交換の対称性からその一致は導けません．</aside>
+<p>異核の場合も，角度の向きを選んで $|B|$ とすると，両方をこの形で打ち切るには $A/|B|=(N_\xi+s+1)/(N_\eta+s+1)$ が必要です．さらに二つの有限行列に共通の $\lambda$ が要ります．特殊な電荷と核間距離での準厳密可解性<sup><a id="note-ref7" role="doc-noteref" href="#note7">注7</a></sup>が研究されています<a class="cite" id="c1" href="#r3">[3]</a>．</p>
+<h3>二つの境界条件を同時に満たす</h3>
+<p>試しに $E$ を一つ選びます．角度側では $-1$ で正則な解 $Y_-$ と $1$ で正則な解 $Y_+$ を内点まで延ばします．二つが定数倍なら，一つの解が両端の条件を満たします．動径側でも $1$ で正則な $X_1$ と無限遠で減衰する $X_\infty$ について同様です．Wronskian<sup><a id="note-ref8" role="doc-noteref" href="#note8">注8</a></sup>を使えば条件は</p>
+\[W[Y_-,Y_+](0)=0,\qquad W[X_1,X_\infty](2)=0.\tag{9}\]
+<p>枝ごとに第一式から得た $\lambda_\eta(E)$ と第二式から得た $\lambda_\xi(E)$ の交点を探します．これが分離してからも残る<strong>接続問題</strong>です．次章の図では境界条件を組み込んだ基底で各枝を計算します．</p>
+<div class="scroll"><table><tr><th>比較項目</th><th>一中心 Coulomb</th><th>二中心 Coulomb</th></tr><tr><td>核電荷</td><td>$Z_1>0, Z_2=0$</td><td>$Z_1,Z_2>0$</td></tr><tr><td>偏長回転楕円体座標</td><td>分離可能</td><td>分離可能</td></tr><tr><td>分離方程式</td><td>合流型 Heun，$A=B$</td><td>合流型 Heun，$A\ne B$</td></tr><tr><td>前因子を除いた多項式解</td><td>全束縛準位で構成可能</td><td>一般には打ち切れない</td></tr><tr><td>最大超可積分性</td><td>あり</td><td>一般にはなし</td></tr><tr><td>固有値決定</td><td>次数条件と有限行列</td><td>一般には二つの接続条件</td></tr></table></div>
+<p>三自由度の古典系で独立な保存量は最大五つです．一中心では角運動量と <a href="https://adharam.github.io/note/hydrogen-pauli.html">Laplace–Runge–Lenz ベクトル</a>がこの数を与えます<sup><a id="note-ref9" role="doc-noteref" href="#note9">注9</a></sup>．二中心でも $H,L_z$ と分離定数に対応する積分があり，可積分です<a class="cite" id="c2" href="#r4">[4]</a>．一般の二中心で最大超可積分性まで期待できないことと，式 (7) の不成立は別の主張です．後者だけで前者を証明することはできません．</p>
+<h3>閉じない運動の手がかり</h3>
+<p>等電荷 $Z$ の核を原点の上下 $\pm a$ に移します．中面内の半径 $b$ の円運動では，向心力から角速度は $\Omega^2=2Z/(b^2+a^2)^{3/2}$ です．面に垂直に少しずらしたときの復元力を求めるには，ポテンシャルを高さで二回微分します．</p>
+\[\omega_z^2=\frac{2Z(b^2-2a^2)}{(b^2+a^2)^{5/2}},\qquad
+\frac{\omega_z}{\Omega}=\sqrt{\frac{b^2-2a^2}{b^2+a^2}}.\]
+<p>$b>\sqrt2a$ でこの比は連続的に変わり，たとえば $b=2a$ なら $\sqrt{2/5}$ です．一中心極限の比は常に $1$ です．これは微小振動の計算ですが，二中心では束縛運動の周期が一律にはそろわない理由を具体的に示します．</p>
+</section><section id="ch5"><h2><span>第5章</span>核間距離と電子雲を同時に動かす</h2><p>節のない $m=0$ の基底状態を追います．同核では核間の中点に関して偶の $1s\sigma_g$ 状態です<sup><a id="note-ref10" role="doc-noteref" href="#note10">注10</a></sup>．分離定数はエネルギーとともに式 (4) から決まるため，核の配置を変えるたびに計算し直します．</p>
+<figure id="lab">
+<div class="buttons"><button data-z="1,1,2">水素分子イオン</button><button data-z="1,0,2">一中心</button><button data-z="1.5,1,2">異核</button><button data-z="1,1,6">核を離す</button></div>
+<label>核間距離 R<input type="range" id="dist" min=".5" max="6" step=".05" value="2"><output></output></label>
+<label>核電荷 Z₁<input type="range" id="za" min="1" max="2" step=".1" value="1"><output></output></label>
+<label>核電荷 Z₂<input type="range" id="zb" min="0" max="2" step=".1" value="1"><output></output></label>
+<div id="values" aria-live="polite"></div>
+<b>電子の確率密度　|ψ|²</b>　核間軸を含む断面
+<canvas id="cloud" width="640" height="256" aria-label="核1を左，核2を右に置いた確率密度"></canvas>
+<div id="scale"></div>
+<p><b style="color:#006a70">━ 電子 E</b>　<b style="color:#ae4824">━ 核間反発込み U</b>　┄ 解離極限</p>
+<canvas id="plot" width="760" height="330" aria-label="核間距離に対する電子エネルギーと全エネルギー"></canvas>
+<figcaption>図1　上図の十字は焦点，中央の小点は核間の中点です．下図の縦線と丸印は選択中の距離とエネルギーを示します．</figcaption>
+<details open><summary>図の操作と読み方</summary>
+<p>下図をクリックしても距離を選べます．断面は横 $10a_0$，縦 $4a_0$ で，中点が常に中央にあります．色は二つの焦点での密度の大きい方を基準に，低密度側を見やすくするため四乗根で変換しました．異なる設定で絶対値を比較するときは中点密度を使ってください．</p>
+<p>「一中心」で $R$ を変えると，左の核に付いて電子雲が移動します．右の十字は空の焦点です．「水素分子イオン」に戻し，$R=2$ から距離を広げると，二つの山の間が薄くなります．異核では電荷の大きい側に偏ります．</p></details>
+<noscript>図の操作には JavaScript が必要です．代表値は下表に示します．</noscript></figure>
+<h3>電子のエネルギーだけでは結合距離が決まらない</h3>
+<div class="scroll"><table><tr><th>$R/a_0$</th><th>$E/E_{\rm h}$</th><th>$U/E_{\rm h}$</th><th>$\lambda$</th></tr>
+<tr><td>0.5</td><td>−1.734988</td><td>0.265012</td><td>−0.143881</td></tr><tr><td>2</td><td>−1.102634</td><td>−0.602634</td><td>−1.393539</td></tr><tr><td>6</td><td>−0.678636</td><td>−0.511969</td><td>−5.761839</td></tr></table></div>
+<p>表は $Z_1=Z_2=1$ の本稿の計算値です．$R\to0$ では電子は電荷 2 の水素様イオンを見るので $E\to-2$ ですが，$U$ は $1/R$ によって発散します．一方，$R\to\infty$ で水素原子と陽子に分かれると $U\to-1/2$ です．$R=2$ ではこの極限より約 $0.1026$ 低く，有限の核間距離で結合することがわかります<sup><a id="note-ref11" role="doc-noteref" href="#note11">注11</a></sup>．</p>
+<h3>図の計算方法</h3>
+<p>$p$ を固定して，$L_A$ の最小固有値と $-L_B$ の最小固有値を求めます．符号が逆なので，その和がゼロになるところが式 (9) の基底状態です．角度には正規直交化した Legendre 多項式，動径には $t=2p(\xi-1)$ として $e^{-t/2}L_j(t)$ を使います<sup><a id="note-ref12" role="doc-noteref" href="#note12">注12</a></sup>．</p>
+<details><summary>行列要素と規格化の導出</summary>
+<p>$u_j=(j+1)/\sqrt{(2j+1)(2j+3)}$ とすると，$\eta$ の乗算行列 $T$ は隣り合う次数を $T_{j,j+1}=T_{j+1,j}=u_j$ で結びます．従って角度行列は $\mathrm{diag}(j(j+1))+BT+p^2(I-T^2)$ です．二乗してから切り詰めるので最終対角にも $u_j^2$ を残します．</p>
+<p>動径では $L_A=-\partial_t[t(t+4p)\partial_t]+t^2/4+pt-A(1+t/(2p))$ です．Laguerre の方程式 $tL_j''+(1-t)L_j'+jL_j=0$ と $tL_j'=j(L_j-L_{j-1})$ を使い，$tL_j=(2j+1)L_j-(j+1)L_{j+1}-jL_{j-1}$ を代入すると，$q=A/(2p)$ として</p>
+\[M_{jj}=4pj+2p-A-j+(j+1-q)(2j+1),\quad M_{j,j+1}=-(j+1)(j+1-q).\]
+<p>それぞれ20項を使い，行列から試行値を引いたときに正定値性が失われる境目を二分法で求め，逆反復で固有ベクトルを得ました<sup><a id="note-ref13" role="doc-noteref" href="#note13">注13</a></sup>．外側では $R\max(Z_1,Z_2)/2\le p\le A/2$ を使います<sup><a id="note-ref14" role="doc-noteref" href="#note14">注14</a></sup>．図の曲線は $0.1a_0$ 刻みの点を結び，丸印は指定した $R$ で別に計算します．</p>
+<p>各ベクトルを長さ1とすれば，$dt,d\eta$ で個別に規格化されています．実空間の体積要素は $a^3(\xi^2-\eta^2)d\xi\,d\eta\,d\phi$ なので，積の二乗を $2\pi a^3(\langle\xi^2\rangle-\langle\eta^2\rangle)/(2p)$ で割ります．一中心 $Z_1=1$ の核上では $1/\pi$ が検算になります．表の三点は36項でも表示桁が一致しました．</p></details>
+</section><section id="ch6"><h2><span>第6章</span>固定核の曲線から三体の波動関数へ</h2><p><a href="https://adharam.github.io/note/hydrogen-sturmian.html#appB">Szmytkowski の解法を扱った記事の付録B</a>では，Aquilanti らの分子への応用に触れました．一中心の関数を基底にして第二の核の作用を計算する方法と，二核を初めから座標の焦点にする方法は，同じ電子問題への二つの入口です．どちらでも，ここまでは $R$ を外から指定しました．</p>
+<p>次に核質量を $M_1,M_2$ として，核間ベクトル $\boldsymbol R$ と核の重心から見た電子の位置 $\boldsymbol r$ を取ります．全重心を除くと，</p>
+\[H_{\rm int}=-\frac{\Delta_R}{2\mu_N}-\frac{\Delta_r}{2\mu_e}
+-\frac{Z_1}{r_1}-\frac{Z_2}{r_2}+\frac{Z_1Z_2}{R},\]
+\[\mu_N=\frac{M_1M_2}{M_1+M_2},\qquad \mu_e=\frac{M_1+M_2}{M_1+M_2+1}.\]
+<p>試しに $\Psi=\chi(\boldsymbol R)\psi(\boldsymbol r;\boldsymbol R)$ と置きます．核の運動エネルギーには</p>
+\[\Delta_R(\chi\psi)=\psi\Delta_R\chi+2\nabla_R\chi\cdot\nabla_R\psi+\chi\Delta_R\psi\]
+<p>が現れます．図の電子雲が $R$ に応じて変形したことが，後ろの二項を生みます．一枚の $U(R)$ 上で核を動かす Born–Oppenheimer 近似<a class="cite" id="c3" href="#r5">[5]</a>から，複数の電子状態を結ぶ微分項を含めた問題へ進むとき，式 (4) の分離定数をそのまま三体系の量子数とはみなせません．</p>
+</section><section id="ch7"><h2><span>付録A</span>特異点の合流と方程式の分類</h2><p>竹村剛一「ホインの微分方程式」第2頁の「特異点合流の図」<a class="cite" id="c4" href="#r6">[6]</a>をもとに，通常のパラメータでの特異点を整理しました．位置は標準形でのものです．</p>
+<div class="scroll"><table><tr><th>系列・方程式</th><th>確定特異点</th><th>不確定特異点</th><th>例・合流の経路</th></tr><tr><td>Heun（HE）</td><td>$0,1,t,\infty$</td><td>なし</td><td>Lamé（代数形）</td></tr><tr><td>合流型（CHE）</td><td>$0,1$</td><td>$\infty$</td><td>HE から．二中心，Mathieu</td></tr><tr><td>二重合流型（DCHE）</td><td>なし</td><td>$0,\infty$</td><td>CHE から．二組の合流</td></tr><tr><td>双合流型（BHE）</td><td>$0$</td><td>$\infty$</td><td>CHE から．三点の合流</td></tr><tr><td>三重合流型（THE）</td><td>なし</td><td>$\infty$</td><td>DCHE または BHE から</td></tr><tr><td>Gauss 超幾何</td><td>$0,1,\infty$</td><td>なし</td><td>陪 Legendre</td></tr><tr><td>Kummer 合流型超幾何</td><td>$0$</td><td>$\infty$</td><td>Gauss から．Whittaker に変換可能</td></tr><tr><td>Weber（双合流型超幾何）</td><td>なし</td><td>$\infty$</td><td>Kummer から．二次項を落とすと Airy 型</td></tr></table></div>
+<p>Heun 系列では $\mathrm{HE}\to\mathrm{CHE}$ の後，残る二つの確定特異点を互いに合わせれば DCHE，一方を不確定特異点に合わせれば BHE となります．さらに合流すると THE です．DCHE と BHE は異なる分岐です．</p>
+<h3>一つの合流を式で確かめる</h3>
+<p>一般 Heun 方程式の $y'$ の係数にある $\epsilon/(z-t)$ と，$y$ の係数を見ます．$t\to\infty$ とともに $\epsilon/t\to-4h,\ \beta/t\to-4h,\ q/t\to-\sigma$ とし，$\alpha+\beta+1=\gamma+\delta+\epsilon$ を保てば，</p>
+\[\frac{\epsilon}{z-t}\to4h,\qquad
+\frac{\alpha\beta z-q}{z(z-1)(z-t)}\to\frac{4h\alpha z-\sigma}{z(z-1)}.\]
+<p>式 (6) では $h=-p$ です．一方，$Z_2\to0$ で変わるのは $A,B$ の関係です．<strong>核を一つ消しても特異点は合流しません．</strong> また，表の Weber 型と BHE は英語名に共通の語を含みますが，有限の確定特異点の有無が異なります．</p>
+</section><section id="ch8"><h2><span>付録B</span>二中心 Coulomb 問題の歴史</h2><h3>1760年代　Euler の二固定中心問題</h3>
+<p>出発点は天体力学でした．二つの中心を固定し，各中心から距離の逆二乗に比例する引力を受ける質点を考えます．Euler はこの運動を求積に帰着しました<a class="cite" id="c5" href="#r4">[4]</a>．重力と静電引力では係数の意味が違いますが，ポテンシャルの距離依存性は同じです．二つの距離の和と差が有効なのは式 (3) に見たとおりです．</p>
+<h3>1927年　Burrau が核間距離を変えて求めたもの</h3>
+<p>波動力学の登場直後，Ø. Burrau は水素分子イオンの基底状態を回転楕円体座標で調べ，分離方程式を数値積分しました<a class="cite" id="c6" href="#r7">[7]</a>．各 $R$ で電子の固有値を得て，核間反発を加えた曲線を比較することで，分子が安定な距離をもつかを論じられます．図1の二本の曲線を分けた理由です．</p>
+<h3>1934–1935年　無限遠の条件を級数に移す</h3>
+<p>G. Jaffé は水素分子イオンの動径解を級数で扱いました<a class="cite" id="c7" href="#r8">[8]</a>．変数 $u=(\xi-1)/(\xi+1)$ は $1\le\xi&lt;\infty$ を $0\le u&lt;1$ に写します．減衰因子を外し，$u=0$ から級数を作ると，遠方の条件は $u\to1$ での収束に関わります．W. G. Baber と H. R. Hassé は異なる電荷を許す二中心問題を扱いました<a class="cite" id="c8" href="#r9">[9]</a>．同核の場合に偶数次と奇数次に分かれる角度の展開が，異核では $B\eta$ によって結ばれます．</p>
+<h3>1953年以降　波動関数，漸化式，特殊な厳密解</h3>
+<p>D. R. Bates，K. Ledsham，A. L. Stewart は水素分子イオンの波動関数を系統的に計算しました<a class="cite" id="c9" href="#r10">[10]</a>．エネルギーだけでは，電子が核間にどれだけ分布するかは読み取れません．図1でも密度を描く段階で，固有ベクトルと体積要素が初めて必要になりました．</p>
+<p>Scott らは同核の $m=0$ に対し，二つの三項漸化式を連立して電子エネルギーを定める解析的な表現を与えています<a class="cite" id="c10" href="#r11">[11]</a>．一方，González León らが調べたのは，特別な条件で有限の多項式空間に閉じる場合です<a class="cite" id="c11" href="#r3">[3]</a>．「厳密解」と書かれているとき，無限過程を含む固有値条件が得られたのか，有限行列で計算できるのかを区別すると，一中心との距離が見えてきます．</p>
+</section><section id="notes" role="doc-endnotes"><h2>脚注</h2><ol><li id="note1"><strong>原子単位系．</strong>電子質量，電荷の絶対値，換算 Planck 定数，Coulomb 定数を1とします．長さの単位は Bohr 半径 $a_0$，エネルギーの単位は Hartree $E_{\rm h}$ です．図の連続的な核電荷は方程式を比較するための補間です． <a href="#note-ref1">↩</a></li><li id="note2"><strong>回転楕円体座標と偏長・偏平の違い．</strong>楕円と，それと焦点を共有する双曲線を，楕円の主軸の一つのまわりに回転し，方位角を加えた直交座標です．回転軸からの距離を $\rho$，中心から軸に沿って測った座標を $\zeta$，楕円の長半径と短半径を $b>c>0$ とします．
+<p><strong>偏長（prolate）</strong>では長軸を回転軸にします．$\rho^2/c^2+\zeta^2/b^2=1$ で，軸方向に長く，二つの焦点は軸上に静止します．本稿では $\zeta=z-R/2$，$\xi>1$ を固定すると $b=a\xi$，$c=a\sqrt{\xi^2-1}$ です．焦点は $\zeta=\pm\sqrt{b^2-c^2}=\pm a$ となり，どの楕円体でも二核の位置に一致します．</p>
+<p><strong>偏平（oblate，扁平とも表記）</strong>では短軸を回転軸にします．$\rho^2/b^2+\zeta^2/c^2=1$ で，軸方向につぶれ，もとの楕円の二焦点は回転によって同じ円 $\rho=\sqrt{b^2-c^2},\ \zeta=0$ を描きます．二つの点電荷を固定焦点として扱う本稿で偏長を選ぶ理由はここにあります．<a href="https://dlmf.nist.gov/30.13">NIST DLMF §30.13</a>，<a href="https://dlmf.nist.gov/30.14">§30.14</a> 参照． <a href="#note-ref2">↩</a></p></li><li id="note3"><strong>直交座標の尺度因子．</strong>$z=a(1+\xi\eta)$，$\rho=a\sqrt{(\xi^2-1)(1-\eta^2)}$ を $ds^2=d\rho^2+dz^2+\rho^2d\phi^2$ に代入します．交差項は消え，$h_\xi^2=a^2(\xi^2-\eta^2)/(\xi^2-1)$，$h_\eta^2=a^2(\xi^2-\eta^2)/(1-\eta^2)$，$h_\phi=\rho$ です．$J=h_\xi h_\eta h_\phi$ とすれば $\Delta=J^{-1}\sum_i\partial_i(Jh_i^{-2}\partial_i)$ です． <a href="#note-ref3">↩</a></li><li id="note4"><strong>端点の枝．</strong>$w=1$ の近くで $F\sim |w-1|^\nu$ とすると $4\nu^2=m^2$ です．$-1$ でも同様です．$m=0$ では重根となり，対数を含む解を除きます．半整数のべきが現れるときの正則性は，方位角因子と合わせて軸の近くで滑らかになることを指します． <a href="#note-ref4">↩</a></li><li id="note5"><strong>付随定数と特異点．</strong>$y''+fy'+gy=0$ の有限特異点 $b$ で $(z-b)f,(z-b)^2g$ が正則なら確定特異点です．無限遠は $1/z$ に移して判定します．式 (6) の $\lambda$ は $g$ の単純極の係数に入り，指数方程式には入りません．このように特性指数だけから定まらない係数を付随定数と呼びます． <a href="#note-ref5">↩</a></li><li id="note6"><strong>有限行列の実固有値．</strong>角度側の内積から，前因子を外した多項式の重みは $(1-w^2)^s e^{-2pw}$ です．部分積分の境界項は消え，有限次元への制限はこの内積で対称です．端点で正則な解は定数倍を除いて一つなので，固有値は単純です． <a href="#note-ref6">↩</a></li><li id="note7"><strong>準厳密可解性．</strong>パラメータを制限したとき，スペクトルの一部を有限次元の線形代数で求められる性質です．一方の方程式が打ち切れても，他方の境界条件を満たさなければ分子の固有状態にはなりません． <a href="#note-ref7">↩</a></li><li id="note8"><strong>Wronskian．</strong>$W[f,g]=fg'-f'g$ です．同じ二階線形方程式の解なら，通常点での値と微分の組が比例すると解の一意性から区間全体で比例します．式 (4) では $(1-w^2)W$ が一定なので，接続点を内点で動かしても零条件は変わりません． <a href="#note-ref8">↩</a></li><li id="note9"><strong>最大超可積分性．</strong>$d$ 自由度では相空間は $2d$ 次元で，非静止軌道に一次元を残すと独立な第一積分は高々 $2d-1$ 個です．一中心で $\boldsymbol M=\boldsymbol p\times\boldsymbol L-Z_1\hat{\boldsymbol r}$ とすると，$\boldsymbol L\cdot\boldsymbol M=0$，$M^2=Z_1^2+2HL^2$ があり，七つの量のうち一般点で五つが独立です． <a href="#note-ref9">↩</a></li><li id="note10"><strong>分子軌道の記号．</strong>$\sigma$ は軸方向の角運動量がゼロ，$g$ は中点に関する空間反転で不変（gerade）を表します．$1s$ は二核が重なる極限での原子軌道を示します．異核の場合にはこの反転は対称操作になりません． <a href="#note-ref10">↩</a></li><li id="note11"><strong>解離極限．</strong>無限に離したとき電子はより深い一中心準位を選び，極限は $-\max(Z_1,Z_2)^2/2$ です．等電荷では左右に局在した二状態が極限で縮退します．曲線の底から測った深さと，核の零点振動を含む解離エネルギーは区別します． <a href="#note-ref11">↩</a></li><li id="note12"><strong>直交基底．</strong>$\sqrt{j+1/2}P_j$ は $[-1,1]$ の重み1，通常の Laguerre 多項式 $L_j$ は半直線の重み $e^{-t}$ で正規直交です．<a href="https://dlmf.nist.gov/18.3">DLMF §18.3</a>，<a href="https://dlmf.nist.gov/18.9">§18.9</a> を参照してください． <a href="#note-ref12">↩</a></li><li id="note13"><strong>二分法と逆反復．</strong>対称行列 $K$ について $K-xI$ が正定値なのは $x$ が最小固有値より小さいときです．三角分解の対角成分の符号でこれを判定します．固有値の少し下に $x$ を置き，$(K-xI)^{-1}$ を反復して作用させると対応する成分が強調されます．有限項への切り詰め誤差は二分法の精度とは別です． <a href="#note-ref13">↩</a></li><li id="note14"><strong>探索範囲．</strong>強い方の核だけを残すとエネルギーは上がります．また $H$ は，各核に全電荷 $Z_1+Z_2$ を置いた二つの一中心 Hamiltonian の重み $Z_i/(Z_1+Z_2)$ の平均です．従って任意の規格化状態の期待値は $-(Z_1+Z_2)^2/2$ 以上です．この二つの評価を $p$ に移しました． <a href="#note-ref14">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1">NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/31.12">§31.12 Confluent Forms of Heun’s Equation</a> <a href="#c0">↩1</a></li><li id="r2">A. Ronveaux (ed.), <a href="https://doi.org/10.1093/oso/9780198596950.001.0001"><i>Heun’s Differential Equations</i></a>, Oxford Science Publications, Clarendon Press, Oxford, 1995． <a href="#book" aria-label="第2章の引用箇所に戻る">↩</a></li><li id="r3">M. A. González León, J. Mateos Guilarte, A. Moreno Mosquera and M. de la Torre Mayado, <a href="https://arxiv.org/abs/1406.2643">On the Quasi-Exact Solvability of the Confluent Heun Equation</a> (2014), arXiv:1406.2643． <a href="#c1">↩1</a> <a href="#c11">↩2</a></li><li id="r4">H. Waalkens, H. R. Dullin and P. H. Richter, <a href="https://doi.org/10.1016/j.physd.2004.05.006">The problem of two fixed centers: bifurcations, actions, monodromy</a>, Physica D 196 (2004), 265–310． <a href="#c2">↩1</a> <a href="#c5">↩2</a></li><li id="r5">M. Born and R. Oppenheimer, <a href="https://doi.org/10.1002/andp.19273892002">Zur Quantentheorie der Molekeln</a>, Annalen der Physik 389 (1927), 457–484． <a href="#c3">↩1</a></li><li id="r6">竹村剛一，<a href="https://www.mathsoc.jp/section/dfe/sp-lec/takemura06.pdf#page=2">ホインの微分方程式</a>，日本数学会，特に p. 2「特異点合流の図」． <a href="#c4">↩1</a></li><li id="r7">Ø. Burrau, Berechnung des Energiewertes des Wasserstoffmolekel-Ions im Normalzustand, Kgl. Danske Videnskabernes Selskab, Mat.-fys. Medd. 7, no. 14 (1927), 1–18．関連する計算法の解説は <a href="https://faculty.washington.edu/seattle/physics441/online/Dah.pdf#page=316">The Quantum World of Atoms and Molecules</a> 参照． <a href="#c6">↩1</a></li><li id="r8">G. Jaffé, <a href="https://doi.org/10.1007/BF01333263">Zur Theorie des Wasserstoffmolekülions</a>, Zeitschrift für Physik 87 (1934), 535–544． <a href="#c7">↩1</a></li><li id="r9">W. G. Baber and H. R. Hassé, <a href="https://doi.org/10.1017/S0305004100013566">The Two Centre Problem in Wave Mechanics</a>, Proceedings of the Cambridge Philosophical Society 31 (1935)． <a href="#c8">↩1</a></li><li id="r10">D. R. Bates, K. Ledsham and A. L. Stewart, <a href="https://doi.org/10.1098/rsta.1953.0014">Wave Functions of the Hydrogen Molecular Ion</a>, Philosophical Transactions of the Royal Society A 246 (1953), 215–240． <a href="#c9">↩1</a></li><li id="r11">T. C. Scott, M. Aubert-Frécon and J. Grotendorst, <a href="https://arxiv.org/abs/physics/0607081">New Approach for the Electronic Energies of the Hydrogen Molecular Ion</a> (2006), arXiv:physics/0607081． <a href="#c10">↩1</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2027年1月2日</dt><dd>初稿を執筆し，公開しました．図1の縦軸の単位と目盛りの間隔を調整しました．同日，一中心でエネルギーが決まる理由を第3章にまとめ，回転楕円体座標の脚注と Heun 方程式の参考文献を追加しました．</dd></dl></section></main><script>(()=>{function solve(R,Z,W,N=20,full=false){
+ const A=R*(Z+W),B=R*(Z-W),arr=f=>Array.from({length:N},(_,i)=>f(i)),dot=v=>v.reduce((s,x)=>s+x*x,0)
+ function low(d,b,c,vec){
+ let l=Math.min(...d)-4*(Math.max(...b.map(Math.abs))+Math.max(...c.map(Math.abs)))-1,h=Math.min(...d),D=[],F=[],G=[]
+ function factor(x){
+ for(let i=0;i<N;i++){
+ G[i]=i>1?c[i-2]/D[i-2]:0
+ F[i]=i?(b[i-1]-(i>1?c[i-2]*F[i-1]:0))/D[i-1]:0
+ D[i]=d[i]-x-(i?F[i]**2*D[i-1]:0)-(i>1?G[i]**2*D[i-2]:0)
+ if(D[i]<=0)return false
+ }return true}
+ for(let j=0;j<51;j++){let x=(l+h)/2;if(factor(x))l=x;else h=x}
+ if(!vec)return l
+ factor(l-1e-7)
+ let v=arr(i=>+(i===0))
+ for(let k=0;k<3;k++){
+ for(let i=0;i<N;i++)v[i]-=F[i]*(v[i-1]||0)+G[i]*(v[i-2]||0)
+ for(let i=N-1;i>=0;i--)v[i]=v[i]/D[i]-(F[i+1]||0)*(v[i+1]||0)-(G[i+2]||0)*(v[i+2]||0)
+ let s=Math.sqrt(dot(v));v=v.map(x=>x/s)}
+ return v}
+ let u=i=>i<0?0:(i+1)/Math.sqrt((2*i+1)*(2*i+3))
+ function rad(p,v){return low(arr(i=>4*p*i+2*p-A-i+(i+1-A/(2*p))*(2*i+1)),arr(i=>-(i+1)*(i+1-A/(2*p))),arr(()=>0),v)}
+ function ang(p,v){return low(arr(i=>i*(i+1)+p*p*(1-u(i)**2-u(i-1)**2)),arr(i=>B*u(i)),arr(i=>-p*p*u(i)*u(i+1)),v)}
+ let a=R*Math.max(Z,W)/2,b=A/2
+ if(W)for(let k=0;k<38;k++){let p=(a+b)/2;if(rad(p)+ang(p)>0)b=p;else a=p}
+ let p=(a+b)/2,E=-2*p*p/R/R,L=-ang(p),U=E+Z*W/R
+ if(!full)return {E,U,L}
+ let X=rad(p,true),Y=ang(p,true)
+ let norm=2*Math.PI*(R/2)**3/(2*p)*(dot(arr(i=>X[i]+((2*i+1)*X[i]-i*(X[i-1]||0)-(i+1)*(X[i+1]||0))/(2*p)))-dot(arr(i=>u(i-1)*(Y[i-1]||0)+u(i)*(Y[i+1]||0))))
+ function rho(x,y){
+ let t=2*p*(x-1),a=0,b=Math.exp(-t/2),c=0,d=1,f=0,g=0
+ for(let i=0;i<N;i++){
+ f+=X[i]*b;g+=Y[i]*d*Math.sqrt(i+.5)
+ let e=((2*i+1-t)*b-i*a)/(i+1),h=((2*i+1)*y*d-i*c)/(i+1)
+ a=b;b=e;c=d;d=h}
+ return (f*g)**2/norm}
+ return {E,U,L,rho}}
+const el=id=>document.getElementById(id),inputs=['dist','za','zb'].map(el),plot=el('plot'),cloud=el('cloud')
+let key='',curve=[],frame
+function draw(){
+ let [r,z,w]=inputs.map(i=>+i.value)
+ inputs.forEach(i=>i.nextElementSibling.value=(+i.value).toFixed(2))
+ let {E,U,L,rho}=solve(r,z,w,20,true)
+ el('values').textContent='E = '+E.toFixed(6)+'　 U = '+U.toFixed(6)+'　 λ = '+L.toFixed(6)
+ let c=cloud.getContext('2d'),im=c.createImageData(640,256),peak=Math.max(rho(1,-1),rho(1,1))
+ let colors=[[15,34,57],[21,87,106],[35,154,151],[173,215,163],[255,222,126],[255,249,225]]
+ for(let j=0;j<128;j++)for(let i=0;i<640;i++){
+ let x=(i-319.5)/64,y=(j-127.5)/64,u=Math.hypot(x+r/2,y),v=Math.hypot(x-r/2,y)
+ let t=Math.min(4.99999,5*Math.pow(rho((u+v)/r,(u-v)/r)/peak,.25)),k=Math.floor(t)
+ for(let h of [j,255-j]){
+ let idx=4*(640*h+i)
+ for(let b=0;b<3;b++)im.data[idx+b]=colors[k][b]+(colors[k+1][b]-colors[k][b])*(t-k)
+ im.data[idx+3]=255}}
+ c.putImageData(im,0,0);c.fillStyle='#fff';c.font='17px sans-serif';c.textAlign='center'
+ for(let i of [-1,1]){let x=320+i*r*32;c.fillText(i<0?'Z₁':'Z₂',x,25);c.fillStyle='#612913';c.fillRect(x-6,127,12,2);c.fillRect(x-1,122,2,12);c.fillStyle='#fff'}
+ c.fillRect(318,126,4,4);c.fillRect(22,231,64,2);c.fillText('1 a₀',54,222)
+ el('scale').textContent='低　→　高　　中点 '+rho(1,0).toPrecision(4)+'　／　核上の最大値 '+peak.toPrecision(4)+' a₀⁻³'
+ if(key!==z+','+w){key=z+','+w;curve=Array.from({length:56},(_,i)=>solve(.5+i/10,z,w))}
+ let g=plot.getContext('2d'),limit=-(Math.max(z,w)**2)/2,min=Math.min(...curve.map(d=>d.E),limit)-.08,max=Math.max(...curve.map(d=>d.U),limit)+.08
+ let X=x=>68+(x-.5)*660/5.5,Y=y=>48+228*(max-y)/(max-min)
+ g.clearRect(0,0,760,330);g.font='18px sans-serif';g.fillStyle='#294358'
+ function line(x,y,a,b,color){g.strokeStyle=color;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+ g.lineWidth=1;g.textAlign='right'
+ for(let i=0;i<=4;i++){let t=min+i*(max-min)/4;line(68,Y(t),728,Y(t),'#cedddd');g.fillText(t.toFixed(2),61,Y(t)+6)}
+ g.textAlign='center';for(let i of [.5,1,2,3,4,5,6])g.fillText(i,X(i),300)
+ g.fillText('R / a₀',400,325);g.fillText('Eₕ',38,20)
+ g.setLineDash([6,5]);line(68,Y(limit),728,Y(limit),'#758795');g.setLineDash([]);line(X(r),48,X(r),276,'#182d41')
+ for(let [f,color] of [['E','#006a70'],['U','#ae4824']]){
+ g.strokeStyle=g.fillStyle=color;g.lineWidth=f==='E'?4:2.6;g.beginPath();curve.forEach((d,i)=>g.lineTo(X(.5+i/10),Y(d[f])));g.stroke()
+ g.beginPath();g.arc(X(r),Y(f==='E'?E:U),6,0,7);g.fill()}
+}
+function refresh(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+inputs.forEach(i=>i.oninput=refresh)
+document.querySelectorAll('#lab button').forEach(b=>b.onclick=()=>{let [z,w,r]=b.dataset.z.split(',');inputs.forEach((i,k)=>i.value=[r,z,w][k]);refresh()})
+plot.onclick=e=>{let b=plot.getBoundingClientRect();inputs[0].value=Math.round(20*(.5+((e.clientX-b.left)*760/b.width-68)/120))/20;refresh()}
+draw()
+})();</script><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>
