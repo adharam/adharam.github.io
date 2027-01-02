@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="adhara_mathphys">
+<!-- Revision: 20270102-02 -->
+<title>Kustaanheimo–Stiefel 変換を用いた水素原子の解法 | adhara_mathphys</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--ink:#182d41;--accent:#006a70;--line:#cddcdc;--sand:#f1f6f5}
+body{margin:0;color:var(--ink);font:17px/2 "Hiragino Mincho ProN","Yu Mincho",serif;border-top:6px solid var(--ink);overflow-wrap:anywhere}
+main,header,footer{max-width:850px;margin:auto;padding:0 5vw}
+header{padding-top:2rem}header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.6;color:var(--accent);margin:0 0 .75rem;text-wrap:balance}h1{font-size:clamp(1.8rem,4.5vw,2.65rem);line-height:1.45;letter-spacing:.025em;margin:.6em 0 .3em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:#a64828}
+nav,aside,.meta,h2 span,.cite,footer,#refs li a{font: .89rem/1.85 system-ui,sans-serif}
+.meta,footer{color:#516876}.meta{margin:0 0 1rem}nav,aside{background:var(--sand);padding:1rem 1.5rem;margin:2rem 0;border-left:3px solid var(--accent)}
+nav ol{padding-left:1.4rem;margin:.5rem 0}nav li{padding:.15em}nav a,.cite{text-decoration:none}
+h2{border-top:2px solid var(--ink);padding-top:.65em;margin:3.6rem 0 1.1rem;font-size:1.55rem;line-height:1.6}
+h2 span{display:block;color:var(--accent);font-weight:bold;letter-spacing:.12em}
+h3{margin:2.1rem 0 .75rem;font-size:1.18rem;line-height:1.7;color:var(--accent)}
+h3[id]{padding-top:1rem;border-top:1px solid var(--line);font-size:1.32rem}
+p{margin:.8em 0}.cite{font-size:.76em;vertical-align:super;line-height:1;margin:0 .12em;white-space:nowrap}
+[id]{scroll-margin-top:2rem}.cite:target,li:target,h3:target{background:#fff0bf}
+.scroll,mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.35rem 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:left;white-space:nowrap}
+td,th{padding:.5em .85em;border-bottom:1px solid var(--line)}th{background:var(--sand)}
+#refs ol{padding-left:2.6em}#refs li{padding:.65em .2em;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.65}
+#refs li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
+footer{padding-block:2rem}.top{position:fixed;bottom:1rem;right:1rem;background:white;padding:.25em .7em;border:1px solid var(--line);font:14px/2 system-ui}
+@media(max-width:700px){body{font-size:16px}h2{font-size:1.32rem}.top{opacity:.88}nav{padding:.8rem}}
+@media print{body{font-size:10.5pt}h2,h3{break-after:avoid}li,table{break-inside:avoid}.top{display:none}a{color:inherit}main,header{padding:0}nav{break-after:page}}
+
+.chapterbar{position:sticky;top:0;z-index:1000;margin:1.5rem 0 0;padding:0;border:solid var(--line);border-width:1px 0;background:#fff;box-shadow:0 3px 8px #182d410a;display:flex;justify-content:center;font:500 .88rem/1.4 system-ui,sans-serif}
+.chapterbar a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:3.1rem;padding:0 .72rem;box-sizing:border-box;color:var(--ink);flex:none}
+.chapterbar .index{color:var(--accent);background:var(--sand);font-weight:700;padding:0 1rem}
+.chapterlinks{display:flex;overflow-x:auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chapterbar a[aria-current],.chapterbar a:hover{color:var(--accent);box-shadow:inset 0 -3px var(--accent);background:var(--sand)}
+.chapterbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html{scroll-padding-top:4.3rem}
+[id]{scroll-margin-top:.65rem}
+@media(max-width:700px){.chapterbar a{font-size:.85rem;min-height:2.9rem;padding:0 .65rem}}
+@media print{.chapterbar{display:none}}
+
+#ch10-summary{margin:3.4rem 0 0;padding:1.2rem clamp(1rem,4vw,1.8rem) 1.35rem;border-top:3px solid var(--accent);background:var(--sand);break-inside:avoid}
+#ch10-summary h3{margin:0 0 .55rem;color:var(--ink);font-size:1.24rem;letter-spacing:.05em}
+#ch10-summary p{margin:0}
+sup a[role="doc-noteref"]{font: .75rem system-ui,sans-serif;margin-inline:.18em} #notes li{font-size:.94rem;margin-bottom:1em} #notes li,sup a{scroll-margin-top:7rem}.singularities td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}.singularities .pair td{background:var(--sand);font-weight:600;color:var(--accent)}.singularities tr:nth-last-child(3) th{border-top:2px solid var(--accent)}@media print{.singularities{font-size:8pt;white-space:normal}}#history dt{font-weight:bold;color:var(--accent)}#history dd{margin:.3em 0 1em}details{border-block:1px solid var(--line);padding:.6em;margin:1em 0}summary,button{cursor:pointer;color:var(--accent);font-weight:bold}button{background:white;border:1px solid var(--line);padding:.5em .9em;border-radius:5px}figure{margin:1em 0;background:var(--sand);padding:1em}figure label{display:grid;grid-template-columns:7em 1fr 4em;align-items:center;font:15px/2 system-ui}input{width:100%;accent-color:var(--accent)}canvas{width:100%;display:block}output{text-align:right}mjx-container[display=true]{overflow:auto;padding:.4em 0}#readout{font:14px/1.8 system-ui;font-variant-numeric:tabular-nums}section{scroll-margin-top:6rem}</style></head><body><header id="top"><div class="meta"><a href="https://adharam.github.io/">HOME</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　数理物理</div>
+<h1>Kustaanheimo–Stiefel 変換を用いた水素原子の解法</h1><p class="subtitle">—— Hopf fibrationと四次元調和振動子への変換</p><div class="meta">著者　adhara_mathphys　｜　初稿日　2017年5月5日<br>公開日　2027年1月2日　｜　最終更新日　2027年1月2日</div>
+<p class="meta" role="note" style="border-left:3px solid var(--accent);padding-left:1em"><strong>執筆と生成AIの利用について</strong><br>原稿の再構成，数式の検討，図とプログラムの作成に生成AIを使用しました．内容の最終確認は adhara_mathphys が行い，本稿の内容に責任を負います．</p>
+<p>水素原子の電子は三次元空間を運動します．ところが，この水素原子の束縛状態を，四次元空間の調和振動子を解くことで求められます．距離の逆数が現れる水素原子の方程式を，距離の二乗が現れる調和振動子の方程式に書き換えられるのです．</p>
+<p>この一見不思議な対応をもたらすのが，Kustaanheimo–Stiefel 変換（KS 変換）です．その幾何学的な仕組みは，四次元空間の単位球面 $S^3$ 上の円周を一つずつ，三次元空間の単位球面 $S^2$ 上の一点に写す <strong>Hopf fibration</strong> にあります．</p>
+<p>まず，四次元の距離の二乗が三次元の距離になる様子を見てみましょう．そのあとで Schrödinger 方程式を実際に書き換え，四次元調和振動子の解から水素原子のエネルギー準位と波動関数を求めます．</p></header><nav class="chapterbar" aria-label="章へ移動"><a class="index" href="#toc">目次</a><div class="chapterlinks"><a href="#ch1">1　問題設定</a><a href="#ch2">2　Hopf 写像</a><a href="#ch3">3　拘束条件</a><a href="#ch4">4　変数分離</a><a href="#ch5">5　束縛準位</a><a href="#ch6">6　放物線座標</a><a href="#ch7">7　付録</a><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></div></nav><main><nav id="toc"><strong>目次</strong><ol><li><a href="#ch1">Coulomb 方程式と二次写像</a></li><li><a href="#ch2">Hopf fibration と位相 σ の意味</a></li><li><a href="#ch3">Laplacian の変換と角運動量の拘束</a></li><li><a href="#ch4">二つの平面での変数分離と Laguerre 多項式</a></li><li><a href="#ch5">束縛準位と縮退度</a></li><li><a href="#ch6">放物線座標で読む波動関数</a></li><li><a href="#ch7">付録　KS 変換の歴史と高次元への拡張</a></li></ol><a href="#notes">脚注</a>　<a href="#refs">引用文献</a>　<a href="#history">更新履歴</a></nav><button id="toggle">途中式をすべて開く</button>
+<section id="ch1"><h2><span>第1章</span>Coulomb 方程式と二次写像</h2>
+<p>核電荷を $Ze$，電子と原子核の換算質量を $\mu$，$k=Ze^2/(4\pi\epsilon_0)$ とします．核を固定する近似では $\mu=m_e$ です．スピンを除いた束縛状態を求めます<sup><a role="doc-noteref" id="f1" href="#n1">1</a></sup>．原稿と同じく Cornish<a class="cite" id="c1" href="#r1">[1]</a> に沿って，長さの単位は固定せずに進めます．</p>
+\[
+ \left(-\frac{\hbar^2}{2\mu}\Delta_3-\frac{k}{r}\right)\psi=E\psi,\qquad E<0 .
+\]
+<p>$\alpha>0$ として $\alpha^4=-8\mu E/\hbar^2$，$\lambda=8\mu k/\hbar^2$ とおき，両辺を左に集めて $-8\mu/\hbar^2$ 倍すると，</p>
+\[(4\Delta_3+\lambda/r-\alpha^4)\psi=0 .\tag{1}\]
+<p>分母の $r$ を払うと $4r\Delta_3$ が残ります．これがちょうど四次元の Laplacian になるような変数を探すのが，この解法の出発点です．</p>
+<h3>二つの複素数から一点を作る</h3>
+<p>$\xi_a=q_1+iq_2,\ \xi_b=q_3+iq_4$ とし，KS 変換の位置の部分を次の向きに定めます．</p>
+\[
+ K:\mathbb C^2\longrightarrow\mathbb R^3,\quad
+ x+iy=2\xi_a\bar\xi_b,\qquad z=|\xi_a|^2-|\xi_b|^2 .\tag{2}
+\]
+<p>$A=|\xi_a|^2,\ B=|\xi_b|^2$ と略記すると，</p>
+\[r^2=x^2+y^2+z^2=4AB+(A-B)^2=(A+B)^2 .\]
+<aside>したがって $r=A+B=|q|^2$ です．三次元の距離が四次元の距離の<strong>二乗</strong>になるため，式 (1) の定数項 $-\alpha^4$ は $r$ を掛けると振動子の二次項になります．</aside>
+</section><section id="ch2"><h2><span>第2章</span>Hopf fibration と位相 σ の意味</h2>
+<p>ここでは $r=1$ に固定します．式 (2) は単位三次元球面 $S^3\subset\mathbb C^2$ を単位二次元球面 $S^2\subset\mathbb R^3$ に写します．これが Hopf 写像です<sup><a role="doc-noteref" id="f2" href="#n2">2</a></sup>．</p>
+<h3>球面上の円筒座標</h3>
+\[
+ (\xi_a,\xi_b)=(\cos\chi\,e^{i\theta_a},\sin\chi\,e^{i\theta_b}),
+ \qquad 0\le\chi\le\pi/2 .
+\]
+<p>これを $S^3$ の<strong>円筒座標</strong>（Hopf 座標）と呼びます．二つの角はそれぞれ $2\pi$ 周期です．$\chi$ を内点に固定すると二つの円の積，すなわちトーラスができます．両端では一方の円の半径が零になり，もう一方の円だけが残ります．</p>
+<details><summary>座標の線素とトーラスの二方向</summary>
+<p>$|d(fe^{i\theta})|^2=df^2+f^2d\theta^2$ を二項に適用すると</p>
+\[ds^2=d\chi^2+\cos^2\chi\,d\theta_a^2+\sin^2\chi\,d\theta_b^2.\]
+<p>下の角変数に直して平方を完成すると</p>
+\[4ds^2=d\theta^2+\sin^2\theta\,d\phi^2+(d\sigma+\cos\theta\,d\phi)^2.\]
+<p>最初の二項は底球面の線素です．最後の項には $d\phi$ も入るので，$\sigma$ を固定して動く方向が常にファイバーと直交するわけではありません．</p></details>
+<h3>位相 σ は何を測るか</h3>
+<p>一般の $r>0$ に戻し，$\theta=2\chi,\ \phi=\theta_a-\theta_b,\ \sigma=\theta_a+\theta_b$ とおきます．</p>
+\[\begin{aligned}
+\xi_a&=\sqrt r\cos(\theta/2)e^{i(\sigma+\phi)/2},\\
+\xi_b&=\sqrt r\sin(\theta/2)e^{i(\sigma-\phi)/2}.
+\end{aligned}\tag{3}\]
+<p>式 (2) に代入すると $x+iy=r\sin\theta\,e^{i\phi},\ z=r\cos\theta$ です．積の中で共通の因子 $e^{i\sigma/2}$ とその複素共役が打ち消し合います．</p>
+<aside><strong>共通の回転角は $\sigma/2$ です．</strong> $\phi$ を固定したまま $\sigma$ を $2\pi$ 増やすと $(\xi_a,\xi_b)$ は対蹠点 $(-\xi_a,-\xi_b)$ へ移り，$4\pi$ で元に戻ります．どの途中の点も三次元では同じ位置です．これは座標の代表元を選ぶ自由であり，量子状態全体に掛ける定数位相や電子のスピンとは区別します．</aside>
+<p>例えば $(x,y,z)=(1,0,0)$ の逆像は $(e^{it},e^{it})/\sqrt2$ 全体です．一般にも $A,B$ は $r,z$ から決まり，両方が非零なら位相差も $x+iy$ から決まります．一方が零なら他方の位相だけが自由です．従って各点の逆像（ファイバー）はちょうど一つの円周です．</p>
+<figure><strong>図1　共通位相を動かして Hopf 写像を確かめる</strong>
+<canvas id="hopf" width="1440" height="540" aria-label="二つの複素平面上の点と球面上の像"></canvas>
+<label>極角 θ<input type="range" max="180" value="70"><output></output></label>
+<label>方位角 φ<input type="range" max="360" value="40"><output></output></label>
+<label>位相 σ<input type="range" max="720" value="0"><output></output></label>
+<button id="play">σ を動かす</button> <button data-s="0">0</button> <button data-s="360">2π</button> <button data-s="720">4π</button>
+<p id="readout"></p>
+<figcaption>まず σ だけを動かしてください．左と中央の点を<strong>組にして</strong>読むと，それが $S^3$ 上の一点です．二点がそろって一周する間，右の像は同じ位置に留まります．</figcaption>
+<details><summary>図の操作と読み方</summary><p>破線は各複素平面の単位円，実線はファイバーを各平面に投影した円です．二つの円上で点を独立に選べばトーラスになりますが，位相差を保って動けるのはその上の一本の円だけです．右図の点が裏側にあるときは白抜きです．φ を変えると二つの点は逆向きに回り，像が緯線上を進みます．θ を 0° にすると第二成分が消え，φ を動かしても像は北極に留まります．</p></details></figure>
+<h3>局所的な位相の選択と大域的なねじれ</h3>
+<p>同じ複素直線上の単位ベクトル全体が一つのファイバーです．従って商空間は複素射影直線 $S^3/U(1)=\mathbb{CP}^1\simeq S^2$ です．各点の近くで代表元を滑らかに選べるので，これは主 $U(1)$ 束 $S^1\hookrightarrow S^3\to S^2$ になります<sup><a role="doc-noteref" id="f3" href="#n3">3</a></sup>．</p>
+<details><summary>二つの局所切断と，σ を大域座標にできない理由</summary>
+<p>$c=\cos(\theta/2),\ s=\sin(\theta/2)$ として，南極を除く領域では第一成分を，北極を除く領域では第二成分を正の実数に選びます．</p>
+\[s_N=(c,se^{-i\phi}),\quad s_S=(ce^{i\phi},s),\quad s_S=e^{i\phi}s_N .\]
+<p>赤道を一周すると切り替えの因子 $e^{i\phi}$ も一周します．半球全体で連続に選び直せる位相は赤道上で巻き数零ですから，この一周を消せません．また直積なら基本群は $\mathbb Z$ ですが，$S^3$ は単連結です．式 (3) でも $(\phi,\sigma)$ と $(\phi+2\pi,\sigma+2\pi)$ は同じ点を表します．角を独立に切り離した大域的な直積表示にはなりません．</p></details>
+</section><section id="ch3"><h2><span>第3章</span>Laplacian の変換と角運動量の拘束</h2>
+<p>三次元の関数を $F(q)=\psi(K(q))$ として四次元へ引き戻します．$F$ は各ファイバー上で一定です．このような関数については，</p>
+\[\boxed{\Delta_4 F=4r(\Delta_3\psi)\circ K} .\tag{4}\]
+<details><summary>連鎖律から係数 4r を求める</summary>
+<p>$X=(x,y,z)$ の Jacobian 行列は式 (2) の実部と虚部を順に微分して</p>
+\[J=2\begin{pmatrix}q_3&q_4&q_1&q_2\\-q_4&q_3&q_2&-q_1\\q_1&q_2&-q_3&-q_4\end{pmatrix}.\]
+<p>各行の長さの二乗は $4r$，相異なる行の内積は零です．また $x,y$ は双一次式，$z$ の二階微分の和は $2+2-2-2=0$ です．従って</p>
+\[\begin{aligned}
+\partial_{q_j}F&=\sum_i\psi_i(X)J_{ij},\\
+\Delta_4 F&=\sum_{i,k}\psi_{ik}(X)(JJ^{\mathsf T})_{ik}
+ +\sum_i\psi_i(X)\Delta_4 X_i\\
+&=4r\sum_i\psi_{ii}(X).
+\end{aligned}\]
+<p>ここで $\psi_i$ は第 $i$ 変数による偏微分です．一般の四変数関数にはこの計算を適用できません．</p></details>
+<p>式 (1) に $r$ を掛けてから式 (4) を使います．</p>
+\[\boxed{(-\Delta_4+\alpha^4|q|^2)F=\lambda F} .\tag{5}\]
+<p>振動子の固有値に相当する $\lambda$ は核電荷から決まっています．未知のエネルギーは振動子の強さ $\alpha^4$ に入っています．</p>
+<details><summary>複素微分で書いた方程式と係数の確認</summary>
+<p>$\partial_{\xi_a}=(\partial_{q_1}-i\partial_{q_2})/2$，$\partial_{\bar\xi_a}=(\partial_{q_1}+i\partial_{q_2})/2$ なので，混合項が消え $4\partial_{\xi_a}\partial_{\bar\xi_a}=\partial_{q_1}^2+\partial_{q_2}^2$ です．第二平面も同様にして</p>
+\[\left[4\sum_{j=a,b}\partial_{\xi_j}\partial_{\bar\xi_j}+\lambda-\alpha^4(A+B)\right]F=0 .\]
+</details>
+<h3>三次元に戻せる状態を選ぶ</h3>
+<p>$F(e^{it}\xi_a,e^{it}\xi_b)=F(\xi_a,\xi_b)$ を $t=0$ で微分します．</p>
+\[
+0=(\partial_{\theta_a}+\partial_{\theta_b})F=2\partial_\sigma F .
+\]
+<p>平面回転の生成子を $L_{ij}=-i\hbar(q_i\partial_{q_j}-q_j\partial_{q_i})$ とすれば，</p>
+\[\boxed{(L_{12}+L_{34})F=0} .\tag{6}\]
+<p>逆に式 (6) を満たせば，円周に沿う微分が至る所で零なので，どの代表元で評価しても同じ値を返します．これが式 (5) と併せて解くべき拘束条件です<a class="cite" id="c2" href="#r2">[2]</a>．</p>
+</section><section id="ch4"><h2><span>第4章</span>二つの平面での変数分離と Laguerre 多項式</h2>
+<p>二平面の半径を $q_a=|\xi_a|,\ q_b=|\xi_b|$ と書きます．式 (5) の演算子は各平面に作用する二つの可換な演算子の和です．各平面で回転対称ですから，積の形の同時固有関数を基底に選べます．</p>
+\[F=R_a(q_a)R_b(q_b)e^{im_a\theta_a+im_b\theta_b}.\]
+<p>各角での一価性より $m_a,m_b\in\mathbb Z$．式 (6) に代入すると $\hbar(m_a+m_b)F=0$ です．従って $m_a=m,\ m_b=-m$ とおけて，位相因子は $e^{im\phi}$ になります．原稿の $l$ を，通常の磁気量子数に合わせて $m$ と書きました．</p>
+<details><summary>極座標の Laplacian から分離定数を導入する</summary>
+<p>平面 $(u,v)=(q\cos\beta,q\sin\beta)$ では</p>
+\[\partial_u=\cos\beta\,\partial_q-\frac{\sin\beta}{q}\partial_\beta,\quad
+\partial_v=\sin\beta\,\partial_q+\frac{\cos\beta}{q}\partial_\beta .\]
+<p>二乗して加えると交差項は消え，係数の微分から $q^{-1}\partial_q$ が残ります．$\partial_\beta^2 e^{\pm im\beta}=-m^2e^{\pm im\beta}$ を使い，式 (5) を $F$ で割ると</p>
+\[\sum_{j=a,b}\left[-\frac{R_j''+R_j'/q_j}{R_j}+\frac{m^2}{q_j^2}+\alpha^4q_j^2\right]=\lambda .\]
+<p>一方の半径だけを動かしても和は一定です．各項を $\lambda_j$ と書けば $\lambda_a+\lambda_b=\lambda$ となります．</p></details>
+<p>どちらの平面でも，添字を省いて半径を $q$ と書けば</p>
+\[R''+\frac1qR'+\left(\lambda_j-\frac{m^2}{q^2}-\alpha^4q^2\right)R=0 .\tag{7}\]
+<h3>原点の正則性と遠方の減衰</h3>
+<p>$x=\alpha q,\ p=|m|$ とおきます．原点近くで $R\sim x^s$ とおくと最低次から $s^2=m^2$．正則な枝 $s=p$ を採ります<sup><a role="doc-noteref" id="f4" href="#n4">4</a></sup>．遠方では $R''\simeq x^2R$（微分は $x$）なので減衰側の Gaussian をくくります．</p>
+\[R=x^pe^{-x^2/2}T(t),\qquad t=x^2 .\]
+<details><summary>積の微分から Laguerre 方程式まで</summary>
+<p>式 (7) を $\alpha^2$ で割れば</p>
+\[R_{xx}+x^{-1}R_x+(\lambda_j/\alpha^2-p^2/x^2-x^2)R=0 .\]
+<p>$g=x^pe^{-x^2/2},\ U(x)=T(x^2)$ とおきます．</p>
+\[\frac{g'}g=\frac px-x,\qquad\frac{g''}g=\frac{p(p-1)}{x^2}-2p-1+x^2 .\]
+<p>$R_{xx}=g''U+2g'U'+gU''$ を代入して $g$ で割ると，$x^{-2}$ と $x^2$ の項がそれぞれ消えます．</p>
+\[U''+\left(\frac{2p+1}x-2x\right)U'+\left(\frac{\lambda_j}{\alpha^2}-2p-2\right)U=0 .\]
+<p>$U'=2xT_t,\ U''=2T_t+4tT_{tt}$ を代入し，最後に 4 で割ります．</p></details>
+\[tT_{tt}+(p+1-t)T_t+\nu_jT=0,\qquad
+\nu_j=\frac{\lambda_j}{4\alpha^2}-\frac{p+1}{2} .\tag{8}\]
+<p>$T=\sum_{h\ge0}c_ht^h$ を代入して $t^h$ の係数を比較すると</p>
+\[c_{h+1}=\frac{h-\nu_j}{(h+1)(h+p+1)}c_h .\]
+<p>原点で正則な解は，級数が止まらない限り正の実軸上で $e^t$ を含み，外側の $e^{-t/2}$ を掛けても増大します<sup><a role="doc-noteref" id="f5" href="#n5">5</a></sup>．従って $\nu_j=n_j=0,1,\ldots$ が必要です．このとき $T$ は陪 Laguerre 多項式 $L_{n_j}^{(p)}$ に比例し，</p>
+\[R_j\propto(\alpha q_j)^pe^{-\alpha^2q_j^2/2}L_{n_j}^{(p)}(\alpha^2q_j^2) .\]
+</section><section id="ch5"><h2><span>第5章</span>束縛準位と縮退度</h2>
+<p>式 (8) を二平面について足すと，</p>
+\[\begin{aligned}
+\lambda&=4\alpha^2(n_a+n_b+p+1)=4\alpha^2N,\\
+N&=n_a+n_b+|m|+1 .
+\end{aligned}\]
+<p>従って $\alpha^2=\lambda/(4N)=2\mu k/(\hbar^2N)$ です．これを $E=-\hbar^2\alpha^4/(8\mu)$ に戻すと</p>
+\[\boxed{E_N=-\frac{\mu k^2}{2\hbar^2N^2}},\quad N=1,2,\ldots .\tag{9}\]
+<h3>主量子数と縮退度</h3>
+<p>$m$ を固定すると $n_a+n_b=N-1-|m|$ です．$n_a$ を零から右辺まで選べば $n_b$ は決まります．$m=0$ を一度，正負の対を二度ずつ数えれば</p>
+\[D_N=N+2\sum_{m=1}^{N-1}(N-m)=N+N(N-1)=N^2 .\]
+<p>例えば $N=2$ の四状態は $(n_a,n_b,m)=(1,0,0),(0,1,0),(0,0,1),(0,0,-1)$ です<sup><a role="doc-noteref" id="f6" href="#n6">6</a></sup>．</p>
+</section><section id="ch6"><h2><span>第6章</span>放物線座標で読む波動関数</h2>
+<p>二つの振動子の半径はどんな形の座標面を与えるでしょうか．式 (2) の和と差を取ると，</p>
+\[\lambda_1=r+z=2q_a^2,\quad\lambda_2=r-z=2q_b^2,\quad\phi=\theta_a-\theta_b .\]
+<p>ここで $\lambda_1,\lambda_2$ は長さで，分離定数 $\lambda_a,\lambda_b$ と区別します．$x+iy=\sqrt{\lambda_1\lambda_2}e^{i\phi}$ なので，$\lambda_1>0$ を固定すると $z=\lambda_1/2-(x^2+y^2)/(2\lambda_1)$．一方の平面の円が，もう一方の半径を自由にすると回転放物面を描くのです．</p>
+<details><summary>分離方程式そのものを照合する</summary>
+<p>$u=2q^2$，$R(q)=f(u)$ とすると $R'=4qf'$，$R''=4f'+16q^2 f''$ です．式 (7) を 8 で割り，$\kappa=\alpha^2/2$ とおけば</p>
+\[(uf')'+\left(\frac{\lambda_j}{8}-\frac{m^2}{4u}-\frac{\kappa^2u}{4}\right)f=0 .\]
+<p>一方，放物線座標では</p>
+\[\Delta_3=\frac4{\lambda_1+\lambda_2}\sum_{i=1}^2\partial_{\lambda_i}(\lambda_i\partial_{\lambda_i})+\frac1{\lambda_1\lambda_2}\partial_\phi^2 .\]
+<p>元の方程式を $(\Delta_3+2\mu k/(\hbar^2r)-\kappa^2)\psi=0$ と書き，$\psi=f_1f_2e^{im\phi}$ を代入します．$(\lambda_1+\lambda_2)/(4\psi)$ を掛けると</p>
+\[\sum_{i=1}^2\left[\frac{(\lambda_i f_i')'}{f_i}-\frac{m^2}{4\lambda_i}-\frac{\kappa^2\lambda_i}{4}\right]=-\frac{\mu k}{\hbar^2} .\]
+<p>右辺は $-(\lambda_a+\lambda_b)/8$ ですから，上と同じ二本の方程式になります．</p></details>
+<p>$a=\hbar^2/(\mu k)$，$\kappa=1/(Na)$，$t_i=\kappa\lambda_i$ とします．$\alpha^2q_a^2=t_1,\ \alpha^2q_b^2=t_2$ を二つの動径解に代入すれば，三次元で規格化した解は</p>
+\[\begin{aligned}
+\psi_{n_an_bm}&=C e^{im\phi}e^{-(t_1+t_2)/2}(t_1t_2)^{p/2}\\
+&\quad\times L_{n_a}^{(p)}(t_1)L_{n_b}^{(p)}(t_2),\\
+C&=\sqrt{\frac{\kappa^3}{\pi N}\frac{n_a!n_b!}{(n_a+p)!(n_b+p)!}} .
+\end{aligned}\tag{10}\]
+<details><summary>三次元の体積要素で規格化する</summary>
+<p>$\rho=\sqrt{x^2+y^2}$ とすると $\rho^2=\lambda_1\lambda_2,\ 2z=\lambda_1-\lambda_2$ より</p>
+\[d^3x=\rho\,d\rho\,dz\,d\phi=\frac{t_1+t_2}{4\kappa^3}dt_1dt_2d\phi .\]
+<p>重み $w=t^pe^{-t}$ について $I_n=\int_0^\infty w(L_n^{(p)})^2dt=(n+p)!/n!$ です．三項漸化式<a class="cite" id="c3" href="#r3">[3]</a></p>
+\[tL_n^{(p)}=(2n+p+1)L_n^{(p)}-(n+1)L_{n+1}^{(p)}-(n+p)L_{n-1}^{(p)}\]
+<p>に $wL_n^{(p)}$ を掛けて積分すると直交性により中央の次数だけが残ります（$L_{-1}^{(p)}=0$）．従って</p>
+\[\|\psi\|^2=\frac{2\pi C^2}{4\kappa^3}I_{n_a}I_{n_b}(2n_a+2n_b+2p+2)=1 .\]
+<p>四次元の平坦な測度で振動子を規格化した値をそのまま使えないのは，体積要素に $t_1+t_2$ があるためです．</p></details>
+<p>基底状態は $e^{-r/a}/\sqrt{\pi a^3}$ です．$N=2,\ m=0$ では $L_1^{(0)}(t)=1-t$ なので二つの解は</p>
+\[e^{-r/(2a)}\left(1-\frac{r+z}{2a}\right),\quad
+ e^{-r/(2a)}\left(1-\frac{r-z}{2a}\right)\]
+<p>に比例します．和を取れば $2s$，差を取れば $2p_z$ が現れます．<a href="https://adharam.github.io/note/hydrogen-parabolic.html">放物線座標による水素原子の解法</a><a class="cite" id="c4" href="#r4">[4]</a> での二つの状態が，ここではどちらの振動子を動径方向に一段励起するかで区別されています．</p>
+</section><section id="ch7"><h2><span>付録</span>KS 変換の歴史と高次元への拡張</h2>
+<h3>平面の複素二乗から空間のスピノルへ</h3>
+<p>Albouy と Zhao<a class="cite" id="c5" href="#r5">[5]</a> の第10節の年表から，今回の変換につながる項目を抜き出します．平面の複素二乗 $w=u^2$ では $|w|=|u|^2$ となり，原点以外の逆像は $\pm u$ の二点です．空間の KS 変換では，この二点が円周に替わります．</p>
+<div class="scroll"><table><thead><tr><th>年</th><th>変換の発展</th></tr></thead><tbody>
+<tr><th>1906</th><td>Levi-Civita は平面制限三体問題で二体衝突の正則化を扱いました．</td></tr>
+<tr><th>1911</th><td>Bohlin は Kepler 問題の積分法に複素二乗写像を用いました<a class="cite" id="c11" href="#r11">[11]</a>．</td></tr>
+<tr><th>1915</th><td>Levi-Civita は正則化を平面一般三体問題へ拡張しました．</td></tr>
+<tr><th>1953</th><td>Faure は複素二乗によって平面の原子の Schrödinger 方程式が平面調和振動子の式に移ることを指摘しました．</td></tr>
+<tr><th>1964</th><td>Kustaanheimo はスピノルを用い，摂動を受ける空間 Kepler 問題の正則化を提示しました．平面に制限すると複素二乗に帰着します．</td></tr>
+<tr><th>1965</th><td>Kustaanheimo と Stiefel は四次元等方調和振動子，拘束条件，円周対称性を用いて定式化しました<a class="cite" id="c6" href="#r6">[6]</a>．</td></tr></tbody></table></div>
+<h3>Bohlin 変換で楕円の中心から焦点へ</h3>
+<p>平面の等方調和振動子と Kepler 問題には，どちらにも楕円軌道が現れます．ただし，力の中心は振動子では楕円の中心に，Kepler 問題では一方の焦点にあります．複素数を二乗するだけで，この違いがどのように生まれるかを見てみましょう．</p>
+<p>振動子の軌道を $u=A\cos\tau+iB\sin\tau$（$A\ge B>0$）と書くと，</p>
+\[w=u^2=\frac{A^2-B^2}{2}+\frac{A^2+B^2}{2}\cos 2\tau+iAB\sin 2\tau .\]
+<p>像の楕円の長半径は $a=(A^2+B^2)/2$，短半径は $b=AB$ です．中心は実軸上で原点から $(A^2-B^2)/2$ だけずれます．このずれはちょうど $\sqrt{a^2-b^2}$ ですから，<strong>原点は新しい楕円の焦点</strong>になります．</p>
+<p>運動の速さも合わせるには，振動子の位相 $\tau$ から Kepler 運動の時間 $t$ へ，$dt=C|u|^2d\tau$（$C>0$）と変換します．実際，$w=u^2$ より面積速度の二倍は</p>
+\[\operatorname{Im}\!\left(\bar w\frac{dw}{dt}\right)
+=\frac{2}{C}\operatorname{Im}\!\left(\bar u\frac{du}{d\tau}\right)=\frac{2AB}{C}\]
+<p>となり，焦点のまわりで面積速度が一定になります．Grandati，Bérard，Mohrbach はこの対応を Bohlin–Arnold–Vassiliev 双対性の一例として扱い，振動子の Fradkin–Jauch–Hill テンソルと Kepler 問題の Laplace–Runge–Lenz ベクトルの関係も論じています<a class="cite" id="c12" href="#r12">[12]</a>．</p>
+<p>式 (2) で $\xi_a,\xi_b$ を実数に限ると $y=0$ となり，$z+ix=(\xi_a+i\xi_b)^2$ です．平面の Bohlin 変換は，本文の四次元から三次元への写像の中に，そのままの形で現れています．</p>
+<h3>天体力学での正則化</h3>
+<p>星団の直接多体計算では，接近した二星の間の加速度が $1/r^2$ で大きくなります．連星の相対運動を KS 変数で記述し，周囲の星の作用を摂動として扱うのは，このような近接遭遇に広く用いられる方法です<a class="cite" id="c7" href="#r7">[7]</a>．</p>
+<p>古典論では位置変換に加えて，例えば $dt=r\,ds$ と時間を取り直します．同じ仮想時間の刻み $ds$ でも，近点ほど物理時間の刻みは小さくなります．これに対して定常 Schrödinger 方程式で行ったのは式 (1) に $r$ を掛ける操作です．両者で距離因子がどこに入るかに注目すると対応が見えます．</p>
+<p>Hestenes と Lounesto<a class="cite" id="c8" href="#r8">[8]</a> は幾何代数を用いて KS 行列と補助条件をスピノルで書き直し，実空間の軌道との関係を座標に依存せずに論じました．古典的な軌道の持ち上げ方を決める条件と，本稿で波動関数に課した不変性は，どちらも円周方向の自由度に関係します．</p>
+<h3>高次の KS 変換と Hopf 写像</h3>
+<p>KS 変換の一般化については Cordani<a class="cite" id="c9" href="#r9">[9]</a> の論文があります．ここでは次元の関係を，ノルムが積を保つ数系から見ておきます．実数，複素数，四元数，八元数の実次元を $d=1,2,4,8$ として，</p>
+\[(u,v)\mapsto(2u\bar v,|u|^2-|v|^2)\in\mathbb R^{d+1} .\]
+<p>$|u\bar v|=|u||v|$ から第1章の計算がそのまま通用します．単位球面に制限したときの対応は次の通りです<a class="cite" id="c10" href="#r10">[10]</a>．</p>
+<div class="scroll"><table><thead><tr><th>数系</th><th>位置の次元</th><th>球面の写像</th><th>逆像</th></tr></thead><tbody>
+<tr><td>実数</td><td>2 → 2</td><td>$S^1\to S^1$</td><td>$S^0$</td></tr>
+<tr><td>複素数</td><td>4 → 3</td><td>$S^3\to S^2$</td><td>$S^1$</td></tr>
+<tr><td>四元数</td><td>8 → 5</td><td>$S^7\to S^4$</td><td>$S^3$</td></tr>
+<tr><td>八元数</td><td>16 → 9</td><td>$S^{15}\to S^8$</td><td>$S^7$</td></tr></tbody></table></div>
+<p>四元数では単位四元数による同時右乗法が複素数の共通位相に対応します．八元数では積が結合的でなく，単位八元数は群になりません．従って最後の行を同じ仕方で主群束と解釈することはできません．関連する構成は<a href="https://adharam.github.io/note/clifford-hopf.html">Clifford 代数を用いた高次 Hopf fibration</a>も参照してください．</p>
+</section><section id="notes"><h2>脚注</h2><ol><li id="n1"><b>零エネルギーと正エネルギー．</b>変換後の式は $[-\Delta_4-(8\mu E/\hbar^2)|q|^2]F=\lambda F$ です．$E=0$ なら自由粒子型，$E>0$ なら反転調和振動子型です．拘束はそのまま残ります．Kibler と Négadi の<a href="https://doi.org/10.1103/PhysRevA.29.2891">零エネルギーの論文</a>（1984）と<a href="https://doi.org/10.1088/0305-4470/16/18/027">連続スペクトルの論文</a>（1983），および Chen と Kibler の議論 <a id="c2b" href="#r2">[2]</a> を参照してください．第4章の多項式による量子化は負エネルギーに限ります． <a href="#f1">↩</a></li><li id="n2"><b>球面の次元．</b>$S^n$ は $\mathbb R^{n+1}$ で長さを 1 に固定した集合です．原点では $K^{-1}(0)=\{0\}$ となるため，円周の束として扱うときは原点を除きます． <a href="#f2">↩</a></li><li id="n3"><b>主束と切断．</b>$U(1)=\{e^{it}\}$ は単位複素数の乗法群です．各ファイバー内の任意の二点を結ぶ群要素はただ一つです．底空間の各点 $P$ に対し $K(s(P))=P$ を満たす代表元を連続に選ぶ写像を切断と呼びます．切断のある領域では全ての点を $e^{it}s(P)$ と書けます． <a href="#f3">↩</a></li><li id="n4"><b>原点での条件．</b>$p=0$ では重根に対応して $\log q$ 型の解もあります．面積要素 $q\,dq\,d\beta$ に対して局所二乗可積分ですが，勾配の二乗積分は $\int_0^\epsilon dq/q$ と発散するので通常の振動子の解から外れます． <a href="#f4">↩</a></li><li id="n5"><b>級数が止まる条件．</b>正則解は定数倍を除き $\,{}_1F_1(-\nu_j;p+1;t)$ です．正の実軸上の増大項は $\Gamma(p+1)e^t t^{-\nu_j-p-1}/\Gamma(-\nu_j)$ で，逆 Gamma 関数の零点により $\nu_j=0,1,\ldots$ のときに消えます．<a href="https://dlmf.nist.gov/13.7">DLMF §13.7</a> を参照してください． <a href="#f5">↩</a></li><li id="n6"><b>四次元に移っても状態を数え過ぎない理由．</b>三次元の一点に対応する円周上では，波動関数の値は一定でなければなりません．二つの平面を同時に $t$ だけ回すと，角度部分には $e^{i(m_a+m_b)t}$ が掛かります．これがすべての $t$ で 1 となるのは $m_a+m_b=0$ のときに限ります．逆に，この条件を満たす関数は円周上のどの点を選んでも同じ値を与え，三次元の関数を一意に定めます．例えば $N=2$ に対応する四次元振動子の全励起数は $2n_a+2n_b+2|m|=2$ です．励起数 2 を四つの直交方向に分ける方法は $\binom{5}{3}=10$ 通りですが，この固有空間のうち同時回転で不変な部分空間の次元は本文で数えた 4 です． <a href="#f6">↩</a></li></ol></section><section id="refs"><h2>引用文献</h2><ol><li id="r1"><a href="https://doi.org/10.1088/0305-4470/17/2/018">F. H. J. Cornish, The hydrogen atom and the four-dimensional harmonic oscillator, J. Phys. A 17 (1984), 323</a>． <a href="#c1">↩</a></li><li id="r2"><a href="https://doi.org/10.1103/PhysRevA.31.3960">A. C. Chen and M. Kibler, Connection between the hydrogen atom and the four-dimensional oscillator, Phys. Rev. A 31 (1985), 3960</a>． <a href="#c2">↩ 本文</a> <a href="#c2b">↩ 脚注</a></li><li id="r3"><a href="https://dlmf.nist.gov/18.9">NIST Digital Library of Mathematical Functions, §18.9, Recurrence Relations and Derivatives</a>． <a href="#c3">↩</a></li><li id="r4"><a href="https://adharam.github.io/note/hydrogen-parabolic.html">adhara_mathphys，水素原子の放物線座標による解法</a>． <a href="#c4">↩</a></li><li id="r5"><a href="https://doi.org/10.1134/S1560354722030017">A. Albouy and L. Zhao, Darboux Inversions of the Kepler Problem, Regular and Chaotic Dynamics 27 (2022), 253–280, §10</a>． <a href="#c5">↩</a></li><li id="r6"><a href="https://doi.org/10.1515/crll.1965.218.204">P. Kustaanheimo and E. Stiefel, Perturbation theory of Kepler motion based on spinor regularization, J. Reine Angew. Math. 218 (1965), 204–219</a>． <a href="#c6">↩</a></li><li id="r7"><a href="https://arxiv.org/abs/astro-ph/0110148">S. J. Aarseth, Regularization Tools for Binary Interactions (2001)</a>． <a href="#c7">↩</a></li><li id="r8"><a href="https://davidhestenes.net/misc/Hestenes_1983_-_Geometry_of_Spinor_Regularization.pdf">D. Hestenes and P. Lounesto, Geometry of Spinor Regularization (1983)</a>． <a href="#c8">↩</a></li><li id="r9"><a href="https://doi.org/10.1088/0305-4470/22/13/036">B. Cordani, On the Generalisation of the Kustaanheimo-Stiefel Transformation, J. Phys. A 22 (1989), 2441–2446</a>． <a href="#c9">↩</a></li><li id="r10"><a href="https://ovsienko.perso.math.cnrs.fr/Publis/Hopf1.pdf">V. Ovsienko and S. Tabachnikov, Hopf Fibrations and Hurwitz-Radon Numbers</a>． <a href="#c10">↩</a></li><li id="r11">K. Bohlin, Note sur le problème des deux corps et sur une intégration nouvelle dans le problème des trois corps, Bulletin Astronomique <b>28</b> (1911), 113–119． <a href="#c11">↩</a></li><li id="r12">Y. Grandati, A. Bérard and H. Mohrbach, <a href="https://arxiv.org/pdf/0803.2610v2">Bohlin-Arnold-Vassiliev’s duality and conserved quantities</a>, arXiv:0803.2610v2 (2008)． <a href="#c12">↩</a></li></ol></section><section id="history"><h2>更新履歴</h2><dl><dt>2027年1月2日</dt><dd>「KS変換（その２）」「KS変換（その３）」を統合し，Hopf 写像の図，規格化の計算，歴史の付録を追加して公開しました．副題と導入を改め，Bohlin 変換の解説と縮退度に関する脚注を加えました．</dd><dt>2017年5月5日</dt><dd>初稿を執筆しました．</dd></dl></section></main><script>
+(()=>{
+const el=id=>document.getElementById(id),ctx=el('hopf').getContext('2d'),{sin,cos,PI}=Math,sl=Array.from(document.querySelectorAll('figure input')),teal='#006a70',rust='#b64e25',ink='#182d41';
+ctx.scale(2,2);
+function line(points,color,dash=[]){ctx.beginPath();ctx.setLineDash(dash);points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.stroke();ctx.setLineDash([])}
+function curve(fn,color,dash){line(Array.from({length:161},(_,i)=>fn(i*PI/80)),color,dash)}
+function dot([x,y],color,back=false){ctx.beginPath();ctx.arc(x,y,7,0,2*PI);ctx.fillStyle=back?'white':color;ctx.fill();ctx.strokeStyle=color;ctx.stroke()}
+function draw(){
+ctx.clearRect(0,0,720,270);ctx.textAlign='center';ctx.font='bold 24px system-ui';
+const [t,f,s]=sl.map(i=>{i.nextElementSibling.textContent=i.value+'°';return i.value*PI/180});
+function plane(x,r,a,c,name){
+ctx.fillStyle=c;ctx.fillText(name,x,27);let P=(u,R)=>[x+92*R*cos(u),150-92*R*sin(u)];
+line([[x-103,150],[x+103,150]],'#b9cecc');line([[x,47],[x,253]],'#b9cecc');
+curve(u=>P(u,1),'#91a8ac',[4,5]);curve(u=>P(u,r),c);line([[x,150],P(a,r)],c);dot(P(a,r),c)}
+plane(114,cos(t/2),(s+f)/2,teal,'ξₐ');plane(350,sin(t/2),(s-f)/2,rust,'ξᵦ');
+ctx.fillStyle=ink;ctx.fillText('S²',598,27);
+let X=sin(t)*cos(f),Y=sin(t)*sin(f),Z=cos(t),P=(x,y,z)=>[598+99*y,150+99*(.28*x-.96*z)];
+curve(u=>[598+99*cos(u),150+99*sin(u)],ink);
+curve(u=>P(cos(u),sin(u),0),'#99b4b5',[4,4]);curve(u=>P(sin(u)*cos(f),sin(u)*sin(f),cos(u)),'#99b4b5');
+curve(u=>P(sin(t)*cos(u),sin(t)*sin(u),Z),teal);line([[598,150],P(X,Y,Z)],ink);dot(P(X,Y,Z),rust,.96*X+.28*Z<0);
+el('readout').textContent='θₐ = '+(+sl[2].value + +sl[1].value)/2+'°　 θᵦ = '+(sl[2].value-sl[1].value)/2+'°　 (x, y, z) = ('+[X,Y,Z].map(v=>(Math.abs(v)<.0005?0:v).toFixed(3)).join(', ')+')';
+}
+let timer;function stop(){clearInterval(timer);timer=null;el('play').textContent='σ を動かす'}
+sl.forEach(i=>i.oninput=()=>{stop();draw()});document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stop();sl[2].value=b.dataset.s;draw()});
+el('play').onclick=()=>{if(timer)return stop();if(+sl[2].value===720)sl[2].value=0;el('play').textContent='一時停止';timer=setInterval(()=>{sl[2].value=+sl[2].value+2;draw();if(+sl[2].value>=720)stop()},28)};draw();
+const toggle=el('toggle'),steps=Array.from(document.querySelectorAll('section > details'));
+function sync(){toggle.textContent=steps.every(d=>d.open)?'途中式をすべて閉じる':'途中式をすべて開く'}
+steps.forEach(d=>d.ontoggle=sync);toggle.onclick=()=>{let on=!steps.every(d=>d.open);steps.forEach(d=>d.open=on);sync()};
+})();
+</script><footer><a href="#toc">目次へ戻る</a>　/　<a href="https://adharam.github.io/note.html">ノート一覧</a>　/　<a href="https://adharam.github.io/">HOME</a><div style="margin-top:1em"><strong>© 2027 adhara_mathphys</strong></div></footer><a href="#toc" class="top">↑ 目次</a><script>
+(()=>{
+const bar=document.querySelector('.chapterbar'),strip=bar.querySelector('.chapterlinks');
+const links=Array.from(strip.children),sections=links.map(link=>document.querySelector(link.hash));
+let current=null,pending=false;
+function update(){
+ pending=false;
+ const edge=bar.offsetHeight+parseFloat(getComputedStyle(document.documentElement).fontSize)*3;
+ let i=sections.length-1;
+ while(i>=0 && sections[i].getBoundingClientRect().top>edge)i--;
+ const link=links[i];
+ if(current===link)return;
+ if(current)current.removeAttribute('aria-current');
+ current=link;
+ if(!link)return;
+ link.setAttribute('aria-current','location');
+ const a=link.getBoundingClientRect(),b=strip.getBoundingClientRect();
+ if(a.left<b.left||a.right>b.right)strip.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('load',schedule);
+if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.querySelector('main'));
+update();
+})();
+</script></body></html>

@@ -79,21 +79,12 @@
     },
     {
       "id": "n08",
-      "title": "Kustaanheimo-Stiefel 変換（その２）",
+      "title": "Kustaanheimo–Stiefel 変換を用いた水素原子の解法 —— Hopf fibrationと四次元調和振動子への変換",
       "categories": [
         "1",
         "5"
       ],
-      "pdf": "./pdf/KS%E5%A4%89%E6%8F%9B%EF%BC%88%E3%81%9D%E3%81%AE%EF%BC%92%EF%BC%89.pdf"
-    },
-    {
-      "id": "n09",
-      "title": "Kustaanheimo-Stiefel 変換（その３）",
-      "categories": [
-        "1",
-        "5"
-      ],
-      "pdf": "https://adharam.github.io/pdf/KS%E5%A4%89%E6%8F%9B%EF%BC%88%E3%81%9D%E3%81%AE%EF%BC%93%EF%BC%89.pdf"
+      "pdf": "./note/hydrogen-ks-bound.html"
     },
     {
       "id": "n10",
